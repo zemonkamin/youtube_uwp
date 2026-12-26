@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -453,7 +453,7 @@ namespace YouTube
 
         private async void SaveButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!_hasSignedInAccount) return;
+            if (SignInPrompt.Stops()) return;
             await ShowSaveBottomSheetAsync();
         }
 

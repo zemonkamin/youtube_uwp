@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
+using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Media;
@@ -9,6 +11,7 @@ using Windows.UI.Xaml.Media.Imaging;
 using Windows.UI.Xaml.Navigation;
 
 using Windows.UI.Xaml.Shapes;
+using YouTube.Innertube;
 
 namespace YouTube
 {
@@ -18,14 +21,6 @@ namespace YouTube
         private const double DefaultCardWidth = 360.0;
         private const double VideoThumbnailAspectRatio = 16.0 / 9.0;
         private const string ResponsiveCardTag = "ResponsiveCard";
-        private static int GeneralSubscriptionsFeedCount
-        {
-            get { return ResponsiveLayout.IsPhoneDevice ? 16 : 50; }
-        }
-        private static int SubscriptionsPageSize
-        {
-            get { return ResponsiveLayout.IsPhoneDevice ? 14 : 30; }
-        }
         private const int LoadMoreAttemptThrottleMs = 600;
         private static readonly Thickness PortraitCardMargin = new Thickness(0, 0, 0, 16);
         private static readonly Thickness LandscapeCardMargin = new Thickness(8, 0, 8, 16);
@@ -37,45 +32,86 @@ namespace YouTube
         private bool _isGeneralFeedActive = true;
         private bool _subscriptionsReachedEnd;
         private string _subscriptionsContinuationToken = string.Empty;
+        private Config.HomeFeedSource _subscriptionsSource;
         private DateTime _lastLoadMoreAttemptUtc = DateTime.MinValue;
+        // Changes when the list is replaced, to end a gradual fill of the old one.
+        private int _listVersion;
+        private string _contentKey = string.Empty;
+        private bool _refreshChannels;
+        // Where the feed goes on while the list shows a single channel.
+        private string _feedContinuationToken = string.Empty;
+        private DateTime _loadedUtc;
+        private bool _isLoadingFeed;
 
         public Subscriptions()
         {
             this.InitializeComponent();
+            NavigationCacheMode = NavigationCacheMode.Enabled;
+            tabbar.SubscriptionsTabClicked += Tabbar_SubscriptionsTabClicked;
             subscriptionVideos = new FastObservableCollection<VideoCardItem>();
             subscribedChannels = new List<SubscriptionChannel>();
+            VideosItemsControl.ItemsSource = subscriptionVideos;
 
             InitializePlaceholderCards();
             this.Loaded += Page_Loaded;
             this.Unloaded += Page_Unloaded;
             Window.Current.SizeChanged += Window_SizeChanged;
+            PostsList.ItemsSource = _posts;
+            InitializeChips();
+            HidingHeader.Attach(MainScrollViewer, navbar);
+            PullToRefresh.Attach(MainScrollViewer, (Grid)Content, () => !_isLoadingFeed && !_isLoadingMore, RefreshFeedAsync);
         }
 
         protected async override void OnNavigatedTo(NavigationEventArgs e)
         {
             tabbar?.SetActiveTab(Tabbar.ActiveTab.Subscriptions);
+            SystemNavigationManager.GetForCurrentView().BackRequested += SystemBackButton_BackRequested;
+            AccountNews.MarkSubscriptionsSeen();
+            if (_isLoadingFeed || (subscriptionVideos.Count > 0 && !TabPageCache.SubscriptionsChanged
+                && TabPageCache.IsFresh(
+                    _contentKey, _loadedUtc, e.NavigationMode == NavigationMode.Back, TimeSpan.FromMinutes(10))))
+                return;
             await LoadSubscriptionsAsync();
+        }
+
+        private async void Tabbar_SubscriptionsTabClicked(object sender, EventArgs e)
+        {
+            if (Frame == null || !ReferenceEquals(Frame.Content, this)) return;
+            if (MainScrollViewer.VerticalOffset > 1)
+            {
+                MainScrollViewer.ChangeView(null, 0, null);
+                return;
+            }
+            if (_isLoadingFeed || _isLoadingMore) return;
+            await RefreshFeedAsync();
         }
 
         private async Task LoadSubscriptionsAsync()
         {
+            _isLoadingFeed = true;
+            _contentKey = string.Empty;
+            TabPageCache.SubscriptionsChanged = false;
             try
             {
                 LoadingRing.IsActive = true;
                 LoadingRing.Visibility = Visibility.Visible;
 
+                await WebAccountSession.InitializeAsync();
+                var contentKey = TabPageCache.ContentKey;
                 Config.LoadUserToken();
-                if (string.IsNullOrEmpty(Config.UserToken))
+                if (string.IsNullOrEmpty(Config.UserToken) && !WebAccountSession.IsSignedIn)
                 {
-                    LoadingRing.IsActive = false;
-                    LoadingRing.Visibility = Visibility.Collapsed;
+                    SignedOutView.Visibility = Visibility.Visible;
                     return;
                 }
+                SignedOutView.Visibility = Visibility.Collapsed;
 
                 // The general feed is the visible critical path. The old sequence waited for
                 // FEchannels (plus avatar parsing) before it even requested FEsubscriptions.
                 // Show videos first and fill the channel strip progressively afterwards.
                 await LoadAllSubscriptionsVideosAsync();
+                _loadedUtc = DateTime.UtcNow;
+                _contentKey = contentKey;
                 LoadSubscriptionChannelsDeferred();
             }
             catch (Exception ex)
@@ -84,6 +120,7 @@ namespace YouTube
             }
             finally
             {
+                _isLoadingFeed = false;
                 LoadingRing.IsActive = false;
                 LoadingRing.Visibility = Visibility.Collapsed;
             }
@@ -96,8 +133,10 @@ namespace YouTube
                 if (ResponsiveLayout.IsPhoneDevice)
                     await Task.Delay(800);
 
-                var channels = await Config.GetSubscribedChannelsAsync(Config.UserToken);
-                subscribedChannels = channels ?? new List<SubscriptionChannel>();
+                var channels = await Config.GetAllSubscriptionsAsync(_refreshChannels);
+                _refreshChannels = false;
+                subscribedChannels = channels == null ? new List<SubscriptionChannel>() : SortChannels(channels);
+                AllChannelsButton.Visibility = subscribedChannels.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
                 SubscriptionsList.ItemsSource = subscribedChannels.Count > 0
                     ? subscribedChannels
                     : null;
@@ -122,6 +161,8 @@ namespace YouTube
 
                 ShowVideoPlaceholders();
 
+                SelectChannel(null);
+                ClearFeed();
                 _isGeneralFeedActive = true;
                 _subscriptionsReachedEnd = false;
                 _subscriptionsContinuationToken = string.Empty;
@@ -130,12 +171,15 @@ namespace YouTube
                 var page = await Config.GetSubscriptionsFeedPageAsync(
                     Config.UserToken,
                     null,
-                    GeneralSubscriptionsFeedCount);
+                    Config.HomeFeedSource.Tv);
+                _subscriptionsSource = page.Source;
                 var videos = page != null ? page.Videos : null;
                 _subscriptionsContinuationToken = page != null
                     ? (page.ContinuationToken ?? string.Empty)
                     : string.Empty;
                 _subscriptionsReachedEnd = string.IsNullOrWhiteSpace(_subscriptionsContinuationToken);
+                _feedContinuationToken = _subscriptionsContinuationToken;
+                AddShorts(page);
                 System.Diagnostics.Debug.WriteLine($"[Subscriptions] Got {videos?.Count ?? 0} videos from general subscriptions feed");
 
                 ApplySubscribedChannelAvatars(videos);
@@ -146,22 +190,12 @@ namespace YouTube
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"[Subscriptions] Error loading general subscriptions feed: {ex.Message}");
-                VideosItemsControl.ItemsSource = new ObservableCollection<VideoCardItem>();
+                ++_listVersion;
+                subscriptionVideos.Clear();
             }
             finally
             {
                 HideVideoPlaceholders();
-            }
-        }
-
-        private async void SubscriptionButton_Click(object sender, RoutedEventArgs e)
-        {
-            var button = sender as Button;
-            var channel = button?.Tag as SubscriptionChannel;
-
-            if (channel != null && !string.IsNullOrEmpty(channel.ChannelId))
-            {
-                await LoadChannelVideosAsync(channel);
             }
         }
 
@@ -219,12 +253,13 @@ namespace YouTube
 
                 ApplyKnownChannelAvatar(videos, channel);
                 SetVideosSource(videos);
-                System.Diagnostics.Debug.WriteLine($"[Subscriptions] VideosItemsControl.ItemsSource set with {subscriptionVideos.Count} items");
+                System.Diagnostics.Debug.WriteLine($"[Subscriptions] list filled with {subscriptionVideos.Count} items");
             }
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"[Subscriptions] Error loading channel videos: {ex.Message}");
-                VideosItemsControl.ItemsSource = new ObservableCollection<VideoCardItem>();
+                ++_listVersion;
+                subscriptionVideos.Clear();
             }
             finally
             {
@@ -236,6 +271,11 @@ namespace YouTube
             object sender,
             ScrollViewerViewChangedEventArgs e)
         {
+            if (_filter == FeedFilter.Posts)
+            {
+                if (MainScrollViewer.VerticalOffset >= MainScrollViewer.ScrollableHeight - 600) await LoadMorePostsAsync();
+                return;
+            }
             if (_isLoadingMore || !_isGeneralFeedActive || _subscriptionsReachedEnd)
             {
                 return;
@@ -264,7 +304,7 @@ namespace YouTube
             }
 
             Config.LoadUserToken();
-            if (string.IsNullOrWhiteSpace(Config.UserToken))
+            if (string.IsNullOrWhiteSpace(Config.UserToken) && _subscriptionsSource != Config.HomeFeedSource.Web)
             {
                 return;
             }
@@ -285,19 +325,22 @@ namespace YouTube
                 var page = await Config.GetSubscriptionsFeedPageAsync(
                     Config.UserToken,
                     tokenUsed,
-                    SubscriptionsPageSize);
+                    _subscriptionsSource);
 
                 var nextToken = page != null
                     ? (page.ContinuationToken ?? string.Empty)
                     : string.Empty;
+                if (!_isGeneralFeedActive) return;
                 _subscriptionsContinuationToken = nextToken;
+                _feedContinuationToken = nextToken;
+                AddShorts(page);
                 _subscriptionsReachedEnd = string.IsNullOrWhiteSpace(nextToken)
                     || string.Equals(nextToken, tokenUsed, StringComparison.Ordinal);
 
                 var moreVideos = page != null ? page.Videos : null;
                 ApplySubscribedChannelAvatars(moreVideos);
-                var added = AppendUniqueSubscriptionVideos(moreVideos);
                 BeginSubscriptionsEnrichment(page);
+                var added = await AppendUniqueSubscriptionVideosAsync(moreVideos);
 
                 System.Diagnostics.Debug.WriteLine(
                     "[Subscriptions] Continuation page added " + added
@@ -334,7 +377,7 @@ namespace YouTube
             }
         }
 
-        private int AppendUniqueSubscriptionVideos(IEnumerable<VideoCardItem> videos)
+        private async Task<int> AppendUniqueSubscriptionVideosAsync(IEnumerable<VideoCardItem> videos)
         {
             if (videos == null)
             {
@@ -342,7 +385,7 @@ namespace YouTube
             }
 
             var existingIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var existing in subscriptionVideos)
+            foreach (var existing in _feed)
             {
                 if (existing != null && !string.IsNullOrWhiteSpace(existing.VideoId))
                 {
@@ -364,7 +407,11 @@ namespace YouTube
                 }
             }
 
-            subscriptionVideos.AddRange(pending);
+            _feed.AddRange(pending);
+            pending = pending.Where(MatchesFilter).ToList();
+            var listVersion = _listVersion;
+            await TabPageCache.AddGraduallyAsync(
+                subscriptionVideos, pending, Dispatcher, () => listVersion == _listVersion);
             return pending.Count;
         }
 
@@ -461,13 +508,26 @@ namespace YouTube
                 }
             }
 
-            subscriptionVideos.ReplaceAll(validVideos);
-            if (!ReferenceEquals(VideosItemsControl.ItemsSource, subscriptionVideos))
+            if (_isGeneralFeedActive)
             {
-                VideosItemsControl.ItemsSource = subscriptionVideos;
+                _feed.AddRange(validVideos);
+                validVideos = validVideos.Where(MatchesFilter).ToList();
             }
+            ++_listVersion;
+            subscriptionVideos.Clear();
+            FillVideosAsync(validVideos);
             System.Diagnostics.Debug.WriteLine($"[Subscriptions] Added {subscriptionVideos.Count} videos to collection");
             ScheduleResponsiveCardLayoutUpdate();
+        }
+
+        private async void FillVideosAsync(List<VideoCardItem> videos)
+        {
+            var listVersion = _listVersion;
+            // The next page must not land between these cards.
+            _isLoadingMore = true;
+            await TabPageCache.AddGraduallyAsync(
+                subscriptionVideos, videos, Dispatcher, () => listVersion == _listVersion);
+            if (listVersion == _listVersion) _isLoadingMore = false;
         }
 
         private void ShowVideoPlaceholders()
@@ -550,6 +610,7 @@ namespace YouTube
 
         public void CardsItemsControl_SizeChanged(object sender, SizeChangedEventArgs e)
         {
+            if (!ResponsiveLayout.WidthChanged(e)) return;
             ScheduleResponsiveCardLayoutUpdate();
         }
 
@@ -648,6 +709,7 @@ namespace YouTube
 
         private void ResponsiveCard_SizeChanged(object sender, SizeChangedEventArgs e)
         {
+            if (!ResponsiveLayout.WidthChanged(e)) return;
             ApplyResponsiveCardMargin(sender as FrameworkElement);
         }
 
@@ -684,6 +746,7 @@ namespace YouTube
             if (element != null && IsResponsiveCardElement(element))
             {
                 ApplyResponsiveCardMargin(element);
+                return;
             }
 
             int childCount = VisualTreeHelper.GetChildrenCount(root);

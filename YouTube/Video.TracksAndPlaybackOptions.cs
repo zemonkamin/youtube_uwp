@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -37,66 +37,9 @@ namespace YouTube
     {
         private void LoadSubtitleTracks(JsonObject playerRoot)
         {
-            _showingSubtitleTranslations = false;
-
             if (CustomVideoPlayer != null)
             {
                 CustomVideoPlayer.SetSubtitleTracks(Subtitles.ParseTracks(playerRoot));
-            }
-        }
-
-        // Fills the track list lazily; if it turns out there really are ≥2 languages, reveals the
-        // menu entry (it may have been hidden when the sheet first opened).
-        private async void UpdateAudioTrackButtonVisibilityAsync()
-        {
-            await EnsureAudioTracksLoadedAsync();
-            if (AudioTrackButton != null)
-            {
-                AudioTrackButton.Visibility = (_availableAudioTracks != null && _availableAudioTracks.Count > 1)
-                    ? Visibility.Visible
-                    : Visibility.Collapsed;
-                UpdateSettingsBottomSheetHeight();
-            }
-            UpdateSettingsRowValues();
-        }
-
-        private void AudioTrackButton_Click(object sender, RoutedEventArgs e)
-        {
-            PopulateAudioTrackOptions();
-
-            if (MainSettingsPanel != null)
-                MainSettingsPanel.Visibility = Visibility.Collapsed;
-            if (QualitySettingsPanel != null)
-                QualitySettingsPanel.Visibility = Visibility.Collapsed;
-            if (SpeedSettingsPanel != null)
-                SpeedSettingsPanel.Visibility = Visibility.Collapsed;
-            if (SubtitlesSettingsPanel != null)
-                SubtitlesSettingsPanel.Visibility = Visibility.Collapsed;
-            if (AudioTrackSettingsPanel != null)
-                AudioTrackSettingsPanel.Visibility = Visibility.Visible;
-            UpdateSettingsBottomSheetHeight();
-        }
-
-        private void PopulateAudioTrackOptions()
-        {
-            if (AudioTrackOptionsPanel == null)
-            {
-                return;
-            }
-
-            AudioTrackOptionsPanel.Children.Clear();
-            var currentTrack = GetCurrentAudioTrackInfo();
-            var currentTrackId = currentTrack == null ? null : currentTrack.Id;
-
-            foreach (var track in _availableAudioTracks)
-            {
-                var chosen = track;
-                var isCurrent = string.IsNullOrEmpty(_selectedAudioTrackId)
-                    ? string.Equals(currentTrackId, chosen.Id, StringComparison.Ordinal)
-                    : string.Equals(_selectedAudioTrackId, chosen.Id, StringComparison.Ordinal);
-
-                var button = MakeCheckableOptionButton(chosen.Name, isCurrent, () => ApplyAudioTrack(chosen.Id));
-                AudioTrackOptionsPanel.Children.Add(button);
             }
         }
 
@@ -140,10 +83,6 @@ namespace YouTube
 
         private async void ApplyAudioTrack(string trackId)
         {
-            AnimateSettingsBottomSheet(false);
-            if (OverlayGrid != null)
-                OverlayGrid.Visibility = Visibility.Collapsed;
-
             if (string.Equals(_selectedAudioTrackId, trackId, StringComparison.Ordinal))
             {
                 return;
@@ -155,150 +94,6 @@ namespace YouTube
             // preferred audio track and keeps the current playback position.
             var effective = GetEffectiveVideoQualityTag();
             await ChangeQualityAsync(string.IsNullOrWhiteSpace(effective) ? "Auto" : effective + "p");
-        }
-
-        private void SubtitlesButton_Click(object sender, RoutedEventArgs e)
-        {
-            _showingSubtitleTranslations = false;
-            PopulateSubtitleOptions();
-
-            if (MainSettingsPanel != null)
-                MainSettingsPanel.Visibility = Visibility.Collapsed;
-            if (QualitySettingsPanel != null)
-                QualitySettingsPanel.Visibility = Visibility.Collapsed;
-            if (SpeedSettingsPanel != null)
-                SpeedSettingsPanel.Visibility = Visibility.Collapsed;
-            if (SubtitlesSettingsPanel != null)
-                SubtitlesSettingsPanel.Visibility = Visibility.Visible;
-            UpdateSettingsBottomSheetHeight();
-        }
-
-        // Two levels in the same panel: the author's tracks, and — behind one entry — the full
-        // machine-translation language list, which runs to well over a hundred entries and would
-        // bury the real tracks if shown inline.
-        private void PopulateSubtitleOptions()
-        {
-            if (SubtitlesOptionsPanel == null)
-            {
-                return;
-            }
-
-            SubtitlesOptionsPanel.Children.Clear();
-
-            if (_showingSubtitleTranslations)
-            {
-                var source = _subtitleTracks.TranslationSource;
-
-                AddSubtitleOption(Localization.GetString("Back"), false, () =>
-                {
-                    _showingSubtitleTranslations = false;
-                    PopulateSubtitleOptions();
-                });
-
-                foreach (var language in _subtitleTracks.TranslationLanguages)
-                {
-                    var target = language;
-                    var isActive = _activeSubtitleTrack != null
-                        && string.Equals(_activeSubtitleTrack.TranslationLanguageCode, target.LanguageCode, StringComparison.Ordinal);
-
-                    AddSubtitleOption(target.Name, isActive,
-                        () => ApplySubtitleTrack(CustomVideoPlayer.MakeTranslatedTrack(source, target)));
-                }
-
-                UpdateSettingsBottomSheetHeight();
-                return;
-            }
-
-            // Sync adjustment, only meaningful while a track is on.
-            if (_activeSubtitleTrack != null && CustomVideoPlayer != null)
-            {
-                AddSubtitleOption(Localization.Format("SyncFormat", CustomVideoPlayer.SubtitleOffsetDisplayText), false, null);
-                AddSubtitleOption(Localization.GetString("SubtitleEarlier"), false, () =>
-                {
-                    CustomVideoPlayer.AdjustSubtitleOffset(250);
-                    PopulateSubtitleOptions();
-                });
-                AddSubtitleOption(Localization.GetString("SubtitleLater"), false, () =>
-                {
-                    CustomVideoPlayer.AdjustSubtitleOffset(-250);
-                    PopulateSubtitleOptions();
-                });
-                var resetTitle = Localization.GetString("SubtitleReset");
-                if (string.Equals(resetTitle, "SubtitleReset", StringComparison.Ordinal))
-                {
-                    resetTitle = "Reset sync (0.00s)";
-                }
-                AddSubtitleOption(resetTitle, false, () =>
-                {
-                    CustomVideoPlayer.SetSubtitleOffset(0);
-                    PopulateSubtitleOptions();
-                });
-            }
-
-            AddSubtitleOption(Localization.GetString("Off"), _activeSubtitleTrack == null, () => ApplySubtitleTrack(null));
-
-            foreach (var track in _subtitleTracks.Tracks)
-            {
-                var selected = track;
-                var isActive = _activeSubtitleTrack != null
-                    && string.IsNullOrEmpty(_activeSubtitleTrack.TranslationLanguageCode)
-                    && string.Equals(_activeSubtitleTrack.BaseUrl, selected.BaseUrl, StringComparison.Ordinal);
-
-                AddSubtitleOption(selected.DisplayName, isActive, () => ApplySubtitleTrack(selected));
-            }
-
-            if (_subtitleTracks.CanTranslate)
-            {
-                AddSubtitleOption(Localization.GetString("AutoTranslate"), false, () =>
-                {
-                    _showingSubtitleTranslations = true;
-                    PopulateSubtitleOptions();
-                });
-            }
-            UpdateSettingsBottomSheetHeight();
-        }
-
-        private void AddSubtitleOption(string label, bool isActive, Action onClick)
-        {
-            var button = new Button
-            {
-                Content = label,
-                Background = new SolidColorBrush(Windows.UI.Colors.Transparent),
-                Foreground = new SolidColorBrush(isActive
-                    ? Windows.UI.Color.FromArgb(255, 255, 0, 51)
-                    : App.GetThemeColor("AppPrimaryTextBrush", Windows.UI.Colors.White)),
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                HorizontalContentAlignment = HorizontalAlignment.Left,
-                Padding = new Thickness(16, 12, 16, 12),
-                Margin = new Thickness(0, 0, 0, 4),
-                FontSize = 14
-            };
-
-            if (onClick == null)
-            {
-                // A plain caption row, not a choice.
-                button.IsHitTestVisible = false;
-                button.Opacity = 0.7;
-            }
-            else
-            {
-                button.Click += (s, args) => onClick();
-            }
-
-            SubtitlesOptionsPanel.Children.Add(button);
-        }
-
-        private void ApplySubtitleTrack(Subtitles.SubtitleTrack track)
-        {
-            // Closed first: the download happens in the player and the sheet has nothing to wait for.
-            AnimateSettingsBottomSheet(false);
-            if (OverlayGrid != null)
-                OverlayGrid.Visibility = Visibility.Collapsed;
-
-            if (CustomVideoPlayer != null)
-            {
-                CustomVideoPlayer.SelectSubtitleTrack(track);
-            }
         }
 
         private async void ChangeQuality(string quality)
@@ -443,36 +238,5 @@ namespace YouTube
                 }
             }
         }
-
-        // Fills the right-edge current-value labels on the main settings rows.
-        private void UpdateSettingsRowValues()
-        {
-            if (QualityValueText != null)
-            {
-                var effective = GetEffectiveVideoQualityTag();
-                var picked = string.IsNullOrWhiteSpace(effective)
-                    ? Localization.GetString("Auto")
-                    : effective + "p";
-                var pickedHeight = ParseInt(effective);
-                QualityValueText.Text = _readyHeight > 0 && _readyHeight != pickedHeight
-                    ? picked + " · " + _readyHeight + "p"
-                    : picked;
-            }
-
-            if (SpeedValueText != null)
-            {
-                SpeedValueText.Text = currentSpeed.ToString("0.##",
-                    System.Globalization.CultureInfo.InvariantCulture) + "x";
-            }
-
-            if (AudioTrackValueText != null)
-            {
-                var audioTrack = GetCurrentAudioTrackInfo();
-                AudioTrackValueText.Text = audioTrack == null
-                    ? string.Empty
-                    : (string.IsNullOrWhiteSpace(audioTrack.Name) ? audioTrack.Id : audioTrack.Name);
-            }
-        }
-
     }
 }

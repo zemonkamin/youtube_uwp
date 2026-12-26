@@ -49,7 +49,7 @@ Verzia {0}</value>
     <value>Účty</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Účty sa nepodarilo načítať</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Vzhľad</value>
@@ -70,7 +70,7 @@ Verzia {0}</value>
     <value>Akčné/Dobrodružné</value>
   </data>
   <data name="CategoryAll" xml:space="preserve">
-    <value>Všetko</value>
+    <value>Všetky</value>
   </data>
   <data name="CategoryAnimeAnimation" xml:space="preserve">
     <value>Anime/Animácia</value>
@@ -115,7 +115,7 @@ Verzia {0}</value>
     <value>Návody a štýl</value>
   </data>
   <data name="CategoryLearning" xml:space="preserve">
-    <value>Vzdelávanie</value>
+    <value>Učenie</value>
   </data>
   <data name="CategoryLive" xml:space="preserve">
     <value>Naživo</value>
@@ -139,7 +139,7 @@ Verzia {0}</value>
     <value>Ľudia a blogy</value>
   </data>
   <data name="CategoryPetsAnimals" xml:space="preserve">
-    <value>Domáce zvieratá a zvieratá</value>
+    <value>Zvieratá</value>
   </data>
   <data name="CategoryPodcasts" xml:space="preserve">
     <value>Podcasty</value>
@@ -172,7 +172,7 @@ Verzia {0}</value>
     <value>Cestovanie a udalosti</value>
   </data>
   <data name="CategoryVideoblogging" xml:space="preserve">
-    <value>Videoblogovanie</value>
+    <value>Videoblogy</value>
   </data>
   <data name="CategoryVideoGames" xml:space="preserve">
     <value>Videohry</value>
@@ -208,7 +208,7 @@ Verzia {0}</value>
     <value>Oznámenia sa nepodarilo načítať</value>
   </data>
   <data name="CouldNotLoadPlaylist" xml:space="preserve">
-    <value>Playlist sa nepodarilo načítať</value>
+    <value>Zoznam sa nepodarilo načítať</value>
   </data>
   <data name="CouldNotLoadVideoTryAgain" xml:space="preserve">
     <value>Video sa nepodarilo načítať. Skúste to znova.</value>
@@ -220,7 +220,7 @@ Verzia {0}</value>
     <value>pred {0} dňami</value>
   </data>
   <data name="DescriptionNotAvailable" xml:space="preserve">
-    <value>Popis nie je k dispozícii</value>
+    <value>Opis nie je k dispozícii</value>
   </data>
   <data name="Download" xml:space="preserve">
     <value>Stiahnuť</value>
@@ -301,7 +301,7 @@ Verzia {0}</value>
     <value>Prihláste sa a zobrazte históriu pozerania</value>
   </data>
   <data name="HomeAll" xml:space="preserve">
-    <value>Všetko</value>
+    <value>Všetky</value>
   </data>
   <data name="Language" xml:space="preserve">
     <value>Jazyk aplikácie</value>
@@ -319,7 +319,7 @@ Verzia {0}</value>
     <value>Jazyk</value>
   </data>
   <data name="LanguageSystem" xml:space="preserve">
-    <value>Predvolené systémom</value>
+    <value>Podľa systému</value>
   </data>
   <data name="Like" xml:space="preserve">
     <value>Páči sa mi</value>
@@ -334,7 +334,7 @@ Verzia {0}</value>
     <value>Zobrazovať odporúčania na obrazovke Štart</value>
   </data>
   <data name="LoadingDescription" xml:space="preserve">
-    <value>Načítava sa popis...</value>
+    <value>Načítava sa opis...</value>
   </data>
   <data name="LoadingFailed" xml:space="preserve">
     <value>Načítanie zlyhalo</value>
@@ -349,7 +349,7 @@ Verzia {0}</value>
     <value>Účet</value>
   </data>
   <data name="Loc_All_Text.Text" xml:space="preserve">
-    <value>Všetko</value>
+    <value>Všetky</value>
   </data>
   <data name="Loc_AudioTrack_Text.Text" xml:space="preserve">
     <value>Zvuková stopa</value>
@@ -385,16 +385,16 @@ Verzia {0}</value>
     <value>Kanál sa nepodarilo načítať</value>
   </data>
   <data name="Loc_CouldNotLoadPlaylist_Text.Text" xml:space="preserve">
-    <value>Playlist sa nepodarilo načítať</value>
+    <value>Zoznam sa nepodarilo načítať</value>
   </data>
   <data name="Loc_Description_Text.Text" xml:space="preserve">
-    <value>Popis</value>
+    <value>Opis</value>
   </data>
   <data name="Loc_EveryHour_Text.Text" xml:space="preserve">
     <value>Každú hodinu</value>
   </data>
   <data name="Loc_ExpandTheVideoWhenThePhoneRotates_Text.Text" xml:space="preserve">
-    <value>Rozšíriť video pri otočení telefónu</value>
+    <value>Zväčšiť video pri otočení telefónu</value>
   </data>
   <data name="Loc_Frequency_Text.Text" xml:space="preserve">
     <value>Frekvencia</value>
@@ -439,7 +439,7 @@ Verzia {0}</value>
     <value>Načítavajú sa ďalšie videá...</value>
   </data>
   <data name="Loc_LoadingPlaylist_Text.Text" xml:space="preserve">
-    <value>Načítava sa playlist...</value>
+    <value>Načítava sa zoznam...</value>
   </data>
   <data name="Loc_LogOut_Text.Text" xml:space="preserve">
     <value>Odhlásiť sa</value>
@@ -475,7 +475,7 @@ Verzia {0}</value>
     <value>Oznámenia</value>
   </data>
   <data name="Loc_NoVideosInThisPlaylist_Text.Text" xml:space="preserve">
-    <value>V tomto playliste nie sú žiadne videá</value>
+    <value>V tomto zozname nie sú žiadne videá</value>
   </data>
   <data name="Loc_OK_Content.Content" xml:space="preserve">
     <value>OK</value>
@@ -487,10 +487,10 @@ Verzia {0}</value>
     <value>Rýchlosť prehrávania</value>
   </data>
   <data name="Loc_Playlist_Text.Text" xml:space="preserve">
-    <value>Playlist</value>
+    <value>Zoznam</value>
   </data>
   <data name="Loc_Playlists_Text.Text" xml:space="preserve">
-    <value>Playlisty</value>
+    <value>Zoznamy</value>
   </data>
   <data name="Loc_Posts_Text.Text" xml:space="preserve">
     <value>Príspevky</value>
@@ -502,7 +502,7 @@ Verzia {0}</value>
     <value>Preferovaná kvalita videa</value>
   </data>
   <data name="Loc_Published_Text.Text" xml:space="preserve">
-    <value>Publikované</value>
+    <value>Zverejnené</value>
   </data>
   <data name="Loc_QRCode_Text.Text" xml:space="preserve">
     <value>QR kód</value>
@@ -595,7 +595,7 @@ Verzia {0}</value>
     <value>Zobraziť kanál</value>
   </data>
   <data name="Loc_Views_Text.Text" xml:space="preserve">
-    <value>Zobrazenia</value>
+    <value>Zhliadnutia</value>
   </data>
   <data name="Loc_You_Text.Text" xml:space="preserve">
     <value>Vy</value>
@@ -613,7 +613,7 @@ Verzia {0}</value>
     <value>Prihlásenie bolo úspešné! Presmerovanie...</value>
   </data>
   <data name="MeSignIn" xml:space="preserve">
-    <value>Prihláste sa a zobrazte históriu a playlisty</value>
+    <value>Prihláste sa a zobrazte históriu a zoznamy</value>
   </data>
   <data name="Mix" xml:space="preserve">
     <value>Mix</value>
@@ -634,10 +634,10 @@ Verzia {0}</value>
     <value>Žiadne údaje</value>
   </data>
   <data name="NoDescription" xml:space="preserve">
-    <value>Bez popisu.</value>
+    <value>Bez opisu.</value>
   </data>
   <data name="NoDescriptionAvailable" xml:space="preserve">
-    <value>Popis nie je k dispozícii.</value>
+    <value>Opis nie je k dispozícii.</value>
   </data>
   <data name="NoName" xml:space="preserve">
     <value>Bez názvu</value>
@@ -652,7 +652,7 @@ Verzia {0}</value>
     <value>Predvoľbu oznámení sa nepodarilo aktualizovať.</value>
   </data>
   <data name="NotificationsFailed" xml:space="preserve">
-    <value>Oznámenia zlyhali</value>
+    <value>Chyba oznámení</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
     <value>Nové aktualizácie z vašich odberov sa zobrazia tu.</value>
@@ -691,13 +691,13 @@ Verzia {0}</value>
     <value>Video sa nedá prehrať. Prehrávač nie je inicializovaný.</value>
   </data>
   <data name="Playlist" xml:space="preserve">
-    <value>Playlist</value>
+    <value>Zoznam</value>
   </data>
   <data name="PlaylistIdEmpty" xml:space="preserve">
-    <value>ID playlistu je prázdne</value>
+    <value>ID zoznamu je prázdne</value>
   </data>
   <data name="PlaylistUpdateFailed" xml:space="preserve">
-    <value>Playlist sa nepodarilo aktualizovať</value>
+    <value>Zoznam sa nepodarilo aktualizovať</value>
   </data>
   <data name="QrCode" xml:space="preserve">
     <value>QR kód</value>
@@ -724,7 +724,7 @@ Verzia {0}</value>
     <value>odpovedí</value>
   </data>
   <data name="RepliesFormat" xml:space="preserve">
-    <value>{0} odpovedí</value>
+    <value>Odpovede: {0}</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Uložiť</value>
@@ -739,7 +739,7 @@ Verzia {0}</value>
     <value>Vyberte účet</value>
   </data>
   <data name="SelectPlaylist" xml:space="preserve">
-    <value>Vyberte playlist</value>
+    <value>Vyberte zoznam</value>
   </data>
   <data name="SettingsLanguageEnglish.Content" xml:space="preserve">
     <value>Angličtina</value>
@@ -760,7 +760,7 @@ Verzia {0}</value>
     <value>Jazyk</value>
   </data>
   <data name="SettingsLanguageSystem.Content" xml:space="preserve">
-    <value>Predvolené systémom</value>
+    <value>Podľa systému</value>
   </data>
   <data name="ShareShortDescription" xml:space="preserve">
     <value>Zdieľať tento YouTube Short</value>
@@ -805,7 +805,7 @@ Verzia {0}</value>
     <value>odberatelia</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>odberatelia</value>
+    <value>odberateľov</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>odberateľ</value>
@@ -862,7 +862,7 @@ Verzia {0}</value>
     <value>Recepty na varenie</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
-    <value>Návody pre domácich majstrov</value>
+    <value>Urob si sám</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
     <value>Herné momenty</value>
@@ -877,7 +877,7 @@ Verzia {0}</value>
     <value>Športové momenty</value>
   </data>
   <data name="TrendingTechReviews" xml:space="preserve">
-    <value>Technologické recenzie</value>
+    <value>Recenzie techniky</value>
   </data>
   <data name="TvTokenExchangeFailed" xml:space="preserve">
     <value>Obnovovací token TV sa nepodarilo vymeniť za prístupový token.</value>
@@ -931,7 +931,7 @@ Verzia {0}</value>
     <value>Vypršal časový limit načítania videa. Skontrolujte pripojenie na internet.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>videá</value>
+    <value>videí</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
     <value>video</value>
@@ -982,16 +982,16 @@ Verzia {0}</value>
     <value>Vymazať</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Vymazať</value>
+    <value>Odstrániť</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Zrušiť</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Ambientný režim</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Rozmazané farby aktuálnej snímky okolo prehrávača</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1027,7 +1027,7 @@ Verzia {0}</value>
     <value>Účet</value>
   </data>
   <data name="DiscordStatusLogin" xml:space="preserve">
-    <value>Prihláste sa a zobrazte históriu a playlisty</value>
+    <value>Prihláste sa a zobrazte históriu a zoznamy</value>
   </data>
   <data name="DiscordStatusSearchFormat" xml:space="preserve">
     <value>Hľadá sa: {0}</value>
@@ -1036,7 +1036,7 @@ Verzia {0}</value>
     <value>Kanál: {0}</value>
   </data>
   <data name="DiscordStatusPlaylistFormat" xml:space="preserve">
-    <value>Playlist: {0}</value>
+    <value>Zoznam: {0}</value>
   </data>
   <data name="DiscordStatusShortsFormat" xml:space="preserve">
     <value>Shorts: {0}</value>
@@ -1069,7 +1069,7 @@ Verzia {0}</value>
     <value>Prihlásenie v prehliadači</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Použiť tento účet na prehrávanie</value>
+    <value>Použiť tento účet na prehrávanie a odporúčania na domovskej stránke</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Prihlásené · Odhlásiť</value>
@@ -1126,7 +1126,7 @@ Verzia {0}</value>
     <value>Prejsť na živé vysielanie</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
-    <value>Zobrazovať počet nepáči sa</value>
+    <value>Zobrazovať počet označení Nepáči sa mi</value>
   </data>
   <data name="ShowDislikeCountDescription" xml:space="preserve">
     <value>Odhad služby Return YouTube Dislike</value>
@@ -1135,6 +1135,660 @@ Verzia {0}</value>
     <value>Panel kariet vľavo</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
-    <value>Na šírku v počítačovom Windowse a v Continuum</value>
+    <value>Na šírku v počítači s Windows a v Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Časovač režimu spánku</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Koniec videa</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Stabilná hlasitosť</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Zap.</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Kapitoly</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Prepis</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Najprehrávanejšie</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Veľkosť písma</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Farba písma</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Farba pozadia</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Nepriehľadnosť pozadia</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Obnoviť</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Neformálne</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Biela</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Žltá</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Zelená</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Azúrová</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Modrá</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Purpurová</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Červená</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Čierna</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Kapitoly</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Zobraziť prepis</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Ďalšie akcie</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Späť</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pozastaviť</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Prehrať</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Uložiť do zoznamu Pozrieť neskôr</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Uložiť do zoznamu</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Pozrieť neskôr</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Dnes</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Všetky</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Videá</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Príspevky</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Späť</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Hľadať</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Zdieľať</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>Viac</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Najlepšie</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Najnovšie</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Viac videí</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Automatické prehrávanie</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Automatické prehrávanie je zapnuté</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Automatické prehrávanie je vypnuté</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Automaticky preložiť</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Predchádzajúce video</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Ďalšie video</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Celá obrazovka</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Viac</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Normálna</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Zobraziť viac</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>V tomto videu</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Odoberané</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Zrušiť odber</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Nepáči sa mi</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Odstrániť označenie nepáči sa mi</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Opis</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Uložiť</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Zoznamy</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Videá</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>História</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>zhliadnutí</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Filtre vyhľadávania</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Trvanie</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Dátum nahrania</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Priorizácia</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Vlastnosti</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Všetky</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Videá</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Kanály</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Zoznamy</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Do 3 minút</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3 – 20 minút</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Nad 20 minút</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Dnes</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Tento týždeň</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Tento mesiac</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Tento rok</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Relevantnosť</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Obľúbenosť</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Titulky</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Miesto</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Zakúpené</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Všeobecné</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Prehrávanie</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Vaše údaje na YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Pomocník</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Všetky</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Nedávno nahrané</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Video nie je k dispozícii</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Prihlásiť sa</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Vychutnajte si svoje obľúbené videá</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Prihláste sa a pozrite si videá, ktoré sa vám páčili alebo ktoré ste si uložili</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Prihlásiť sa</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Nenechajte si ujsť nové videá</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Prihláste sa a pozrite si aktualizácie zo svojich obľúbených kanálov YouTube</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Prihláste sa do účtu v prehliadači a uvidíte rovnaké odporúčania ako na youtube.com.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Časovač vypršal. Klepnutím môžete pokračovať v sledovaní.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Prehrávať v slučke</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Prepis sa nepodarilo načítať.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Pozerať v televízore</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>V televízore otvorte YouTube a prejdite na Nastavenia &gt; Prepojiť pomocou kódu televízora. Zobrazený kód zadajte sem.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Kód televízora (12 číslic)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Pripojiť</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Kód televízora nie je platný. Skontrolujte 12 číslic a skúste to znova.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>K televízoru sa nepodarilo pripojiť. Skúste to znova.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Prehráva sa v zariadení {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Začnite otvorením YouTube v televízore.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Odpojiť</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Zabudnúť tento televízor</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Štýl titulkov</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Písmo</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Bezpätkové</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Pätkové</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Neproporcionálne</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Nemám záujem</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Neodporúčať kanál</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Video bolo odstránené</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Videá z tohto kanála vám už nebudeme odporúčať</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube žiadosť neprijal. Skúste to znova.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Prehrať ako ďalšie</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Video bolo pridané do poradia</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Uložiť video do…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Naživo</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Všetky odbery</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A – Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Nová aktivita</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Najrelevantnejšie</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Nemám záujem</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Zobraziť kanál</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>Páči sa: {0}</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>Nepáči sa: {0}</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Odpovede</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Odomknite klepnutím</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Prehrať</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Titulky sú vypnuté</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Titulky zapnuté: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Vypnúť titulky</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Časovanie titulkov</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Ďalšie video o {0} s</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minimalizovať</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Uzamknúť obrazovku</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Prehrávať v slučke</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Automaticky ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Kvalita aktuálneho videa</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Automaticky (odporúčané)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Prispôsobuje sa, aby ste vo svojich podmienkach mali čo najlepší zážitok</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Vyššia kvalita obrazu</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Spotrebuje viac dát</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Šetrič dát</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Nižšia kvalita obrazu</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Rozšírené</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Vybrať konkrétne rozlíšenie</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Tento výber platí iba pre aktuálne video. Ak chcete zmeniť kvalitu všetkých videí, prejdite na Vy &gt; Nastavenia.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 hodina</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Hľadať vo videu</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Titulky nie sú k dispozícii</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Zverejnené</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Prepnúť účet</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Účet Google</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Zobraziť kanál</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Vaše videá</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>Pozreté: {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Nový zoznam</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Vyberte názov</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Vytvoriť</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Zoznam bol vytvorený</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Zoznam sa nepodarilo vytvoriť</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Súkromný</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Neverejný</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Verejný</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Nedávno pridané</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Hľadať v histórii pozeraní</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Odstrániť z histórie pozeraní</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Odstránené z histórie pozeraní</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Spravovať celú históriu</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Nahrané: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Oznámenia</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Súkromný</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Ľubovoľné</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Kedykoľvek</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Naživo</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Použiť</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Odstrániť z histórie hľadania</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Šetrenie dát</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Pozadie a sťahovanie</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Nákupy a členstvá</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Fakturácia a platby</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Ochrana súkromia</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Predvoľby videa a zvuku</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Pomocník a pravidlá</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>Zmluvné podmienky YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>autor: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube momentálne neprijíma prihlásenie z tohto zariadenia. Ak to bude pokračovať, prihláste sa znova.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Vyberte, ako sa chcete prihlásiť do účtu Google.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Odporúčané</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>E-mail a heslo</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Funguje všetko: rovnaké odporúčania ako na YouTube a tiež komentáre, ankety a oznámenia.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Pokračovať s e-mailom a heslom</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Heslo zadávate priamo na stránke Googlu. Aplikácia k nemu nemá prístup.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Prihláste sa pomocou iného telefónu bez toho, aby ste sem zadávali heslo. Tento spôsob využíva prihlásenie YouTube pre televízory a má obmedzenia:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Odporúčania a kategórie pochádzajú z YouTube pre televízory a môžu sa líšiť od oficiálnej aplikácie.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Nemôžete písať komentáre ani hlasovať v anketách.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>V oznámeniach sa zobrazujú iba nové videá z vašich odberov.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Použiť QR kód</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Alebo na inom zariadení prejdite na youtube.com/activate a zadajte tento kód:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Prihlásiť sa inak</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Ak chcete používať túto funkciu, prihláste sa.</value>
   </data>
 </root>

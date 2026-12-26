@@ -7,7 +7,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Storage.Streams;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
@@ -27,8 +27,10 @@ namespace YouTube
     {
         private enum ChannelContentTab
         {
+            Home,
             Videos,
             Shorts,
+            Live,
             Playlists,
             Posts
         }
@@ -52,6 +54,7 @@ namespace YouTube
         private const string WebClientVersion = "2.20260220.00.00";
         // Protobuf selector for a channel's "Videos" tab.
         private const string ChannelVideosTabParams = "EgZ2aWRlb3PyBgQKAjoA";
+        private const string ChannelLiveTabParams = "EgdzdHJlYW1z8gYECgJ6AA==";
         private const string ChannelShortsTabParams = "EgZzaG9ydHPyBgUKA5oBAA==";
         private const string ChannelPlaylistsTabParams = "EglwbGF5bGlzdHPyBgQKAjoA";
         private const string ChannelPostsTabParams = "Egljb21tdW5pdHnyBgQKAkoA";
@@ -65,24 +68,15 @@ namespace YouTube
         private const string MwebUserAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
         private const string DefaultSubscribeParams = "CgIIAxgA";
         private const string DefaultUnsubscribeParams = "EgIIAxgA";
-        private static int InitialVideoCount
-        {
-            get { return ResponsiveLayout.IsPhoneDevice ? 14 : 50; }
-        }
         private const int MaxParserNodes = 7000;
         private const double DefaultCardWidth = 360.0;
-        private const double VideoThumbnailAspectRatio = 16.0 / 9.0;
-        private const string ResponsiveCardTag = "ResponsiveCard";
-        private static readonly Thickness PortraitCardMargin = new Thickness(0, 0, 0, 16);
-        private static readonly Thickness LandscapeCardMargin = new Thickness(8, 0, 8, 16);
 
         private readonly YouTubeHttpClient _httpClient = YouTubeHttpClient.Shared;
         private readonly FastObservableCollection<VideoCardItem> _videos = new FastObservableCollection<VideoCardItem>();
-        private readonly FastObservableCollection<ShortsVideoItem> _shorts = new FastObservableCollection<ShortsVideoItem>();
+        private readonly FastObservableCollection<VideoCardItem> _streams = new FastObservableCollection<VideoCardItem>();
+        private readonly HashSet<string> _shortIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private readonly FastObservableCollection<PlaylistItem> _playlists = new FastObservableCollection<PlaylistItem>();
-        private readonly FastObservableCollection<ChannelPostItem> _posts = new FastObservableCollection<ChannelPostItem>();
-        private readonly Dictionary<string, double> _watchedProgressByVideoId =
-            new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+        private readonly FastObservableCollection<PostItem> _posts = new FastObservableCollection<PostItem>();
         private ChannelContentTab _activeTab = ChannelContentTab.Videos;
         private readonly Dictionary<ChannelContentTab, string> _tabContinuations =
             new Dictionary<ChannelContentTab, string>();
@@ -134,11 +128,13 @@ namespace YouTube
         {
             this.InitializeComponent();
             VideosItemsControl.ItemsSource = _videos;
-            ShortsItemsControl.ItemsSource = _shorts;
+            LiveItemsControl.ItemsSource = _streams;
+            ShortsTiles.ItemClick += item => Frame.Navigate(typeof(Shorts), item.VideoId);
+            AddTitleBarMenu();
             PlaylistsItemsControl.ItemsSource = _playlists;
             PostsItemsControl.ItemsSource = _posts;
             VideosItemsControl.SizeChanged += VideosItemsControl_SizeChanged;
-            ShortsItemsControl.SizeChanged += VideosItemsControl_SizeChanged;
+            LiveItemsControl.SizeChanged += VideosItemsControl_SizeChanged;
             PlaylistsItemsControl.SizeChanged += VideosItemsControl_SizeChanged;
 
             this.Loaded += Channel_Loaded;
@@ -223,18 +219,20 @@ namespace YouTube
                 MainContent.Visibility = Visibility.Collapsed;
                 ErrorPanel.Visibility = Visibility.Collapsed;
                 _videos.Clear();
-                _shorts.Clear();
+                _streams.Clear();
+                _shortIds.Clear();
+                ShortsTiles.SetItems(new ShortsVideoItem[0]);
                 _playlists.Clear();
                 _posts.Clear();
                 _loadedTabs.Clear();
+                ResetHome();
                 _tabContinuations.Clear();
                 _tabEndpoints.Clear();
                 _tabOrder.Clear();
-                _watchedProgressByVideoId.Clear();
                 _activeTab = ChannelContentTab.Videos;
                 ResetSubscriptionUi();
 
-                var data = await FetchChannelDataAsync(_channelParameter, InitialVideoCount);
+                var data = await FetchChannelDataAsync(_channelParameter);
                 if (data == null || data.Info == null)
                 {
                     ShowErrorPanel(Localization.GetString("CouldNotLoadChannel"));
@@ -246,13 +244,11 @@ namespace YouTube
 
                 ApplyAvailableChannelTabs();
 
-                if (_tabEndpoints.ContainsKey(ChannelContentTab.Videos))
+                if (data.Shelves.Count > 0)
                 {
-                    _activeTab = ChannelContentTab.Videos;
-                    _videos.AddRange(data.Videos);
-
-                    _loadedTabs.Add(ChannelContentTab.Videos);
-                    _tabContinuations[ChannelContentTab.Videos] = data.Continuation ?? string.Empty;
+                    _activeTab = ChannelContentTab.Home;
+                    ShowHome(data.Shelves);
+                    _loadedTabs.Add(ChannelContentTab.Home);
                 }
                 else
                 {
@@ -260,6 +256,7 @@ namespace YouTube
                     if (TryGetFirstEnabledChannelTab(out initialTab))
                     {
                         _activeTab = initialTab;
+                        BuildTabs();
                         await LoadChannelTabFirstPageAsync(_activeTab);
                     }
                 }
@@ -272,8 +269,6 @@ namespace YouTube
                 }
                 MainContent.Visibility = Visibility.Visible;
                 UpdateResponsiveCardLayouts();
-
-                BeginEnrichChannelData(data);
 
                 // Authentication and subscription-state discovery can require an additional
                 // TV/MWEB request. It must not hold the whole channel page behind the spinner.
@@ -301,41 +296,6 @@ namespace YouTube
             }
         }
 
-        private async void BeginEnrichChannelData(ChannelPageData data)
-        {
-            if (data == null || data.Info == null)
-                return;
-
-            var channelId = data.Info.ChannelId;
-            try
-            {
-                if (data.CanonicalBrowseTask != null)
-                {
-                    var canonicalJson = await data.CanonicalBrowseTask;
-                    if (string.Equals(_currentChannelId, channelId, StringComparison.OrdinalIgnoreCase)
-                        && !string.IsNullOrWhiteSpace(canonicalJson))
-                    {
-                        ApplyCanonicalChannelTabEndpoints(
-                            JsonValue.Parse(canonicalJson).GetObject(), channelId);
-                        ApplyAvailableChannelTabs();
-                    }
-                }
-
-                if (data.ProgressTask != null)
-                {
-                    var progressItems = await data.ProgressTask;
-                    if (string.Equals(_currentChannelId, channelId, StringComparison.OrdinalIgnoreCase))
-                    {
-                        RememberAndApplyWatchedProgress(data.Videos, progressItems);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine("[Channel] Deferred enrichment failed: " + ex.Message);
-            }
-        }
-
         private void ChannelPlaylistCard_Click(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
@@ -352,13 +312,19 @@ namespace YouTube
         {
             _currentChannelId = FirstNonEmpty(info.ChannelId, NormalizeChannelId(_channelParameter));
             ChannelTitle.Text = FirstNonEmpty(info.Title, Localization.GetString("Channel"));
+            TitleBar.Title = ChannelTitle.Text;
+            VerifiedBadge.Visibility = info.IsVerified ? Visibility.Visible : Visibility.Collapsed;
+            LinksText.Text = info.LinksText ?? string.Empty;
+            LinksRow.Visibility = LinksText.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
             YouTube.Discord.DiscordPresenceService.SetChannel(_currentChannelId, ChannelTitle.Text, info.ThumbnailUrl);
             ChannelHandle.Text = FirstNonEmpty(info.Handle, string.Empty);
             ChannelHandle.Visibility = string.IsNullOrWhiteSpace(ChannelHandle.Text) ? Visibility.Collapsed : Visibility.Visible;
 
-            ChannelStats.Text = BuildStatsText(info.SubscriberCount, info.VideoCount);
+            ChannelStats.Text = string.IsNullOrEmpty(info.StatsText)
+                ? BuildStatsText(info.SubscriberCount, info.VideoCount) : info.StatsText;
             _fullDescription = FirstNonEmpty(info.Description, Localization.GetString("NoDescriptionAvailable"));
-            ChannelDescription.Text = _fullDescription;
+            ChannelDescription.Text = OneLine(info.Description);
+            DescriptionMoreText.Visibility = ChannelDescription.Text.Length > LongDescription ? Visibility.Visible : Visibility.Collapsed;
             FullDescriptionText.Text = _fullDescription;
             DescriptionButton.Visibility = string.IsNullOrWhiteSpace(info.Description) ? Visibility.Collapsed : Visibility.Visible;
             if (DescriptionButton.Visibility == Visibility.Collapsed)
@@ -430,6 +396,8 @@ namespace YouTube
 
         private async void MainContent_ViewChanged(object sender, ScrollViewerViewChangedEventArgs e)
         {
+            PlaceTabs();
+            ShowNextShelves();
             if (_isLoadingMoreTab || _isLoadingTab)
             {
                 return;
@@ -447,33 +415,6 @@ namespace YouTube
             }
         }
 
-        private async void VideosTab_Tapped(object sender, TappedRoutedEventArgs e)
-        {
-            e.Handled = true;
-            await SwitchChannelTabAsync(ChannelContentTab.Videos);
-        }
-
-        private async void ShortsTab_Tapped(object sender, TappedRoutedEventArgs e)
-        {
-            e.Handled = true;
-            if (!ShortsFeatureController.IsEnabled())
-                return;
-
-            await SwitchChannelTabAsync(ChannelContentTab.Shorts);
-        }
-
-        private async void PlaylistsTab_Tapped(object sender, TappedRoutedEventArgs e)
-        {
-            e.Handled = true;
-            await SwitchChannelTabAsync(ChannelContentTab.Playlists);
-        }
-
-        private async void PostsTab_Tapped(object sender, TappedRoutedEventArgs e)
-        {
-            e.Handled = true;
-            await SwitchChannelTabAsync(ChannelContentTab.Posts);
-        }
-
         private async Task SwitchChannelTabAsync(ChannelContentTab tab)
         {
             if (tab == ChannelContentTab.Shorts && !ShortsFeatureController.IsEnabled())
@@ -486,6 +427,7 @@ namespace YouTube
 
             _activeTab = tab;
             UpdateChannelTabVisuals();
+            ShowTabFromTop();
 
             if (_loadedTabs.Contains(tab))
             {
@@ -510,6 +452,7 @@ namespace YouTube
                 var page = await FetchChannelTabPageAsync(tab, string.Empty);
                 ApplyTabPage(tab, page, true);
                 _loadedTabs.Add(tab);
+                ShowChips();
             }
             catch (Exception ex)
             {
@@ -577,43 +520,19 @@ namespace YouTube
 
         private void UpdateChannelTabVisuals()
         {
-            if (VideosItemsControl != null)
-                VideosItemsControl.Visibility = _activeTab == ChannelContentTab.Videos ? Visibility.Visible : Visibility.Collapsed;
-            if (ShortsItemsControl != null)
-                ShortsItemsControl.Visibility = _activeTab == ChannelContentTab.Shorts ? Visibility.Visible : Visibility.Collapsed;
-            if (PlaylistsItemsControl != null)
-                PlaylistsItemsControl.Visibility = _activeTab == ChannelContentTab.Playlists ? Visibility.Visible : Visibility.Collapsed;
-            if (PostsItemsControl != null)
-                PostsItemsControl.Visibility = _activeTab == ChannelContentTab.Posts ? Visibility.Visible : Visibility.Collapsed;
-
-            SetTabIndicator(VideosTabIndicator, VideosTabText, _activeTab == ChannelContentTab.Videos);
-            SetTabIndicator(ShortsTabIndicator, ShortsTabText, _activeTab == ChannelContentTab.Shorts);
-            SetTabIndicator(PlaylistsTabIndicator, PlaylistsTabText, _activeTab == ChannelContentTab.Playlists);
-            SetTabIndicator(PostsTabIndicator, PostsTabText, _activeTab == ChannelContentTab.Posts);
+            HomeShelves.Visibility = VisibleWhen(ChannelContentTab.Home);
+            VideosItemsControl.Visibility = VisibleWhen(ChannelContentTab.Videos);
+            ShortsTiles.Visibility = VisibleWhen(ChannelContentTab.Shorts);
+            LiveItemsControl.Visibility = VisibleWhen(ChannelContentTab.Live);
+            PlaylistsItemsControl.Visibility = VisibleWhen(ChannelContentTab.Playlists);
+            PostsItemsControl.Visibility = VisibleWhen(ChannelContentTab.Posts);
+            SelectTabButton();
+            ShowChips();
         }
 
-        private void ApplyAvailableChannelTabs()
+        private Visibility VisibleWhen(ChannelContentTab tab)
         {
-            ApplyAvailableChannelTab(ChannelContentTab.Videos, VideosTabButton, VideosTabText);
-            ApplyAvailableChannelTab(ChannelContentTab.Shorts, ShortsTabButton, ShortsTabText);
-            ApplyAvailableChannelTab(ChannelContentTab.Playlists, PlaylistsTabButton, PlaylistsTabText);
-            ApplyAvailableChannelTab(ChannelContentTab.Posts, PostsTabButton, PostsTabText);
-        }
-
-        private void ApplyAvailableChannelTab(ChannelContentTab tab, FrameworkElement container, TextBlock text)
-        {
-            ChannelTabEndpoint endpoint;
-            var available = _tabEndpoints.TryGetValue(tab, out endpoint)
-                && endpoint != null
-                && (tab != ChannelContentTab.Shorts || ShortsFeatureController.IsEnabled());
-            if (container != null)
-            {
-                container.Visibility = available ? Visibility.Visible : Visibility.Collapsed;
-            }
-            if (available && text != null && !string.IsNullOrWhiteSpace(endpoint.Title))
-            {
-                text.Text = endpoint.Title;
-            }
+            return _activeTab == tab ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private bool TryGetFirstEnabledChannelTab(out ChannelContentTab tab)
@@ -632,319 +551,9 @@ namespace YouTube
             return false;
         }
 
-        private static void SetTabIndicator(Border indicator, TextBlock text, bool selected)
-        {
-            if (indicator != null)
-            {
-                // Keep the underline slot in layout and only fade the marker itself.
-                // This prevents the row height from changing when another tab is selected.
-                indicator.Visibility = Visibility.Visible;
-                indicator.Opacity = selected ? 1.0 : 0.0;
-            }
-
-            if (text != null)
-            {
-                text.Foreground = selected
-                    ? (App.GetThemeBrush("AppPrimaryTextBrush") ?? new SolidColorBrush(Windows.UI.Colors.White))
-                    : (App.GetThemeBrush("AppSecondaryTextBrush") ?? new SolidColorBrush(Windows.UI.Color.FromArgb(255, 170, 170, 170)));
-            }
-        }
-
         private async void RetryButton_Click(object sender, RoutedEventArgs e)
         {
             await LoadChannelDataAsync();
-        }
-
-        private async Task PreloadPostImagesAsync(List<ChannelPostItem> posts)
-        {
-            if (posts == null || posts.Count == 0)
-            {
-                return;
-            }
-
-            // Keep network fan-out modest for Windows 10 Mobile. Six simultaneous image requests
-            // are enough to make the first screen appear quickly without exhausting sockets/RAM.
-            const int BatchSize = 6;
-            for (int offset = 0; offset < posts.Count; offset += BatchSize)
-            {
-                var tasks = new List<Task>();
-                var end = Math.Min(posts.Count, offset + BatchSize);
-
-                for (int i = offset; i < end; i++)
-                {
-                    var item = posts[i];
-                    if (item == null || string.IsNullOrWhiteSpace(item.ImageUrl))
-                    {
-                        continue;
-                    }
-
-                    tasks.Add(PreloadPostImageAsync(item));
-                }
-
-                if (tasks.Count > 0)
-                {
-                    await Task.WhenAll(tasks);
-                }
-            }
-        }
-
-        private async void BeginPreloadPostImages(List<ChannelPostItem> posts)
-        {
-            try
-            {
-                await PreloadPostImagesAsync(posts);
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine(
-                    "[Channel] Deferred post image preload failed: " + ex.Message);
-            }
-        }
-
-        private async Task PreloadPostImageAsync(ChannelPostItem item)
-        {
-            try
-            {
-                var bitmap = await LoadRemoteBitmapWithFallbackAsync(item.ImageUrl, 1200);
-                item.ImageSource = bitmap;
-
-                System.Diagnostics.Debug.WriteLine(
-                    "[Channel] Post image preload "
-                    + (bitmap != null ? "OK: " : "FAILED: ")
-                    + item.ImageUrl);
-            }
-            catch (Exception ex)
-            {
-                item.ImageSource = CreateRemoteBitmapSource(item.ImageUrl, 1200);
-                System.Diagnostics.Debug.WriteLine(
-                    "[Channel] Post image preload exception for "
-                    + item.ImageUrl + ": " + ex.Message);
-            }
-        }
-
-        private static BitmapImage CreateRemoteBitmapSource(string rawUrl, int decodePixelWidth)
-        {
-            var candidates = BuildCommunityImageCandidates(rawUrl);
-            if (candidates.Count == 0)
-            {
-                return null;
-            }
-
-            try
-            {
-                // Prefer the plain-size ggpht variant for the native UWP image pipeline.
-                var url = candidates.Count > 1 ? candidates[1] : candidates[0];
-                var bitmap = new BitmapImage();
-                if (decodePixelWidth > 0)
-                {
-                    bitmap.DecodePixelType = DecodePixelType.Logical;
-                    bitmap.DecodePixelWidth = decodePixelWidth;
-                }
-                bitmap.UriSource = new Uri(url);
-                return bitmap;
-            }
-            catch
-            {
-                return null;
-            }
-        }
-
-        private async Task<BitmapImage> LoadRemoteBitmapWithFallbackAsync(
-            string rawUrl,
-            int decodePixelWidth)
-        {
-            var candidates = BuildCommunityImageCandidates(rawUrl);
-            Exception lastError = null;
-
-            for (int i = 0; i < candidates.Count; i++)
-            {
-                try
-                {
-                    var bitmap = await LoadRemoteBitmapFromExactUrlAsync(
-                        candidates[i],
-                        decodePixelWidth);
-                    if (bitmap != null)
-                    {
-                        return bitmap;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    lastError = ex;
-                    System.Diagnostics.Debug.WriteLine(
-                        "[Channel] Community image candidate failed: "
-                        + candidates[i] + " => " + ex.Message);
-                }
-            }
-
-            if (lastError != null)
-            {
-                throw lastError;
-            }
-
-            return null;
-        }
-
-        private static List<string> BuildCommunityImageCandidates(string rawUrl)
-        {
-            var result = new List<string>();
-            var original = NormalizeImageUrl(rawUrl);
-            if (string.IsNullOrWhiteSpace(original))
-            {
-                return result;
-            }
-
-            AddUniqueImageCandidate(result, original);
-
-            // ggpht community attachments often end in a WEBP-oriented transformation such as
-            // "=s640-c-fcrop64=...-rw-nd-v1". Old Win10 image codecs may reject that payload.
-            // Try plain size transforms as separate URLs, while retaining the original first.
-            if (original.IndexOf("ggpht", StringComparison.OrdinalIgnoreCase) >= 0
-                || original.IndexOf("googleusercontent", StringComparison.OrdinalIgnoreCase) >= 0)
-            {
-                var equals = original.LastIndexOf('=');
-                if (equals > original.IndexOf("://", StringComparison.Ordinal) + 3)
-                {
-                    var baseUrl = original.Substring(0, equals);
-                    AddUniqueImageCandidate(result, baseUrl + "=s1200");
-                    AddUniqueImageCandidate(result, baseUrl + "=s800");
-                    AddUniqueImageCandidate(result, baseUrl + "=s640");
-                }
-            }
-
-            return result;
-        }
-
-        private static void AddUniqueImageCandidate(List<string> list, string value)
-        {
-            if (list == null || string.IsNullOrWhiteSpace(value))
-            {
-                return;
-            }
-
-            for (int i = 0; i < list.Count; i++)
-            {
-                if (string.Equals(list[i], value, StringComparison.Ordinal))
-                {
-                    return;
-                }
-            }
-
-            list.Add(value);
-        }
-
-        private async Task<BitmapImage> LoadRemoteBitmapFromExactUrlAsync(
-            string url,
-            int decodePixelWidth)
-        {
-            using (var request = new HttpRequestMessage(HttpMethod.Get, url))
-            {
-                request.Headers.TryAddWithoutValidation(
-                    "User-Agent",
-                    "Mozilla/5.0 (Windows NT 10.0; ARM; Touch) AppleWebKit/537.36 "
-                    + "(KHTML, like Gecko) Edge/15.15063");
-                request.Headers.TryAddWithoutValidation("Referer", "https://www.youtube.com/");
-                request.Headers.TryAddWithoutValidation("Origin", "https://www.youtube.com");
-                request.Headers.TryAddWithoutValidation("Accept-Language", "en-US,en;q=0.9");
-                request.Headers.TryAddWithoutValidation(
-                    "Accept",
-                    "image/jpeg,image/png,image/*;q=0.8,*/*;q=0.5");
-
-                using (var response = await _httpClient.SendAsync(
-                    request,
-                    HttpCompletionOption.ResponseContentRead))
-                {
-                    if (!response.IsSuccessStatusCode)
-                    {
-                        throw new Exception("HTTP " + (int)response.StatusCode);
-                    }
-
-                    var bytes = await response.Content.ReadAsByteArrayAsync();
-                    if (bytes == null || bytes.Length == 0)
-                    {
-                        throw new Exception("empty image response");
-                    }
-
-                    var contentType = response.Content.Headers.ContentType != null
-                        ? response.Content.Headers.ContentType.MediaType
-                        : string.Empty;
-                    System.Diagnostics.Debug.WriteLine(
-                        "[Channel] Community image HTTP "
-                        + bytes.Length + " bytes, type=" + contentType);
-
-                    var stream = new InMemoryRandomAccessStream();
-                    using (var writer = new DataWriter(stream.GetOutputStreamAt(0)))
-                    {
-                        writer.WriteBytes(bytes);
-                        await writer.StoreAsync();
-                        await writer.FlushAsync();
-                    }
-
-                    stream.Seek(0);
-
-                    var bitmap = new BitmapImage();
-                    if (decodePixelWidth > 0)
-                    {
-                        bitmap.DecodePixelType = DecodePixelType.Logical;
-                        bitmap.DecodePixelWidth = decodePixelWidth;
-                    }
-
-                    await bitmap.SetSourceAsync(stream);
-                    return bitmap;
-                }
-            }
-        }
-
-
-        private async void PostAvatar_DataContextChanged(FrameworkElement sender, DataContextChangedEventArgs args)
-        {
-            var image = sender as Image;
-            var item = image != null ? image.DataContext as ChannelPostItem : null;
-            if (image == null || item == null || string.IsNullOrWhiteSpace(item.AuthorThumbnailUrl))
-            {
-                if (image != null) image.Source = null;
-                return;
-            }
-
-            var expectedItem = item;
-            try
-            {
-                var bitmap = await LoadRemoteBitmapWithFallbackAsync(item.AuthorThumbnailUrl, 96);
-                if (ReferenceEquals(image.DataContext, expectedItem))
-                {
-                    image.Source = bitmap;
-                }
-            }
-            catch
-            {
-                if (ReferenceEquals(image.DataContext, expectedItem))
-                {
-                    image.Source = null;
-                }
-            }
-        }
-
-        private void ShortThumbnailHost_SizeChanged(object sender, SizeChangedEventArgs e)
-        {
-            var host = sender as FrameworkElement;
-            if (host == null || e.NewSize.Width <= 0)
-            {
-                return;
-            }
-
-            host.Height = Math.Round(e.NewSize.Width * 16.0 / 9.0);
-        }
-
-        private void ShortCard_Click(object sender, RoutedEventArgs e)
-        {
-            var button = sender as Button;
-            var item = button != null ? button.DataContext as ShortsVideoItem : null;
-            if (item == null || string.IsNullOrWhiteSpace(item.VideoId))
-            {
-                return;
-            }
-
-            Frame.Navigate(typeof(Shorts), item.VideoId);
         }
 
         private void VideoCard_Click(object sender, RoutedEventArgs e)
@@ -976,7 +585,7 @@ namespace YouTube
             }
         }
 
-        private async Task<ChannelPageData> FetchChannelDataAsync(string channelInput, int count)
+        private async Task<ChannelPageData> FetchChannelDataAsync(string channelInput)
         {
             var channelId = NormalizeChannelId(channelInput);
             if (string.IsNullOrWhiteSpace(channelId))
@@ -989,58 +598,29 @@ namespace YouTube
                 return null;
             }
 
-            var canonicalPayload = new JsonObject();
-            canonicalPayload["context"] = BuildContext();
-            canonicalPayload["browseId"] = JsonValue.CreateStringValue(channelId);
-
-            var videosRequest = PostInnertubeAsync("browse", BuildBrowsePayload(channelId));
-            var json = await videosRequest;
+            // The first page names the tabs and holds the shelves of the Home tab.
+            var json = await PostChannelBrowseAsync(channelId, null, null);
             if (string.IsNullOrWhiteSpace(json))
             {
                 return null;
             }
 
-            var root = await Task.Run(delegate { return JsonValue.Parse(json).GetObject(); });
+            // A phone needs seconds for these answers of several hundred KB.
+            return await Task.Run(() => ReadChannelData(json, channelId));
+        }
 
-            // The Videos-tab response is useful for the initial video grid, but YouTube.js does
-            // not use it as the source of sibling tab endpoints. It first loads the ordinary
-            // channel page and then calls the endpoint attached to the requested Tab.
-            //
-            // Keep the endpoints from this response as a fallback, then refresh them from a
-            // canonical browse without params. This is important for Playlists on current WEB.
+        private ChannelPageData ReadChannelData(string json, string channelId)
+        {
+            var root = JsonValue.Parse(json).GetObject();
+
             ExtractChannelTabEndpoints(root, channelId);
-            // Most current Videos responses already carry the sibling tab endpoints. Only issue
-            // the near-duplicate canonical browse if that information is actually absent, and do
-            // it after the visible grid is ready.
-            Task<string> canonicalRequest = null;
-            if (_tabEndpoints.Count < 2)
-                canonicalRequest = PostInnertubeAsync("browse", canonicalPayload.Stringify());
-
             var info = ExtractChannelInfo(root, channelId);
             var subscriptionState = ExtractSubscriptionStateFromBrowse(root, "public /browse", channelId);
-            var videosContent = FindVideosContent(root);
-            var videos = new List<VideoCardItem>();
-            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            var visited = 0;
-
-            ExtractVideosRecursively(videosContent ?? root, videos, info.Title, seen, count, ref visited);
-            ApplyKnownChannelAvatarToVideos(videos, info.ChannelId, info.ThumbnailUrl);
-            // Resume overlays are secondary. Starting the authenticated TV request only after the
-            // public response prevents three browse calls from fighting during first paint.
-            Task<List<VideoCardItem>> tvVideosRequest = null;
-            Config.LoadUserToken();
-            if (!string.IsNullOrWhiteSpace(Config.UserToken)
-                && !ResponsiveLayout.IsPhoneDevice)
-                tvVideosRequest = Config.GetChannelVideosAsync(channelId);
-
             return new ChannelPageData
             {
                 Info = info,
-                Videos = videos,
-                Continuation = ExtractContinuationToken(root),
-                SubscriptionState = subscriptionState,
-                CanonicalBrowseTask = canonicalRequest,
-                ProgressTask = tvVideosRequest
+                Shelves = ReadShelves(root),
+                SubscriptionState = subscriptionState
             };
         }
 
@@ -1049,57 +629,24 @@ namespace YouTube
             public List<VideoCardItem> Videos { get; set; }
             public List<ShortsVideoItem> Shorts { get; set; }
             public List<PlaylistItem> Playlists { get; set; }
-            public List<ChannelPostItem> Posts { get; set; }
+            public List<PostItem> Posts { get; set; }
             public string Continuation { get; set; }
         }
 
         private async Task<ChannelTabPage> FetchChannelTabPageAsync(ChannelContentTab tab, string continuation)
         {
-            var payload = new JsonObject();
-            payload["context"] = BuildContext();
-
-            if (!string.IsNullOrWhiteSpace(continuation))
-            {
-                // Channel continuations are requested exactly as YouTube.js does: the token is
-                // the continuation payload; no tab params are mixed into a continuation call.
-                payload["continuation"] = JsonValue.CreateStringValue(continuation);
-            }
-            else
+            string browseId = null, browseParams = null;
+            if (string.IsNullOrWhiteSpace(continuation))
             {
                 ChannelTabEndpoint endpoint;
-                if (_tabEndpoints.TryGetValue(tab, out endpoint) && endpoint != null)
-                {
-                    payload["browseId"] = JsonValue.CreateStringValue(
-                        string.IsNullOrWhiteSpace(endpoint.BrowseId)
-                            ? _currentChannelId
-                            : endpoint.BrowseId);
-
-                    if (!string.IsNullOrWhiteSpace(endpoint.Params))
-                    {
-                        payload["params"] = JsonValue.CreateStringValue(endpoint.Params);
-                    }
-
-                    System.Diagnostics.Debug.WriteLine(
-                        "[Channel] Opening tab " + tab
-                        + " using page endpoint; browseId=" + endpoint.BrowseId
-                        + ", params=" + endpoint.Params);
-                }
-                else
-                {
-                    // Old/fallback path for unusual channel responses that omit the tab endpoint.
-                    payload["browseId"] = JsonValue.CreateStringValue(_currentChannelId);
-                    var fallbackParams = GetChannelTabParams(tab);
-                    if (!string.IsNullOrWhiteSpace(fallbackParams))
-                    {
-                        payload["params"] = JsonValue.CreateStringValue(fallbackParams);
-                    }
-
-                    System.Diagnostics.Debug.WriteLine(
-                        "[Channel] No dynamic endpoint for " + tab + "; using fallback params");
-                }
+                _tabEndpoints.TryGetValue(tab, out endpoint);
+                browseId = endpoint == null ? _currentChannelId : FirstNonEmpty(endpoint.BrowseId, _currentChannelId);
+                browseParams = endpoint == null ? GetChannelTabParams(tab) : endpoint.Params;
             }
+            else
+                continuation = continuation.Trim();
 
-            var json = await PostInnertubeAsync("browse", payload.Stringify());
+            var json = await PostChannelBrowseAsync(browseId, browseParams, continuation);
             if (string.IsNullOrWhiteSpace(json))
             {
                 return new ChannelTabPage();
@@ -1115,30 +662,28 @@ namespace YouTube
                 Videos = new List<VideoCardItem>(),
                 Shorts = new List<ShortsVideoItem>(),
                 Playlists = new List<PlaylistItem>(),
-                Posts = new List<ChannelPostItem>(),
-                Continuation = ExtractContinuationToken(root)
+                Posts = new List<PostItem>(),
+                Continuation = await Task.Run(() => FindListTail(root))
             };
+            if (string.IsNullOrWhiteSpace(continuation)) RememberChips(tab, root);
+            var channelTitle = ChannelTitle != null ? ChannelTitle.Text : string.Empty;
             var tabItemLimit = ResponsiveLayout.IsPhoneDevice ? 16 : 60;
 
-            if (tab == ChannelContentTab.Videos)
+            if (tab == ChannelContentTab.Videos || tab == ChannelContentTab.Live)
             {
                 var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 var visited = 0;
-                ExtractVideosRecursively(root, page.Videos, ChannelTitle != null ? ChannelTitle.Text : string.Empty,
-                    seen, tabItemLimit, ref visited);
-                ApplyKnownChannelAvatarToVideos(page.Videos, _currentChannelId, _channelAvatarUrl);
-                ApplyRememberedWatchedProgress(page.Videos);
+                await Task.Run(() => ExtractVideosRecursively(root, page.Videos, channelTitle,
+                    seen, tabItemLimit, ref visited));
             }
             else if (tab == ChannelContentTab.Shorts)
             {
-                page.Shorts = ParseChannelShorts(root, tabItemLimit);
+                page.Shorts = await Task.Run(() => ParseChannelShorts(root, tabItemLimit));
             }
             else if (tab == ChannelContentTab.Playlists)
             {
-                page.Playlists = ParseChannelPlaylists(
-                    root,
-                    ResponsiveLayout.IsPhoneDevice ? 20 : 200,
-                    ChannelTitle != null ? ChannelTitle.Text : string.Empty);
+                var playlistLimit = ResponsiveLayout.IsPhoneDevice ? 20 : 200;
+                page.Playlists = await Task.Run(() => ParseChannelPlaylists(root, playlistLimit, channelTitle));
 
                 // Some YouTube builds accept the tab endpoint but return a shell whose actual
                 // playlist data is hydrated only on the /playlists web route. YouTube.js follows
@@ -1174,51 +719,10 @@ namespace YouTube
             }
             else if (tab == ChannelContentTab.Posts)
             {
-                page.Posts = ParseChannelPosts(root, 50, _channelAvatarUrl);
-
-                // Show post text immediately. ImageSource notifies the template when each
-                // attachment finishes, so media no longer blocks the entire Posts page.
-                BeginPreloadPostImages(page.Posts);
+                page.Posts = await Task.Run(() => Config.ParsePosts(root));
             }
 
             return page;
-        }
-
-        private void RememberAndApplyWatchedProgress(
-            IList<VideoCardItem> target,
-            IEnumerable<VideoCardItem> tvVideos)
-        {
-            if (tvVideos != null)
-            {
-                foreach (var video in tvVideos)
-                {
-                    if (video != null && !string.IsNullOrWhiteSpace(video.VideoId) && video.WatchedPercent > 0)
-                    {
-                        _watchedProgressByVideoId[video.VideoId] = video.WatchedPercent;
-                    }
-                }
-            }
-
-            ApplyRememberedWatchedProgress(target);
-        }
-
-        private void ApplyRememberedWatchedProgress(IEnumerable<VideoCardItem> videos)
-        {
-            if (videos == null)
-            {
-                return;
-            }
-
-            foreach (var video in videos)
-            {
-                double percent;
-                if (video != null
-                    && !string.IsNullOrWhiteSpace(video.VideoId)
-                    && _watchedProgressByVideoId.TryGetValue(video.VideoId, out percent))
-                {
-                    video.WatchedPercent = percent;
-                }
-            }
         }
 
         private sealed class PlaylistHtmlPage
@@ -1389,59 +893,6 @@ namespace YouTube
             return string.Empty;
         }
 
-        private async Task RefreshCanonicalChannelTabEndpointsAsync(string channelId)
-        {
-            if (string.IsNullOrWhiteSpace(channelId))
-            {
-                return;
-            }
-
-            try
-            {
-                var payload = new JsonObject();
-                payload["context"] = BuildContext();
-                payload["browseId"] = JsonValue.CreateStringValue(channelId);
-
-                var json = await PostInnertubeAsync("browse", payload.Stringify());
-                if (string.IsNullOrWhiteSpace(json))
-                {
-                    System.Diagnostics.Debug.WriteLine(
-                        "[Channel] Canonical browse returned no data; keeping video-tab endpoints");
-                    return;
-                }
-
-                var root = await Task.Run(delegate { return JsonValue.Parse(json).GetObject(); });
-                ApplyCanonicalChannelTabEndpoints(root, channelId);
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine(
-                    "[Channel] Canonical tab endpoint refresh failed: " + ex.Message);
-            }
-        }
-
-        private void ApplyCanonicalChannelTabEndpoints(JsonObject root, string channelId)
-        {
-            // The canonical page is the source of truth, just like youtube-ios. Keep the
-            // earlier list only when parsing the canonical response found no tabs at all.
-            var oldEndpoints = new Dictionary<ChannelContentTab, ChannelTabEndpoint>(_tabEndpoints);
-            var oldOrder = new List<ChannelContentTab>(_tabOrder);
-            ExtractChannelTabEndpoints(root, channelId);
-
-            if (_tabEndpoints.Count == 0)
-            {
-                foreach (var pair in oldEndpoints)
-                {
-                    _tabEndpoints[pair.Key] = pair.Value;
-                }
-                _tabOrder.Clear();
-                _tabOrder.AddRange(oldOrder);
-            }
-
-            System.Diagnostics.Debug.WriteLine(
-                "[Channel] Canonical tab endpoints refreshed: " + _tabEndpoints.Count);
-        }
-
         private void ExtractChannelTabEndpoints(JsonObject root, string fallbackChannelId)
         {
             _tabEndpoints.Clear();
@@ -1546,6 +997,18 @@ namespace YouTube
             var normalizedTitle = (title ?? string.Empty).Trim().ToLowerInvariant();
             var normalizedUrl = (url ?? string.Empty).Trim().ToLowerInvariant();
 
+            if (normalizedUrl.EndsWith("/featured", StringComparison.Ordinal) || normalizedTitle == "home")
+            {
+                tab = ChannelContentTab.Home;
+                return true;
+            }
+
+            if (normalizedUrl.EndsWith("/streams", StringComparison.Ordinal) || normalizedTitle == "live")
+            {
+                tab = ChannelContentTab.Live;
+                return true;
+            }
+
             if (normalizedUrl.EndsWith("/shorts", StringComparison.Ordinal)
                 || normalizedUrl.IndexOf("/shorts?", StringComparison.Ordinal) >= 0
                 || normalizedTitle == "shorts")
@@ -1586,6 +1049,8 @@ namespace YouTube
 
         private static string GetChannelTabParams(ChannelContentTab tab)
         {
+            if (tab == ChannelContentTab.Home) return null;
+            if (tab == ChannelContentTab.Live) return ChannelLiveTabParams;
             if (tab == ChannelContentTab.Shorts) return ChannelShortsTabParams;
             if (tab == ChannelContentTab.Playlists) return ChannelPlaylistsTabParams;
             if (tab == ChannelContentTab.Posts) return ChannelPostsTabParams;
@@ -1602,10 +1067,11 @@ namespace YouTube
 
             _tabContinuations[tab] = page.Continuation ?? string.Empty;
 
-            if (tab == ChannelContentTab.Videos)
+            if (tab == ChannelContentTab.Videos || tab == ChannelContentTab.Live)
             {
-                if (replace) _videos.Clear();
-                var seen = new HashSet<string>(_videos.Select(v => v.VideoId), StringComparer.OrdinalIgnoreCase);
+                var target = tab == ChannelContentTab.Videos ? _videos : _streams;
+                if (replace) target.Clear();
+                var seen = new HashSet<string>(target.Select(v => v.VideoId), StringComparer.OrdinalIgnoreCase);
                 if (page.Videos != null)
                 {
                     var pending = new List<VideoCardItem>();
@@ -1614,23 +1080,18 @@ namespace YouTube
                         if (item != null && !string.IsNullOrWhiteSpace(item.VideoId) && seen.Add(item.VideoId))
                             pending.Add(item);
                     }
-                    _videos.AddRange(pending);
+                    target.AddRange(pending);
                 }
             }
             else if (tab == ChannelContentTab.Shorts)
             {
-                if (replace) _shorts.Clear();
-                var seen = new HashSet<string>(_shorts.Select(v => v.VideoId), StringComparer.OrdinalIgnoreCase);
-                if (page.Shorts != null)
-                {
-                    var pending = new List<ShortsVideoItem>();
-                    foreach (var item in page.Shorts)
-                    {
-                        if (item != null && !string.IsNullOrWhiteSpace(item.VideoId) && seen.Add(item.VideoId))
-                            pending.Add(item);
-                    }
-                    _shorts.AddRange(pending);
-                }
+                if (replace) _shortIds.Clear();
+                var pending = new List<ShortsVideoItem>();
+                foreach (var item in page.Shorts ?? new List<ShortsVideoItem>())
+                    if (item != null && !string.IsNullOrWhiteSpace(item.VideoId) && _shortIds.Add(item.VideoId))
+                        pending.Add(item);
+                if (replace) ShortsTiles.SetItems(pending);
+                else ShortsTiles.AddItems(pending);
             }
             else if (tab == ChannelContentTab.Playlists)
             {
@@ -1652,7 +1113,7 @@ namespace YouTube
                 if (replace) _posts.Clear();
                 if (page.Posts != null)
                 {
-                    var pending = new List<ChannelPostItem>();
+                    var pending = new List<PostItem>();
                     foreach (var item in page.Posts)
                         if (item != null) pending.Add(item);
                     _posts.AddRange(pending);
@@ -1742,6 +1203,7 @@ namespace YouTube
                     ChannelName = string.Empty,
                     ThumbnailUrl = thumbnail,
                     ViewCount = FirstNonEmpty(
+                        ReadShortViews(renderer),
                         ExtractShortsMetadataText(renderer, "secondaryText"),
                         FindFirstTextByKey(renderer, "secondaryText", 0, 12),
                         FindFirstTextByKey(renderer, "viewCountText", 0, 12))
@@ -1848,7 +1310,9 @@ namespace YouTube
                         fallbackAuthor,
                         Config.ExtractPlaylistCardAuthor(renderer)),
                     ThumbnailUrl = thumbnail,
-                    VideoCountText = countText
+                    VideoCountText = countText,
+                    PrivacyText = fallbackAuthor,
+                    KindText = Localization.GetString("Playlist")
                 });
             }
 
@@ -2084,272 +1548,6 @@ namespace YouTube
             }
 
             return string.Empty;
-        }
-
-        private static List<ChannelPostItem> ParseChannelPosts(IJsonValue root, int maxCount, string channelAvatarUrl)
-        {
-            var result = new List<ChannelPostItem>();
-            var renderers = new List<JsonObject>();
-            FindObjectsByKey(root, "backstagePostRenderer", renderers, 0, 14);
-            FindObjectsByKey(root, "postRenderer", renderers, 0, 14);
-            FindObjectsByKey(root, "sharedPostRenderer", renderers, 0, 14);
-
-            // Current WEB responses often wrap the actual post renderer in a thread.
-            var threads = new List<JsonObject>();
-            FindObjectsByKey(root, "backstagePostThreadRenderer", threads, 0, 14);
-            for (int i = 0; i < threads.Count; i++)
-            {
-                var wrappedPost = GetObject(threads[i], "post");
-                if (wrappedPost == null) continue;
-
-                var backstage = GetObject(wrappedPost, "backstagePostRenderer");
-                if (backstage != null) renderers.Add(backstage);
-
-                var post = GetObject(wrappedPost, "postRenderer");
-                if (post != null) renderers.Add(post);
-            }
-
-            var seen = new HashSet<string>(StringComparer.Ordinal);
-            for (int i = 0; i < renderers.Count && result.Count < maxCount; i++)
-            {
-                var renderer = renderers[i];
-                if (renderer == null) continue;
-
-                var text = FirstNonEmpty(
-                    ExtractText(GetObject(renderer, "contentText")),
-                    ExtractText(GetObject(renderer, "text")),
-                    FindFirstTextByKey(renderer, "contentText", 0, 10));
-
-                var published = FirstNonEmpty(
-                    ExtractText(GetObject(renderer, "publishedTimeText")),
-                    FindFirstTextByKey(renderer, "publishedTimeText", 0, 10));
-
-                var author = FirstNonEmpty(
-                    ExtractText(GetObject(renderer, "authorText")),
-                    FindFirstTextByKey(renderer, "authorText", 0, 10));
-
-                var authorThumbnail = FirstNonEmpty(
-                    ExtractThumbnailUrl(GetObject(renderer, "authorThumbnail")),
-                    ExtractFirstImageUrl(renderer, "authorThumbnail"),
-                    channelAvatarUrl);
-
-                var image = ExtractPostImageUrl(renderer);
-
-                if (!string.IsNullOrWhiteSpace(image))
-                {
-                    System.Diagnostics.Debug.WriteLine(
-                        "[Channel] Community attachment URL: " + image);
-                }
-
-                // Image-only posts are valid too, so do not throw them away when contentText is empty.
-                if (string.IsNullOrWhiteSpace(text) && string.IsNullOrWhiteSpace(image))
-                {
-                    continue;
-                }
-
-                var key = (text ?? string.Empty) + "|" + (published ?? string.Empty) + "|" + (image ?? string.Empty);
-                if (!seen.Add(key)) continue;
-
-                result.Add(new ChannelPostItem
-                {
-                    Text = text ?? string.Empty,
-                    Author = author ?? string.Empty,
-                    PublishedText = published ?? string.Empty,
-                    AuthorThumbnailUrl = authorThumbnail ?? string.Empty,
-                    ImageUrl = image ?? string.Empty
-                });
-            }
-
-            System.Diagnostics.Debug.WriteLine(
-                "[Channel] Posts parsed: renderers=" + renderers.Count + ", items=" + result.Count);
-            return result;
-        }
-
-        private static string ExtractPostImageUrl(JsonObject renderer)
-        {
-            if (renderer == null)
-            {
-                return string.Empty;
-            }
-
-            var attachment = FirstObject(
-                GetObject(renderer, "backstageAttachment"),
-                GetObject(renderer, "attachment"),
-                GetObject(renderer, "postAttachment"),
-                GetObject(renderer, "contentAttachment"),
-                GetObject(renderer, "imageAttachmentViewModel"),
-                GetObject(renderer, "postMultiImageRenderer"),
-                GetObject(renderer, "backstageImageRenderer"));
-            if (attachment == null)
-            {
-                return string.Empty;
-            }
-
-            // Single-image community post:
-            // backstageAttachment.backstageImageRenderer.image.thumbnails[]
-            var single = GetObject(attachment, "backstageImageRenderer");
-            if (single == null && attachment.ContainsKey("image"))
-            {
-                single = attachment;
-            }
-            if (single != null)
-            {
-                var image = GetObject(single, "image");
-                var url = ExtractLargestThumbnailSource(image);
-                if (!string.IsNullOrWhiteSpace(url))
-                {
-                    return NormalizeCommunityImageUrl(url);
-                }
-            }
-
-            // Multi-image community post:
-            // backstageAttachment.postMultiImageRenderer.images[]
-            //     .backstageImageRenderer.image.thumbnails[]
-            var multi = GetObject(attachment, "postMultiImageRenderer");
-            if (multi == null && attachment.ContainsKey("images"))
-            {
-                multi = attachment;
-            }
-            var images = GetArray(multi, "images");
-            if (images != null)
-            {
-                for (int i = 0; i < (int)images.Count; i++)
-                {
-                    var imageWrapper = images.GetObjectAt((uint)i);
-                    var backstage = GetObject(imageWrapper, "backstageImageRenderer");
-                    if (backstage == null && imageWrapper.ContainsKey("image"))
-                    {
-                        // Parser.parseArray(data.images, BackstageImage) means some API shapes
-                        // already expose the BackstageImage payload without the renderer wrapper.
-                        backstage = imageWrapper;
-                    }
-                    var image = GetObject(backstage, "image");
-                    var url = ExtractLargestThumbnailSource(image);
-                    if (!string.IsNullOrWhiteSpace(url))
-                    {
-                        // The UI currently displays the first image; the parser no longer loses
-                        // the entire attachment just because it is a multi-image post.
-                        return NormalizeCommunityImageUrl(url);
-                    }
-                }
-            }
-
-            // YouTube periodically wraps the same media in a new view-model layer.
-            // Restrict the fallback to the attachment, then select its largest image.
-            // This catches imageAttachmentViewModel/new community wrappers without ever
-            // walking the full post/page and accidentally selecting an avatar.
-            var fallback = ExtractLargestImageUrl(attachment);
-            if (!string.IsNullOrWhiteSpace(fallback))
-            {
-                return NormalizeCommunityImageUrl(fallback);
-            }
-
-            return string.Empty;
-        }
-
-        private static string NormalizeCommunityImageUrl(string url)
-        {
-            url = NormalizeImageUrl(url);
-            if (string.IsNullOrWhiteSpace(url))
-            {
-                return string.Empty;
-            }
-
-            // Preserve the server URL here. BuildCommunityImageCandidates will try it first and
-            // then derive plain JPEG-compatible size transforms for older Windows image codecs.
-            return url.Replace("&amp;", "&");
-        }
-
-
-        private static string ExtractLargestImageUrl(IJsonValue value)
-        {
-            var candidates = new List<ImageUrlCandidate>();
-            CollectImageUrlCandidates(value, candidates, 0, 14);
-
-            ImageUrlCandidate best = null;
-            for (int i = 0; i < candidates.Count; i++)
-            {
-                var candidate = candidates[i];
-                if (candidate == null || string.IsNullOrWhiteSpace(candidate.Url))
-                {
-                    continue;
-                }
-
-                if (best == null || candidate.Area > best.Area)
-                {
-                    best = candidate;
-                }
-            }
-
-            return best != null ? best.Url : string.Empty;
-        }
-
-        private sealed class ImageUrlCandidate
-        {
-            public string Url;
-            public double Area;
-        }
-
-        private static void CollectImageUrlCandidates(
-            IJsonValue value,
-            List<ImageUrlCandidate> result,
-            int depth,
-            int maxDepth)
-        {
-            if (value == null || result == null || depth > maxDepth)
-            {
-                return;
-            }
-
-            if (value.ValueType == JsonValueType.Object)
-            {
-                var obj = value.GetObject();
-
-                if (obj.ContainsKey("url")
-                    && obj["url"] != null
-                    && obj["url"].ValueType == JsonValueType.String)
-                {
-                    var url = obj["url"].GetString();
-                    if (!string.IsNullOrWhiteSpace(url)
-                        && (url.IndexOf("ytimg", StringComparison.OrdinalIgnoreCase) >= 0
-                            || url.IndexOf("ggpht", StringComparison.OrdinalIgnoreCase) >= 0
-                            || url.IndexOf("googleusercontent", StringComparison.OrdinalIgnoreCase) >= 0))
-                    {
-                        var width = obj.ContainsKey("width")
-                            && obj["width"].ValueType == JsonValueType.Number
-                            ? obj["width"].GetNumber()
-                            : 0;
-                        var height = obj.ContainsKey("height")
-                            && obj["height"].ValueType == JsonValueType.Number
-                            ? obj["height"].GetNumber()
-                            : 0;
-
-                        result.Add(new ImageUrlCandidate
-                        {
-                            Url = url,
-                            Area = width > 0 && height > 0 ? width * height : 1
-                        });
-                    }
-                }
-
-                foreach (var pair in obj)
-                {
-                    if (pair.Value != null
-                        && (pair.Value.ValueType == JsonValueType.Object
-                            || pair.Value.ValueType == JsonValueType.Array))
-                    {
-                        CollectImageUrlCandidates(pair.Value, result, depth + 1, maxDepth);
-                    }
-                }
-            }
-            else if (value.ValueType == JsonValueType.Array)
-            {
-                var array = value.GetArray();
-                for (int i = 0; i < (int)array.Count; i++)
-                {
-                    CollectImageUrlCandidates(array[i], result, depth + 1, maxDepth);
-                }
-            }
         }
 
         private static void FindObjectsByKey(IJsonValue value, string key, List<JsonObject> result, int depth, int maxDepth)
@@ -2619,18 +1817,6 @@ namespace YouTube
             }
         }
 
-        private static string BuildBrowsePayload(string channelId)
-        {
-            var payload = new JsonObject();
-            payload["context"] = BuildContext();
-            payload["browseId"] = JsonValue.CreateStringValue(channelId);
-            // Ask for the Videos tab. The default (home) tab returns promo shelves that may hold
-            // other channels' content and no plain video list, which left the page empty. The
-            // channel metadata we need is present in this response too.
-            payload["params"] = JsonValue.CreateStringValue(ChannelVideosTabParams);
-            return payload.Stringify();
-        }
-
         private static JsonObject BuildContext()
         {
             var client = new JsonObject();
@@ -2662,6 +1848,7 @@ namespace YouTube
             info.BannerUrl = ExtractBannerUrl(root);
             info.Handle = ExtractHandle(root, metadata, externalId);
             ExtractStats(root, info);
+            ReadHeaderExtras(root, info);
             return info;
         }
 
@@ -2671,6 +1858,8 @@ namespace YouTube
             // header.pageHeaderRenderer.content.pageHeaderViewModel.metadata.contentMetadataViewModel.metadataRows[1].metadataParts
             var metadataViewModel = GetObjectPath(root, "header", "pageHeaderRenderer", "content", "pageHeaderViewModel", "metadata", "contentMetadataViewModel");
             var rows = GetArray(metadataViewModel, "metadataRows");
+
+            info.StatsText = ReadStatsText(rows);
 
             if (rows != null && rows.Count > 1)
             {
@@ -2702,6 +1891,25 @@ namespace YouTube
             {
                 ExtractStatsFallback(root, info);
             }
+        }
+
+        // "56.9K" is "56,9 mil" in Portuguese, so the texts are shown and not read as numbers.
+        private static string ReadStatsText(JsonArray rows)
+        {
+            if (rows == null || rows.Count == 0) return string.Empty;
+            if (rows.Count > 1)
+            {
+                var counts = GetArray(rows.GetObjectAt(1), "metadataParts");
+                if (counts != null && counts.Count > 1)
+                    return ExtractMetadataPartText(counts.GetObjectAt(0)) + " • " + ExtractMetadataPartText(counts.GetObjectAt(1));
+            }
+
+            // The newer header has the handle and, as icons with numbers, both counts in one row.
+            var parts = GetArray(rows.GetObjectAt(0), "metadataParts");
+            if (parts == null || parts.Count < 2) return string.Empty;
+            var label = GetString(parts.GetObjectAt((uint)(parts.Count - 1)), "accessibilityLabel");
+            var separator = label.LastIndexOf(", ", StringComparison.Ordinal);
+            return separator < 0 ? label : label.Substring(0, separator) + " • " + label.Substring(separator + 2);
         }
 
         private static string ExtractMetadataPartText(JsonObject part)
@@ -2789,36 +1997,6 @@ namespace YouTube
             return string.Empty;
         }
 
-        private static IJsonValue FindVideosContent(JsonObject root)
-        {
-            var tabs = GetArray(GetObject(GetObject(root, "contents"), "twoColumnBrowseResultsRenderer"), "tabs");
-            if (tabs == null)
-            {
-                return null;
-            }
-
-            IJsonValue selectedContent = null;
-
-            for (uint i = 0; i < tabs.Count; i++)
-            {
-                var tab = tabs.GetObjectAt(i);
-                var renderer = GetObject(tab, "tabRenderer");
-                var title = GetString(renderer, "title");
-
-                if (renderer != null && renderer.ContainsKey("content") && IsSelected(renderer))
-                {
-                    selectedContent = renderer["content"];
-                }
-
-                if ((string.Equals(title, "Videos", StringComparison.OrdinalIgnoreCase) || string.Equals(title, "Видео", StringComparison.OrdinalIgnoreCase)) && renderer != null && renderer.ContainsKey("content"))
-                {
-                    return renderer["content"];
-                }
-            }
-
-            return selectedContent;
-        }
-
         private static bool IsSelected(JsonObject renderer)
         {
             if (renderer == null || !renderer.ContainsKey("selected"))
@@ -2828,24 +2006,6 @@ namespace YouTube
 
             var selected = renderer["selected"];
             return selected != null && selected.ValueType == JsonValueType.Boolean && selected.GetBoolean();
-        }
-
-        private static void ApplyKnownChannelAvatarToVideos(List<VideoCardItem> videos, string channelId, string avatarUrl)
-        {
-            if (videos == null || videos.Count == 0)
-                return;
-
-            for (var i = 0; i < videos.Count; i++)
-            {
-                var item = videos[i];
-                if (item == null)
-                    continue;
-
-                if (string.IsNullOrWhiteSpace(item.ChannelId))
-                    item.ChannelId = channelId ?? string.Empty;
-                if (string.IsNullOrWhiteSpace(item.ChannelThumbnailUrl))
-                    item.ChannelThumbnailUrl = avatarUrl ?? string.Empty;
-            }
         }
 
         private static void ExtractVideosRecursively(IJsonValue value, List<VideoCardItem> videos, string channelTitle, HashSet<string> seen, int maxCount, ref int visited)
@@ -2940,7 +2100,8 @@ namespace YouTube
                 ChannelThumbnailUrl = Config.ExtractVideoCardChannelThumbnail(renderer),
                 Duration = FirstNonEmpty(ExtractText(GetObject(renderer, "lengthText")), ExtractDurationFromOverlays(renderer), string.Empty),
                 ThumbnailUrl = "https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg",
-                WatchedPercent = Config.ExtractWatchedPercent(renderer)
+                WatchedPercent = Config.ExtractWatchedPercent(renderer),
+                MembersBadge = Config.ReadMembersBadge(renderer)
             };
         }
 
@@ -3033,7 +2194,8 @@ namespace YouTube
                 ThumbnailUrl = "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg",
                 ViewCount = views,
                 PublishedText = published,
-                WatchedPercent = Config.ExtractWatchedPercent(lockup)
+                WatchedPercent = Config.ExtractWatchedPercent(lockup),
+                MembersBadge = Config.ReadMembersBadge(lockup)
             };
         }
 
@@ -3415,20 +2577,7 @@ namespace YouTube
                 return raw;
             }
 
-            if (value >= 1000000000UL)
-            {
-                return FormatOneDecimal(value / 1000000000.0) + "B";
-            }
-            if (value >= 1000000UL)
-            {
-                return FormatOneDecimal(value / 1000000.0) + "M";
-            }
-            if (value >= 1000UL)
-            {
-                return FormatOneDecimal(value / 1000.0) + "K";
-            }
-
-            return value.ToString(CultureInfo.InvariantCulture);
+            return CompactNumber.Format(value);
         }
 
         private static string FormatPlainNumber(string raw)
@@ -3439,18 +2588,7 @@ namespace YouTube
                 return raw;
             }
 
-            return value.ToString("N0", CultureInfo.InvariantCulture);
-        }
-
-        private static string FormatOneDecimal(double value)
-        {
-            var rounded = Math.Round(value, 1);
-            if (Math.Abs(rounded - Math.Round(rounded)) < 0.05)
-            {
-                return Math.Round(rounded).ToString(CultureInfo.InvariantCulture);
-            }
-
-            return rounded.ToString("0.#", CultureInfo.InvariantCulture);
+            return CompactNumber.FormatFull(value);
         }
 
         private static string Pluralize(string word, string rawNumber)
@@ -3489,6 +2627,7 @@ namespace YouTube
 
         private void VideosItemsControl_SizeChanged(object sender, SizeChangedEventArgs e)
         {
+            if (!ResponsiveLayout.WidthChanged(e)) return;
             ScheduleResponsiveCardLayoutUpdate();
         }
 
@@ -3517,109 +2656,7 @@ namespace YouTube
                 return;
             }
 
-            VideoThumbnailController.Assign(image, item.VideoId, item.ThumbnailUrl, 360);
-        }
-
-        private void ChannelIcon_DataContextChanged(FrameworkElement sender, DataContextChangedEventArgs args)
-        {
-            var image = sender as Image;
-            var item = args.NewValue as VideoCardItem;
-            ChannelIconController.Assign(image, item == null ? string.Empty : item.ChannelThumbnailUrl);
-        }
-
-        private void ChannelIcon_Loaded(object sender, RoutedEventArgs e)
-        {
-            var image = sender as Image;
-            var item = image == null ? null : image.DataContext as VideoCardItem;
-            ChannelIconController.Assign(image, item == null ? string.Empty : item.ChannelThumbnailUrl);
-        }
-
-        private void VideoThumbnailHost_SizeChanged(object sender, SizeChangedEventArgs e)
-        {
-            var host = sender as FrameworkElement;
-            if (host == null)
-            {
-                return;
-            }
-
-            var width = e.NewSize.Width;
-            if (width <= 0 || double.IsNaN(width) || double.IsInfinity(width))
-            {
-                return;
-            }
-
-            var targetHeight = Math.Round(width / VideoThumbnailAspectRatio);
-            if (double.IsNaN(host.Height) || Math.Abs(host.Height - targetHeight) > 0.5)
-            {
-                host.Height = targetHeight;
-            }
-        }
-
-        private void ResponsiveCard_Loaded(object sender, RoutedEventArgs e)
-        {
-            ApplyResponsiveCardMargin(sender as FrameworkElement);
-        }
-
-        private void ResponsiveCard_SizeChanged(object sender, SizeChangedEventArgs e)
-        {
-            ApplyResponsiveCardMargin(sender as FrameworkElement);
-        }
-
-        private void ApplyResponsiveCardMargin(FrameworkElement element)
-        {
-            if (element == null)
-            {
-                return;
-            }
-
-            var targetMargin = IsPortraitOrientation()
-                ? PortraitCardMargin
-                : LandscapeCardMargin;
-
-            if (Math.Abs(element.Margin.Left - targetMargin.Left) > 0.5 ||
-                Math.Abs(element.Margin.Top - targetMargin.Top) > 0.5 ||
-                Math.Abs(element.Margin.Right - targetMargin.Right) > 0.5 ||
-                Math.Abs(element.Margin.Bottom - targetMargin.Bottom) > 0.5)
-            {
-                element.Margin = targetMargin;
-            }
-
-            VideoCardController.ApplyResponsiveLayout(element, IsPortraitOrientation());
-        }
-
-        private void UpdateResponsiveCardMargins(DependencyObject root)
-        {
-            if (root == null)
-            {
-                return;
-            }
-
-            var element = root as FrameworkElement;
-            if (element != null && IsResponsiveCardElement(element))
-            {
-                ApplyResponsiveCardMargin(element);
-            }
-
-            int childCount = VisualTreeHelper.GetChildrenCount(root);
-            for (int i = 0; i < childCount; i++)
-            {
-                UpdateResponsiveCardMargins(VisualTreeHelper.GetChild(root, i));
-            }
-        }
-
-        private static bool IsResponsiveCardElement(FrameworkElement element)
-        {
-            if (element == null)
-            {
-                return false;
-            }
-
-            if (element is Button)
-            {
-                return true;
-            }
-
-            return string.Equals(element.Tag as string, ResponsiveCardTag, StringComparison.Ordinal);
+            VideoThumbnailController.Assign(image, item.VideoId, item.ThumbnailUrl, image.ActualWidth > 200 ? 304 : 180);
         }
 
         private static bool IsPortraitOrientation()
@@ -3634,41 +2671,11 @@ namespace YouTube
             ResponsiveLayout.ShowInRegularLayout(ChannelBannerSection, showSecondaryHeader);
             ResponsiveLayout.ShowInRegularLayout(DescriptionButton, showSecondaryHeader);
 
-            if (VideosItemsControl != null)
+            foreach (var list in new[] { VideosItemsControl, LiveItemsControl, PlaylistsItemsControl })
             {
-                VideosItemsControl.Padding = isPortrait
-                    ? new Thickness(0, 8, 0, 16)
-                    : new Thickness(8, 8, 8, 16);
-                double videoWidth = GetItemsControlContentWidth(VideosItemsControl, Window.Current.Bounds.Width);
-                UpdateItemsWrapGrid(VideosItemsControl,
-                    isPortrait ? Math.Max(0, videoWidth) : DefaultCardWidth,
-                    isPortrait ? 1 : 3);
-                UpdateResponsiveCardMargins(VideosItemsControl);
-            }
-
-            if (PlaylistsItemsControl != null)
-            {
-                PlaylistsItemsControl.Padding = isPortrait
-                    ? new Thickness(0, 8, 0, 16)
-                    : new Thickness(8, 8, 8, 16);
-                double playlistWidth = GetItemsControlContentWidth(PlaylistsItemsControl, Window.Current.Bounds.Width);
-                UpdateItemsWrapGrid(PlaylistsItemsControl,
-                    isPortrait ? Math.Max(0, playlistWidth) : DefaultCardWidth,
-                    isPortrait ? 1 : 3);
-                UpdateResponsiveCardMargins(PlaylistsItemsControl);
-            }
-
-            if (ShortsItemsControl != null)
-            {
-                ShortsItemsControl.Padding = isPortrait
-                    ? new Thickness(20, 8, 20, 20)
-                    : new Thickness(12, 8, 12, 20);
-
-                double shortsWidth = GetItemsControlContentWidth(ShortsItemsControl, Window.Current.Bounds.Width);
-                var shortItemWidth = isPortrait
-                    ? Math.Max(112, (shortsWidth - 20) / 2.0)
-                    : 190.0;
-                UpdateItemsWrapGrid(ShortsItemsControl, shortItemWidth, isPortrait ? 2 : 8);
+                var width = GetItemsControlContentWidth(list, Window.Current.Bounds.Width);
+                var columns = isPortrait ? 1 : Math.Max(1, (int)(width / DefaultCardWidth));
+                UpdateItemsWrapGrid(list, Math.Floor(width / columns), columns);
             }
         }
 
@@ -3740,6 +2747,7 @@ namespace YouTube
 
         private void Channel_BackRequested(object sender, BackRequestedEventArgs e)
         {
+            if (e.Handled) return;
             if (_isSubscriptionMenuOpen)
             {
                 e.Handled = true;
@@ -3879,7 +2887,7 @@ namespace YouTube
 
         private async void SubscribeButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!_hasSignedInAccount) return;
+            if (SignInPrompt.Stops()) return;
 
             if (_currentSubscriptionState == ChannelSubscriptionState.Subscribed)
             {
@@ -3992,6 +3000,7 @@ namespace YouTube
                 var response = await _httpClient.SendAsync(request);
                 if (response.IsSuccessStatusCode)
                 {
+                    TabPageCache.SubscriptionsChanged = true;
                     System.Diagnostics.Debug.WriteLine("[Channel] Subscription update OK: " + (subscribe ? "subscribe" : "unsubscribe"));
                     return true;
                 }
@@ -4291,8 +3300,8 @@ namespace YouTube
                         return null;
                     }
 
-                    var root = JsonValue.Parse(json).GetObject();
-                    return ExtractSubscriptionStateFromBrowse(root, sourceName, channelId);
+                    return await Task.Run(() => ExtractSubscriptionStateFromBrowse(
+                        JsonValue.Parse(json).GetObject(), sourceName, channelId));
                 }
             }
             catch (Exception ex)
@@ -4379,9 +3388,7 @@ namespace YouTube
 
             if (SubscribeButtonContainer != null)
             {
-                SubscribeButtonContainer.Visibility = _hasSignedInAccount
-                    ? Visibility.Visible
-                    : Visibility.Collapsed;
+                SubscribeButtonContainer.Visibility = Visibility.Visible;
             }
 
             if (!_hasSignedInAccount && SubscriptionMenuBottomSheetPanel != null)
@@ -4392,8 +3399,7 @@ namespace YouTube
 
             if (SubscribeButton != null)
             {
-                SubscribeButton.IsEnabled = _hasSignedInAccount
-                    && !string.IsNullOrWhiteSpace(_currentChannelId);
+                SubscribeButton.IsEnabled = !string.IsNullOrWhiteSpace(_currentChannelId);
                 SubscribeButton.Background = new SolidColorBrush(Windows.UI.Colors.Transparent);
                 SubscribeButton.Opacity = 1.0;
                 SubscribeButton.Padding = isSubscribed ? new Thickness(0) : new Thickness(0);
@@ -4411,6 +3417,7 @@ namespace YouTube
             if (SubscribeButtonText != null)
             {
                 SubscribeButtonText.Text = Localization.GetString("Subscribe");
+                SubscribedText.Text = Localization.GetString("Subscribed");
                 SubscribeButtonText.Visibility = isSubscribed ? Visibility.Collapsed : Visibility.Visible;
                 SubscribeButtonText.Foreground = App.GetThemeBrush("PrimaryActionForegroundBrush") ?? new SolidColorBrush(Windows.UI.Color.FromArgb(255, 15, 15, 15));
             }
@@ -4750,7 +3757,7 @@ namespace YouTube
             {
                 if (showErrors)
                 {
-                    await ShowStaticMessageAsync(Localization.GetString("SignInRequired"), Localization.GetString("TvTokenMissingDetailed"));
+                    await SignInPrompt.ShowAsync();
                 }
                 return string.Empty;
             }
@@ -4760,7 +3767,7 @@ namespace YouTube
             {
                 if (showErrors)
                 {
-                    await ShowStaticMessageAsync(Localization.GetString("SignInRequired"), Localization.GetString("TvTokenExchangeFailed"));
+                    await ShowStaticMessageAsync(Localization.GetString("SignInRequired"), Localization.GetString("SessionEnded"));
                 }
                 return string.Empty;
             }
@@ -5817,67 +4824,11 @@ namespace YouTube
             return (text ?? string.Empty).Replace("_", string.Empty).Replace("-", string.Empty).Replace(" ", string.Empty).ToUpperInvariant();
         }
 
-        private sealed class ChannelPostItem : System.ComponentModel.INotifyPropertyChanged
-        {
-            private BitmapImage _imageSource;
-
-            public string Text { get; set; }
-            public string Author { get; set; }
-            public string PublishedText { get; set; }
-            public string AuthorThumbnailUrl { get; set; }
-            public string ImageUrl { get; set; }
-            public BitmapImage ImageSource
-            {
-                get { return _imageSource; }
-                set
-                {
-                    if (ReferenceEquals(_imageSource, value)) return;
-                    _imageSource = value;
-                    RaisePropertyChanged("ImageSource");
-                    RaisePropertyChanged("ImageVisibility");
-                }
-            }
-
-            public string MetaLine
-            {
-                get
-                {
-                    if (string.IsNullOrWhiteSpace(Author)) return PublishedText ?? string.Empty;
-                    if (string.IsNullOrWhiteSpace(PublishedText)) return Author;
-                    return Author + " • " + PublishedText;
-                }
-            }
-
-            public Visibility ImageVisibility
-            {
-                get
-                {
-                    return !string.IsNullOrWhiteSpace(ImageUrl)
-                        ? Visibility.Visible
-                        : Visibility.Collapsed;
-                }
-            }
-
-            public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-
-            private void RaisePropertyChanged(string propertyName)
-            {
-                var handler = PropertyChanged;
-                if (handler != null)
-                {
-                    handler(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-                }
-            }
-        }
-
         private sealed class ChannelPageData
         {
             public ChannelPageInfo Info { get; set; }
-            public List<VideoCardItem> Videos { get; set; }
-            public string Continuation { get; set; }
+            public List<ChannelShelf> Shelves { get; set; }
             public SubscriptionLoadResult SubscriptionState { get; set; }
-            public Task<string> CanonicalBrowseTask { get; set; }
-            public Task<List<VideoCardItem>> ProgressTask { get; set; }
         }
 
         private sealed class SubscriptionLoadResult
@@ -5901,8 +4852,13 @@ namespace YouTube
             public string Description { get; set; }
             public string ThumbnailUrl { get; set; }
             public string BannerUrl { get; set; }
+            // Both counts as YouTube wrote them, in the language of the app.
+            public string StatsText { get; set; }
             public string SubscriberCount { get; set; }
             public string VideoCount { get; set; }
+            public bool IsVerified { get; set; }
+            // "example.com and 7 more links"
+            public string LinksText { get; set; }
         }
     }
 }

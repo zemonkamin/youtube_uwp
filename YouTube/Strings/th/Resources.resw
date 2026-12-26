@@ -49,7 +49,7 @@
     <value>บัญชี</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>ไม่สามารถโหลดบัญชีได้</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>ลักษณะที่ปรากฏ</value>
@@ -166,13 +166,13 @@
     <value>ระทึกขวัญ</value>
   </data>
   <data name="CategoryTrailers" xml:space="preserve">
-    <value>ตัวอย่าง</value>
+    <value>ตัวอย่างหนัง</value>
   </data>
   <data name="CategoryTravelEvents" xml:space="preserve">
     <value>การเดินทางและกิจกรรม</value>
   </data>
   <data name="CategoryVideoblogging" xml:space="preserve">
-    <value>วิดีโอบล็อก</value>
+    <value>Vlog</value>
   </data>
   <data name="CategoryVideoGames" xml:space="preserve">
     <value>วิดีโอเกม</value>
@@ -298,7 +298,7 @@
     <value>โหลดประวัติไม่สำเร็จ</value>
   </data>
   <data name="HistorySignIn" xml:space="preserve">
-    <value>ลงชื่อเข้าใช้เพื่อดูประวัติการรับชมของคุณ</value>
+    <value>ลงชื่อเข้าใช้เพื่อดูประวัติการดูของคุณ</value>
   </data>
   <data name="HomeAll" xml:space="preserve">
     <value>ทั้งหมด</value>
@@ -361,13 +361,13 @@
     <value>เต็มหน้าจออัตโนมัติในแนวนอน</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>การแจ้งเตือนเบื้องหลังจากการแจ้งเตือน YouTube</value>
+    <value>แสดงการแจ้งเตือนของ YouTube ในเบื้องหลัง</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>ช่อง</value>
   </data>
   <data name="Loc_Channels_Text.Text" xml:space="preserve">
-    <value>ช่องต่างๆ</value>
+    <value>ช่อง</value>
   </data>
   <data name="Loc_CheckYourConnectionAndTryAgain_Text.Text" xml:space="preserve">
     <value>ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</value>
@@ -502,7 +502,7 @@
     <value>คุณภาพวิดีโอที่ต้องการ</value>
   </data>
   <data name="Loc_Published_Text.Text" xml:space="preserve">
-    <value>เผยแพร่แล้ว</value>
+    <value>เผยแพร่เมื่อ</value>
   </data>
   <data name="Loc_QRCode_Text.Text" xml:space="preserve">
     <value>คิวอาร์โค้ด</value>
@@ -580,7 +580,7 @@
     <value>ประเภท</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>เลิกติดตาม</value>
+    <value>ยกเลิกการติดตาม</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>รหัสยืนยัน</value>
@@ -652,7 +652,7 @@
     <value>ไม่สามารถอัปเดตการตั้งค่าการแจ้งเตือนได้</value>
   </data>
   <data name="NotificationsFailed" xml:space="preserve">
-    <value>การแจ้งเตือนล้มเหลว</value>
+    <value>การตั้งค่าการแจ้งเตือนมีข้อผิดพลาด</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
     <value>การอัปเดตใหม่จากการติดตามของคุณจะปรากฏที่นี่</value>
@@ -763,7 +763,7 @@
     <value>ค่าเริ่มต้นของระบบ</value>
   </data>
   <data name="ShareShortDescription" xml:space="preserve">
-    <value>แชร์ YouTube Short นี้</value>
+    <value>แชร์วิดีโอ YouTube Shorts นี้</value>
   </data>
   <data name="ShareVideoDescription" xml:space="preserve">
     <value>แชร์วิดีโอ YouTube นี้</value>
@@ -793,7 +793,7 @@
     <value>ลงชื่อเข้าใช้เพื่อดู Shorts</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>ช่วงโฆษณาบนแถบเลื่อน</value>
+    <value>ช่วงโฆษณาบนแถบความคืบหน้า</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>แสดงช่วง SponsorBlock ด้วยสี</value>
@@ -829,7 +829,7 @@
     <value>   ช้าลง (-0.25วิ)</value>
   </data>
   <data name="SubtitleReset" xml:space="preserve">
-    <value>คืนค่าการเหลื่อมปกติ (0.00 วินาที)</value>
+    <value>รีเซ็ต (0.00 วินาที)</value>
   </data>
   <data name="Subtitles" xml:space="preserve">
     <value>คำบรรยาย</value>
@@ -856,13 +856,13 @@
     <value>วันนี้</value>
   </data>
   <data name="TrendingComedySketches" xml:space="preserve">
-    <value>สเก็ตช์ตลก</value>
+    <value>คลิปตลก</value>
   </data>
   <data name="TrendingCookingRecipes" xml:space="preserve">
     <value>สูตรอาหาร</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
-    <value>บทช่วยสอน DIY</value>
+    <value>สอนทำ DIY</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
     <value>ไฮไลต์เกม</value>
@@ -898,10 +898,10 @@
     <value>ไม่สามารถโหลด Shorts ได้</value>
   </data>
   <data name="UnablePlayShort" xml:space="preserve">
-    <value>ไม่สามารถเล่น Short นี้ได้</value>
+    <value>ไม่สามารถเล่นวิดีโอ Shorts นี้ได้</value>
   </data>
   <data name="UnablePlayShortPeriod" xml:space="preserve">
-    <value>ไม่สามารถเล่น Short นี้ได้</value>
+    <value>ไม่สามารถเล่นวิดีโอ Shorts นี้ได้</value>
   </data>
   <data name="Unknown" xml:space="preserve">
     <value>ไม่ทราบ</value>
@@ -982,16 +982,16 @@
     <value>ล้าง</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>ล้าง</value>
+    <value>ลบ</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>ยกเลิก</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>โหมดแอมเบียนท์</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>แสดงสีของวิดีโอปัจจุบันแบบเบลอรอบโปรแกรมเล่น</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1069,13 +1069,13 @@
     <value>ลงชื่อเข้าใช้ในเบราว์เซอร์</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>ใช้บัญชีนี้สำหรับการเล่น</value>
+    <value>ใช้บัญชีนี้สำหรับการเล่นและวิดีโอแนะนำในหน้าแรก</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>ลงชื่อเข้าใช้แล้ว · ออกจากระบบ</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>ลงชื่อเข้าใช้ในหน้า Google กลับไปที่ YouTube แล้วกด OK</value>
+    <value>ลงชื่อเข้าใช้ในหน้า Google กลับไปที่ YouTube แล้วกด “ตกลง”</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
     <value>ทำการลงชื่อเข้าใช้ Google ให้เสร็จก่อน</value>
@@ -1136,5 +1136,659 @@
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>ในโหมดแนวนอนบน Windows เดสก์ท็อปและ Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>ตัวตั้งเวลาปิด</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>ตอนท้ายวิดีโอ</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>ระดับเสียงคงที่</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>เปิด</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>ส่วนเนื้อหา</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>ข้อความถอดเสียง</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>เล่นซ้ำบ่อยที่สุด</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>ขนาดตัวอักษร</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>สีแบบอักษร</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>สีพื้นหลัง</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>ความทึบแสงของพื้นหลัง</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>รีเซ็ต</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>แบบไม่เป็นทางการ</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>สีขาว</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>สีเหลือง</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>สีเขียว</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>สีน้ำเงินเขียว</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>สีน้ำเงิน</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>สีม่วงแดง</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>สีแดง</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>สีดำ</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>ส่วนเนื้อหา</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>แสดงข้อความถอดเสียง</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>การทำงานเพิ่มเติม</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>เลิกทำ</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>หยุดชั่วคราว</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>เล่น</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>บันทึกไปยังดูภายหลัง</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>บันทึกไปยังเพลย์ลิสต์</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>ดูภายหลัง</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>วันนี้</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>ทั้งหมด</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>วิดีโอ</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>โพสต์</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>กลับ</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>ค้นหา</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>แชร์</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>เพิ่มเติม</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>ยอดนิยม</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>ใหม่ที่สุด</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>วิดีโอเพิ่มเติม</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>เล่นอัตโนมัติ</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>เล่นอัตโนมัติเปิดอยู่</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>เล่นอัตโนมัติปิดอยู่</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>แปลอัตโนมัติ</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>วิดีโอก่อนหน้า</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>วิดีโอถัดไป</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>เต็มหน้าจอ</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>อื่นๆ</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>ปกติ</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>อ่านเพิ่มเติม</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>ในวิดีโอนี้</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>ติดตามแล้ว</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>ยกเลิกการติดตาม</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>ไม่ชอบ</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>นำการกดไม่ชอบออก</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>คำอธิบาย</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>บันทึก</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>เพลย์ลิสต์</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>วิดีโอ</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>ประวัติการดู</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>วิว</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>ตัวกรองการค้นหา</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>ประเภท</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>ระยะเวลา</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>วันที่อัปโหลด</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>ให้ความสำคัญ</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>ฟีเจอร์</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>ทั้งหมด</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>วิดีโอ</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>ช่อง</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>เพลย์ลิสต์</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>ไม่เกิน 3 นาที</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3-20 นาที</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>20 นาทีขึ้นไป</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>วันนี้</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>สัปดาห์นี้</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>เดือนนี้</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>ปีนี้</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>ความเกี่ยวข้อง</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>ความนิยม</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>คำบรรยาย</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>ตำแหน่ง</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>ซื้อแล้ว</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>ทั่วไป</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>การเล่น</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>ข้อมูลของคุณใน YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>ความช่วยเหลือ</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>ทั้งหมด</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>อัปโหลดล่าสุด</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>วิดีโอไม่สามารถใช้งานได้</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>เพลิดเพลินกับวิดีโอสุดโปรด</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้เพื่อดูวิดีโอที่คุณได้กดชอบหรือบันทึกไว้</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>อย่าพลาดชมวิดีโอใหม่</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้เพื่อดูการอัปเดตจากช่อง YouTube ที่คุณชื่นชอบ</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้ด้วยบัญชีในเบราว์เซอร์เพื่อดูวิดีโอแนะนำเหมือนใน youtube.com</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>ตัวตั้งเวลาปิดสิ้นสุดแล้ว แตะเพื่อดูต่อ</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} นาที</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>เล่นวิดีโอวนซ้ำ</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>โหลดข้อความถอดเสียงไม่ได้</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>แคสต์ไปยังทีวี</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>เปิด YouTube บนทีวี แล้วไปที่การตั้งค่า &gt; ลิงก์ด้วยรหัสทีวี จากนั้นพิมพ์รหัสที่แสดงลงที่นี่</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>รหัสทีวี (12 หลัก)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>เชื่อมต่อ</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>รหัสทีวีไม่ถูกต้อง โปรดตรวจสอบตัวเลข 12 หลักแล้วลองอีกครั้ง</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>เชื่อมต่อกับทีวีไม่ได้ โปรดลองอีกครั้ง</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>กำลังเล่นบน {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>เปิด YouTube บนทีวีเพื่อเริ่มต้น</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>ยกเลิกการเชื่อมต่อ</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>นำทีวีเครื่องนี้ออก</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>รูปแบบคำบรรยาย</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>แบบอักษร</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>ไม่มีเชิง</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>มีเชิง</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>ความกว้างคงที่</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>ไม่สนใจ</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>ไม่ต้องแนะนำช่องนี้</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>นำวิดีโอออกแล้ว</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>เราจะไม่แนะนำวิดีโอจากช่องนี้ให้คุณอีก</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube ไม่ยอมรับคำขอ โปรดลองอีกครั้ง</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>เล่นเป็นวิดีโอถัดไป</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>เพิ่มวิดีโอลงในคิวแล้ว</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>บันทึกวิดีโอไปยัง…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>สด</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>การติดตามทั้งหมด</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>ตามตัวอักษร</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>กิจกรรมใหม่</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>เกี่ยวข้องมากที่สุด</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>ไม่สนใจ</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>ดูช่อง</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>ชอบ {0} คน</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>ไม่ชอบ {0} คน</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>การตอบกลับ</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>แตะเพื่อปลดล็อก</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>เล่นเลย</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>คำบรรยายปิดอยู่</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>คำบรรยายเปิดอยู่: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>ปิดคำบรรยาย</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>จังหวะเวลาคำบรรยาย</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>วิดีโอถัดไปในอีก {0} วินาที</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>ย่อ</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>ล็อกหน้าจอ</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>เล่นวิดีโอวนซ้ำ</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>อัตโนมัติ ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>คุณภาพของวิดีโอปัจจุบัน</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>อัตโนมัติ (แนะนำ)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>ปรับให้เหมาะกับสภาพการใช้งานเพื่อประสบการณ์ที่ดีที่สุด</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>คุณภาพของภาพสูงขึ้น</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>ใช้อินเทอร์เน็ตมากขึ้น</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>ประหยัดอินเทอร์เน็ต</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>คุณภาพของภาพต่ำลง</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>ขั้นสูง</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>เลือกความละเอียดที่ต้องการ</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>ตัวเลือกนี้มีผลกับวิดีโอปัจจุบันเท่านั้น หากต้องการเปลี่ยนคุณภาพของวิดีโอทั้งหมด ให้ไปที่คุณ &gt; การตั้งค่า</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 ชั่วโมง</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>ค้นหาในวิดีโอ</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>ไม่มีคำบรรยาย</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>เผยแพร่เมื่อ</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>สลับบัญชี</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>บัญชี Google</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>ดูช่อง</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>วิดีโอของคุณ</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>ดูแล้ว {0} รายการ</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>เพลย์ลิสต์ใหม่</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>ตั้งชื่อ</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>สร้าง</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>สร้างเพลย์ลิสต์แล้ว</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>สร้างเพลย์ลิสต์ไม่ได้</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>ส่วนตัว</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>ไม่เป็นสาธารณะ</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>สาธารณะ</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>เพิ่มล่าสุด</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>ค้นหาประวัติการดู</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>นำออกจากประวัติการดู</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>นำออกจากประวัติการดูแล้ว</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>จัดการประวัติทั้งหมด</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>อัปโหลดแล้ว: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>การแจ้งเตือน</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>ส่วนตัว</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>ไม่จำกัด</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>ทุกช่วงเวลา</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>สด</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>ใช้</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>นำออกจากประวัติการค้นหา</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>การประหยัดอินเทอร์เน็ต</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>การเล่นในเบื้องหลังและการดาวน์โหลด</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>การซื้อและการเป็นสมาชิก</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>การเรียกเก็บเงินและการชำระเงิน</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>ความเป็นส่วนตัว</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>ค่ากำหนดวิดีโอและเสียง</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>ความช่วยเหลือและนโยบาย</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>ข้อกำหนดในการให้บริการของ YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>โดย {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>ขณะนี้ YouTube ไม่ยอมรับการลงชื่อเข้าใช้ของอุปกรณ์นี้ หากยังพบปัญหาอยู่ โปรดลงชื่อเข้าใช้อีกครั้ง</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>เลือกวิธีลงชื่อเข้าใช้บัญชี Google</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>แนะนำ</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>อีเมลและรหัสผ่าน</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>ใช้งานได้ทุกอย่าง ทั้งวิดีโอแนะนำเหมือนใน YouTube รวมถึงความคิดเห็น โพล และการแจ้งเตือน</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>ดำเนินการต่อด้วยอีเมลและรหัสผ่าน</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>คุณป้อนรหัสผ่านในหน้าเว็บของ Google เอง แอปนี้ไม่มีสิทธิ์เข้าถึงรหัสผ่าน</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้โดยใช้โทรศัพท์อีกเครื่อง ไม่ต้องพิมพ์รหัสผ่านที่นี่ วิธีนี้ใช้การลงชื่อเข้าใช้ของ YouTube สำหรับทีวีและมีข้อจำกัดดังนี้</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>วิดีโอแนะนำและหมวดหมู่มาจาก YouTube สำหรับทีวี และอาจแตกต่างจากแอปอย่างเป็นทางการ</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>คุณจะเขียนความคิดเห็นหรือโหวตในโพลไม่ได้</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>การแจ้งเตือนจะแสดงเฉพาะวิดีโอใหม่จากช่องที่คุณติดตาม</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>ใช้คิวอาร์โค้ด</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>หรือไปที่ youtube.com/activate ในอุปกรณ์เครื่องอื่นแล้วป้อนรหัสนี้</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้ด้วยวิธีอื่น</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้เพื่อใช้ฟีเจอร์นี้</value>
   </data>
 </root>

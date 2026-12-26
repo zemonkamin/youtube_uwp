@@ -49,7 +49,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಖಾತೆಗಳು</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>ಖಾತೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>ರೂಪ</value>
@@ -76,7 +76,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಅನಿಮೆ/ಅನಿಮೇಶನ್</value>
   </data>
   <data name="CategoryAutosVehicles" xml:space="preserve">
-    <value>ಆಟೋಗಳು &amp; ವಾಹನಗಳು</value>
+    <value>ಕಾರುಗಳು &amp; ವಾಹನಗಳು</value>
   </data>
   <data name="CategoryClassics" xml:space="preserve">
     <value>ಕ್ಲಾಸಿಕ್ಸ್</value>
@@ -112,7 +112,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಹಾರರ್</value>
   </data>
   <data name="CategoryHowtoStyle" xml:space="preserve">
-    <value>ಹೌಟು &amp; ಸ್ಟೈಲ್</value>
+    <value>ಹೇಗೆ ಮಾಡುವುದು &amp; ಸ್ಟೈಲ್</value>
   </data>
   <data name="CategoryLearning" xml:space="preserve">
     <value>ಕಲಿಕೆ</value>
@@ -133,7 +133,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಸುದ್ದಿ &amp; ರಾಜಕೀಯ</value>
   </data>
   <data name="CategoryNonprofitsActivism" xml:space="preserve">
-    <value>ಲಾಭರಹಿತ &amp; ಚಟುವಟಿಕೆ</value>
+    <value>ಲಾಭರಹಿತ ಸಂಸ್ಥೆಗಳು &amp; ಸಾಮಾಜಿಕ ಹೋರಾಟ</value>
   </data>
   <data name="CategoryPeopleBlogs" xml:space="preserve">
     <value>ಜನರು &amp; ಬ್ಲಾಗ್‌ಗಳು</value>
@@ -208,7 +208,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಸೂಚನೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</value>
   </data>
   <data name="CouldNotLoadPlaylist" xml:space="preserve">
-    <value>ಪ್ಲೇಲಿಸ್ಟ್ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</value>
+    <value>ಪ್ಲೇಪಟ್ಟಿ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</value>
   </data>
   <data name="CouldNotLoadVideoTryAgain" xml:space="preserve">
     <value>ವೀಡಿಯೊ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
@@ -310,7 +310,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಇಂಗ್ಲಿಷ್</value>
   </data>
   <data name="LanguageRestartHint" xml:space="preserve">
-    <value>ಇಂಟರ್ಫೇಸ್ ತಕ್ಷಣ ನವೀಕರಿಸುತ್ತದೆ.</value>
+    <value>ಇಂಟರ್ಫೇಸ್ ತಕ್ಷಣ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ.</value>
   </data>
   <data name="LanguageRussian" xml:space="preserve">
     <value>ರಷ್ಯನ್</value>
@@ -361,7 +361,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಲ್ಯಾಂಡ್‌ಸ್ಕೇಪ್‌ನಲ್ಲಿ ಸ್ವಯಂ ಪೂರ್ಣಪರದೆ</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>YouTube ಸೂಚನೆಗಳಿಂದ ಹಿನ್ನೆಲೆ ಟೋಸ್ಟ್‌ಗಳು</value>
+    <value>YouTube ಸೂಚನೆಗಳನ್ನು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ತೋರಿಸಿ</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>ಚಾನಲ್</value>
@@ -385,7 +385,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಚಾನಲ್ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</value>
   </data>
   <data name="Loc_CouldNotLoadPlaylist_Text.Text" xml:space="preserve">
-    <value>ಪ್ಲೇಲಿಸ್ಟ್ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</value>
+    <value>ಪ್ಲೇಪಟ್ಟಿ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</value>
   </data>
   <data name="Loc_Description_Text.Text" xml:space="preserve">
     <value>ವಿವರಣೆ</value>
@@ -439,7 +439,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಇನ್ನಷ್ಟು ವೀಡಿಯೊಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ...</value>
   </data>
   <data name="Loc_LoadingPlaylist_Text.Text" xml:space="preserve">
-    <value>ಪ್ಲೇಲಿಸ್ಟ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ...</value>
+    <value>ಪ್ಲೇಪಟ್ಟಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ...</value>
   </data>
   <data name="Loc_LogOut_Text.Text" xml:space="preserve">
     <value>ಲಾಗ್ ಔಟ್</value>
@@ -475,7 +475,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಸೂಚನೆಗಳು</value>
   </data>
   <data name="Loc_NoVideosInThisPlaylist_Text.Text" xml:space="preserve">
-    <value>ಈ ಪ್ಲೇಲಿಸ್ಟ್‌ನಲ್ಲಿ ವೀಡಿಯೊಗಳಿಲ್ಲ</value>
+    <value>ಈ ಪ್ಲೇಪಟ್ಟಿಯಲ್ಲಿ ವೀಡಿಯೊಗಳಿಲ್ಲ</value>
   </data>
   <data name="Loc_OK_Content.Content" xml:space="preserve">
     <value>ಸರಿ</value>
@@ -487,10 +487,10 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಪ್ಲೇಬ್ಯಾಕ್ ವೇಗ</value>
   </data>
   <data name="Loc_Playlist_Text.Text" xml:space="preserve">
-    <value>ಪ್ಲೇಲಿಸ್ಟ್</value>
+    <value>ಪ್ಲೇಪಟ್ಟಿ</value>
   </data>
   <data name="Loc_Playlists_Text.Text" xml:space="preserve">
-    <value>ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳು</value>
+    <value>ಪ್ಲೇಪಟ್ಟಿಗಳು</value>
   </data>
   <data name="Loc_Posts_Text.Text" xml:space="preserve">
     <value>ಪೋಸ್ಟ್‌ಗಳು</value>
@@ -523,16 +523,16 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಸೈನ್ ಇನ್ ಮಾಡಲು QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</value>
   </data>
   <data name="Loc_Search_PlaceholderText.PlaceholderText" xml:space="preserve">
-    <value>ಹುಡುಕು</value>
+    <value>ಹುಡುಕಿ</value>
   </data>
   <data name="Loc_Searching_Text.Text" xml:space="preserve">
     <value>ಹುಡುಕಲಾಗುತ್ತಿದೆ...</value>
   </data>
   <data name="Loc_SearchYouTube_PlaceholderText.PlaceholderText" xml:space="preserve">
-    <value>YouTube ಹುಡುಕಿ</value>
+    <value>YouTube ನಲ್ಲಿ ಹುಡುಕಿ</value>
   </data>
   <data name="Loc_SearchYouTube_Text.Text" xml:space="preserve">
-    <value>YouTube ಹುಡುಕಿ</value>
+    <value>YouTube ನಲ್ಲಿ ಹುಡುಕಿ</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
     <value>ಸೀಕ್ ಪೂರ್ವವೀಕ್ಷಣೆ</value>
@@ -547,7 +547,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಹಂಚಿಕೊಳ್ಳಿ</value>
   </data>
   <data name="Loc_ShareVia_Text.Text" xml:space="preserve">
-    <value>ಮೂಲಕ ಹಂಚಿಕೊಳ್ಳಿ...</value>
+    <value>ಇದರ ಮೂಲಕ ಹಂಚಿಕೊಳ್ಳಿ...</value>
   </data>
   <data name="Loc_Shorts_Text.Text" xml:space="preserve">
     <value>Shorts</value>
@@ -559,10 +559,10 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>QR ಕೋಡ್ ತೋರಿಸಿ</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>ಸೀಕ್ ಮಾಡುವಾಗ ವೀಡಿಯೊ ಥಂಬ್ನೇಲ್ ತೋರಿಸಿ</value>
+    <value>ಸೀಕ್ ಮಾಡುವಾಗ ವೀಡಿಯೊ ಥಂಬ್‌ನೇಲ್ ತೋರಿಸಿ</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
-    <value>ಸಬ್‌ಸ್ಕ್ರೈಬ್</value>
+    <value>ಸಬ್‌ಸ್ಕ್ರೈಬ್‌ ಮಾಡಿ</value>
   </data>
   <data name="Loc_Subscriptions_Text.Text" xml:space="preserve">
     <value>ಸಬ್‌ಸ್ಕ್ರಿಪ್ಷನ್‌ಗಳು</value>
@@ -613,7 +613,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಸೈನ್ ಇನ್ ಯಶಸ್ವಿಯಾಗಿದೆ! ಮರುನಿರ್ದೇಶಿಸಲಾಗುತ್ತಿದೆ...</value>
   </data>
   <data name="MeSignIn" xml:space="preserve">
-    <value>ನಿಮ್ಮ ಇತಿಹಾಸ ಮತ್ತು ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳನ್ನು ನೋಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ</value>
+    <value>ನಿಮ್ಮ ಇತಿಹಾಸ ಮತ್ತು ಪ್ಲೇಪಟ್ಟಿಗಳನ್ನು ನೋಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ</value>
   </data>
   <data name="Mix" xml:space="preserve">
     <value>ಮಿಕ್ಸ್</value>
@@ -691,10 +691,10 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ವೀಡಿಯೊ ಪ್ಲೇ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಪ್ಲೇಯರ್ ಆರಂಭಗೊಂಡಿಲ್ಲ.</value>
   </data>
   <data name="Playlist" xml:space="preserve">
-    <value>ಪ್ಲೇಲಿಸ್ಟ್</value>
+    <value>ಪ್ಲೇಪಟ್ಟಿ</value>
   </data>
   <data name="PlaylistIdEmpty" xml:space="preserve">
-    <value>ಪ್ಲೇಲಿಸ್ಟ್ id ಖಾಲಿಯಾಗಿದೆ</value>
+    <value>ಪ್ಲೇಪಟ್ಟಿ id ಖಾಲಿಯಾಗಿದೆ</value>
   </data>
   <data name="PlaylistUpdateFailed" xml:space="preserve">
     <value>ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ನವೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</value>
@@ -727,7 +727,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>{0} ಪ್ರತ್ಯುತ್ತರಗಳು</value>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>ಉಳಿಸಿ</value>
+    <value>ಸೇವ್ ಮಾಡಿ</value>
   </data>
   <data name="SearchErrorFormat" xml:space="preserve">
     <value>ಹುಡುಕಾಟ ದೋಷ: {0}</value>
@@ -799,7 +799,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಬಣ್ಣದ SponsorBlock ಶ್ರೇಣಿಗಳನ್ನು ತೋರಿಸಿ</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
-    <value>ಸಬ್‌ಸ್ಕ್ರೈಬ್</value>
+    <value>ಸಬ್‌ಸ್ಕ್ರೈಬ್‌ ಮಾಡಿ</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
     <value>ಸಬ್‌ಸ್ಕ್ರೈಬರ್‌ಗಳು</value>
@@ -877,7 +877,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಕ್ರೀಡಾ ಹೈಲೈಟ್‌ಗಳು</value>
   </data>
   <data name="TrendingTechReviews" xml:space="preserve">
-    <value>ಟೆಕ್ ವಿಮರ್ಶೆಗಳು</value>
+    <value>ಟೆಕ್ ರಿವ್ಯೂಗಳು</value>
   </data>
   <data name="TvTokenExchangeFailed" xml:space="preserve">
     <value>TV ರಿಫ್ರೆಶ್ ಟೋಕನ್ ಅನ್ನು ಪ್ರವೇಶ ಟೋಕನ್‌ಗೆ ವಿನಿಮಯಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value>
@@ -979,19 +979,19 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಎಲ್ಲಾ ವೀಡಿಯೊಗಳು ಮತ್ತು ಅವುಗಳ ಥಂಬ್‌ನೇಲ್‌ಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗುತ್ತದೆ.</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
-    <value>ತೆರವುಗೊಳಿಸು</value>
+    <value>ತೆರವುಗೊಳಿಸಿ</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>ತೆರವುಗೊಳಿಸು</value>
+    <value>ಅಳಿಸಿ</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>ರದ್ದು</value>
+    <value>ರದ್ದುಮಾಡಿ</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>ಆಂಬಿಯೆಂಟ್ ಮೋಡ್</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>ವೀಡಿಯೊದ ಬಣ್ಣಗಳನ್ನು ಪ್ಲೇಯರ್ ಸುತ್ತಲೂ ಮಸುಕಾಗಿ ತೋರಿಸಿ</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1027,7 +1027,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಖಾತೆ</value>
   </data>
   <data name="DiscordStatusLogin" xml:space="preserve">
-    <value>ನಿಮ್ಮ ಇತಿಹಾಸ ಮತ್ತು ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳನ್ನು ನೋಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ</value>
+    <value>ನಿಮ್ಮ ಇತಿಹಾಸ ಮತ್ತು ಪ್ಲೇಪಟ್ಟಿಗಳನ್ನು ನೋಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ</value>
   </data>
   <data name="DiscordStatusSearchFormat" xml:space="preserve">
     <value>ಹುಡುಕಲಾಗುತ್ತಿದೆ: {0}</value>
@@ -1036,7 +1036,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಚಾನಲ್: {0}</value>
   </data>
   <data name="DiscordStatusPlaylistFormat" xml:space="preserve">
-    <value>ಪ್ಲೇಲಿಸ್ಟ್: {0}</value>
+    <value>ಪ್ಲೇಪಟ್ಟಿ: {0}</value>
   </data>
   <data name="DiscordStatusShortsFormat" xml:space="preserve">
     <value>Shorts: {0}</value>
@@ -1051,25 +1051,25 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಹುಡುಕಾಟ ಪಟ್ಟಿಯನ್ನು ಮಧ್ಯದಲ್ಲಿ ತೋರಿಸಿ</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
-    <value>Mini player always on top</value>
+    <value>ಮಿನಿಪ್ಲೇಯರ್ ಯಾವಾಗಲೂ ಮೇಲೆ</value>
   </data>
   <data name="DesktopMiniPlayerWindowDescription" xml:space="preserve">
-    <value>Open the mini player in a separate always-on-top window</value>
+    <value>ಮಿನಿಪ್ಲೇಯರ್ ಅನ್ನು ಯಾವಾಗಲೂ ಮೇಲಿರುವ ಪ್ರತ್ಯೇಕ ವಿಂಡೋದಲ್ಲಿ ತೆರೆಯಿರಿ</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableMobile" xml:space="preserve">
-    <value>Unavailable on Windows 10 Mobile</value>
+    <value>Windows 10 Mobile ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableVS2015" xml:space="preserve">
-    <value>Available only in Visual Studio 2017 builds (SDK 15063+)</value>
+    <value>Visual Studio 2017 ಬಿಲ್ಡ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯವಿದೆ (SDK 15063+)</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableOldWindows" xml:space="preserve">
-    <value>Requires Windows 10 version 1703 or newer</value>
+    <value>Windows 10 ಆವೃತ್ತಿ 1703 ಅಥವಾ ಹೊಸದು ಅಗತ್ಯವಿದೆ</value>
   </data>
   <data name="WebAccountSignIn" xml:space="preserve">
     <value>ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸೈನ್ ಇನ್</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>ಪ್ಲೇಬ್ಯಾಕ್‌ಗಾಗಿ ಈ ಖಾತೆಯನ್ನು ಬಳಸಿ</value>
+    <value>ಪ್ಲೇಬ್ಯಾಕ್ ಮತ್ತು ಮುಖಪುಟದ ಶಿಫಾರಸುಗಳಿಗಾಗಿ ಈ ಖಾತೆಯನ್ನು ಬಳಸಿ</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>ಸೈನ್ ಇನ್ ಆಗಿದೆ · ಸೈನ್ ಔಟ್</value>
@@ -1126,7 +1126,7 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
     <value>ಲೈವ್‌ಗೆ ಹೋಗಿ</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
-    <value>ಇಷ್ಟವಿಲ್ಲದವರ ಸಂಖ್ಯೆಯನ್ನು ತೋರಿಸಿ</value>
+    <value>ಡಿಸ್‌ಲೈಕ್‌ಗಳ ಸಂಖ್ಯೆಯನ್ನು ತೋರಿಸಿ</value>
   </data>
   <data name="ShowDislikeCountDescription" xml:space="preserve">
     <value>Return YouTube Dislike ನ ಅಂದಾಜು</value>
@@ -1136,5 +1136,659 @@ YouTube API Legacy ಬೆಂಬಲಿಸುತ್ತದೆ.
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>ಡೆಸ್ಕ್‌ಟಾಪ್ Windows ಮತ್ತು Continuum ನಲ್ಲಿ ಅಡ್ಡ ಮೋಡ್‌ನಲ್ಲಿ</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>ಸ್ಲೀಪ್ ಟೈಮರ್</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>ವೀಡಿಯೊದ ಅಂತ್ಯ</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>ಸ್ಥಿರ ವಾಲ್ಯೂಮ್</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>ಆನ್</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>ಅಧ್ಯಾಯಗಳು</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>ಹೆಚ್ಚು ಮರುಪ್ಲೇ ಮಾಡಿರುವುದು</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>ಫಾಂಟ್ ಗಾತ್ರ</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>ಫಾಂಟ್ ಬಣ್ಣ</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>ಹಿನ್ನೆಲೆ ಬಣ್ಣ</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>ಹಿನ್ನೆಲೆ ಅಪಾರದರ್ಶಕತೆ</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>ಮರುಹೊಂದಿಸು</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>ಬಿಳಿ</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>ಹಳದಿ</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>ಹಸಿರು</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>ಹಸಿರುನೀಲಿ</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>ನೀಲಿ</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>ಕೆನ್ನೇರಿಳೆ</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>ಕೆಂಪು</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>ಕಪ್ಪು</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>ಅಧ್ಯಾಯಗಳು</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ತೋರಿಸಿ</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>ಇನ್ನಷ್ಟು ಕ್ರಿಯೆಗಳು</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>ರದ್ದುಮಾಡಿ</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>ವಿರಾಮ</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>ಪ್ಲೇ ಮಾಡು</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>ನಂತರ ವೀಕ್ಷಿಸಲು ಸೇವ್ ಮಾಡಿ</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>ಪ್ಲೇಪಟ್ಟಿಯಲ್ಲಿ ಸೇವ್‍ ಮಾಡಿ</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>ನಂತರ ವೀಕ್ಷಿಸಿ</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>ಇಂದು</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>ಎಲ್ಲಾ</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>ವೀಡಿಯೊಗಳು</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>ಪೋಸ್ಟ್‌ಗಳು</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>ಹಿಂದಕ್ಕೆ</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>ಹುಡುಕಿ</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>ಹಂಚಿಕೊಳ್ಳಿ</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>ಇನ್ನಷ್ಟು</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>ಟಾಪ್</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>ಹೊಚ್ಚ ಹೊಸತು</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>ಇನ್ನಷ್ಟು ವೀಡಿಯೊಗಳು</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>ಆಟೋಪ್ಲೇ</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>ಆಟೋಪ್ಲೇ ಆನ್ ಆಗಿದೆ</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>ಆಟೋಪ್ಲೇ ಆಫ್ ಆಗಿದೆ</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>ಸ್ವಯಂ ಅನುವಾದ</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>ಹಿಂದಿನ ವೀಡಿಯೊ</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>ಮುಂದಿನ ವೀಡಿಯೊ</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>ಪೂರ್ಣ ಪರದೆ</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>ಇನ್ನಷ್ಟು</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>ಸಾಮಾನ್ಯ</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>ಇನ್ನಷ್ಟು ಓದಿ</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>ಈ ವೀಡಿಯೊದಲ್ಲಿ</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>ಸಬ್‌ಸ್ಕ್ರೈಬ್‌ ಮಾಡಲಾಗಿದೆ</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>ಅನ್‌ಸಬ್‌ಸ್ಕ್ರೈಬ್</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>ಇಷ್ಟವಿಲ್ಲ</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>ಡಿಸ್‌ಲೈಕ್ ಅನ್ನು ತೆಗೆದುಹಾಕಿ</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>ವಿವರಣೆ</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>ಸೇವ್ ಮಾಡಿ</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>ಪ್ಲೇಪಟ್ಟಿಗಳು</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>ವೀಡಿಯೊಗಳು</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>ಇತಿಹಾಸ</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>ವೀಕ್ಷಣೆಗಳು</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>ಹುಡುಕಾಟ ಫಿಲ್ಟರ್‌ಗಳು</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>ಪ್ರಕಾರ</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>ಅವಧಿ</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>ಅಪ್‌ಲೋಡ್ ದಿನಾಂಕ</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>ಆದ್ಯತೆ</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>ವೈಶಿಷ್ಟ್ಯಗಳು</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>ಎಲ್ಲಾ</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>ವೀಡಿಯೊಗಳು</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>ಚಾನಲ್‌ಗಳು</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>ಪ್ಲೇಪಟ್ಟಿಗಳು</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>3 ನಿಮಿಷಗಳಿಗಿಂತ ಕಡಿಮೆ</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3 - 20 ನಿಮಿಷಗಳು</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>20 ನಿಮಿಷಗಳಿಗಿಂತ ಹೆಚ್ಚು</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>ಇಂದು</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>ಈ ವಾರ</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>ಈ ತಿಂಗಳು</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>ಈ ವರ್ಷ</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>ಪ್ರಸ್ತುತತೆ</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>ಜನಪ್ರಿಯತೆ</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>ಉಪಶೀರ್ಷಿಕೆಗಳು/CC</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>ಸ್ಥಳ</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>ಖರೀದಿಸಲಾಗಿರುವುದು</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>ಸಾಮಾನ್ಯ</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>ಪ್ಲೇಬ್ಯಾಕ್</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>YouTube ನಲ್ಲಿ ನಿಮ್ಮ ಡೇಟಾ</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>ಸಹಾಯ</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>ಎಲ್ಲಾ</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>ಇತ್ತೀಚಿನ ಅಪ್‌ಲೋಡ್‌ಗಳು</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>ವೀಡಿಯೊ ಲಭ್ಯವಿಲ್ಲ</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>ಸೈನ್ ಇನ್</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಮೆಚ್ಚಿನ ವೀಡಿಯೊಗಳನ್ನು ನೋಡಿ ಆನಂದಿಸಿ</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>ನೀವು ಲೈಕ್ ಮಾಡಿದ ಅಥವಾ ಸೇವ್ ಮಾಡಿದ ವೀಡಿಯೊಗಳನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>ಸೈನ್ ಇನ್</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>ಹೊಸ ವೀಡಿಯೊಗಳನ್ನು ಮಿಸ್ ಮಾಡಿಕೊಳ್ಳದಿರಿ</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಮೆಚ್ಚಿನ YouTube ಚಾನಲ್‍ಗಳ ಅಪ್‍ಡೇಟ್‍ಗಳನ್ನು ನೋಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>youtube.com ನಲ್ಲಿರುವ ಅದೇ ಶಿಫಾರಸುಗಳನ್ನು ನೋಡಲು ನಿಮ್ಮ ಬ್ರೌಸರ್ ಖಾತೆಯ ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>ಸ್ಲೀಪ್ ಟೈಮರ್ ಮುಗಿದಿದೆ. ವೀಕ್ಷಣೆ ಮುಂದುವರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} ನಿಮಿ.</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>ವೀಡಿಯೊ ಲೂಪ್ ಮಾಡಿ</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ಅನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>ಟಿವಿಗೆ ಬಿತ್ತರಿಸಿ</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>ಟಿವಿಯಲ್ಲಿ YouTube ತೆರೆಯಿರಿ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು &gt; ಟಿವಿ ಕೋಡ್ ಮೂಲಕ ಲಿಂಕ್ ಮಾಡಿ ಎಂಬಲ್ಲಿಗೆ ಹೋಗಿ. ಅಲ್ಲಿ ಕಾಣಿಸುವ ಕೋಡ್ ಅನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>ಟಿವಿ ಕೋಡ್ (12 ಅಂಕಿಗಳು)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>ಕನೆಕ್ಟ್ ಮಾಡಿ</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>ಟಿವಿ ಕೋಡ್ ಮಾನ್ಯವಾಗಿಲ್ಲ. 12 ಅಂಕಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಪುನಃ ಪ್ರಯತ್ನಿಸಿ.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>ಟಿವಿಗೆ ಕನೆಕ್ಟ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಪುನಃ ಪ್ರಯತ್ನಿಸಿ.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>{0} ನಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತಿದೆ</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>ಪ್ರಾರಂಭಿಸಲು ಟಿವಿಯಲ್ಲಿ YouTube ತೆರೆಯಿರಿ.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>ಡಿಸ್‌ಕನೆಕ್ಟ್ ಮಾಡಿ</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>ಈ ಟಿವಿಯನ್ನು ತೆಗೆದುಹಾಕಿ</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>ಕ್ಯಾಪ್ಶನ್ ಶೈಲಿ</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>ಫಾಂಟ್</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>ಸಾನ್ಸ್ ಸೆರಿಫ್</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>ಸೆರಿಫ್</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>ಮೊನೊಸ್ಪೇಸ್</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>ಕ್ಯಾಶುವಲ್</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>ಆಸಕ್ತಿಯಿಲ್ಲ</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>ಚಾನಲ್ ಅನ್ನು ಶಿಫಾರಸು ಮಾಡಬೇಡಿ</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>ವೀಡಿಯೊವನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>ಈ ಚಾನಲ್‌ನ ವೀಡಿಯೊಗಳನ್ನು ನಾವು ನಿಮಗೆ ಮತ್ತೆ ಶಿಫಾರಸು ಮಾಡುವುದಿಲ್ಲ</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಲಿಲ್ಲ. ಪುನಃ ಪ್ರಯತ್ನಿಸಿ.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>ಸರದಿಯಲ್ಲಿ ಮುಂದೆ ಪ್ಲೇ ಮಾಡಿ</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>ವೀಡಿಯೊವನ್ನು ಸರದಿಗೆ ಸೇರಿಸಲಾಗಿದೆ</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>ವೀಡಿಯೊವನ್ನು ಇಲ್ಲಿ ಸೇವ್ ಮಾಡಿ…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>ಲೈವ್</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>ಎಲ್ಲಾ ಸಬ್‌ಸ್ಕ್ರಿಪ್ಷನ್‌ಗಳು</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>ಹೊಸ ಚಟುವಟಿಕೆ</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>ಹೆಚ್ಚು ಪ್ರಸ್ತುತವಾದವು</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>ಆಸಕ್ತಿಯಿಲ್ಲ</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>ಚಾನಲ್ ವೀಕ್ಷಿಸಿ</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} ಲೈಕ್‌ಗಳು</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} ಡಿಸ್‌ಲೈಕ್‌ಗಳು</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>ಪ್ರತ್ಯುತ್ತರಗಳು</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>ಈಗ ಪ್ಲೇ ಮಾಡಿ</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>ಕ್ಯಾಪ್ಶನ್‌ಗಳು ಆಫ್ ಆಗಿವೆ</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>ಕ್ಯಾಪ್ಶನ್‌ಗಳು ಆನ್: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>ಕ್ಯಾಪ್ಶನ್‌ಗಳನ್ನು ಆಫ್ ಮಾಡಿ</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>ಕ್ಯಾಪ್ಶನ್ ಸಮಯ</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>{0} ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಮುಂದಿನ ವೀಡಿಯೊ</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>ಕುಗ್ಗಿಸಿ</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>ಪರದೆ ಲಾಕ್ ಮಾಡಿ</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>ವೀಡಿಯೊ ಲೂಪ್ ಮಾಡಿ</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>ಸ್ವಯಂ ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>ಪ್ರಸ್ತುತ ವೀಡಿಯೊದ ಗುಣಮಟ್ಟ</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>ಸ್ವಯಂ (ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಗೆ ತಕ್ಕಂತೆ ಅತ್ಯುತ್ತಮ ಅನುಭವ ನೀಡಲು ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>ಹೆಚ್ಚಿನ ಚಿತ್ರ ಗುಣಮಟ್ಟ</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>ಹೆಚ್ಚು ಡೇಟಾ ಬಳಸುತ್ತದೆ</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>ಡೇಟಾ ಸೇವರ್</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>ಕಡಿಮೆ ಚಿತ್ರ ಗುಣಮಟ್ಟ</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>ಸುಧಾರಿತ</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>ನಿರ್ದಿಷ್ಟ ರೆಸಲ್ಯೂಷನ್ ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>ಈ ಆಯ್ಕೆಯು ಪ್ರಸ್ತುತ ವೀಡಿಯೊಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ. ಎಲ್ಲಾ ವೀಡಿಯೊಗಳ ಗುಣಮಟ್ಟವನ್ನು ಬದಲಾಯಿಸಲು, ನೀವು &gt; ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಎಂಬಲ್ಲಿಗೆ ಹೋಗಿ.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 ಗಂಟೆ</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>ವೀಡಿಯೊದಲ್ಲಿ ಹುಡುಕಿ</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>ಉಪಶೀರ್ಷಿಕೆಗಳು ಲಭ್ಯವಿಲ್ಲ</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>ಪ್ರಕಟಿಸಿದ ದಿನಾಂಕ</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>ಖಾತೆ ಬದಲಿಸಿ</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google ಖಾತೆ</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>ಚಾನಲ್ ವೀಕ್ಷಿಸಿ</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>ನಿಮ್ಮ ವೀಡಿಯೊಗಳು</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} ವೀಕ್ಷಿಸಲಾಗಿದೆ</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>ಹೊಸ ಪ್ಲೇಪಟ್ಟಿ</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>ಶೀರ್ಷಿಕೆ ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>ರಚಿಸಿ</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ರಚಿಸಲಾಗಿದೆ</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>ಖಾಸಗಿ</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>ಪಟ್ಟಿ ಮಾಡದಿರುವುದು</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>ಸಾರ್ವಜನಿಕ</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>ಇತ್ತೀಚೆಗೆ ಸೇರಿಸಿರುವುದು</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>ವೀಕ್ಷಣೆ ಇತಿಹಾಸದಲ್ಲಿ ಹುಡುಕಿ</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>ವೀಕ್ಷಣೆ ಇತಿಹಾಸದಿಂದ ತೆಗೆದುಹಾಕಿ</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>ವೀಕ್ಷಣೆ ಇತಿಹಾಸದಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>ಎಲ್ಲಾ ಇತಿಹಾಸವನ್ನು ನಿರ್ವಹಿಸಿ</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗಿದೆ: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>ಸೂಚನೆಗಳು</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>ಖಾಸಗಿ</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>ಯಾವುದಾದರೂ</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>ಯಾವುದೇ ಸಮಯ</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>ಲೈವ್</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>ಅನ್ವಯಿಸಿ</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>ಹುಡುಕಾಟ ಇತಿಹಾಸದಿಂದ ತೆಗೆದುಹಾಕಿ</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>ಡೇಟಾ ಉಳಿತಾಯ</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>ಹಿನ್ನೆಲೆ ಮತ್ತು ಡೌನ್‌ಲೋಡ್‌ಗಳು</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>ಖರೀದಿಗಳು ಮತ್ತು ಸದಸ್ಯತ್ವಗಳು</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>ಬಿಲ್ಲಿಂಗ್ ಮತ್ತು ಪಾವತಿಗಳು</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>ಗೌಪ್ಯತೆ</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>ವೀಡಿಯೊ ಮತ್ತು ಆಡಿಯೋ ಆದ್ಯತೆಗಳು</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>ಸಹಾಯ ಮತ್ತು ನೀತಿ</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube ಸೇವಾ ನಿಯಮಗಳು</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>{0} ಅವರಿಂದ</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube ಸದ್ಯ ಈ ಸಾಧನದ ಸೈನ್ ಇನ್ ಅನ್ನು ಸ್ವೀಕರಿಸುತ್ತಿಲ್ಲ. ಇದು ಮುಂದುವರಿದರೆ, ಪುನಃ ಸೈನ್ ಇನ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>ನಿಮ್ಮ Google ಖಾತೆಗೆ ಸೈನ್ ಇನ್ ಮಾಡುವ ವಿಧಾನವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>ಎಲ್ಲವೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ: YouTube ನಲ್ಲಿರುವ ಅದೇ ಶಿಫಾರಸುಗಳು, ಜೊತೆಗೆ ಕಾಮೆಂಟ್‌ಗಳು, ಸಮೀಕ್ಷೆಗಳು ಮತ್ತು ಸೂಚನೆಗಳು.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಮೂಲಕ ಮುಂದುವರಿಯಿರಿ</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>ನೀವು ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು Google ನ ಸ್ವಂತ ಪುಟದಲ್ಲಿ ನಮೂದಿಸುತ್ತೀರಿ. ಈ ಆ್ಯಪ್‌ಗೆ ಅದರ ಆ್ಯಕ್ಸೆಸ್ ಇರುವುದಿಲ್ಲ.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>ಇಲ್ಲಿ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಾಡದೆ, ಮತ್ತೊಂದು ಫೋನ್ ಬಳಸಿ ಸೈನ್ ಇನ್ ಮಾಡಿ. ಇದು ಟಿವಿಗಳಿಗಾಗಿ ಇರುವ YouTube ಸೈನ್ ಇನ್ ಅನ್ನು ಬಳಸುತ್ತದೆ ಮತ್ತು ಕೆಲವು ಮಿತಿಗಳನ್ನು ಹೊಂದಿದೆ:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>ಶಿಫಾರಸುಗಳು ಮತ್ತು ವರ್ಗಗಳು ಟಿವಿಗಳಿಗಾಗಿ ಇರುವ YouTube ನಿಂದ ಬರುತ್ತವೆ ಮತ್ತು ಅಧಿಕೃತ ಆ್ಯಪ್‌ಗಿಂತ ಭಿನ್ನವಾಗಿರಬಹುದು.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>ನೀವು ಕಾಮೆಂಟ್‌ಗಳನ್ನು ಬರೆಯಲು ಅಥವಾ ಸಮೀಕ್ಷೆಗಳಲ್ಲಿ ಮತ ಹಾಕಲು ಸಾಧ್ಯವಿಲ್ಲ.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>ಸೂಚನೆಗಳಲ್ಲಿ ನಿಮ್ಮ ಸಬ್‌ಸ್ಕ್ರಿಪ್ಷನ್‌ಗಳ ಹೊಸ ವೀಡಿಯೊಗಳು ಮಾತ್ರ ಕಾಣಿಸುತ್ತವೆ.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>QR ಕೋಡ್ ಬಳಸಿ</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>ಅಥವಾ ಮತ್ತೊಂದು ಸಾಧನದಲ್ಲಿ youtube.com/activate ಗೆ ಹೋಗಿ ಮತ್ತು ಈ ಕೋಡ್ ಅನ್ನು ನಮೂದಿಸಿ:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>ಬೇರೆ ವಿಧಾನದಲ್ಲಿ ಸೈನ್ ಇನ್ ಮಾಡಿ</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>ಈ ವೈಶಿಷ್ಟ್ಯವನ್ನು ಬಳಸಲು ಸೈನ್ ಇನ್ ಮಾಡಿ.</value>
   </data>
 </root>

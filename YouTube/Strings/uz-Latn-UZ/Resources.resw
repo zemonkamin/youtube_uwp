@@ -49,7 +49,7 @@ Versiya {0}</value>
     <value>Hisoblar</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Hisoblarni yuklab bo‘lmadi</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Ko‘rinish</value>
@@ -193,7 +193,7 @@ Versiya {0}</value>
     <value>Kanal ko‘rsatilmagan</value>
   </data>
   <data name="Comments" xml:space="preserve">
-    <value>Izohlar</value>
+    <value>Fikrlar</value>
   </data>
   <data name="ConfirmSignOutMessage" xml:space="preserve">
     <value>Chiqishni xohlaysizmi?</value>
@@ -229,7 +229,7 @@ Versiya {0}</value>
     <value>Yuklab olindi</value>
   </data>
   <data name="DownloadedVideos" xml:space="preserve">
-    <value>Yuklamalaringiz</value>
+    <value>Yuklab olingan videolar</value>
   </data>
   <data name="DownloadFolder" xml:space="preserve">
     <value>Yuklamalar jildi</value>
@@ -244,7 +244,7 @@ Versiya {0}</value>
     <value>Yuklamalar</value>
   </data>
   <data name="DownloadsEmptyDescription" xml:space="preserve">
-    <value>Yuklab olingan videolar shu yerda ko'rinadi.</value>
+    <value>Yuklab olingan videolar shu yerda ko‘rinadi.</value>
   </data>
   <data name="DownloadsEmptyTitle" xml:space="preserve">
     <value>Yuklamalaringiz</value>
@@ -253,7 +253,7 @@ Versiya {0}</value>
     <value>Yuklamalar</value>
   </data>
   <data name="DownloadUnavailable" xml:space="preserve">
-    <value>Bu videoni yuklab olib bo'lmaydi</value>
+    <value>Bu videoni yuklab olib bo‘lmaydi</value>
   </data>
   <data name="ErrorCodeFormat" xml:space="preserve">
     <value>Xato kodi: {0}</value>
@@ -337,7 +337,7 @@ Versiya {0}</value>
     <value>Tavsif yuklanmoqda...</value>
   </data>
   <data name="LoadingFailed" xml:space="preserve">
-    <value>Yuklash muvaffaqiyatsiz</value>
+    <value>Yuklanmadi</value>
   </data>
   <data name="Loc_0Subscribers0Videos_Text.Text" xml:space="preserve">
     <value>0 obunachi • 0 video</value>
@@ -376,7 +376,7 @@ Versiya {0}</value>
     <value>Yopish</value>
   </data>
   <data name="Loc_Comments_Text.Text" xml:space="preserve">
-    <value>Izohlar</value>
+    <value>Fikrlar</value>
   </data>
   <data name="Loc_CopyLink_Text.Text" xml:space="preserve">
     <value>Havolani nusxalash</value>
@@ -397,13 +397,13 @@ Versiya {0}</value>
     <value>Telefon aylantirilganda videoni kengaytirish</value>
   </data>
   <data name="Loc_Frequency_Text.Text" xml:space="preserve">
-    <value>Chastota</value>
+    <value>Davriyligi</value>
   </data>
   <data name="Loc_History_Text.Text" xml:space="preserve">
     <value>Tarix</value>
   </data>
   <data name="Loc_Home_Text.Text" xml:space="preserve">
-    <value>Bosh sahifa</value>
+    <value>Asosiy</value>
   </data>
   <data name="Loc_Information_Text.Text" xml:space="preserve">
     <value>Ma’lumot</value>
@@ -424,7 +424,7 @@ Versiya {0}</value>
     <value>Kanal yuklanmoqda...</value>
   </data>
   <data name="Loc_LoadingComments_Text.Text" xml:space="preserve">
-    <value>Izohlar yuklanmoqda...</value>
+    <value>Fikrlar yuklanmoqda...</value>
   </data>
   <data name="Loc_LoadingMore_Text.Text" xml:space="preserve">
     <value>Ko‘proq yuklanmoqda...</value>
@@ -454,7 +454,7 @@ Versiya {0}</value>
     <value>Obunalaringizdagi yangi yangilanishlar shu yerda ko‘rinadi.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
-    <value>Izoh topilmadi.</value>
+    <value>Fikr topilmadi.</value>
   </data>
   <data name="Loc_NoConnectionToTheInternet_Text.Text" xml:space="preserve">
     <value>Internet aloqasi yo‘q</value>
@@ -535,7 +535,7 @@ Versiya {0}</value>
     <value>YouTube’da qidirish</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Qidiruv ko‘rinishi</value>
+    <value>Videoni surganda razm solish</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Bildirishnoma yuborish</value>
@@ -559,7 +559,7 @@ Versiya {0}</value>
     <value>QR kodni ko‘rsatish</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Qidirishda video miniatyurasini ko‘rsatish</value>
+    <value>Videoni oldinga yoki orqaga surganda eskizni ko‘rsatish</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Obuna bo‘lish</value>
@@ -568,7 +568,7 @@ Versiya {0}</value>
     <value>Obunalar</value>
   </data>
   <data name="Loc_Subtitles_Text.Text" xml:space="preserve">
-    <value>Subtitrlar</value>
+    <value>Taglavhalar</value>
   </data>
   <data name="Loc_TrendingSearches_Text.Text" xml:space="preserve">
     <value>Ommabop qidiruvlar</value>
@@ -595,7 +595,7 @@ Versiya {0}</value>
     <value>Kanalni ko‘rish</value>
   </data>
   <data name="Loc_Views_Text.Text" xml:space="preserve">
-    <value>Ko‘rishlar</value>
+    <value>Tomoshalar</value>
   </data>
   <data name="Loc_You_Text.Text" xml:space="preserve">
     <value>Siz</value>
@@ -628,7 +628,7 @@ Versiya {0}</value>
     <value>Yo‘q</value>
   </data>
   <data name="NoCommentsFound" xml:space="preserve">
-    <value>Izoh topilmadi.</value>
+    <value>Fikr topilmadi.</value>
   </data>
   <data name="NoData" xml:space="preserve">
     <value>Ma’lumot yo‘q</value>
@@ -652,7 +652,7 @@ Versiya {0}</value>
     <value>Bildirishnoma afzalligini yangilab bo‘lmadi.</value>
   </data>
   <data name="NotificationsFailed" xml:space="preserve">
-    <value>Bildirishnomalar muvaffaqiyatsiz</value>
+    <value>Bildirishnomalar ishlamadi</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
     <value>Obunalaringizdagi yangi yangilanishlar shu yerda ko‘rinadi.</value>
@@ -682,7 +682,7 @@ Versiya {0}</value>
     <value>Ijro xatosi</value>
   </data>
   <data name="PlaybackFailed" xml:space="preserve">
-    <value>Ijro muvaffaqiyatsiz</value>
+    <value>Ijro qilinmadi</value>
   </data>
   <data name="PlaybackSpeed" xml:space="preserve">
     <value>Ijro tezligi</value>
@@ -709,7 +709,7 @@ Versiya {0}</value>
     <value>Sifat</value>
   </data>
   <data name="RatingFailed" xml:space="preserve">
-    <value>Baholash muvaffaqiyatsiz</value>
+    <value>Baholanmadi</value>
   </data>
   <data name="RatingRejectedDetailed" xml:space="preserve">
     <value>YouTube baholash so‘rovini rad etdi. TV tokeni amal qilishini va YouTube baholash ruxsatiga ega ekanini tekshiring.</value>
@@ -793,7 +793,7 @@ Versiya {0}</value>
     <value>Shorts ko‘rish uchun kiring.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Qidiruv panelidagi reklama segmentlari</value>
+    <value>Ijro chizig‘idagi reklama qismlari</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Rangli SponsorBlock oraliqlarini ko‘rsatish</value>
@@ -802,10 +802,10 @@ Versiya {0}</value>
     <value>Obuna bo‘lish</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
-    <value>obunachilar</value>
+    <value>obunachi</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>obunachilar</value>
+    <value>obunachi</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>obunachi</value>
@@ -814,7 +814,7 @@ Versiya {0}</value>
     <value>{0} obunachi • {1} video</value>
   </data>
   <data name="SubscriptionFailed" xml:space="preserve">
-    <value>Obuna muvaffaqiyatsiz</value>
+    <value>Obuna amalga oshmadi</value>
   </data>
   <data name="SubscriptionRejected" xml:space="preserve">
     <value>YouTube obuna so‘rovini rad etdi.</value>
@@ -829,10 +829,10 @@ Versiya {0}</value>
     <value>   Keyinroq (-0.25s)</value>
   </data>
   <data name="SubtitleReset" xml:space="preserve">
-    <value>Odatiy siljishni tiklash (0,00 son)</value>
+    <value>Odatiy holatga qaytarish (0,00 s)</value>
   </data>
   <data name="Subtitles" xml:space="preserve">
-    <value>Subtitrlar</value>
+    <value>Taglavhalar</value>
   </data>
   <data name="SyncFormat" xml:space="preserve">
     <value>Sinxronlash: {0}</value>
@@ -859,10 +859,10 @@ Versiya {0}</value>
     <value>Komediya sahnalari</value>
   </data>
   <data name="TrendingCookingRecipes" xml:space="preserve">
-    <value>Pishirish retseptlari</value>
+    <value>Taom retseptlari</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
-    <value>DIY darslari</value>
+    <value>Qo‘l ishlari</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
     <value>O‘yin lavhalari</value>
@@ -892,7 +892,7 @@ Versiya {0}</value>
     <value>TV yangilash tokeni topilmadi. yt_refresh_token saqlanishi uchun qayta kiring va urinib ko‘ring.</value>
   </data>
   <data name="UnableLoadComments" xml:space="preserve">
-    <value>Izohlarni yuklab bo‘lmadi.</value>
+    <value>Fikrlarni yuklab bo‘lmadi.</value>
   </data>
   <data name="UnableLoadShorts" xml:space="preserve">
     <value>Shorts yuklanmadi.</value>
@@ -919,7 +919,7 @@ Versiya {0}</value>
     <value>Video “{0}” pleylistiga qo‘shildi</value>
   </data>
   <data name="VideoFew" xml:space="preserve">
-    <value>videolar</value>
+    <value>video</value>
   </data>
   <data name="VideoLinkCopied" xml:space="preserve">
     <value>Video havolasi buferga nusxalandi.</value>
@@ -931,7 +931,7 @@ Versiya {0}</value>
     <value>Video yuklash vaqti tugadi. Internet aloqasini tekshiring.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>videolar</value>
+    <value>video</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
     <value>video</value>
@@ -973,25 +973,25 @@ Versiya {0}</value>
     <value>Yuklab olingan videolarni tozalash</value>
   </data>
   <data name="ClearDownloadedVideosDescription" xml:space="preserve">
-    <value>Barcha yuklab olingan videolar va keshlangan eskizlarni o'chirish</value>
+    <value>Barcha yuklab olingan videolar va keshlangan eskizlarni o‘chirish</value>
   </data>
   <data name="ClearDownloadedVideosConfirmation" xml:space="preserve">
-    <value>Yuklab olingan barcha videolar va ularning eskizlari butunlay o'chirib tashlanadi.</value>
+    <value>Yuklab olingan barcha videolar va ularning eskizlari butunlay o‘chirib tashlanadi.</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
-    <value>Aniq</value>
+    <value>Tozalash</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Aniq</value>
+    <value>O‘chirish</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Bekor qilish</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Atrof-muhit rejimi</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Joriy video ranglarini pleyer atrofida xiralashtirib ko‘rsatish</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1003,7 +1003,7 @@ Versiya {0}</value>
     <value>Windows 10 Mobile</value>
   </data>
   <data name="DiscordStatusHome" xml:space="preserve">
-    <value>Bosh sahifa</value>
+    <value>Asosiy</value>
   </data>
   <data name="DiscordStatusSubscriptions" xml:space="preserve">
     <value>Obunalar</value>
@@ -1048,7 +1048,7 @@ Versiya {0}</value>
     <value>Gorizontal navigatsiyada qidiruv</value>
   </data>
   <data name="LandscapeNavbarSearchModeDescription" xml:space="preserve">
-    <value>Qidiruv panelini markazda ko&apos;rsatish</value>
+    <value>Qidiruv panelini markazda ko‘rsatish</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
     <value>Mini pleyer doimo tepada</value>
@@ -1069,13 +1069,13 @@ Versiya {0}</value>
     <value>Brauzerda kirish</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Ijro uchun shu hisobdan foydalanish</value>
+    <value>Ijro va Asosiy sahifadagi tavsiyalar uchun shu hisobdan foydalanish</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Kirilgan · Chiqish</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Google sahifasida kiring, YouTube&apos;ga qayting va OK tugmasini bosing.</value>
+    <value>Google sahifasida hisobingizga kiring, YouTube’ga qayting va OK tugmasini bosing.</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
     <value>Avval Google hisobiga kirishni yakunlang.</value>
@@ -1136,5 +1136,659 @@ Versiya {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Windows kompyuterida va Continuum’da gorizontal rejimda</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Uyqu rejimi taymeri</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Video oxiri</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Barqaror balandlik</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Yoniq</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Epizodlar</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Transkripsiya</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Eng koʻp qayta ijro qilingan</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Shrift hajmi</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Shrift rangi</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Orqa fon rangi</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Orqa fon noshaffofligi</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Asliga qaytarish</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Erkin</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Oq</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Sariq</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Yashil</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Havorang</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Ko‘k</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Qirmizi</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Qizil</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Qora</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Epizodlar</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Boshqa amallar</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Bekor qilish</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pauza</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Ijro qilish</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Keyinroqqa saqlash</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Pleylistga saqlash</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Keyinroq</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Bugun</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Hammasi</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Videolar</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Postlar</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Orqaga</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Qidiruv</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Ulashish</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>yana</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Eng sara</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Eng yangi</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Boshqa videolar</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Avtoijro</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Avtoijro yoniq</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Avtoijro yoqilmagan</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Avtomatik tarjima</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Avvalgi video</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Keyingi video</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Butun ekran</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Yana</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Batafsil</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Obuna qilgansiz</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Obunani bekor qilish</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Yoqmadi</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Yoqmadi belgisini olib tashlash</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Tavsifi</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Saqlash</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Pleylistlar</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Videolar</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Tomosha tarixi</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>marta ko‘rilgan</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Qidiruv filtrlari</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Turi</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Davomiyligi</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Yuklash sanasi</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Ustuvorlik</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Xususiyatlari</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Hammasi</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Videolar</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Kanallar</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Pleylistlar</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>3 daqiqadan kam</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3 - 20 daqiqa</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>20 daqiqadan uzun</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Bugun</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Shu haftada</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Shu oyda</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Shu yilda</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Aloqadorligi asosida</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Mashhurligi</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Taglavhalar</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Tasvirga olish joyi</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Xarid qilingan</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Umumiy</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Ijro</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>YouTubedagi maʼlumotlaringiz</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Yordam</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Hammasi</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Yaqinda yuklangan</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Videoni ochib bo‘lmaydi</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Kirish</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Sevimli videolardan bahramand bo‘ling</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Siz yoqtirgan yoki saqlagan videolarni ochish uchun hisobingizga kiring</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Kirish</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Yangi videolarni o‘tkazib yubormang</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Sevimli YouTube kanallaringizdan yangiliklarni ko‘rish uchun hisobga kiring</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>youtube.com saytidagi kabi tavsiyalarni ko‘rish uchun brauzerdagi hisobingiz bilan kiring.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Uyqu rejimi taymeri tugadi. Tomoshani davom ettirish uchun bosing.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} daq.</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Videoni takrorlash</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Transkripsiya yuklanmadi.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Televizorga uzatish</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Televizorda YouTube’ni oching va Sozlamalar &gt; TV kodi bilan ulash bo‘limiga kiring. U yerda chiqqan kodni shu yerga kiriting.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>TV kodi (12 raqam)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Ulash</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>TV kodi xato. 12 ta raqamni tekshirib, qayta urining.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Televizorga ulanmadi. Qayta urining.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>{0} qurilmasida ijro qilinmoqda</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Boshlash uchun televizorda YouTube’ni oching.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Uzish</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Bu televizorni unutish</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Taglavhalar uslubi</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Shrift</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Kertiksiz</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Kertikli</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Bir xil enli</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Transkripsiyani ochish</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Qiziq emas</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Bu kanal tavsiya qilinmasin</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Video olib tashlandi</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Endi sizga bu kanal videolari tavsiya qilinmaydi</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube so‘rovni qabul qilmadi. Qayta urining.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Navbatda keyingi qilib ijro etish</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Video navbatga qo‘shildi</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Videoni saqlash:</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Jonli</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Barcha obunalar</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Yangi faollik</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Eng mos</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Qiziq emas</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Kanalni ochish</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} ta yoqdi</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} ta yoqmadi</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Javoblar</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Qulfdan chiqarish uchun bosing</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Hozir ijro qilish</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Taglavhalar yoqilmagan</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Taglavhalar yoniq: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Taglavhalarni o‘chirish</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Taglavhalar vaqti</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Keyingi video {0} soniyadan keyin</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Kichraytirish</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Ekranni qulflash</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Videoni takrorlash</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Avtomatik ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Joriy video sifati</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Avtomatik (tavsiya etiladi)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Sharoitingizga qarab eng maqbul sifat tanlanadi</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Yuqori tasvir sifati</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Ko‘proq trafik sarflaydi</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Trafik tejash</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Past tasvir sifati</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Kengaytirilgan</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Aniq tasvir o‘lchamini tanlang</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Bu tanlov faqat joriy videoga tegishli. Barcha videolar sifatini o‘zgartirish uchun Siz &gt; Sozlamalar bo‘limiga kiring.</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Oddiy</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 soat</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Bu videoda</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Videodan qidirish</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Taglavhalar mavjud emas</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Chop etilgan</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Hisobni almashtirish</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google hisobi</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Kanalni ochish</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Videolaringiz</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} ta ko‘rilgan</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Yangi pleylist</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Nomini kiriting</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Yaratish</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Pleylist yaratildi</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Pleylist yaratilmadi</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Shaxsiy</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Havola orqali</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Hammaga ochiq</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Yaqinda qo‘shilgan</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Tomosha tarixidan qidirish</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Tomosha tarixidan olib tashlash</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Tomosha tarixidan olib tashlandi</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Butun tarixni boshqarish</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Yuklandi: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Bildirishnomalar</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Shaxsiy</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Istalgan</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Istalgan vaqt</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Jonli</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Qo‘llash</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Qidiruv tarixidan olib tashlash</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Trafik tejash</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Orqa fon va yuklamalar</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Xaridlar va homiyliklar</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Hisob-kitob va to‘lovlar</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Maxfiylik</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Video va audio parametrlari</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Yordam va qoidalar</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube xizmatidan foydalanish shartlari</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>muallif: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube hozir bu qurilmadagi hisobga kirishni qabul qilmayapti. Bu davom etsa, qaytadan kiring.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Google hisobingizga qanday kirishni tanlang.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Tavsiya etiladi</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Email va parol</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Hammasi ishlaydi: YouTube’dagi kabi tavsiyalar, shuningdek, fikrlar, so‘rovnomalar va bildirishnomalar.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Email va parol bilan davom etish</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Parolni Google’ning o‘z sahifasida kiritasiz. Ilova uni ko‘ra olmaydi.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Parolni bu yerda kiritmasdan, boshqa telefon yordamida kiring. Bunda YouTube’ning televizorlar uchun kirish usuli ishlatiladi va uning cheklovlari bor:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Tavsiyalar va turkumlar televizorlar uchun YouTube’dan olinadi va rasmiy ilovadagidan farq qilishi mumkin.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Fikr yoza olmaysiz va so‘rovnomalarda ovoz bera olmaysiz.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Bildirishnomalarda faqat obunalaringizdagi yangi videolar chiqadi.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>QR koddan foydalanish</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Yoki boshqa qurilmada youtube.com/activate sahifasini ochib, bu kodni kiriting:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Boshqa usulda kirish</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Bu funksiyadan foydalanish uchun hisobingizga kiring.</value>
   </data>
 </root>

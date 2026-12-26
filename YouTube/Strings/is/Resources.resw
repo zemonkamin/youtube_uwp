@@ -49,7 +49,7 @@ Stutt af YouTube API Legacy.
     <value>Reikningar</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Ekki tókst að hlaða reikningum</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Útlit</value>
@@ -61,7 +61,7 @@ Stutt af YouTube API Legacy.
     <value>Sjálfvirkt</value>
   </data>
   <data name="AutoTranslate" xml:space="preserve">
-    <value>Sjálfvirk þýðing &gt;</value>
+    <value>Þýða sjálfvirkt &gt;</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>&lt; Til baka</value>
@@ -172,7 +172,7 @@ Stutt af YouTube API Legacy.
     <value>Ferðalög og viðburðir</value>
   </data>
   <data name="CategoryVideoblogging" xml:space="preserve">
-    <value>Myndbandsblogg</value>
+    <value>Vídeóblogg</value>
   </data>
   <data name="CategoryVideoGames" xml:space="preserve">
     <value>Tölvuleikir</value>
@@ -184,7 +184,7 @@ Stutt af YouTube API Legacy.
     <value>Rásartákn</value>
   </data>
   <data name="ChannelIconsDescription" xml:space="preserve">
-    <value>Sýna rásartákn á myndbandsspjöldum</value>
+    <value>Sýna rásartákn á vídeóspjöldum</value>
   </data>
   <data name="ChannelLoadingError" xml:space="preserve">
     <value>Villa við hleðslu rásar</value>
@@ -193,7 +193,7 @@ Stutt af YouTube API Legacy.
     <value>Rás var ekki tilgreind</value>
   </data>
   <data name="Comments" xml:space="preserve">
-    <value>Athugasemdir</value>
+    <value>Ummæli</value>
   </data>
   <data name="ConfirmSignOutMessage" xml:space="preserve">
     <value>Ertu viss um að þú viljir skrá þig út?</value>
@@ -211,10 +211,10 @@ Stutt af YouTube API Legacy.
     <value>Ekki tókst að hlaða spilunarlista</value>
   </data>
   <data name="CouldNotLoadVideoTryAgain" xml:space="preserve">
-    <value>Ekki tókst að hlaða myndskeiðinu. Reyndu aftur.</value>
+    <value>Ekki tókst að hlaða vídeóinu. Reyndu aftur.</value>
   </data>
   <data name="CouldNotPlayVideo" xml:space="preserve">
-    <value>Ekki tókst að spila myndskeiðið.</value>
+    <value>Ekki tókst að spila vídeóið.</value>
   </data>
   <data name="DaysAgo" xml:space="preserve">
     <value>fyrir {0} dögum</value>
@@ -229,13 +229,13 @@ Stutt af YouTube API Legacy.
     <value>Sótt</value>
   </data>
   <data name="DownloadedVideos" xml:space="preserve">
-    <value>Niðurhölin þín</value>
+    <value>Sótt vídeó</value>
   </data>
   <data name="DownloadFolder" xml:space="preserve">
     <value>Niðurhalsmappa</value>
   </data>
   <data name="DownloadFolderDescription" xml:space="preserve">
-    <value>Veldu hvar sótt myndskeið eru vistuð</value>
+    <value>Veldu hvar sótt vídeó eru vistuð</value>
   </data>
   <data name="DownloadQualityTitle" xml:space="preserve">
     <value>Gæði niðurhals</value>
@@ -244,7 +244,7 @@ Stutt af YouTube API Legacy.
     <value>Niðurhöl</value>
   </data>
   <data name="DownloadsEmptyDescription" xml:space="preserve">
-    <value>Myndskeið sem þú sækir birtast hér.</value>
+    <value>Vídeó sem þú sækir birtast hér.</value>
   </data>
   <data name="DownloadsEmptyTitle" xml:space="preserve">
     <value>Niðurhölin þín</value>
@@ -253,7 +253,7 @@ Stutt af YouTube API Legacy.
     <value>Niðurhöl</value>
   </data>
   <data name="DownloadUnavailable" xml:space="preserve">
-    <value>Ekki er hægt að sækja þetta myndskeið</value>
+    <value>Ekki er hægt að sækja þetta vídeó</value>
   </data>
   <data name="ErrorCodeFormat" xml:space="preserve">
     <value>Villukóði: {0}</value>
@@ -283,7 +283,7 @@ Stutt af YouTube API Legacy.
     <value>Á {0} mín. fresti</value>
   </data>
   <data name="FailedPlayVideoFormat" xml:space="preserve">
-    <value>Ekki tókst að spila myndskeið: {0}</value>
+    <value>Ekki tókst að spila vídeó: {0}</value>
   </data>
   <data name="FromSubscriptions" xml:space="preserve">
     <value>Úr áskriftum</value>
@@ -319,10 +319,10 @@ Stutt af YouTube API Legacy.
     <value>Tungumál</value>
   </data>
   <data name="LanguageSystem" xml:space="preserve">
-    <value>Sjálfgefið kerfi</value>
+    <value>Sjálfgildi kerfis</value>
   </data>
   <data name="Like" xml:space="preserve">
-    <value>Líkar við</value>
+    <value>Læka</value>
   </data>
   <data name="LinkCopied" xml:space="preserve">
     <value>Tengill afritaður</value>
@@ -340,7 +340,7 @@ Stutt af YouTube API Legacy.
     <value>Hleðsla mistókst</value>
   </data>
   <data name="Loc_0Subscribers0Videos_Text.Text" xml:space="preserve">
-    <value>0 áskrifendur • 0 myndskeið</value>
+    <value>0 áskrifendur • 0 vídeó</value>
   </data>
   <data name="Loc_About_Text.Text" xml:space="preserve">
     <value>Um</value>
@@ -358,7 +358,7 @@ Stutt af YouTube API Legacy.
     <value>Sjálfvirkt</value>
   </data>
   <data name="Loc_AutoFullscreenInLandscape_Text.Text" xml:space="preserve">
-    <value>Sjálfvirkur fullur skjár í landslagi</value>
+    <value>Sjálfkrafa á allan skjáinn í langsniði</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
     <value>Bakgrunnstilkynningar frá YouTube</value>
@@ -376,7 +376,7 @@ Stutt af YouTube API Legacy.
     <value>Loka</value>
   </data>
   <data name="Loc_Comments_Text.Text" xml:space="preserve">
-    <value>Athugasemdir</value>
+    <value>Ummæli</value>
   </data>
   <data name="Loc_CopyLink_Text.Text" xml:space="preserve">
     <value>Afrita tengil</value>
@@ -394,7 +394,7 @@ Stutt af YouTube API Legacy.
     <value>Á klukkustundar fresti</value>
   </data>
   <data name="Loc_ExpandTheVideoWhenThePhoneRotates_Text.Text" xml:space="preserve">
-    <value>Stækka myndskeið þegar símanum er snúið</value>
+    <value>Stækka vídeó þegar símanum er snúið</value>
   </data>
   <data name="Loc_Frequency_Text.Text" xml:space="preserve">
     <value>Tíðni</value>
@@ -409,10 +409,10 @@ Stutt af YouTube API Legacy.
     <value>Upplýsingar</value>
   </data>
   <data name="Loc_Like_Text.Text" xml:space="preserve">
-    <value>Líkar við</value>
+    <value>Læka</value>
   </data>
   <data name="Loc_Likes_Text.Text" xml:space="preserve">
-    <value>Líkar</value>
+    <value>Læk</value>
   </data>
   <data name="Loc_LinkCopied_Text.Text" xml:space="preserve">
     <value>Tengill afritaður</value>
@@ -424,19 +424,19 @@ Stutt af YouTube API Legacy.
     <value>Hleð rás...</value>
   </data>
   <data name="Loc_LoadingComments_Text.Text" xml:space="preserve">
-    <value>Hleð athugasemdir...</value>
+    <value>Hleð ummælum...</value>
   </data>
   <data name="Loc_LoadingMore_Text.Text" xml:space="preserve">
     <value>Hleð meira...</value>
   </data>
   <data name="Loc_LoadingMoreHistory_Text.Text" xml:space="preserve">
-    <value>Hleð meiri feril...</value>
+    <value>Hleð meiri ferli...</value>
   </data>
   <data name="Loc_LoadingMoreResults_Text.Text" xml:space="preserve">
-    <value>Hleð fleiri niðurstöður...</value>
+    <value>Hleð fleiri niðurstöðum...</value>
   </data>
   <data name="Loc_LoadingMoreVideos_Text.Text" xml:space="preserve">
-    <value>Hleð fleiri myndskeið...</value>
+    <value>Hleð fleiri vídeóum...</value>
   </data>
   <data name="Loc_LoadingPlaylist_Text.Text" xml:space="preserve">
     <value>Hleð spilunarlista...</value>
@@ -445,7 +445,7 @@ Stutt af YouTube API Legacy.
     <value>Skrá út</value>
   </data>
   <data name="Loc_LooksLikeWeCanTLoadVideosForYou_Text.Text" xml:space="preserve">
-    <value>Það virðist sem við getum ekki hlaðið myndskeiðum fyrir þig.</value>
+    <value>Það virðist sem við getum ekki hlaðið vídeóum fyrir þig.</value>
   </data>
   <data name="Loc_More_Text.Text" xml:space="preserve">
     <value>...meira</value>
@@ -454,7 +454,7 @@ Stutt af YouTube API Legacy.
     <value>Nýjar uppfærslur frá áskriftunum þínum birtast hér.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
-    <value>Engar athugasemdir fundust.</value>
+    <value>Engin ummæli fundust.</value>
   </data>
   <data name="Loc_NoConnectionToTheInternet_Text.Text" xml:space="preserve">
     <value>Engin nettenging</value>
@@ -475,7 +475,7 @@ Stutt af YouTube API Legacy.
     <value>Tilkynningar</value>
   </data>
   <data name="Loc_NoVideosInThisPlaylist_Text.Text" xml:space="preserve">
-    <value>Engin myndskeið á þessum spilunarlista</value>
+    <value>Engin vídeó á þessum spilunarlista</value>
   </data>
   <data name="Loc_OK_Content.Content" xml:space="preserve">
     <value>Í lagi</value>
@@ -514,7 +514,7 @@ Stutt af YouTube API Legacy.
     <value>Endurnýja QR-kóða</value>
   </data>
   <data name="Loc_ReloadVideo_Text.Text" xml:space="preserve">
-    <value>Endurhlaða myndskeið</value>
+    <value>Endurhlaða vídeó</value>
   </data>
   <data name="Loc_Retry_Content.Content" xml:space="preserve">
     <value>Reyna aftur</value>
@@ -535,7 +535,7 @@ Stutt af YouTube API Legacy.
     <value>Leita á YouTube</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Forskoðun leitar</value>
+    <value>Forskoðun þegar spólað er</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Senda tilkynningar</value>
@@ -559,10 +559,10 @@ Stutt af YouTube API Legacy.
     <value>Sýna QR-kóða</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Sýna smámynd myndskeiðs við leit</value>
+    <value>Sýna smámynd vídeós þegar spólað er</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
-    <value>Gerast áskrifandi</value>
+    <value>Áskrift</value>
   </data>
   <data name="Loc_Subscriptions_Text.Text" xml:space="preserve">
     <value>Áskriftir</value>
@@ -577,19 +577,19 @@ Stutt af YouTube API Legacy.
     <value>Reyna aftur</value>
   </data>
   <data name="Loc_Type_Text.Text" xml:space="preserve">
-    <value>Tegund</value>
+    <value>Gerð</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>Segja upp áskrift</value>
+    <value>Hætta áskrift</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>Staðfestingarkóði</value>
   </data>
   <data name="Loc_Video_Text.Text" xml:space="preserve">
-    <value>Myndskeið</value>
+    <value>Vídeó</value>
   </data>
   <data name="Loc_Videos_Text.Text" xml:space="preserve">
-    <value>Myndskeið</value>
+    <value>Vídeó</value>
   </data>
   <data name="Loc_ViewChannel_Text.Text" xml:space="preserve">
     <value>Skoða rás</value>
@@ -628,7 +628,7 @@ Stutt af YouTube API Legacy.
     <value>Nei</value>
   </data>
   <data name="NoCommentsFound" xml:space="preserve">
-    <value>Engar athugasemdir fundust.</value>
+    <value>Engin ummæli fundust.</value>
   </data>
   <data name="NoData" xml:space="preserve">
     <value>Engin gögn</value>
@@ -688,7 +688,7 @@ Stutt af YouTube API Legacy.
     <value>Spilunarhraði</value>
   </data>
   <data name="PlayerNotInitialized" xml:space="preserve">
-    <value>Ekki tókst að spila myndskeiðið. Spilarinn er ekki frumstilltur.</value>
+    <value>Ekki tókst að spila vídeóið. Spilarinn er ekki frumstilltur.</value>
   </data>
   <data name="Playlist" xml:space="preserve">
     <value>Spilunarlisti</value>
@@ -709,13 +709,13 @@ Stutt af YouTube API Legacy.
     <value>Gæði</value>
   </data>
   <data name="RatingFailed" xml:space="preserve">
-    <value>Einkunn mistókst</value>
+    <value>Ekki tókst að gefa einkunn</value>
   </data>
   <data name="RatingRejectedDetailed" xml:space="preserve">
     <value>YouTube hafnaði einkunnarbeiðninni. Athugaðu að TV-tókinn sé gildur og hafi YouTube-einkunnarheimild.</value>
   </data>
   <data name="RecommendedVideo" xml:space="preserve">
-    <value>Mælt með myndskeiði</value>
+    <value>Ráðlagt vídeó</value>
   </data>
   <data name="RefreshTokenExchangeFailed" xml:space="preserve">
     <value>Ekki tókst að skipta endurnýjunartóka fyrir aðgangstóka.</value>
@@ -760,13 +760,13 @@ Stutt af YouTube API Legacy.
     <value>Tungumál</value>
   </data>
   <data name="SettingsLanguageSystem.Content" xml:space="preserve">
-    <value>Sjálfgefið kerfi</value>
+    <value>Sjálfgildi kerfis</value>
   </data>
   <data name="ShareShortDescription" xml:space="preserve">
     <value>Deila þessu YouTube Short</value>
   </data>
   <data name="ShareVideoDescription" xml:space="preserve">
-    <value>Deila þessu YouTube-myndskeiði</value>
+    <value>Deila þessu YouTube-vídeói</value>
   </data>
   <data name="Shorts" xml:space="preserve">
     <value>Shorts</value>
@@ -793,13 +793,13 @@ Stutt af YouTube API Legacy.
     <value>Skráðu þig inn til að horfa á Shorts.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Auglýsingahlutar á leitarstikunni</value>
+    <value>Auglýsingahlutar á framvindustikunni</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Sýna lituð SponsorBlock-svið</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
-    <value>Gerast áskrifandi</value>
+    <value>Áskrift</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
     <value>áskrifendur</value>
@@ -811,7 +811,7 @@ Stutt af YouTube API Legacy.
     <value>áskrifandi</value>
   </data>
   <data name="SubscribersVideosFormat" xml:space="preserve">
-    <value>{0} áskrifendur • {1} myndskeið</value>
+    <value>{0} áskrifendur • {1} vídeó</value>
   </data>
   <data name="SubscriptionFailed" xml:space="preserve">
     <value>Áskrift mistókst</value>
@@ -862,10 +862,10 @@ Stutt af YouTube API Legacy.
     <value>Matreiðsluuppskriftir</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
-    <value>Gjörðu það sjálfur leiðbeiningar</value>
+    <value>DIY leiðbeiningar</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
-    <value>Hápunktar úr leikjum</value>
+    <value>Hápunktar úr tölvuleikjum</value>
   </data>
   <data name="TrendingMovieTrailers" xml:space="preserve">
     <value>Kvikmyndastiklur</value>
@@ -892,7 +892,7 @@ Stutt af YouTube API Legacy.
     <value>TV-endurnýjunartóki fannst ekki. Skráðu þig inn aftur svo yt_refresh_token vistist og reyndu svo aftur.</value>
   </data>
   <data name="UnableLoadComments" xml:space="preserve">
-    <value>Ekki tókst að hlaða athugasemdum.</value>
+    <value>Ekki tókst að hlaða ummælum.</value>
   </data>
   <data name="UnableLoadShorts" xml:space="preserve">
     <value>Ekki tókst að hlaða Shorts.</value>
@@ -910,43 +910,43 @@ Stutt af YouTube API Legacy.
     <value>Án titils</value>
   </data>
   <data name="UploadedVideo" xml:space="preserve">
-    <value>Hlaðið upp myndskeiði</value>
+    <value>Hlóð upp vídeói</value>
   </data>
   <data name="UploadedVideoTitleFormat" xml:space="preserve">
-    <value>Hlaðið upp myndskeiði „{0}“</value>
+    <value>Hlóð upp vídeói „{0}“</value>
   </data>
   <data name="VideoAddedToPlaylistFormat" xml:space="preserve">
-    <value>Myndskeiðinu var bætt við „{0}“</value>
+    <value>Vídeóinu var bætt við „{0}“</value>
   </data>
   <data name="VideoFew" xml:space="preserve">
-    <value>myndskeið</value>
+    <value>vídeó</value>
   </data>
   <data name="VideoLinkCopied" xml:space="preserve">
-    <value>Myndskeiðstengillinn var afritaður á klippiborðið.</value>
+    <value>Tengill vídeósins var afritaður á klippiborðið.</value>
   </data>
   <data name="VideoLinkExpired" xml:space="preserve">
-    <value>Ekki tókst að hlaða myndskeiðinu. Tengillinn gæti verið útrunninn eða sniðið ekki stutt.</value>
+    <value>Ekki tókst að hlaða vídeóinu. Tengillinn gæti verið útrunninn eða sniðið ekki stutt.</value>
   </data>
   <data name="VideoLoadingTimedOut" xml:space="preserve">
-    <value>Hleðsla myndskeiðs rann út á tíma. Athugaðu nettenginguna.</value>
+    <value>Hleðsla vídeósins rann út á tíma. Athugaðu nettenginguna.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>myndskeið</value>
+    <value>vídeó</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
-    <value>myndskeið</value>
+    <value>vídeó</value>
   </data>
   <data name="VideoPlaybackLowerQuality" xml:space="preserve">
-    <value>Villa við spilun myndskeiðs. Prófaðu að velja minni gæði.</value>
+    <value>Villa við spilun vídeós. Prófaðu að velja minni gæði.</value>
   </data>
   <data name="VideoRemovedFromPlaylistFormat" xml:space="preserve">
-    <value>Myndskeiðið var fjarlægt úr „{0}“</value>
+    <value>Vídeóið var fjarlægt úr „{0}“</value>
   </data>
   <data name="VideosCountFormat" xml:space="preserve">
-    <value>{0} myndskeið</value>
+    <value>{0} vídeó</value>
   </data>
   <data name="VideosSuffixFormat" xml:space="preserve">
-    <value>{0} myndskeið</value>
+    <value>{0} vídeó</value>
   </data>
   <data name="WeeksAgo" xml:space="preserve">
     <value>fyrir {0} vikum</value>
@@ -964,34 +964,34 @@ Stutt af YouTube API Legacy.
     <value>YouTube Shorts</value>
   </data>
   <data name="YouTubeVideo" xml:space="preserve">
-    <value>YouTube-myndskeið</value>
+    <value>YouTube-vídeó</value>
   </data>
   <data name="YouTubeVideoTitle" xml:space="preserve">
-    <value>YouTube-myndskeið</value>
+    <value>YouTube-vídeó</value>
   </data>
   <data name="ClearDownloadedVideos" xml:space="preserve">
-    <value>Hreinsa niðurhlaðin myndskeið</value>
+    <value>Hreinsa sótt vídeó</value>
   </data>
   <data name="ClearDownloadedVideosDescription" xml:space="preserve">
-    <value>Eyða öllum myndskeiðum sem hlaðið hefur verið niður og smámyndum í skyndiminni</value>
+    <value>Eyða öllum sóttum vídeóum og smámyndum í skyndiminni</value>
   </data>
   <data name="ClearDownloadedVideosConfirmation" xml:space="preserve">
-    <value>Öllum myndskeiðum sem hlaðið hefur verið niður og smámyndum þeirra verður eytt varanlega.</value>
+    <value>Öllum sóttum vídeóum og smámyndum þeirra verður eytt varanlega.</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
     <value>Hreinsa</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Hreinsa</value>
+    <value>Eyða</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Hætta við</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Umhverfisstilling</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Sýna óskýra liti úr núverandi vídeói í kringum spilarann</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1042,7 +1042,7 @@ Stutt af YouTube API Legacy.
     <value>Shorts: {0}</value>
   </data>
   <data name="DiscordStatusPaused" xml:space="preserve">
-    <value>Í bið</value>
+    <value>Í hléi</value>
   </data>
   <data name="LandscapeNavbarSearchMode" xml:space="preserve">
     <value>Leit í láréttri yfirlitsstiku</value>
@@ -1069,7 +1069,7 @@ Stutt af YouTube API Legacy.
     <value>Innskráning í vafra</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Nota þennan reikning við spilun</value>
+    <value>Nota þennan reikning fyrir spilun og tillögur á heimasíðunni</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Innskráð · Skrá út</value>
@@ -1084,19 +1084,19 @@ Stutt af YouTube API Legacy.
     <value>Ekki tókst að ljúka innskráningu. Reyndu aftur.</value>
   </data>
   <data name="CommentPlaceholder" xml:space="preserve">
-    <value>Bættu við athugasemd...</value>
+    <value>Bæta við ummælum...</value>
   </data>
   <data name="CommentSend" xml:space="preserve">
     <value>Senda</value>
   </data>
   <data name="CommentSendFailed" xml:space="preserve">
-    <value>Ekki tókst að senda athugasemdina.</value>
+    <value>Ekki tókst að senda ummælin.</value>
   </data>
   <data name="CommentWriteUnavailable" xml:space="preserve">
-    <value>YouTube leyfir ekki athugasemdir við þetta myndband.</value>
+    <value>YouTube leyfir ekki ummæli við þetta vídeó.</value>
   </data>
   <data name="CommentBrowserSignInRequired" xml:space="preserve">
-    <value>Skráðu þig inn í vafranum til að senda athugasemdir.</value>
+    <value>Skráðu þig inn í vafranum til að skrifa ummæli.</value>
   </data>
   <data name="CommentOwnAuthor" xml:space="preserve">
     <value>Þú</value>
@@ -1126,7 +1126,7 @@ Stutt af YouTube API Legacy.
     <value>Fara í beina útsendingu</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
-    <value>Sýna fjölda mislíkunar</value>
+    <value>Sýna fjölda dissa</value>
   </data>
   <data name="ShowDislikeCountDescription" xml:space="preserve">
     <value>Áætlun frá Return YouTube Dislike</value>
@@ -1135,6 +1135,660 @@ Stutt af YouTube API Legacy.
     <value>Flipastika vinstra megin</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
-    <value>Í landslagsstillingu á Windows-tölvum og Continuum</value>
+    <value>Í langsniði á Windows-tölvum og í Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Svefntími</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Lok vídeós</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Stöðugur hljóðstyrkur</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Kveikt</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Kaflar</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Textauppskrift</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Mest endurspilun</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Leturstærð</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Leturlitur</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Bakgrunnslitur</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Ógagnsæi bakgrunns</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Endurstilla</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Óformlegt</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Hvítur</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Gulur</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Grænn</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Blágrænn</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Blár</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Blárauður</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Rauður</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Svartur</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Kaflar</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Sýna textauppskrift</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Fleiri aðgerðir</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Afturkalla</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Gera hlé</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Spila</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Vista í Horfa á síðar</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Vista á spilunarlista</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Horfa á síðar</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Í dag</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Allt</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Vídeó</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Færslur</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Til baka</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Leita</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Deila</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>meira</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Vinsælustu</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Nýjustu</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Fleiri vídeó</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Sjálfvirk spilun</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Kveikt er á sjálfvirkri spilun</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Slökkt er á sjálfvirkri spilun</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Þýða sjálfvirkt</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Fyrra vídeó</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Næsta vídeó</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Allur skjárinn</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Meira</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Venjulegur</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Lesa meira</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Í þessu vídeói</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Í áskrift</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Hætta áskrift</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Dissa</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Fjarlægja diss</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Lýsing</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Vista</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Spilunarlistar</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Vídeó</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Ferill</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>áhorf</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Leitarsíur</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Gerð</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Tímalengd</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Dagsetning upphleðslu</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Forgangsraða</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Eiginleikar</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Allt</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Vídeó</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Rásir</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Spilunarlistar</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Undir þremur mínútum</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3 - 20 mínútur</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Yfir 20 mínútum</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Í dag</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Í vikunni</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Í þessum mánuði</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Á þessu ári</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Vægi</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Vinsældir</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Skjátextar</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Staðsetning</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Keypt</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Almennt</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Spilun</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Gögn þín á YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Hjálp</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Allt</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Nýlega hlaðið upp</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Vídeó ekki tiltækt</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Skrá inn</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Njóttu uppáhaldsvídeóanna þinna</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Skráðu þig inn til að sjá vídeó sem þú hefur lækað eða vistað</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Skrá inn</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Ekki missa af nýjum vídeóum</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Skráðu þig inn til að fá fréttir af uppáhaldsrásunum þínum á YouTube</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Skráðu þig inn með vafrareikningnum þínum til að sjá sömu tillögur og á youtube.com.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Svefntíma lokið. Ýttu til að halda áfram að horfa.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} mín.</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Endurtaka vídeó</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Ekki tókst að hlaða textauppskriftinni.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Senda út í sjónvarp</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Opnaðu YouTube í sjónvarpinu og farðu í Stillingar &gt; Tengja með sjónvarpskóða. Sláðu kóðann úr sjónvarpinu inn hér.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Sjónvarpskóði (12 tölustafir)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Tengja</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Sjónvarpskóðinn er ekki gildur. Athugaðu tölustafina 12 og reyndu aftur.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Ekki tókst að tengjast sjónvarpinu. Reyndu aftur.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Í spilun í {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Opnaðu YouTube í sjónvarpinu til að byrja.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Aftengja</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Gleyma þessu sjónvarpi</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Stíll skjátexta</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Leturgerð</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Steinskrift</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Þverendaletur</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Jafnbreitt letur</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Hef ekki áhuga</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Ekki mæla með rásinni</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Vídeó fjarlægt</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Við mælum ekki aftur með vídeóum frá þessari rás við þig</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube samþykkti ekki beiðnina. Reyndu aftur.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Spila næst í röðinni</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Vídeói bætt við röðina</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Vista vídeó í…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Í beinni</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Allar áskriftir</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Ö</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Ný virkni</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Mest viðeigandi</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Hef ekki áhuga</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Skoða rás</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} læk</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} diss</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Svör</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Ýttu til að opna</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Spila núna</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Slökkt er á skjátextum</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Kveikt er á skjátextum: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Slökkva á skjátextum</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Tímasetning skjátexta</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Næsta vídeó eftir {0}</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minnka</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Læsa skjá</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Endurtaka vídeó</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Sjálfvirkt ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Gæði núverandi vídeós</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Sjálfvirkt (ráðlagt)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Lagar sig að aðstæðum til að veita þér bestu upplifunina</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Meiri myndgæði</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Notar meira gagnamagn</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Gagnasparnaður</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Minni myndgæði</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Ítarlegt</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Veldu tiltekna upplausn</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Þetta val gildir aðeins um núverandi vídeó. Farðu í Þú &gt; Stillingar til að breyta gæðum allra vídeóa.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 klukkustund</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Leita í vídeói</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Skjátextar ekki tiltækir</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Birt</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Skipta um reikning</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google-reikningur</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Skoða rás</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Vídeóin þín</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>Horft á {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Nýr spilunarlisti</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Veldu titil</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Búa til</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Spilunarlisti búinn til</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Ekki tókst að búa til spilunarlistann</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Lokað</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Óskráð</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Opið</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Nýlega bætt við</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Leita í áhorfsferli</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Fjarlægja úr áhorfsferli</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Fjarlægt úr áhorfsferli</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Stjórna öllum ferli</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Hlaðið upp: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Tilkynningar</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Lokað</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Allt</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Hvenær sem er</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Í beinni</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Nota</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Fjarlægja úr leitarferli</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Gagnasparnaður</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Bakgrunnur og niðurhöl</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Kaup og aðildir</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Reikningar og greiðslur</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Persónuvernd</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Kjörstillingar vídeós og hljóðs</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Hjálp og reglur</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>Þjónustuskilmálar YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>eftir {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube samþykkir ekki innskráningu þessa tækis eins og er. Skráðu þig aftur inn ef þetta heldur áfram.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Veldu hvernig þú skráir þig inn á Google-reikninginn þinn.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Ráðlagt</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Netfang og aðgangsorð</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Allt virkar: sömu tillögur og á YouTube ásamt ummælum, könnunum og tilkynningum.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Halda áfram með netfangi og aðgangsorði</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Þú slærð aðgangsorðið inn á síðu Google. Forritið hefur engan aðgang að því.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Skráðu þig inn með öðrum síma án þess að slá inn aðgangsorðið hér. Þetta notar YouTube-innskráningu fyrir sjónvörp og er með takmörkunum:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Tillögur og flokkar koma úr YouTube fyrir sjónvörp og geta verið frábrugðin opinbera forritinu.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Þú getur ekki skrifað ummæli eða kosið í könnunum.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Tilkynningar sýna aðeins ný vídeó úr áskriftunum þínum.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Nota QR-kóðann</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Eða farðu á youtube.com/activate í öðru tæki og sláðu inn þennan kóða:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Skrá inn með öðrum hætti</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Skráðu þig inn til að nota þennan eiginleika.</value>
   </data>
 </root>

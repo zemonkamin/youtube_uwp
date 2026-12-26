@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 using YouTube;
 using YouTube.Innertube;
 
@@ -173,6 +173,28 @@ public static partial class Config
                 {
                     System.Diagnostics.Debug.WriteLine(
                         "[Playlist] Deferred metadata failed: " + ex.Message);
+                }
+            }
+
+            if (NeedsPlaylistMetadataFallback(details))
+            {
+                // The TV answer has no name for a list opened by its address.
+                try
+                {
+                    var page = await PostWebBrowseAsync(null, "VL" + ExtractPlaylistIdFromText(playlistId), null, null).ConfigureAwait(false);
+                    var known = details.ThumbnailUrl;
+                    var metadata = details.MetadataText;
+                    if (!string.IsNullOrWhiteSpace(page))
+                    {
+                        var found = ParsePlaylistDetails(page, playlistId, 1);
+                        if (found.Title != "Playlist") MergePlaylistMetadata(details, found);
+                    }
+                    details.ThumbnailUrl = FirstNonEmpty(known, details.ThumbnailUrl);
+                    details.MetadataText = FirstNonEmpty(metadata, details.MetadataText);
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine("[Playlist] Public metadata failed: " + ex.Message);
                 }
             }
 

@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -37,8 +37,17 @@ namespace YouTube
     {
         private void VideoPage_BackRequested(object sender, BackRequestedEventArgs e)
         {
+            if (e.Handled) return;
+            if (CustomVideoPlayer != null && CustomVideoPlayer.UnlockScreen()) { e.Handled = true; return; }
             if (LiveChatWindow != null && LiveChatWindow.Visibility == Visibility.Visible)
             { e.Handled = true; CloseLiveChat(); return; }
+            if (CloseTopSheet()) { e.Handled = true; return; }
+            if (CustomVideoPlayer != null && CustomVideoPlayer.IsFullscreen)
+            {
+                e.Handled = true;
+                CustomVideoPlayer.ToggleFullscreen();
+                return;
+            }
             if (!Frame.CanGoBack)
             {
                 return;
@@ -46,9 +55,8 @@ namespace YouTube
 
             e.Handled = true;
 
-            // Back closes the video for good. Keeping playback alive is the minimize gesture's job
-            // (the button in the player's top-left corner, or a swipe down from its top edge).
-            Frame.GoBack();
+            // As in the Android app, Back keeps the video playing in the mini player. Its X closes it.
+            MinimizeToMiniPlayer();
         }
 
         private async void CustomVideoPlayer_MinimizeRequested(object sender, EventArgs e)
@@ -60,8 +68,21 @@ namespace YouTube
         // Hands the player to the floating mini-player and leaves the page, so playback continues.
         private void MinimizeToMiniPlayer()
         {
-            if (Frame == null || !Frame.CanGoBack)
+            // Leaving the page from full screen would take the player away from its own window.
+            if (CustomVideoPlayer != null && CustomVideoPlayer.IsFullscreen)
             {
+                CustomVideoPlayer.ToggleFullscreen();
+                return;
+            }
+
+            if (Frame == null || !Frame.CanGoBack || _leavingToMiniPlayer)
+            {
+                return;
+            }
+
+            if (PhoneMiniPlayer.IsUsed && CustomVideoPlayer != null && CustomVideoPlayer.CanMinimizeToMiniPlayer)
+            {
+                MinimizeToPhoneMiniPlayer();
                 return;
             }
 
@@ -93,12 +114,7 @@ namespace YouTube
                 UnsubscribeWindowSizeChanged();
 
                 var frame = this.Frame;
-                MiniPlayer.DetachFromParent(CustomVideoPlayer);
-                MiniPlayer.Show(
-                    CustomVideoPlayer,
-                    _currentVideoPlayerAspectRatio,
-                    RestoreFromMiniPlayer,
-                    () =>
+                Action closed = () =>
                     {
                         // Closing the mini-player is a real end of this hand-off. Do not leave the
                         // cached Video page latched in mini mode or a later navigation would keep
@@ -106,7 +122,14 @@ namespace YouTube
                         _minimizedToMiniPlayer = false;
                         DetachPlayerEventHandlers();
                         try { if (frame != null) frame.ForwardStack.Clear(); } catch { }
-                    });
+                    };
+                var page = GetPlayerPlace();
+                var current = GetDraggedPlace(page);
+                MiniPlayer.DetachFromParent(CustomVideoPlayer);
+                if (PhoneMiniPlayer.IsUsed)
+                    PhoneMiniPlayer.Show(CustomVideoPlayer, _currentVideoPlayerAspectRatio, page, current, RestoreFromMiniPlayer, closed);
+                else
+                    MiniPlayer.Show(CustomVideoPlayer, _currentVideoPlayerAspectRatio, RestoreFromMiniPlayer, closed);
                 System.Diagnostics.Debug.WriteLine("[Video] Minimized to mini-player");
             }
             catch (Exception ex)
@@ -134,6 +157,10 @@ namespace YouTube
             CustomVideoPlayer.PlaybackRecoveryRequested += CustomVideoPlayer_PlaybackRecoveryRequested;
             CustomVideoPlayer.MinimizeRequested += CustomVideoPlayer_MinimizeRequested;
             CustomVideoPlayer.RelatedVideoRequested += CustomVideoPlayer_RelatedVideoRequested;
+            CustomVideoPlayer.MinimizeDragStarting += CustomVideoPlayer_MinimizeDragStarting;
+            CustomVideoPlayer.MinimizeDragMoved += CustomVideoPlayer_MinimizeDragMoved;
+            CustomVideoPlayer.MinimizeDragEnded += CustomVideoPlayer_MinimizeDragEnded;
+            AttachPlayerExtras();
         }
 
         private void AttachBackgroundPlaylistEventHandlers()
@@ -172,6 +199,10 @@ namespace YouTube
                 CustomVideoPlayer.PlaybackRecoveryRequested -= CustomVideoPlayer_PlaybackRecoveryRequested;
                 CustomVideoPlayer.MinimizeRequested -= CustomVideoPlayer_MinimizeRequested;
                 CustomVideoPlayer.RelatedVideoRequested -= CustomVideoPlayer_RelatedVideoRequested;
+                CustomVideoPlayer.MinimizeDragStarting -= CustomVideoPlayer_MinimizeDragStarting;
+                CustomVideoPlayer.MinimizeDragMoved -= CustomVideoPlayer_MinimizeDragMoved;
+                CustomVideoPlayer.MinimizeDragEnded -= CustomVideoPlayer_MinimizeDragEnded;
+                DetachPlayerExtras();
             }
             catch { }
         }
@@ -292,7 +323,8 @@ namespace YouTube
                     return;
                 }
 
-                if (VideoPlayerContainer.Children.Contains(CustomVideoPlayer))
+                // In full screen the player lives in a popup of its own. The next video plays there too.
+                if (CustomVideoPlayer.IsFullscreen || VideoPlayerContainer.Children.Contains(CustomVideoPlayer))
                 {
                     return;
                 }
@@ -324,8 +356,11 @@ namespace YouTube
             {
                 // Hands the still-playing control back (without disposing it) and drops it into
                 // this page's container again. Playback is never interrupted.
+                var fromPhonePlayer = PhoneMiniPlayer.IsActive;
                 MiniPlayer.ReleasePlayerForRestore();
                 EnsurePlayerAttached();
+                ResetMinimizeDrag();
+                if (fromPhonePlayer) ShowDetailsAfterMiniPlayer();
 
                 _minimizedToMiniPlayer = false;
                 ForceDesktopMiniPlayerRestoreLayout();
@@ -470,12 +505,23 @@ namespace YouTube
                 return;
             }
 
+            ResetMinimizeDrag();
+
             // Opening a full video page supersedes any floating mini-player — close it so two
             // players never run at once.
             if (MiniPlayer.IsActive)
             {
                 MiniPlayer.Close();
             }
+
+            // Going from one video straight to another reuses this page without a new Loaded
+            // event, after OnNavigatedFrom has taken the player's handlers off.
+            EnsurePlayerAttached();
+            AttachPlayerEventHandlers();
+            // Leaving for the same page also stops following the rotation and lets the screen go off.
+            SubscribeWindowSizeChanged();
+            ResetOrientationTrackingToCurrentWindow();
+            ActivateDisplayRequest();
 
             // A cached Video page can be reused for an online or offline item. Force one complete
             // layout pass for the new navigation; subsequent rotation sizes use the fast path.
@@ -514,6 +560,7 @@ namespace YouTube
         // page. Resets the per-video state, stops the old playback, and rebinds the player.
         private async Task SwitchToVideoAsync(string videoId, string playlistId, string playlistTitle)
         {
+            RememberWatched(videoId);
             currentPlaylistId = playlistId ?? string.Empty;
             _playlistQueueTitle = playlistTitle ?? string.Empty;
 
@@ -559,6 +606,8 @@ namespace YouTube
             _currentVideoThumbnailUrl = string.Empty;
             _currentChannelThumbnailUrl = string.Empty;
             if (ChannelImage != null) ChannelImage.ImageSource = null;
+            // Not every watch page has the count; the one of the last channel must not stay.
+            if (SubscriberCountText != null) SubscriberCountText.Text = string.Empty;
             if (DownloadActionText != null) DownloadActionText.Text = Localization.GetString("Download");
             if (DownloadActionIcon != null) DownloadActionIcon.Visibility = Visibility.Visible;
             if (DownloadProgressIcon != null) DownloadProgressIcon.Visibility = Visibility.Collapsed;
@@ -649,7 +698,7 @@ namespace YouTube
             if (VideoActionsScrollViewer != null)
                 VideoActionsScrollViewer.Visibility = offline ? Visibility.Collapsed : Visibility.Visible;
             if (SubscribeButtonContainer != null)
-                SubscribeButtonContainer.Visibility = offline || !_hasSignedInAccount
+                SubscribeButtonContainer.Visibility = offline
                     ? Visibility.Collapsed
                     : Visibility.Visible;
             if (SubscriberCountText != null && offline)
@@ -662,12 +711,6 @@ namespace YouTube
                 CommentsContainerButton.Visibility = Visibility.Collapsed;
             if (LandscapeCommentsPanel != null && offline)
                 LandscapeCommentsPanel.Visibility = Visibility.Collapsed;
-            if (QualityButton != null)
-                QualityButton.Visibility = offline ? Visibility.Collapsed : Visibility.Visible;
-            if (AudioTrackButton != null && offline)
-                AudioTrackButton.Visibility = Visibility.Collapsed;
-            if (SubtitlesButton != null && offline)
-                SubtitlesButton.Visibility = Visibility.Collapsed;
             if (StatLikes != null)
                 StatLikes.Visibility = offline ? Visibility.Collapsed : Visibility.Visible;
             if (StatViews != null)
@@ -687,6 +730,7 @@ namespace YouTube
                 if (MainScrollViewer != null)
                 {
                     MainScrollViewer.ChangeView(null, 0, null, true);
+                    DetailsScrollViewer.ChangeView(null, 0, null, true);
                 }
             }
             catch (Exception ex)
@@ -698,6 +742,9 @@ namespace YouTube
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
             base.OnNavigatedFrom(e);
+
+            // A link can open another page, whose place the full screen popup would cover.
+            if (CustomVideoPlayer != null && CustomVideoPlayer.IsFullscreen) CustomVideoPlayer.ToggleFullscreen();
 
             // When handed to MiniPlayer this cached page remains the playlist controller: keep
             // currentVideoId and the lightweight next/previous/end handlers alive so background

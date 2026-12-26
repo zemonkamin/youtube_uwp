@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -118,6 +118,8 @@ namespace YouTube
                 }
             }
 
+            pool = FilterStableVolume(pool);
+
             PlayerFormatModel best = null;
             foreach (var f in pool)
             {
@@ -132,8 +134,14 @@ namespace YouTube
 
         // Exact screen-tier part of youtube-ios YTSabr.tierForScreen:. UIKit passes the
         // physical short edge (points * scale), not the current video rectangle.
+        private static int _screenQualityCap = AutomaticVideoQualityCap;
+
         internal static int GetAutomaticScreenQualityCap()
         {
+            // Only the page can ask for its screen, but Shorts are prepared in the background.
+            if (Windows.UI.Core.CoreWindow.GetForCurrentThread() == null)
+                return _screenQualityCap;
+
             var tiers = new[] { 144, 240, 360, 480, 720, 1080 };
             double scale = 1.0;
             double shortEdge = 0.0;
@@ -173,6 +181,7 @@ namespace YouTube
                 "[Video][Auto] screen=" + shortEdge.ToString("0", CultureInfo.InvariantCulture)
                 + "px scale=" + scale.ToString("0.##", CultureInfo.InvariantCulture)
                 + " cap=" + nearest + "p");
+            _screenQualityCap = nearest;
             return nearest;
         }
 
@@ -732,6 +741,8 @@ namespace YouTube
                         AudioTrackId = GetAudioTrackField(formatObj, "id"),
                         AudioTrackName = GetAudioTrackField(formatObj, "displayName"),
                         AudioIsDefault = GetAudioTrackIsDefault(formatObj),
+                        IsStableVolume = formatObj.GetNamedBoolean("isDrc", false),
+                        LoudnessDb = formatObj.GetNamedNumber("loudnessDb", 0),
                     }
                 );
             }

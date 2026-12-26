@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -136,6 +136,8 @@ namespace YouTube
 
         private async Task BindPlayerSourceAsync(JsonObject rootObject, bool autoPlay, string mediaUserAgent = null)
         {
+            // The TV plays it; here it only has to be ready for when the TV is disconnected.
+            if (LoungeSession.IsConnected) autoPlay = false;
             var bindingVideoId = currentVideoId;
             var bindingGeneration = _hlsRecoveryGeneration;
             _activeHlsVideoId = string.Empty;
@@ -157,6 +159,7 @@ namespace YouTube
             availableFormats.Clear();
             CollectFormatsFromStreamingData(rootObject);
             foreach (var format in availableFormats) format.MediaUserAgent = rootMediaUserAgent;
+            ApplyStableVolume(null);
             _currentH264VideoOnlyItag = -1;
             _readyHeight = 0;
 
@@ -218,6 +221,7 @@ namespace YouTube
                 if (!IsStillCurrentVideo(bindingVideoId) || bindingGeneration != _hlsRecoveryGeneration) return;
                 var demuxAudio = await GetAndroidAudioOnlyFormatAsync(bindingVideoId, _selectedAudioTrackId);
                 if (!IsStillCurrentVideo(bindingVideoId) || bindingGeneration != _hlsRecoveryGeneration) return;
+                ApplyStableVolume(demuxAudio);
                 if (demuxVideo != null && demuxAudio != null
                     && !string.IsNullOrWhiteSpace(demuxVideo.Url) && !string.IsNullOrWhiteSpace(demuxAudio.Url)
                     && !PlaybackResolver.IsLiveTransportUrl(demuxVideo.Url) && !PlaybackResolver.IsLiveTransportUrl(demuxAudio.Url))

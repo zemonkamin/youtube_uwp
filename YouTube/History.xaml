@@ -8,195 +8,244 @@
     mc:Ignorable="d"
     Background="{ThemeResource AppBackgroundBrush}">
 
+    <Page.Resources>
+        <!-- Only the text: the bar behind it is drawn by the page. -->
+        <Style x:Key="HistorySearchStyle" TargetType="TextBox">
+            <Setter Property="FontFamily" Value="{StaticResource RobotoFont}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Grid Background="Transparent" MinHeight="40">
+                            <TextBlock Text="{TemplateBinding PlaceholderText}" FontFamily="{StaticResource RobotoFont}" FontSize="16"
+                                       x:Name="PlaceholderTextContentPresenter" Margin="4,0,0,0" IsHitTestVisible="False"
+                                       Foreground="{ThemeResource AppSecondaryTextBrush}" VerticalAlignment="Center"/>
+                            <ScrollViewer x:Name="ContentElement" Padding="{TemplateBinding Padding}" VerticalAlignment="Center"
+                                          HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled"
+                                          IsTabStop="False" ZoomMode="Disabled"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <local:HistoryRowTemplateSelector x:Key="HistoryRows">
+            <local:HistoryRowTemplateSelector.DateTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding DateTitle}"
+                               Foreground="{ThemeResource AppPrimaryTextBrush}"
+                               FontSize="18"
+                               FontFamily="{StaticResource RobotoMediumFont}"
+                               Margin="16,12,16,14"/>
+                </DataTemplate>
+            </local:HistoryRowTemplateSelector.DateTemplate>
+            <local:HistoryRowTemplateSelector.ShortsTemplate>
+                <DataTemplate>
+                    <ListView ItemsSource="{Binding Shorts}"
+                              Height="180"
+                              Padding="16,0,4,0"
+                              SelectionMode="None"
+                              ScrollViewer.HorizontalScrollMode="Enabled"
+                              ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                              ScrollViewer.VerticalScrollMode="Disabled"
+                              ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                        <ListView.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <ItemsStackPanel Orientation="Horizontal" CacheLength="1" />
+                            </ItemsPanelTemplate>
+                        </ListView.ItemsPanel>
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="FontFamily" Value="{StaticResource RobotoFont}"/>
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="VerticalContentAlignment" Value="Top" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Width="105" Height="156" Margin="0,0,12,0" VerticalAlignment="Top">
+                                    <Button Style="{StaticResource CardButtonStyle}"
+                                            Width="105"
+                                            Height="156"
+                                            Margin="0"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Padding="0"
+                                            Click="ShortCard_Click">
+                                        <Grid Width="105" Height="156">
+                                            <Border Background="{ThemeResource VideoPlaceholderBrush}"
+                                                    CornerRadius="8"/>
+                                            <Image DataContextChanged="ShortThumbnail_DataContextChanged"
+                                                   Stretch="UniformToFill"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                            <Border VerticalAlignment="Bottom"
+                                                    Height="90"
+                                                    CornerRadius="0,0,8,8">
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                                        <GradientStop Color="#00000000" Offset="0"/>
+                                                        <GradientStop Color="#D9000000" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                            </Border>
+                                            <Image Stretch="Fill"
+                                                   IsHitTestVisible="False"
+                                                   local:ThemeAsset.Path="Assets/rounding_up.png"/>
+                                            <StackPanel VerticalAlignment="Bottom"
+                                                        Margin="8,0,6,8">
+                                                <TextBlock Text="{Binding Title}"
+                                                           Foreground="White"
+                                                           FontSize="14"
+                                                           FontFamily="{StaticResource RobotoMediumFont}"
+                                                           TextWrapping="Wrap"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           LineHeight="17"
+                                                           MaxLines="2"/>
+                                                <TextBlock FontFamily="{StaticResource RobotoFont}" Text="{Binding ViewCount}"
+                                                           Foreground="#E6FFFFFF"
+                                                           FontSize="12"
+                                                           TextWrapping="NoWrap"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           Margin="0,2,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Button>
+                                    <Button Style="{StaticResource CardMenuButtonStyle}" Foreground="White" Margin="0"
+                                            HorizontalAlignment="Right" Click="ShortMenuButton_Click"/>
+                                </Grid>
+                                </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </DataTemplate>
+            </local:HistoryRowTemplateSelector.ShortsTemplate>
+            <local:HistoryRowTemplateSelector.VideoTemplate>
+                <DataTemplate>
+                    <Grid Height="105" Background="Transparent">
+                        <Button Style="{StaticResource CardButtonStyle}" Margin="0" Padding="0"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalAlignment="Stretch"
+                                VerticalContentAlignment="Top" Click="VideoCard_Click">
+                            <Grid Background="Transparent" Height="105">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="192"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid Width="160" Height="90" Margin="16,0,16,0" VerticalAlignment="Top">
+                                    <Border Background="{ThemeResource VideoPlaceholderBrush}"/>
+                                    <Image DataContextChanged="HistoryThumbnail_DataContextChanged" Stretch="UniformToFill"
+                                           HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                    <ProgressBar Style="{StaticResource VideoWatchedProgressStyle}"
+                                                 Value="{Binding WatchedPercent}" Visibility="{Binding WatchedProgressVisibility}"/>
+                                    <Image Stretch="Fill" IsHitTestVisible="False" local:ThemeAsset.Path="Assets/rounding_up.png"/>
+                                    <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,6,7" Padding="4,1" CornerRadius="4"
+                                            Background="{Binding BadgeBrush}" Visibility="{Binding DurationVisibility}">
+                                        <TextBlock Text="{Binding BadgeText}" Foreground="White" FontSize="12"
+                                                   FontFamily="{StaticResource RobotoMediumFont}"/>
+                                    </Border>
+                                </Grid>
+                                <StackPanel Grid.Column="1" Margin="0,0,36,0">
+                                    <TextBlock Text="{Binding Title}" FontFamily="{StaticResource RobotoFont}" FontSize="14" LineHeight="17.5"
+                                               Foreground="{ThemeResource AppPrimaryTextBrush}"
+                                               TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxLines="3"/>
+                                    <TextBlock Text="{Binding ChannelTitle}" FontFamily="{StaticResource RobotoFont}" FontSize="12" Margin="0,2,0,0"
+                                               Foreground="{ThemeResource AppSecondaryTextBrush}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding ViewCount}" FontFamily="{StaticResource RobotoFont}" FontSize="12"
+                                               Foreground="{ThemeResource AppSecondaryTextBrush}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding MembersText}" Visibility="{Binding MembersVisibility}" FontFamily="{StaticResource RobotoMediumFont}"
+                                               FontSize="12" Margin="0,2,0,0" Foreground="{ThemeResource MembersBadgeBrush}" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                            </Grid>
+                        </Button>
+                        <Button Style="{StaticResource CardMenuButtonStyle}" HorizontalAlignment="Right" Click="VideoMenuButton_Click"/>
+                    </Grid>
+                </DataTemplate>
+            </local:HistoryRowTemplateSelector.VideoTemplate>
+        </local:HistoryRowTemplateSelector>
+    </Page.Resources>
+
     <Grid Background="{ThemeResource AppBackgroundBrush}">
         <Grid.ColumnDefinitions>
             <ColumnDefinition x:Name="SideTabbarColumn" Width="0" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
+            <RowDefinition Height="48"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Grid Grid.Column="1" Grid.Row="0" Grid.RowSpan="2">
-            <ScrollViewer x:Name="HistoryScroll"
-                          VerticalScrollBarVisibility="Auto"
-                          HorizontalScrollBarVisibility="Disabled"
-                          ViewChanged="HistoryScroll_ViewChanged">
-                <StackPanel local:SideTabbarController.BottomInset="52" Padding="16,16,16,72">
-                    <TextBlock x:Uid="Loc_History_Text"
-                               Foreground="{ThemeResource AppPrimaryTextBrush}"
-                               FontSize="28"
-                               FontWeight="SemiBold"
-                               Margin="0,12,0,16"/>
+        <local:PageTitleBar x:Name="TitleBar" Grid.Column="1" />
 
-                    <ItemsControl x:Name="HistoryGroupsList">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <StackPanel Margin="0,0,0,12">
-                                    <TextBlock Text="{Binding DateTitle}"
-                                               Visibility="{Binding DateTitleVisibility}"
-                                               Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                               FontSize="18"
-                                               FontWeight="SemiBold"
-                                               Margin="0,0,0,10"/>
-
-                                    <ScrollViewer HorizontalScrollMode="Enabled"
-                                                  HorizontalScrollBarVisibility="Hidden"
-                                                  VerticalScrollMode="Disabled"
-                                                  VerticalScrollBarVisibility="Disabled"
-                                                  Margin="0,0,0,10">
-                                        <ItemsControl ItemsSource="{Binding Shorts}">
-                                            <ItemsControl.ItemsPanel>
-                                                <ItemsPanelTemplate>
-                                                    <StackPanel Orientation="Horizontal"/>
-                                                </ItemsPanelTemplate>
-                                            </ItemsControl.ItemsPanel>
-                                            <ItemsControl.ItemTemplate>
-                                                <DataTemplate>
-                                                    <Button Style="{StaticResource CardButtonStyle}"
-                                                            Width="142"
-                                                            Height="238"
-                                                            Margin="0,0,10,0"
-                                                            Background="Transparent"
-                                                            BorderThickness="0"
-                                                            Padding="0"
-                                                            Click="ShortCard_Click">
-                                                        <Grid Width="142" Height="238">
-                                                            <Border Background="{ThemeResource VideoPlaceholderBrush}"
-                                                                    CornerRadius="8"/>
-                                                            <Image DataContextChanged="HistoryThumbnail_DataContextChanged"
-                                                                   Stretch="UniformToFill"
-                                                                   HorizontalAlignment="Stretch"
-                                                                   VerticalAlignment="Stretch"/>
-                                                            <Border VerticalAlignment="Bottom"
-                                                                    Height="112"
-                                                                    CornerRadius="0,0,8,8">
-                                                                <Border.Background>
-                                                                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
-                                                                        <GradientStop Color="#00000000" Offset="0"/>
-                                                                        <GradientStop Color="#D9000000" Offset="1"/>
-                                                                    </LinearGradientBrush>
-                                                                </Border.Background>
-                                                            </Border>
-                                                            <Image Stretch="Fill"
-                                                                   IsHitTestVisible="False"
-                                                                   local:ThemeAsset.Path="Assets/rounding_up.png"/>
-                                                            <StackPanel VerticalAlignment="Bottom"
-                                                                        Margin="10,0,9,10">
-                                                                <TextBlock Text="{Binding Title}"
-                                                                           Foreground="White"
-                                                                           FontSize="15"
-                                                                           FontWeight="SemiBold"
-                                                                           TextWrapping="Wrap"
-                                                                           TextTrimming="CharacterEllipsis"
-                                                                           MaxLines="3"/>
-                                                                <TextBlock Text="{Binding ViewCount}"
-                                                                           Foreground="#E6FFFFFF"
-                                                                           FontSize="12"
-                                                                           TextWrapping="NoWrap"
-                                                                           TextTrimming="CharacterEllipsis"
-                                                                           Margin="0,5,0,0"/>
-                                                            </StackPanel>
-                                                        </Grid>
-                                                    </Button>
-                                                </DataTemplate>
-                                            </ItemsControl.ItemTemplate>
-                                        </ItemsControl>
-                                    </ScrollViewer>
-
-                                    <ItemsControl ItemsSource="{Binding Videos}">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate>
-                                                <Button Style="{StaticResource CardButtonStyle}" Background="Transparent"
-                                                        BorderThickness="0"
-                                                        Padding="0"
-                                                        HorizontalContentAlignment="Stretch"
-                                                        Margin="0,0,0,12"
-                                                        Click="VideoCard_Click">
-                                                    <Grid HorizontalAlignment="Stretch">
-                                                        <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition Width="160"/>
-                                                            <ColumnDefinition Width="*"/>
-                                                        </Grid.ColumnDefinitions>
-
-                                                        <Grid Grid.Column="0"
-                                                              Width="160"
-                                                              Height="90">
-                                                            <Border Background="{ThemeResource VideoPlaceholderBrush}"/>
-                                                            <Image DataContextChanged="HistoryThumbnail_DataContextChanged"
-                                                                   Stretch="UniformToFill"
-                                                                   HorizontalAlignment="Stretch"
-                                                                   VerticalAlignment="Stretch" />
-                                                            <ProgressBar Style="{StaticResource VideoWatchedProgressStyle}"
-                                                                         Value="{Binding WatchedPercent}"
-                                                                         Visibility="{Binding WatchedProgressVisibility}" />
-                                                            <Image Stretch="Fill"
-                                                                   IsHitTestVisible="False"
-                                                                   local:ThemeAsset.Path="Assets/rounding_up.png"/>
-
-                                                            <Border HorizontalAlignment="Right"
-                                                                    VerticalAlignment="Bottom"
-                                                                    Margin="0,0,5,5"
-                                                                    Padding="4,1"
-                                                                    CornerRadius="4"
-                                                                    Background="#D1000000">
-                                                                <TextBlock Text="{Binding Duration}"
-                                                                           Foreground="White"
-                                                                           FontSize="10"
-                                                                           FontWeight="SemiBold"/>
-                                                            </Border>
-                                                        </Grid>
-
-                                                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Top">
-                                                            <TextBlock Text="{Binding Title}"
-                                                                       Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                                                       FontSize="14"
-                                                                       FontWeight="Normal"
-                                                                       TextWrapping="Wrap"
-                                                                       TextTrimming="CharacterEllipsis"
-                                                                       MaxLines="3"/>
-                                                            <TextBlock Text="{Binding ChannelTitle}"
-                                                                       Foreground="{ThemeResource AppSecondaryTextBrush}"
-                                                                       FontSize="12"
-                                                                       TextWrapping="NoWrap"
-                                                                       TextTrimming="CharacterEllipsis"
-                                                                       Margin="0,4,0,0"/>
-                                                        </StackPanel>
-                                                    </Grid>
-                                                </Button>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </StackPanel>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-
-                    <StackPanel x:Name="BottomLoadingPanel"
-                                Visibility="Collapsed"
-                                HorizontalAlignment="Center"
-                                Margin="0,8,0,26">
-                        <local:AndroidLoadingRing x:Name="BottomLoadingRing"
-                                                  Width="34"
-                                                  Height="34"
-                                                  IsActive="False"/>
-                        <TextBlock x:Uid="Loc_LoadingMoreHistory_Text"
-                                   Foreground="{ThemeResource AppSecondaryTextBrush}"
-                                   FontSize="14"
-                                   HorizontalAlignment="Center"
-                                   Margin="0,8,0,0"/>
+        <Grid Grid.Column="1" Grid.Row="1" Grid.RowSpan="2">
+            <!-- One list of rows, so that only what is on the screen exists. -->
+            <ListView x:Name="HistoryList"
+                      SelectionMode="None"
+                      ItemTemplateSelector="{StaticResource HistoryRows}">
+                <ListView.ItemContainerTransitions>
+                    <TransitionCollection />
+                </ListView.ItemContainerTransitions>
+                <ListView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ItemsStackPanel CacheLength="1" />
+                    </ItemsPanelTemplate>
+                </ListView.ItemsPanel>
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="FontFamily" Value="{StaticResource RobotoFont}"/>
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="MinHeight" Value="0" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.Header>
+                    <StackPanel>
+                        <TextBlock x:Uid="Loc_History_Text" Foreground="{ThemeResource AppPrimaryTextBrush}" FontSize="32"
+                                   FontFamily="{StaticResource RobotoBoldFont}" Margin="16,8,16,8"/>
+                        <Grid Height="48" Background="{ThemeResource AppSurfaceBrush}">
+                            <Image local:ThemeAsset.Path="Assets/search.png" Width="22" Height="22" Opacity="0.6" Margin="20,0,0,0" HorizontalAlignment="Left"/>
+                            <TextBox x:Name="SearchBox" Margin="54,0,48,0" Padding="4,0" VerticalAlignment="Center" FontSize="16" BorderThickness="0"
+                                     Style="{StaticResource HistorySearchStyle}" Foreground="{ThemeResource AppPrimaryTextBrush}"
+                                     InputScope="Search" KeyDown="SearchBox_KeyDown" TextChanged="SearchBox_TextChanged"/>
+                            <Button x:Name="ClearSearchButton" Style="{StaticResource CardButtonStyle}" Margin="0" Width="48" Height="48"
+                                    HorizontalAlignment="Right" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                                    Visibility="Collapsed" Click="ClearSearchButton_Click">
+                                <Grid Background="Transparent">
+                                    <FontIcon Glyph="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                                </Grid>
+                            </Button>
+                        </Grid>
+                        <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                                      HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" ZoomMode="Disabled" Margin="0,16,0,8">
+                            <StackPanel x:Name="FilterChips" Orientation="Horizontal" Margin="16,0,8,0"/>
+                        </ScrollViewer>
                     </StackPanel>
+                </ListView.Header>
+                <ListView.Footer>
+                    <StackPanel Margin="0,0,0,72">
+                    <StackPanel x:Name="BottomLoadingPanel"
+                                    Visibility="Collapsed"
+                                    HorizontalAlignment="Center"
+                                    Margin="0,8,0,26">
+                            <local:AndroidLoadingRing x:Name="BottomLoadingRing"
+                                                      Width="34"
+                                                      Height="34"
+                                                      IsActive="False"/>
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_LoadingMoreHistory_Text"
+                                       Foreground="{ThemeResource AppSecondaryTextBrush}"
+                                       FontSize="14"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,8,0,0"/>
+                        </StackPanel>
 
-                    <TextBlock x:Uid="Loc_NoHistoryYet_Text" x:Name="EmptyText"
-                               Foreground="{ThemeResource AppSecondaryTextBrush}"
-                               FontSize="16"
-                               HorizontalAlignment="Center"
-                               TextAlignment="Center"
-                               Visibility="Collapsed"
-                               Margin="0,36,0,0"/>
-                </StackPanel>
-            </ScrollViewer>
+                        <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_NoHistoryYet_Text" x:Name="EmptyText"
+                                   Foreground="{ThemeResource AppSecondaryTextBrush}"
+                                   FontSize="16"
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center"
+                                   Visibility="Collapsed"
+                                   Margin="0,36,0,0"/>
+                    </StackPanel>
+                </ListView.Footer>
+            </ListView>
 
             <Grid x:Name="LoadingOverlay"
                   Background="{ThemeResource AppBackgroundBrush}"
@@ -210,6 +259,6 @@
             </Grid>
         </Grid>
 
-        <local:Tabbar Grid.Column="0" Grid.ColumnSpan="2" x:Name="tabbar" Grid.Row="1" Canvas.ZIndex="20"/>
+        <local:Tabbar Grid.Column="0" Grid.ColumnSpan="2" x:Name="tabbar" Grid.Row="2" Canvas.ZIndex="20"/>
     </Grid>
 </Page>

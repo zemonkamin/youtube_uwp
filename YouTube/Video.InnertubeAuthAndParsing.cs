@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -433,106 +433,52 @@ namespace YouTube
                 TimeSpan.FromSeconds(30));
         }
 
-        private sealed class WatchNextResponse
+        private sealed class WatchNextRequest
         {
-            public InnertubeRequestCoordinator.JsonResponse Response { get; set; }
-            public InnertubeRequestCoordinator.JsonResponse AuthenticatedResponse { get; set; }
-            public bool PageIsAuthenticatedMweb { get; set; }
-            public bool IsTvLayout { get; set; }
+            // The WEB page: texts, counters and comments.
+            public Task<InnertubeRequestCoordinator.JsonResponse> Page { get; set; }
+            // The signed-in answer: recommendations, queue, rating and subscription. Its result is
+            // null when there is none, and then the page is used for those too.
+            public Task<InnertubeRequestCoordinator.JsonResponse> Personal { get; set; }
+            public bool PersonalIsTv { get; set; }
         }
 
-        private static bool HasCompleteMwebWatchPage(
-            InnertubeRequestCoordinator.JsonResponse response)
-        {
-            var text = response != null ? response.Text : null;
-            if (string.IsNullOrWhiteSpace(text)) return false;
-
-            var hasMetadata = text.IndexOf("videoPrimaryInfoRenderer",
-                    StringComparison.Ordinal) >= 0
-                || text.IndexOf("slimVideoMetadataRenderer",
-                    StringComparison.Ordinal) >= 0
-                || text.IndexOf("videoMetadataRenderer",
-                    StringComparison.Ordinal) >= 0;
-            var hasComments = text.IndexOf("comment", StringComparison.OrdinalIgnoreCase) >= 0
-                && text.IndexOf("continuationCommand", StringComparison.Ordinal) >= 0;
-            var hasRating = text.IndexOf("LikeDislike", StringComparison.OrdinalIgnoreCase) >= 0
-                || text.IndexOf("likeButton", StringComparison.OrdinalIgnoreCase) >= 0;
-            return hasMetadata && hasComments && hasRating;
-        }
-
-        private async Task<WatchNextResponse> GetWatchNextResponseAsync(
-            string videoId,
-            string playlistId)
+        private async Task<WatchNextRequest> StartWatchNextAsync(string videoId, string playlistId)
         {
             await WebAccountSession.InitializeAsync();
+            var page = PostInnertubeJsonAsync("next", BuildNextPayload(videoId, playlistId));
             if (WebAccountSession.IsSignedIn)
-            {
-                var browser = await PostInnertubeJsonAsync(
-                    "next", BuildNextPayload(videoId, playlistId)).ConfigureAwait(false);
-                return new WatchNextResponse
-                {
-                    Response = browser,
-                    AuthenticatedResponse = browser,
-                    PageIsAuthenticatedMweb = false,
-                    IsTvLayout = false
-                };
-            }
+                return new WatchNextRequest { Page = page, Personal = page };
+
             Config.LoadUserToken();
             var refreshToken = Config.UserToken;
-            if (!string.IsNullOrWhiteSpace(refreshToken))
+            return new WatchNextRequest
             {
-                var webTask = PostInnertubeJsonAsync(
-                    "next", BuildNextPayload(videoId, playlistId));
-                InnertubeRequestCoordinator.JsonResponse tv = null;
-                try
-                {
-                    var accessToken = await Config.RefreshAccessTokenAsync(refreshToken)
-                        .ConfigureAwait(false);
-                    if (!string.IsNullOrWhiteSpace(accessToken))
-                    {
-                        tv = await GetAuthenticatedNextResponseAsync(
-                            videoId, playlistId, accessToken, false, true).ConfigureAwait(false);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    System.Diagnostics.Debug.WriteLine(
-                        "[Video] Authenticated TVHTML5 /next failed; using WEB fallback: "
-                        + ex.Message);
-                }
-
-                var web = await webTask.ConfigureAwait(false);
-                if (tv != null && tv.Root != null)
-                {
-                    System.Diagnostics.Debug.WriteLine(
-                        "[Video] Using WEB page sections plus authenticated TVHTML5 personalization");
-                    return new WatchNextResponse
-                    {
-                        Response = web,
-                        AuthenticatedResponse = tv,
-                        PageIsAuthenticatedMweb = false,
-                        IsTvLayout = true
-                    };
-                }
-
-                return new WatchNextResponse
-                {
-                    Response = web,
-                    AuthenticatedResponse = null,
-                    PageIsAuthenticatedMweb = false,
-                    IsTvLayout = false
-                };
-            }
-
-            var anonymous = await PostInnertubeJsonAsync(
-                "next", BuildNextPayload(videoId, playlistId)).ConfigureAwait(false);
-            return new WatchNextResponse
-            {
-                Response = anonymous,
-                AuthenticatedResponse = null,
-                PageIsAuthenticatedMweb = false,
-                IsTvLayout = false
+                Page = page,
+                Personal = string.IsNullOrWhiteSpace(refreshToken)
+                    ? Task.FromResult<InnertubeRequestCoordinator.JsonResponse>(null)
+                    : RequestTvNextAsync(videoId, playlistId, refreshToken),
+                PersonalIsTv = true
             };
+        }
+
+        private async Task<InnertubeRequestCoordinator.JsonResponse> RequestTvNextAsync(
+            string videoId, string playlistId, string refreshToken)
+        {
+            try
+            {
+                var accessToken = await Config.RefreshAccessTokenAsync(refreshToken).ConfigureAwait(false);
+                return string.IsNullOrWhiteSpace(accessToken)
+                    ? null
+                    : await GetAuthenticatedNextResponseAsync(
+                        videoId, playlistId, accessToken, false, true).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(
+                    "[Video] Authenticated TVHTML5 /next failed; using WEB fallback: " + ex.Message);
+                return null;
+            }
         }
 
         private async Task<string> PostAuthenticatedNextCoreAsync(

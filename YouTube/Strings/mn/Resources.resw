@@ -49,7 +49,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Бүртгэлүүд</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Бүртгэлүүдийг ачаалж чадсангүй</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Харагдац</value>
@@ -94,7 +94,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Боловсрол</value>
   </data>
   <data name="CategoryEntertainment" xml:space="preserve">
-    <value>Үзвэр үйлчилгээ</value>
+    <value>Зугаа цэнгэл</value>
   </data>
   <data name="CategoryFamily" xml:space="preserve">
     <value>Гэр бүл</value>
@@ -220,7 +220,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>{0} өдрийн өмнө</value>
   </data>
   <data name="DescriptionNotAvailable" xml:space="preserve">
-    <value>Тайлбар боломжгүй</value>
+    <value>Тайлбар байхгүй</value>
   </data>
   <data name="Download" xml:space="preserve">
     <value>Татах</value>
@@ -319,7 +319,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Хэл</value>
   </data>
   <data name="LanguageSystem" xml:space="preserve">
-    <value>Системийн үндсэн</value>
+    <value>Системийн өгөгдмөл</value>
   </data>
   <data name="Like" xml:space="preserve">
     <value>Таалагдсан</value>
@@ -361,7 +361,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Хэвтээ горимд автомат бүтэн дэлгэц</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>YouTube мэдэгдлийн арын мэдэгдлүүд</value>
+    <value>YouTube-н арын горимын мэдэгдэл</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>Суваг</value>
@@ -427,7 +427,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Сэтгэгдэл ачаалж байна...</value>
   </data>
   <data name="Loc_LoadingMore_Text.Text" xml:space="preserve">
-    <value>Илүүг ачаалж байна...</value>
+    <value>Нэмж ачаалж байна...</value>
   </data>
   <data name="Loc_LoadingMoreHistory_Text.Text" xml:space="preserve">
     <value>Нэмэлт түүх ачаалж байна...</value>
@@ -481,7 +481,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>OK</value>
   </data>
   <data name="Loc_Personalized_Text.Text" xml:space="preserve">
-    <value>Хувийн болгосон</value>
+    <value>Танд зориулсан</value>
   </data>
   <data name="Loc_PlaybackSpeed_Text.Text" xml:space="preserve">
     <value>Тоглуулах хурд</value>
@@ -490,10 +490,10 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Тоглуулах жагсаалт</value>
   </data>
   <data name="Loc_Playlists_Text.Text" xml:space="preserve">
-    <value>Тоглуулах жагсаалтууд</value>
+    <value>Тоглуулах жагсаалт</value>
   </data>
   <data name="Loc_Posts_Text.Text" xml:space="preserve">
-    <value>Нийтлэлүүд</value>
+    <value>Нийтлэл</value>
   </data>
   <data name="Loc_PreferredShortsQuality_Text.Text" xml:space="preserve">
     <value>Сонгосон Shorts чанар</value>
@@ -535,7 +535,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>YouTube-ээс хайх</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Хайх урьдчилан харах</value>
+    <value>Гүйлгэх үед урьдчилан харах</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Мэдэгдэл илгээх</value>
@@ -547,7 +547,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Хуваалцах</value>
   </data>
   <data name="Loc_ShareVia_Text.Text" xml:space="preserve">
-    <value>...аар хуваалцах</value>
+    <value>Хуваалцах арга...</value>
   </data>
   <data name="Loc_Shorts_Text.Text" xml:space="preserve">
     <value>Shorts</value>
@@ -559,7 +559,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>QR код харуулах</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Хайх үед видеоны жижиг зургийг харуулах</value>
+    <value>Гүйлгэх үед видеоны жижиг зургийг харуулах</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Захиалах</value>
@@ -589,10 +589,10 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Видео</value>
   </data>
   <data name="Loc_Videos_Text.Text" xml:space="preserve">
-    <value>Видеонууд</value>
+    <value>Видео</value>
   </data>
   <data name="Loc_ViewChannel_Text.Text" xml:space="preserve">
-    <value>Суваг харах</value>
+    <value>Суваг үзэх</value>
   </data>
   <data name="Loc_Views_Text.Text" xml:space="preserve">
     <value>Үзэлт</value>
@@ -637,7 +637,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Тайлбар алга.</value>
   </data>
   <data name="NoDescriptionAvailable" xml:space="preserve">
-    <value>Тайлбар боломжгүй.</value>
+    <value>Тайлбар байхгүй.</value>
   </data>
   <data name="NoName" xml:space="preserve">
     <value>Нэр алга</value>
@@ -712,7 +712,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Үнэлгээ амжилтгүй</value>
   </data>
   <data name="RatingRejectedDetailed" xml:space="preserve">
-    <value>YouTube үнэлгээний хүсэлтийг татгалзсан. TV токен хүчинтэй бөгөөд YouTube үнэлгээний эрхтэй эсэхийг шалгана уу.</value>
+    <value>YouTube үнэлгээний хүсэлтээс татгалзсан. TV токен хүчинтэй бөгөөд YouTube үнэлгээний эрхтэй эсэхийг шалгана уу.</value>
   </data>
   <data name="RecommendedVideo" xml:space="preserve">
     <value>Санал болгосон видео</value>
@@ -760,7 +760,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Хэл</value>
   </data>
   <data name="SettingsLanguageSystem.Content" xml:space="preserve">
-    <value>Системийн үндсэн</value>
+    <value>Системийн өгөгдмөл</value>
   </data>
   <data name="ShareShortDescription" xml:space="preserve">
     <value>Энэ YouTube Short-ыг хуваалцах</value>
@@ -796,16 +796,16 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Гүйлгэх мөр дээрх зарын хэсгүүд</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
-    <value>Өнгөт SponsorBlock мужуудыг харуулах</value>
+    <value>SponsorBlock-н өнгөт хэсгүүдийг харуулах</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
     <value>Захиалах</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
-    <value>захиалагчид</value>
+    <value>захиалагч</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>захиалагчид</value>
+    <value>захиалагч</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>захиалагч</value>
@@ -817,10 +817,10 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Захиалга амжилтгүй</value>
   </data>
   <data name="SubscriptionRejected" xml:space="preserve">
-    <value>YouTube захиалгын хүсэлтийг татгалзсан.</value>
+    <value>YouTube захиалгын хүсэлтээс татгалзсан.</value>
   </data>
   <data name="SubscriptionRejectedDetailed" xml:space="preserve">
-    <value>YouTube захиалгын хүсэлтийг татгалзсан. TV токен хүчинтэй бөгөөд сувгийн ID олдсон эсэхийг шалгана уу.</value>
+    <value>YouTube захиалгын хүсэлтээс татгалзсан. TV токен хүчинтэй бөгөөд сувгийн ID олдсон эсэхийг шалгана уу.</value>
   </data>
   <data name="SubtitleEarlier" xml:space="preserve">
     <value>   Өмнө (+0.25s)</value>
@@ -829,7 +829,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>   Дараа (-0.25s)</value>
   </data>
   <data name="SubtitleReset" xml:space="preserve">
-    <value>Хэвийн зөрүүг сэргээх (0.00 сек)</value>
+    <value>Хэвийн байдалд буцаах (0.00 сек)</value>
   </data>
   <data name="Subtitles" xml:space="preserve">
     <value>Хадмал</value>
@@ -919,7 +919,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Видеог “{0}”-д нэмлээ</value>
   </data>
   <data name="VideoFew" xml:space="preserve">
-    <value>видеонууд</value>
+    <value>видео</value>
   </data>
   <data name="VideoLinkCopied" xml:space="preserve">
     <value>Видео холбоос түр санах ойд хуулсан.</value>
@@ -931,7 +931,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Видео ачаалах хугацаа дууслаа. Интернет холболтоо шалгана уу.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>видеонууд</value>
+    <value>видео</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
     <value>видео</value>
@@ -973,25 +973,25 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Татсан видеог арилгах</value>
   </data>
   <data name="ClearDownloadedVideosDescription" xml:space="preserve">
-    <value>Татсан бүх видеог устгаж, цутгасан өнгөц зурагнууд</value>
+    <value>Татсан бүх видео болон кэшлэсэн жижиг зургийг устгах</value>
   </data>
   <data name="ClearDownloadedVideosConfirmation" xml:space="preserve">
-    <value>Бүх татаж авсан видеонууд болон тэдний өнгөц зургийг бүрмөсөн устгана.</value>
+    <value>Татсан бүх видео болон тэдгээрийн жижиг зургийг бүрмөсөн устгана.</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
     <value>Цэвэрлэх</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Цэвэрлэх</value>
+    <value>Устгах</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Цуцлах</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Орчиндоо зохицох горим</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Видеоны бүдгэрүүлсэн өнгийг тоглуулагчийн эргэн тойронд харуулах</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1069,7 +1069,7 @@ YouTube API Legacy дэмжлэгтэй.
     <value>Хөтөч дээр нэвтрэх</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Тоглуулахад энэ бүртгэлийг ашиглах</value>
+    <value>Энэ бүртгэлийг тоглуулах болон Нүүр хуудасны зөвлөмжид ашиглах</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Нэвтэрсэн · Гарах</value>
@@ -1136,5 +1136,659 @@ YouTube API Legacy дэмжлэгтэй.
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Windows компьютер болон Continuum-д хэвтээ горимд</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Идэвхгүй болгох цаг тохируулагч</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Видеоны төгсгөл</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Тогтвортой дууны түвшин</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Асаалттай</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Бүлгүүд</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Транскрипци</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Хамгийн их дахин тоглуулсан</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Фонтын хэмжээ</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Үсгийн өнгө</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Арын өнгө</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Арын дэвсгэрийн тод байдал</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Анхны байдалд оруулах</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Энгийн</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Цагаан</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Шар</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Ногоон</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Цэнхэр</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Хөх</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Улаан ягаан</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Улаан</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Хар</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Бүлгүүд</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Сийрүүлгийг харуулах</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Нэмэлт үйлдэл</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Буцаах</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Түр зогсоох</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Тоглуулах</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Дараа үзэх рүү хадгалах</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Тоглуулах жагсаалтад хадгалах</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Дараа үзэх</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Өнөөдөр</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Бүгд</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Видео</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Нийтлэл</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Буцах</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Хайх</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Хуваалцах</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>Илүү</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Шилдэг</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Хамгийн шинэ</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Нэмэлт видео</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Автоматаар тоглуулах</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Автоматаар тоглуулах асаалттай байна</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Автоматаар тоглуулах унтраалттай байна</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Автоматаар орчуулах</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Өмнөх видео</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Дараагийн видео</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Бүтэн дэлгэцээр</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Илүү</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Энгийн</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Дэлгэрэнгүй үзэх</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Энэ видеонд</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Захиалсан</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Захиалга цуцлах</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Таалагдаагүй</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Таалагдаагүйг хасах</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Тайлбар</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Хадгалах</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Тоглуулах жагсаалт</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Видео</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Түүх</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>үзэлт</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Хайлтын шүүлтүүр</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Төрөл</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Үргэлжлэх хугацаа</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Байршуулсан огноо</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Чухалчлах</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Онцлогууд</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Бүгд</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Видео</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Сувгууд</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Тоглуулах жагсаалт</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>3 минутаас богино</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3 - 20 минут</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>20 минутаас урт</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Өнөөдөр</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Энэ долоо хоног</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Энэ сар</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Энэ жил</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Хамаарал</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Эрэлттэй байдал</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Хадмал/Хаалттай тайлбар</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Байршил</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Худалдан авсан</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Ерөнхий</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Тоглуулалт</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Таны YouTube-н өгөгдөл</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Тусламж</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Бүгд</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Саяхан байршуулсан</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Видео байхгүй</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Нэвтрэх</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Дуртай видеогоо таашаагаарай</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Нэвтэрч таалагдсан болон хадгалсан видеонууддаа хандана уу</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Нэвтрэх</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Шинэ видеонуудыг бүү алдаарай</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Нэвтэрч дуртай YouTube-н сувгуудынхаа шинэчлэлтийг харна уу</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Хөтчийнхөө бүртгэлээр нэвтэрч, youtube.com дээрхтэй ижил зөвлөмжүүдийг үзээрэй.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Идэвхгүй болгох цаг дууслаа. Үргэлжлүүлэн үзэхийн тулд товшино уу.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Видеог давтах</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Транскрипцийг ачаалж чадсангүй.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>ТВ рүү дамжуулах</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>ТВ дээрээ YouTube-г нээгээд Тохиргоо &gt; ТВ-ийн кодоор холбох хэсэгт очно уу. Тэнд харагдах кодыг энд оруулна уу.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>ТВ-ийн код (12 орон)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Холбох</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>ТВ-ийн код буруу байна. 12 оронтой кодыг шалгаад дахин оролдоно уу.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>ТВ-тэй холбогдож чадсангүй. Дахин оролдоно уу.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>{0} дээр тоглуулж байна</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Эхлүүлэхийн тулд ТВ дээрээ YouTube-г нээнэ үү.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Салгах</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Энэ ТВ-г мартах</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Тайлбарын загвар</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Фонт</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Санс сериф</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Сериф</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Ижил өргөнтэй</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Сонирхохгүй байна</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Сувгийг санал болгохгүй байх</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Видеог хассан</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Бид танд энэ сувгийн видеог дахин санал болгохгүй</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube хүсэлтийг хүлээж авсангүй. Дахин оролдоно уу.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Дараалалд дараагийнх болгож тоглуулах</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Видеог дараалалд нэмсэн</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Видеог хадгалах газар…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Шууд</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Бүх захиалга</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>А-Я</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Шинэ үйл ажиллагаа</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Хамгийн хамааралтай</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Сонирхохгүй байна</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Суваг үзэх</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} таалагдсан</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} таалагдаагүй</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Хариултууд</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Түгжээг тайлахын тулд товшино уу</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Одоо тоглуулах</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Тайлбар унтраалттай байна</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Тайлбар асаалттай: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Тайлбарыг унтраах</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Тайлбарын хугацаа</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Дараагийнх {0} секундийн дараа</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Жижгэрүүлэх</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Дэлгэц түгжих</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Видеог давтах</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Автомат ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Одоогийн видеоны чанар</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Автомат (санал болгосон)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Таны нөхцөлд тохирсон хамгийн сайн чанарыг өгөхөөр тохируулна</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Дүрсний өндөр чанар</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Илүү их дата ашиглана</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Дата хэмнэгч</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Дүрсний бага чанар</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Нарийвчилсан</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Тодорхой нягтрал сонгох</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Энэ сонголт зөвхөн одоогийн видеонд үйлчилнэ. Бүх видеоны чанарыг өөрчлөхийн тулд Та &gt; Тохиргоо хэсэгт очно уу.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 цаг</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Видеоноос хайх</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Хадмал байхгүй</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Нийтэлсэн</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Бүртгэл сэлгэх</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google Бүртгэл</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Суваг үзэх</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Таны видео</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} үзсэн</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Шинэ тоглуулах жагсаалт</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Гарчиг сонгох</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Үүсгэх</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Тоглуулах жагсаалт үүсгэсэн</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Тоглуулах жагсаалт үүсгэж чадсангүй</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Хувийн</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Жагсаалтад ороогүй</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Нийтэд нээлттэй</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Саяхан нэмсэн</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Үзсэн түүхээс хайх</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Үзсэн түүхээс хасах</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Үзсэн түүхээс хассан</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Бүх түүхийг удирдах</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Байршуулсан: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Мэдэгдэл</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Хувийн</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Дурын</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Хүссэн үед</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Шууд</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Хэрэгжүүлэх</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Хайлтын түүхээс хасах</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Дата хэмнэх</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Арын горим ба татсан зүйлс</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Худалдан авалт ба гишүүнчлэл</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Тооцоо ба төлбөр</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Нууцлал</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Видео ба аудионы сонголт</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Тусламж ба бодлого</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube-н Үйлчилгээний нөхцөл</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>Үүсгэсэн: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube одоогоор энэ төхөөрөмжийн нэвтрэлтийг хүлээж авахгүй байна. Хэрэв энэ үргэлжилбэл дахин нэвтэрнэ үү.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Google Бүртгэлдээ хэрхэн нэвтрэхээ сонгоно уу.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Санал болгосон</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Имэйл ба нууц үг</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Бүх зүйл ажиллана: YouTube дээрхтэй ижил зөвлөмж, мөн сэтгэгдэл, санал асуулга, мэдэгдэл.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Имэйл, нууц үгээр үргэлжлүүлэх</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Та нууц үгээ Google-н өөрийнх нь хуудсан дээр оруулна. Апп түүнд хандах боломжгүй.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Нууц үгээ энд бичихгүйгээр өөр утас ашиглан нэвтэрнэ үү. Энэ нь ТВ-д зориулсан YouTube-н нэвтрэлтийг ашигладаг бөгөөд дараах хязгаарлалттай:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Зөвлөмж ба ангилал нь ТВ-д зориулсан YouTube-нх бөгөөд албан ёсны аппаас өөр байж болно.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Та сэтгэгдэл бичих, санал асуулгад оролцох боломжгүй.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Мэдэгдэлд зөвхөн таны захиалсан сувгуудын шинэ видео харагдана.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>QR код ашиглах</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Эсвэл өөр төхөөрөмж дээр youtube.com/activate руу очиж, энэ кодыг оруулна уу:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Өөр аргаар нэвтрэх</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Энэ онцлогийг ашиглахын тулд нэвтэрнэ үү.</value>
   </data>
 </root>

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Storage;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
@@ -27,6 +27,28 @@ namespace YouTube
             public string SearchText { get; set; }
             public DateTime Timestamp { get; set; }
         }
+
+        // One line of the list: what was typed in plain letters and the rest of it in bold.
+        public sealed class SearchRow
+        {
+            internal SearchRow(string text, string query, bool isHistory)
+            {
+                Text = text;
+                IsHistory = isHistory;
+                var typed = !string.IsNullOrEmpty(query) && text.StartsWith(query, StringComparison.OrdinalIgnoreCase) ? query.Length : 0;
+                Typed = text.Substring(0, typed);
+                Rest = text.Substring(typed);
+            }
+
+            public string Text { get; private set; }
+            public string Typed { get; private set; }
+            public string Rest { get; private set; }
+            public bool IsHistory { get; private set; }
+            public Visibility HistoryVisibility { get { return IsHistory ? Visibility.Visible : Visibility.Collapsed; } }
+            public Visibility SuggestionVisibility { get { return IsHistory ? Visibility.Collapsed : Visibility.Visible; } }
+        }
+
+        private const int HistoryRowsWhileTyping = 4;
 
         public Searching()
         {
@@ -217,88 +239,55 @@ namespace YouTube
             }
         }
 
-        private void RemoveHistoryItem_Click(object sender, RoutedEventArgs e)
+        private void Row_RightTapped(object sender, RightTappedRoutedEventArgs e)
         {
-            var button = sender as Button;
-            if (button != null)
+            var row = ((FrameworkElement)sender).DataContext as SearchRow;
+            if (row == null || !row.IsHistory) return;
+            e.Handled = true;
+            new ActionSheet().AddTitle(row.Text).Add("\uE74D", Localization.GetString("RemoveFromSearchHistory"), () =>
             {
-                var historyItem = button.DataContext as SearchHistoryItem;
-                if (historyItem != null)
-                {
-                    _searchHistory.Remove(historyItem);
-                    SaveSearchHistory();
-                    UpdateSearchHistoryVisibility();
-                }
-            }
+                _searchHistory.RemoveAll(x => x.SearchText == row.Text);
+                SaveSearchHistory();
+                ShowRows(SearchInput.Text, new List<string>());
+            }).Show();
         }
 
-        private void HistoryItem_Click(object sender, RoutedEventArgs e)
+        // Puts the text in the box to be continued.
+        private void FillButton_Click(object sender, RoutedEventArgs e)
         {
-            var button = sender as Button;
-            if (button != null)
-            {
-                var historyItem = button.DataContext as SearchHistoryItem;
-                if (historyItem != null)
-                {
-                    SearchInput.Text = historyItem.SearchText;
-                    PerformSearch();
-                }
-            }
+            var row = ((FrameworkElement)sender).DataContext as SearchRow;
+            if (row == null) return;
+            SearchInput.Text = row.Text;
+            SearchInput.Focus(FocusState.Programmatic);
+            SearchInput.SelectionStart = row.Text.Length;
         }
 
-        private void RefreshSearchHistoryItems()
+        // Earlier searches that fit what was typed come first, as in the Android app.
+        private void ShowRows(string query, List<string> suggestions)
         {
-            if (SearchHistoryListView == null)
-            {
-                return;
-            }
-
-            // List<T> does not notify ListView when an item is removed. Resetting the
-            // source keeps the existing persistence format while updating the UI now.
-            SearchHistoryListView.ItemsSource = null;
-            SearchHistoryListView.ItemsSource = _searchHistory;
+            query = (query ?? string.Empty).Trim();
+            var isTyping = query.Length > 0;
+            var history = _searchHistory.Where(x => !string.IsNullOrWhiteSpace(x.SearchText)
+                && (!isTyping || x.SearchText.StartsWith(query, StringComparison.CurrentCultureIgnoreCase)));
+            if (isTyping) history = history.Take(HistoryRowsWhileTyping);
+            var rows = history.Select(x => new SearchRow(x.SearchText, query, true)).ToList();
+            foreach (var text in suggestions)
+                if (!rows.Any(x => string.Equals(x.Text, text, StringComparison.CurrentCultureIgnoreCase)))
+                    rows.Add(new SearchRow(text, query, false));
+            SuggestionsListView.ItemsSource = rows;
+            SuggestionsListView.Visibility = rows.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void UpdateSearchHistoryVisibility()
         {
-            if (string.IsNullOrWhiteSpace(SearchInput.Text))
-            {
-                if (_searchHistory != null && _searchHistory.Any())
-                {
-                    RefreshSearchHistoryItems();
-                    SearchHistoryListView.Visibility = Visibility.Visible;
-                }
-                else
-                {
-                    SearchHistoryListView.ItemsSource = null;
-                    SearchHistoryListView.Visibility = Visibility.Collapsed;
-                }
-                SuggestionsListView.Visibility = Visibility.Collapsed;
-            }
-            else
-            {
-                SearchHistoryListView.Visibility = Visibility.Collapsed;
-            }
+            if (string.IsNullOrWhiteSpace(SearchInput.Text)) ShowRows(null, new List<string>());
         }
 
         private void SuggestionsListView_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var query = e.ClickedItem as string;
-            if (query != null)
-            {
-                SearchInput.Text = query;
-                PerformSearch();
-                return;
-            }
-
-            var historyItem = e.ClickedItem as SearchHistoryItem;
-            if (historyItem != null)
-            {
-                SearchInput.Text = historyItem.SearchText;
-                PerformSearch();
-            }
+            SearchInput.Text = ((SearchRow)e.ClickedItem).Text;
+            PerformSearch();
         }
-
 
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
@@ -326,6 +315,7 @@ namespace YouTube
 
         private void OnBackRequested(object sender, BackRequestedEventArgs e)
         {
+            if (e.Handled) return;
             if (Frame != null && Frame.CanGoBack)
             {
                 e.Handled = true;
@@ -406,20 +396,7 @@ namespace YouTube
                     {
                         if (cancellationToken.IsCancellationRequested) return;
                         if (SuggestionsListView == null) return;
-
-                        if (suggestionsList != null && suggestionsList.Count > 0)
-                        {
-                            SuggestionsListView.ItemsSource = suggestionsList;
-                            SuggestionsListView.Visibility = Visibility.Visible;
-                            if (SearchHistoryListView != null)
-                            {
-                                SearchHistoryListView.Visibility = Visibility.Collapsed;
-                            }
-                        }
-                        else
-                        {
-                            SuggestionsListView.Visibility = Visibility.Collapsed;
-                        }
+                        ShowRows(query, suggestionsList ?? new List<string>());
                     }
                     catch (Exception uiEx)
                     {
@@ -527,18 +504,5 @@ namespace YouTube
             try { source.Dispose(); } catch { }
         }
 
-        private void SuggestionItem_Click(object sender, RoutedEventArgs e)
-        {
-            var button = sender as Button;
-            if (button != null)
-            {
-                var selectedSuggestion = button.DataContext as string;
-                if (!string.IsNullOrEmpty(selectedSuggestion))
-                {
-                    SearchInput.Text = selectedSuggestion;
-                    PerformSearch();
-                }
-            }
-        }
     }
 }

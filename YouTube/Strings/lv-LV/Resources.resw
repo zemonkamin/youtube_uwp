@@ -49,7 +49,7 @@ Versija {0}</value>
     <value>Konti</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Neizdevās ielādēt kontus</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Izskats</value>
@@ -70,7 +70,7 @@ Versija {0}</value>
     <value>Asa sižeta/Piedzīvojumu</value>
   </data>
   <data name="CategoryAll" xml:space="preserve">
-    <value>Viss</value>
+    <value>Visi</value>
   </data>
   <data name="CategoryAnimeAnimation" xml:space="preserve">
     <value>Anime/Animācija</value>
@@ -166,7 +166,7 @@ Versija {0}</value>
     <value>Trilleris</value>
   </data>
   <data name="CategoryTrailers" xml:space="preserve">
-    <value>Reklāmkadri</value>
+    <value>Treileri</value>
   </data>
   <data name="CategoryTravelEvents" xml:space="preserve">
     <value>Ceļojumi un notikumi</value>
@@ -229,7 +229,7 @@ Versija {0}</value>
     <value>Lejupielādēts</value>
   </data>
   <data name="DownloadedVideos" xml:space="preserve">
-    <value>Jūsu lejupielādes</value>
+    <value>Lejupielādētie videoklipi</value>
   </data>
   <data name="DownloadFolder" xml:space="preserve">
     <value>Lejupielāžu mape</value>
@@ -301,7 +301,7 @@ Versija {0}</value>
     <value>Pierakstieties, lai skatītu skatīšanās vēsturi</value>
   </data>
   <data name="HomeAll" xml:space="preserve">
-    <value>Viss</value>
+    <value>Visi</value>
   </data>
   <data name="Language" xml:space="preserve">
     <value>Lietotnes valoda</value>
@@ -343,13 +343,13 @@ Versija {0}</value>
     <value>0 abonentu • 0 videoklipu</value>
   </data>
   <data name="Loc_About_Text.Text" xml:space="preserve">
-    <value>Par</value>
+    <value>Par lietotni</value>
   </data>
   <data name="Loc_Account_Text.Text" xml:space="preserve">
     <value>Konts</value>
   </data>
   <data name="Loc_All_Text.Text" xml:space="preserve">
-    <value>Viss</value>
+    <value>Visi</value>
   </data>
   <data name="Loc_AudioTrack_Text.Text" xml:space="preserve">
     <value>Audio celiņš</value>
@@ -358,7 +358,7 @@ Versija {0}</value>
     <value>Automātiski</value>
   </data>
   <data name="Loc_AutoFullscreenInLandscape_Text.Text" xml:space="preserve">
-    <value>Automātisks pilnekrāns ainavas režīmā</value>
+    <value>Automātisks pilnekrāna režīms ainavas orientācijā</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
     <value>YouTube paziņojumi fonā</value>
@@ -451,7 +451,7 @@ Versija {0}</value>
     <value>...vairāk</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>Šeit tiks rādīti jauni atjauninājumi no jūsu abonementiem.</value>
+    <value>Šeit tiks rādīti jaunumi no jūsu abonementiem.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
     <value>Komentāri nav atrasti.</value>
@@ -535,7 +535,7 @@ Versija {0}</value>
     <value>Meklēt YouTube</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Meklēšanas priekšskatījums</value>
+    <value>Priekšskatījums patīšanas laikā</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Sūtīt paziņojumus</value>
@@ -559,7 +559,7 @@ Versija {0}</value>
     <value>Rādīt QR kodu</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Rādīt videoklipa sīktēlu meklēšanas laikā</value>
+    <value>Rādīt videoklipa sīktēlu patīšanas laikā</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Abonēt</value>
@@ -580,13 +580,13 @@ Versija {0}</value>
     <value>Veids</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>Atcelt abonementu</value>
+    <value>Anulēt abonementu</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>Verifikācijas kods</value>
   </data>
   <data name="Loc_Video_Text.Text" xml:space="preserve">
-    <value>Video</value>
+    <value>Videoklips</value>
   </data>
   <data name="Loc_Videos_Text.Text" xml:space="preserve">
     <value>Videoklipi</value>
@@ -652,10 +652,10 @@ Versija {0}</value>
     <value>Neizdevās atjaunināt paziņojumu iestatījumu.</value>
   </data>
   <data name="NotificationsFailed" xml:space="preserve">
-    <value>Paziņojumi neizdevās</value>
+    <value>Paziņojumu kļūda</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>Šeit tiks rādīti jauni atjauninājumi no jūsu abonementiem.</value>
+    <value>Šeit tiks rādīti jaunumi no jūsu abonementiem.</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
     <value>Pierakstieties, lai skatītu YouTube paziņojumus.</value>
@@ -667,7 +667,7 @@ Versija {0}</value>
     <value>Bez nosaukuma</value>
   </data>
   <data name="NotSignedIn" xml:space="preserve">
-    <value>Nav pierakstījies</value>
+    <value>Neesat pierakstījies</value>
   </data>
   <data name="Off" xml:space="preserve">
     <value>Izslēgts</value>
@@ -793,7 +793,7 @@ Versija {0}</value>
     <value>Pierakstieties, lai skatītos Shorts.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Reklāmas segmenti meklēšanas joslā</value>
+    <value>Reklāmas segmenti norises joslā</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Rādīt krāsainus SponsorBlock diapazonus</value>
@@ -805,7 +805,7 @@ Versija {0}</value>
     <value>abonenti</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>abonenti</value>
+    <value>abonentu</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>abonents</value>
@@ -856,19 +856,19 @@ Versija {0}</value>
     <value>Šodien</value>
   </data>
   <data name="TrendingComedySketches" xml:space="preserve">
-    <value>Komēdiju skeči</value>
+    <value>Humora skeči</value>
   </data>
   <data name="TrendingCookingRecipes" xml:space="preserve">
     <value>Ēdienu receptes</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
-    <value>Pamācības „dari pats”</value>
+    <value>Dari pats</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
     <value>Spēļu spilgtākie brīži</value>
   </data>
   <data name="TrendingMovieTrailers" xml:space="preserve">
-    <value>Filmu reklāmkadri</value>
+    <value>Filmu treileri</value>
   </data>
   <data name="TrendingMusicVideos" xml:space="preserve">
     <value>Mūzikas videoklipi</value>
@@ -931,10 +931,10 @@ Versija {0}</value>
     <value>Videoklipa ielādes noildze. Pārbaudiet interneta savienojumu.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>videoklipi</value>
+    <value>videoklipu</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
-    <value>video</value>
+    <value>videoklips</value>
   </data>
   <data name="VideoPlaybackLowerQuality" xml:space="preserve">
     <value>Video atskaņošanas kļūda. Mēģiniet izvēlēties zemāku kvalitāti.</value>
@@ -982,16 +982,16 @@ Versija {0}</value>
     <value>Notīrīt</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Notīrīt</value>
+    <value>Dzēst</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Atcelt</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Kinematogrāfiskais apgaismojums</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Rādīt ap atskaņotāju izpludinātas videoklipa krāsas</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1069,16 +1069,16 @@ Versija {0}</value>
     <value>Pierakstīšanās pārlūkā</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Izmantot šo kontu atskaņošanai</value>
+    <value>Izmantot šo kontu atskaņošanai un sākumlapas ieteikumiem</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
-    <value>Pierakstīts · Izrakstīties</value>
+    <value>Esat pierakstījies · Izrakstīties</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Pierakstieties Google lapā, atgriezieties YouTube un nospiediet OK.</value>
+    <value>Pierakstieties Google lapā, atgriezieties lietotnē YouTube un nospiediet Labi.</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
-    <value>Vispirms pabeidziet pierakstīšanos Google.</value>
+    <value>Vispirms pabeidziet pierakstīšanos Google kontā.</value>
   </data>
   <data name="WebAccountSignInFailed" xml:space="preserve">
     <value>Neizdevās pabeigt pierakstīšanos. Mēģiniet vēlreiz.</value>
@@ -1126,7 +1126,7 @@ Versija {0}</value>
     <value>Pāriet uz tiešraidi</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
-    <value>Rādīt nepatīk atzīmju skaitu</value>
+    <value>Rādīt atzīmju Nepatīk skaitu</value>
   </data>
   <data name="ShowDislikeCountDescription" xml:space="preserve">
     <value>Return YouTube Dislike aplēse</value>
@@ -1136,5 +1136,659 @@ Versija {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Ainavas režīmā Windows datorā un Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Miega režīma taimeris</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Videoklipa beigās</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Stabils skaļums</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Iesl.</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Epizodes</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Transkripcija</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Visbiežāk atkārtoti atskaņotais</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Fonta lielums</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Fonta krāsa</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Fona krāsa</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Fona necaurredzamība</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Atiestatīt</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Parasts</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Balta</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Dzeltena</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Zaļa</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Ciāna</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Zila</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Fuksīna</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Sarkana</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Melna</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Epizodes</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Rādīt transkripciju</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Citas darbības</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Atsaukt</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pauze</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Atskaņot</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Saglabāt sarakstā Skatīties vēlāk</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Saglabāt atskaņošanas sarakstā</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Skatīties vēlāk</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Šodien</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Visi</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Videoklipi</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Ziņas</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Atpakaļ</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Meklēt</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Kopīgot</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>vairāk</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Populārākie</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Jaunākie</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Vairāk videoklipu</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Automātiskā atskaņošana</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Automātiskā atskaņošana ir ieslēgta</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Automātiskā atskaņošana ir izslēgta</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Automātiskā tulkošana</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Iepriekšējais videoklips</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Nākamais videoklips</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Pilnekrāna režīms</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Vēl</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Parasts</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Lasīt vairāk</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Šajā videoklipā</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Abonēts</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Anulēt abonementu</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Nepatīk</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Noņemt atzīmi Nepatīk</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Apraksts</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Saglabāt</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Atskaņošanas saraksti</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Videoklipi</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Vēsture</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>skatījumu</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Meklēšanas filtri</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Veids</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Ilgums</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Augšupielādes datums</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Prioritātes</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Raksturlielumi</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Visi</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Videoklipi</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Kanāli</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Atskaņošanas saraksti</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Līdz 3 minūtēm</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3–20 minūtes</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Vairāk nekā 20 minūtes</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Šodien</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Šajā nedēļā</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Šajā mēnesī</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Šogad</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Atbilstība</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Popularitāte</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Subtitri</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Atrašanās vieta</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Iegādāts</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Vispārīgi</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Atskaņošana</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Jūsu dati pakalpojumā YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Palīdzība</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Visi</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Jaunākās augšupielādes</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Videoklips nav pieejams</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Pierakstīties</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Baudiet savus iecienītākos videoklipus</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Pierakstieties, lai piekļūtu ar Patīk atzīmētajiem vai saglabātajiem videoklipiem</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Pierakstīties</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Nepalaidiet garām jaunos videoklipus</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Pierakstieties, lai redzētu jaunumus no saviem iecienītākajiem YouTube kanāliem</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Lai redzētu tādus pašus ieteikumus kā vietnē youtube.com, pierakstieties ar pārlūka kontu.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Miega režīma taimeris ir beidzies. Pieskarieties, lai turpinātu skatīties.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Atkārtot videoklipu</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Neizdevās ielādēt transkripciju.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Apraidīt televizorā</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Televizorā atveriet YouTube un atlasiet Iestatījumi &gt; Saistīt ar TV kodu. Ievadiet šeit parādīto kodu.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>TV kods (12 cipari)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Saistīt</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>TV kods nav derīgs. Pārbaudiet 12 ciparus un mēģiniet vēlreiz.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Neizdevās izveidot savienojumu ar televizoru. Mēģiniet vēlreiz.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Tiek atskaņots ierīcē {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Lai sāktu, atveriet YouTube televizorā.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Atvienot</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Aizmirst šo televizoru</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Subtitru stils</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Fonts</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Bez serifiem</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Ar serifiem</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Fiksēta platuma</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Neinteresē</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Neieteikt kanālu</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Videoklips ir noņemts</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Mēs jums vairs neieteiksim šī kanāla videoklipus</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube nepieņēma pieprasījumu. Mēģiniet vēlreiz.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Atskaņot kā nākamo rindā</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Videoklips ir pievienots rindai</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Saglabāt videoklipu…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Tiešraide</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Visi abonementi</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A–Ž</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Jaunas darbības</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Atbilstošākie</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Neinteresē</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Skatīt kanālu</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>Patīk: {0}</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>Nepatīk: {0}</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Atbildes</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Pieskarieties, lai atbloķētu</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Atskaņot tūlīt</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Subtitri ir izslēgti</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Subtitri ir ieslēgti: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Izslēgt subtitrus</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Subtitru laika nobīde</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Nākamais pēc {0} s</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minimizēt</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Bloķēt ekrānu</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Atkārtot videoklipu</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Automātiska ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Pašreizējā videoklipa kvalitāte</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Automātiska (ieteicams)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Pielāgojas apstākļiem, lai nodrošinātu vislabāko pieredzi</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Augstāka attēla kvalitāte</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Patērē vairāk datu</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Datu lietojuma samazināšana</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Zemāka attēla kvalitāte</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Papildu</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Atlasiet konkrētu izšķirtspēju</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Šī izvēle attiecas tikai uz pašreizējo videoklipu. Lai mainītu kvalitāti visiem videoklipiem, atveriet Jūs &gt; Iestatījumi.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 stunda</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Meklēt videoklipā</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Subtitri nav pieejami</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Publicēts</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Mainīt kontu</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google konts</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Skatīt kanālu</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Jūsu videoklipi</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>Noskatīti: {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Jauns atskaņošanas saraksts</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Izvēlieties nosaukumu</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Izveidot</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Atskaņošanas saraksts ir izveidots</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Neizdevās izveidot atskaņošanas sarakstu</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Privāts</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Nav iekļauts sarakstā</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Publisks</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Nesen pievienotie</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Meklēt skatīšanās vēsturē</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Noņemt no skatīšanās vēstures</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Noņemts no skatīšanās vēstures</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Pārvaldīt visu vēsturi</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Augšupielādēts: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Paziņojumi</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Privāts</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Jebkurš</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Jebkurā laikā</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Tiešraide</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Lietot</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Noņemt no meklēšanas vēstures</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Datu lietojuma samazināšana</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Atskaņošana fonā un lejupielādes</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Pirkumi un dalība</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Norēķini un maksājumi</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Konfidencialitāte</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Video un audio preferences</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Palīdzība un politika</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube pakalpojumu sniegšanas noteikumi</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>autors: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube pašlaik nepieņem pierakstīšanos no šīs ierīces. Ja tas turpinās, pierakstieties vēlreiz.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Izvēlieties, kā pierakstīties savā Google kontā.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Ieteicams</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>E-pasts un parole</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Darbojas viss: tādi paši ieteikumi kā pakalpojumā YouTube, kā arī komentāri, aptaujas un paziņojumi.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Turpināt ar e-pastu un paroli</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Paroli ievadāt Google lapā. Lietotnei nav piekļuves tai.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Pierakstieties, izmantojot citu tālruni un neievadot paroli šeit. Tiek izmantota YouTube pierakstīšanās televizoriem, un tai ir ierobežojumi:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Ieteikumi un kategorijas ir no YouTube versijas televizoriem un var atšķirties no oficiālās lietotnes.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Nevar rakstīt komentārus un balsot aptaujās.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Paziņojumos tiek rādīti tikai jauni videoklipi no jūsu abonementiem.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Izmantot QR kodu</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Vai arī citā ierīcē atveriet youtube.com/activate un ievadiet šo kodu:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Pierakstīties citā veidā</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Pierakstieties, lai izmantotu šo funkciju.</value>
   </data>
 </root>

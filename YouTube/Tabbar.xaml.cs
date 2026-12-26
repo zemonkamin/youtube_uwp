@@ -93,6 +93,9 @@ namespace YouTube
 
         private async void Tabbar_Loaded(object sender, RoutedEventArgs e)
         {
+            AccountNews.Changed -= AccountNews_Changed;
+            AccountNews.Changed += AccountNews_Changed;
+            AccountNews_Changed(null, EventArgs.Empty);
             FluentGlassEffectHelper.EnabledChanged -= GlassEffect_EnabledChanged;
             FluentGlassEffectHelper.EnabledChanged += GlassEffect_EnabledChanged;
             VideoAmbientEffectController.EnabledChanged -= GlassEffect_EnabledChanged;
@@ -124,8 +127,14 @@ namespace YouTube
             UpdateShortsButtonState();
         }
 
+        private void AccountNews_Changed(object sender, EventArgs e)
+        {
+            SubscriptionsDot.Visibility = AccountNews.HasNewVideos ? Visibility.Visible : Visibility.Collapsed;
+        }
+
         private void Tabbar_Unloaded(object sender, RoutedEventArgs e)
         {
+            AccountNews.Changed -= AccountNews_Changed;
             StopResponsivePlacement();
             FluentGlassEffectHelper.EnabledChanged -= GlassEffect_EnabledChanged;
             VideoAmbientEffectController.EnabledChanged -= GlassEffect_EnabledChanged;
@@ -393,56 +402,36 @@ namespace YouTube
                 return;
 
             Config.LoadUserToken();
-            bool isAuthenticated = WebAccountSession.IsSignedIn || !string.IsNullOrEmpty(Config.UserToken);
+            ShortsButton.IsEnabled = true;
 
-            if (isAuthenticated)
+            var textBlock = FindTextBlockInButton(ShortsButton);
+            if (textBlock != null)
             {
-                ShortsButton.IsEnabled = true;
-
-                var textBlock = FindTextBlockInButton(ShortsButton);
-                if (textBlock != null)
-                {
-                    textBlock.Foreground = (App.GetThemeBrush("AppPrimaryTextBrush") ?? new SolidColorBrush(Colors.White));
-                }
-
-                var image = FindImageInButton(ShortsButton);
-                if (image != null)
-                {
-                    App.SetThemeImageSource(image, "Assets/tabbar/shorts-icon.png");
-                    image.Opacity = 1.0;
-                }
+                textBlock.Foreground = (App.GetThemeBrush("AppPrimaryTextBrush") ?? new SolidColorBrush(Colors.White));
             }
-            else
+
+            var image = FindImageInButton(ShortsButton);
+            if (image != null)
             {
-                SetButtonDisabled(ShortsButton);
+                App.SetThemeImageSource(image, "Assets/tabbar/shorts-icon.png");
+                image.Opacity = 1.0;
             }
         }
 
-        // Method to update Subscriptions button state based on authentication
         public void UpdateSubscriptionsButtonState()
         {
-            Config.LoadUserToken();
-            bool isAuthenticated = !string.IsNullOrEmpty(Config.UserToken);
+            SubscriptionsButton.IsEnabled = true;
 
-            if (isAuthenticated)
+            var textBlock = FindTextBlockInButton(SubscriptionsButton);
+            if (textBlock != null)
             {
-                SubscriptionsButton.IsEnabled = true;
-
-                var textBlock = FindTextBlockInButton(SubscriptionsButton);
-                if (textBlock != null)
-                {
-                    textBlock.Foreground = (App.GetThemeBrush("AppPrimaryTextBrush") ?? new SolidColorBrush(Colors.White));
-                }
-
-                var image = FindImageInButton(SubscriptionsButton);
-                if (image != null)
-                {
-                    image.Opacity = 1.0;
-                }
+                textBlock.Foreground = (App.GetThemeBrush("AppPrimaryTextBrush") ?? new SolidColorBrush(Colors.White));
             }
-            else
+
+            var image = FindImageInButton(SubscriptionsButton);
+            if (image != null)
             {
-                SetButtonDisabled(SubscriptionsButton);
+                image.Opacity = 1.0;
             }
         }
 
@@ -475,28 +464,6 @@ namespace YouTube
             }
 
             _currentActiveTab = tab;
-        }
-
-        private void SetButtonDisabled(Button button)
-        {
-            if (button != null)
-            {
-                button.IsEnabled = false;
-
-                // Find the TextBlock in the button and set its color to gray
-                var textBlock = FindTextBlockInButton(button);
-                if (textBlock != null)
-                {
-                    textBlock.Foreground = (App.GetThemeBrush("AppMutedTextBrush") ?? new SolidColorBrush(Colors.Gray));
-                }
-
-                // Find the Image in the button and set its opacity to 0.5
-                var image = FindImageInButton(button);
-                if (image != null)
-                {
-                    image.Opacity = 0.5;
-                }
-            }
         }
 
         private void SetHomeTabActive(bool isActive)
@@ -620,6 +587,7 @@ namespace YouTube
 
         private Image FindImageInButton(Button button)
         {
+            if (ReferenceEquals(button, SubscriptionsButton)) return SubscriptionsIcon;
             var stackPanel = button.Content as StackPanel;
             if (stackPanel != null)
             {
@@ -692,13 +660,6 @@ namespace YouTube
             if (!ShortsFeatureController.IsEnabled())
                 return;
 
-            Config.LoadUserToken();
-            if (!WebAccountSession.IsSignedIn && string.IsNullOrEmpty(Config.UserToken))
-            {
-                SetButtonDisabled(ShortsButton);
-                return;
-            }
-
             var frame = Window.Current.Content as Frame;
             if (frame != null && frame.Content.GetType() != typeof(Shorts))
             {
@@ -730,25 +691,10 @@ namespace YouTube
 
         private void AccountButton_Click(object sender, RoutedEventArgs e)
         {
-            // Load token from Config to check if user is authenticated
-            Config.LoadUserToken();
-            bool isAuthenticated = !string.IsNullOrEmpty(Config.UserToken);
-
-            // Navigate to Me page if authenticated, otherwise to Login
+            // Without an account the same tab offers to sign in.
             var frame = Window.Current.Content as Frame;
-            if (frame != null)
-            {
-                if (isAuthenticated)
-                {
-                    if (!(frame.Content is Me)) frame.Navigate(typeof(Me));
-                    else SetActiveTab(ActiveTab.Account);
-                }
-                else
-                {
-                    if (!(frame.Content is Login)) frame.Navigate(typeof(Login));
-                    else SetActiveTab(ActiveTab.Account);
-                }
-            }
+            if (frame != null && !(frame.Content is Me)) frame.Navigate(typeof(Me));
+            else SetActiveTab(ActiveTab.Account);
 
             AccountTabClicked?.Invoke(this, EventArgs.Empty);
         }

@@ -49,7 +49,7 @@ Versioon {0}</value>
     <value>Kontod</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Kontosid ei saanud laadida</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Välimus</value>
@@ -85,7 +85,7 @@ Versioon {0}</value>
     <value>Komöödia</value>
   </data>
   <data name="CategoryDocumentary" xml:space="preserve">
-    <value>Dokumentaal</value>
+    <value>Dokumentaalfilmid</value>
   </data>
   <data name="CategoryDrama" xml:space="preserve">
     <value>Draama</value>
@@ -229,7 +229,7 @@ Versioon {0}</value>
     <value>Alla laaditud</value>
   </data>
   <data name="DownloadedVideos" xml:space="preserve">
-    <value>Teie allalaadimised</value>
+    <value>Allalaaditud videod</value>
   </data>
   <data name="DownloadFolder" xml:space="preserve">
     <value>Allalaadimiste kaust</value>
@@ -361,7 +361,7 @@ Versioon {0}</value>
     <value>Automaatne täisekraan horisontaalvaates</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>YouTube'i teavituste taustateated</value>
+    <value>YouTube'i teavitused taustal</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>Kanal</value>
@@ -427,7 +427,7 @@ Versioon {0}</value>
     <value>Kommentaaride laadimine...</value>
   </data>
   <data name="Loc_LoadingMore_Text.Text" xml:space="preserve">
-    <value>Rohkemate laadimine...</value>
+    <value>Laaditakse rohkem sisu...</value>
   </data>
   <data name="Loc_LoadingMoreHistory_Text.Text" xml:space="preserve">
     <value>Täiendava ajaloo laadimine...</value>
@@ -448,10 +448,10 @@ Versioon {0}</value>
     <value>Tundub, et me ei saa teile videoid laadida.</value>
   </data>
   <data name="Loc_More_Text.Text" xml:space="preserve">
-    <value>...veel</value>
+    <value>...rohkem</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>Teie tellimuste uued värskendused kuvatakse siin.</value>
+    <value>Siin kuvatakse teie tellimuste uus sisu.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
     <value>Kommentaare ei leitud.</value>
@@ -484,7 +484,7 @@ Versioon {0}</value>
     <value>Isikupärastatud</value>
   </data>
   <data name="Loc_PlaybackSpeed_Text.Text" xml:space="preserve">
-    <value>Taasesituse kiirus</value>
+    <value>Esituskiirus</value>
   </data>
   <data name="Loc_Playlist_Text.Text" xml:space="preserve">
     <value>Esitusloend</value>
@@ -535,7 +535,7 @@ Versioon {0}</value>
     <value>Otsi YouTube'ist</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Otsingu eelvaade</value>
+    <value>Eelvaade kerimisel</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Saada teavitusi</value>
@@ -547,7 +547,7 @@ Versioon {0}</value>
     <value>Jaga</value>
   </data>
   <data name="Loc_ShareVia_Text.Text" xml:space="preserve">
-    <value>Jaga kaudu...</value>
+    <value>Jagamisviis...</value>
   </data>
   <data name="Loc_Shorts_Text.Text" xml:space="preserve">
     <value>Shorts</value>
@@ -559,7 +559,7 @@ Versioon {0}</value>
     <value>Kuva QR-kood</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Kuva otsimisel video pisipilt</value>
+    <value>Kuva kerimisel video pisipilt</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Telli</value>
@@ -598,7 +598,7 @@ Versioon {0}</value>
     <value>Vaatamised</value>
   </data>
   <data name="Loc_You_Text.Text" xml:space="preserve">
-    <value>Sina</value>
+    <value>Teie</value>
   </data>
   <data name="LoginLoadingQr" xml:space="preserve">
     <value>QR-koodi laadimine...</value>
@@ -652,10 +652,10 @@ Versioon {0}</value>
     <value>Teavituseelistust ei saanud värskendada.</value>
   </data>
   <data name="NotificationsFailed" xml:space="preserve">
-    <value>Teavitused ebaõnnestusid</value>
+    <value>Teavituste viga</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>Teie tellimuste uued värskendused kuvatakse siin.</value>
+    <value>Siin kuvatakse teie tellimuste uus sisu.</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
     <value>YouTube'i teavituste nägemiseks logige sisse.</value>
@@ -685,10 +685,10 @@ Versioon {0}</value>
     <value>Taasesitus ebaõnnestus</value>
   </data>
   <data name="PlaybackSpeed" xml:space="preserve">
-    <value>Taasesituse kiirus</value>
+    <value>Esituskiirus</value>
   </data>
   <data name="PlayerNotInitialized" xml:space="preserve">
-    <value>Videot ei saanud esitada. Mängija pole lähtestatud.</value>
+    <value>Videot ei saanud esitada. Pleier pole lähtestatud.</value>
   </data>
   <data name="Playlist" xml:space="preserve">
     <value>Esitusloend</value>
@@ -793,7 +793,7 @@ Versioon {0}</value>
     <value>Shortsi vaatamiseks logige sisse.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Reklaamilõigud otsinguribal</value>
+    <value>Reklaamilõigud edenemisribal</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Kuva värvilised SponsorBlocki vahemikud</value>
@@ -802,10 +802,10 @@ Versioon {0}</value>
     <value>Telli</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
-    <value>tellijad</value>
+    <value>tellijat</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>tellijad</value>
+    <value>tellijat</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>tellija</value>
@@ -856,13 +856,13 @@ Versioon {0}</value>
     <value>Täna</value>
   </data>
   <data name="TrendingComedySketches" xml:space="preserve">
-    <value>Komöödia sketšid</value>
+    <value>Huumorisketšid</value>
   </data>
   <data name="TrendingCookingRecipes" xml:space="preserve">
     <value>Toiduretseptid</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
-    <value>Isetegemise õpetused</value>
+    <value>Tee ise</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
     <value>Mängude tipphetked</value>
@@ -919,7 +919,7 @@ Versioon {0}</value>
     <value>Video lisati esitusloendisse „{0}“</value>
   </data>
   <data name="VideoFew" xml:space="preserve">
-    <value>videod</value>
+    <value>videot</value>
   </data>
   <data name="VideoLinkCopied" xml:space="preserve">
     <value>Video link kopeeriti lõikelauale.</value>
@@ -931,7 +931,7 @@ Versioon {0}</value>
     <value>Video laadimine aegus. Kontrollige internetiühendust.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>videod</value>
+    <value>videot</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
     <value>video</value>
@@ -979,19 +979,19 @@ Versioon {0}</value>
     <value>Kõik allalaaditud videod ja nende pisipildid kustutatakse jäädavalt.</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
-    <value>Eemalda</value>
+    <value>Kustuta</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Eemalda</value>
+    <value>Kustuta</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>Saab sisse lülitada</value>
+    <value>Tühista</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Sume režiim</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Kuva pleieri ümber video hägustatud värvid</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1069,19 +1069,19 @@ Versioon {0}</value>
     <value>Sisselogimine brauseris</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Kasuta seda kontot esitamiseks</value>
+    <value>Kasuta seda kontot esitamiseks ja avalehe soovituste jaoks</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Sisse logitud · Logi välja</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Logi Google&apos;i lehel sisse, naase YouTube&apos;i ja vajuta OK.</value>
+    <value>Logige Google'i lehel sisse, naaske YouTube'i ja vajutage OK.</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
-    <value>Lõpeta esmalt Google&apos;isse sisselogimine.</value>
+    <value>Lõpetage esmalt Google'isse sisselogimine.</value>
   </data>
   <data name="WebAccountSignInFailed" xml:space="preserve">
-    <value>Sisselogimist ei saanud lõpule viia. Proovi uuesti.</value>
+    <value>Sisselogimist ei saanud lõpule viia. Proovige uuesti.</value>
   </data>
   <data name="CommentPlaceholder" xml:space="preserve">
     <value>Lisa kommentaar...</value>
@@ -1096,10 +1096,10 @@ Versioon {0}</value>
     <value>YouTube ei luba seda videot kommenteerida.</value>
   </data>
   <data name="CommentBrowserSignInRequired" xml:space="preserve">
-    <value>Kommentaaride postitamiseks logi brauseris sisse.</value>
+    <value>Kommentaaride postitamiseks logige brauseris sisse.</value>
   </data>
   <data name="CommentOwnAuthor" xml:space="preserve">
-    <value>Sina</value>
+    <value>Teie</value>
   </data>
   <data name="LiveChatTitle" xml:space="preserve">
     <value>Otsevestlus</value>
@@ -1136,5 +1136,659 @@ Versioon {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Rõhtpaigutuses Windowsi arvutis ja Continuumis</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Unetaimer</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Video lõpus</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Stabiilne helitugevus</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Sees</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Peatükid</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Transkriptsioon</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Enim esitatud</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Fondi suurus</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Fondi värv</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Tausta värv</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Tausta läbipaistmatus</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Lähtesta</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Vaba</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Valge</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Kollane</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Roheline</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Rohekassinine</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Sinine</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Fuksiinpunane</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Punane</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Must</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Peatükid</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Kuva transkriptsioon</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Veel toiminguid</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Võta tagasi</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Peata</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Esita</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Salvesta hiljem vaadatavate videote hulka</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Salvesta esitusloendisse</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Hiljem vaatamiseks</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Täna</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Kõik</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Videod</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Postitused</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Tagasi</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Otsige</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Jaga</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>rohkem</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Hinnatuimad</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Uusimad</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Rohkem videoid</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Automaatesitus</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Automaatesitus on sees</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Automaatesitus on väljas</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Automaatne tõlkimine</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Eelmine video</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Järgmine video</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Täisekraan</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Rohkem</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Normaalne</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Loe rohkem</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Selles videos</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Tellitud</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Loobu tellimusest</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Ei meeldi</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Tühista ebameeldivaks märkimine</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Kirjeldus</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Salvesta</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Esitusloendid</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Videod</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Ajalugu</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>vaatamist</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Otsingufiltrid</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Tüüp</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Kestus</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Üleslaadimise kuupäev</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Prioriteetsus</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Funktsioonid</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Kõik</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Videod</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Kanalid</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Esitusloendid</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Alla 3 minuti</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3–20 minutit</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Üle 20 minuti</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Täna</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>See nädal</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>See kuu</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>See aasta</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Asjakohasus</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Populaarsus</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Subtiitrid</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Asukoht</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Ostetud</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Üldised</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Esitamine</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Teie andmed YouTube'is</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Abi</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Kõik</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Hiljuti üles laaditud</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Video ei ole saadaval</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Logi sisse</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Lemmikvideod on käeulatuses</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Kui logite sisse, näete meeldivaks märgitud ja salvestatud videoid</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Logi sisse</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Vaadake kindlasti uusi videoid</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Kui logite sisse, näete tellitud YouTube'i kanalite uue sisu voogu</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Logige sisse brauseris kasutatava kontoga, et näha samu soovitusi nagu saidil youtube.com.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Unetaimeri aeg sai läbi. Puudutage vaatamise jätkamiseks.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Esita videot korduvalt</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Transkriptsiooni ei saanud laadida.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Kanna üle telerisse</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Avage teleris YouTube ja valige Seaded &gt; Lingi telerikoodiga. Sisestage siia kuvatav kood.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Telerikood (12 numbrit)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Ühenda</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Telerikood ei sobi. Kontrollige 12 numbrit ja proovige uuesti.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Teleriga ei saanud ühendust luua. Proovige uuesti.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Esitatakse seadmes {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Alustamiseks avage teleris YouTube.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Katkesta ühendus</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Unusta see teler</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Subtiitrite stiil</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Seriifideta</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Seriifidega</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Püsisammuga</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Ei paku huvi</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Ära soovita kanalit</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Video eemaldati</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Me ei soovita teile enam selle kanali videoid</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube ei võtnud taotlust vastu. Proovige uuesti.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Esita järjekorras järgmisena</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Video lisati järjekorda</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Salvesta video …</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Otse</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Kõik tellimused</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A–Ü</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Uued tegevused</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Kõige asjakohasemad</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Ei paku huvi</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Kuva kanal</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>Meeldimisi: {0}</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>Mittemeeldimisi: {0}</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Vastused</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Puudutage avamiseks</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Esita kohe</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Subtiitrid on väljas</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Subtiitrid on sees: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Lülita subtiitrid välja</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Subtiitrite ajastus</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Järgmine video {0} s pärast</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minimeeri</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Lukusta ekraan</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Esita videot korduvalt</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Automaatne ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Praeguse video kvaliteet</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Automaatne (soovitatav)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Kohandub teie tingimustega, et pakkuda parimat kasutuskogemust</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Kõrgem pildikvaliteet</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Kasutab rohkem andmemahtu</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Andmemahu säästmine</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Madalam pildikvaliteet</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Täpsemad</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Valige konkreetne eraldusvõime</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>See valik kehtib ainult praeguse video kohta. Kõigi videote kvaliteedi muutmiseks avage Teie &gt; Seaded.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 tund</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Otsi videost</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Subtiitrid pole saadaval</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Avaldatud</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Vaheta kontot</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google'i konto</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Kuva kanal</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Teie videod</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>Vaadatud: {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Uus esitusloend</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Valige pealkiri</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Loo</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Esitusloend on loodud</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Esitusloendit ei saanud luua</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Privaatne</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Loendis mitteolev</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Avalik</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Hiljuti lisatud</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Otsi vaatamisajaloost</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Eemalda vaatamisajaloost</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Vaatamisajaloost eemaldatud</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Halda kogu ajalugu</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Üles laaditud: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Teavitused</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Privaatne</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Mis tahes</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Mis tahes aeg</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Otse</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Rakenda</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Eemalda otsinguajaloost</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Andmemahu säästmine</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Taustal esitamine ja allalaadimised</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Ostud ja liikmesused</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Arveldamine ja maksed</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Privaatsus</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Video- ja helieelistused</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Abi ja eeskirjad</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube'i teenusetingimused</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>autor: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube ei aktsepteeri praegu selle seadme sisselogimist. Kui see kordub, logige uuesti sisse.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Valige, kuidas Google'i kontole sisse logida.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Soovitatav</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>E-posti aadress ja parool</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Kõik toimib: samad soovitused nagu YouTube'is ning kommentaarid, küsitlused ja teavitused.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Jätka e-posti aadressi ja parooliga</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Sisestate parooli Google'i enda lehel. Rakendusel pole sellele juurdepääsu.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Logige sisse teise telefoni abil, ilma siin parooli sisestamata. See kasutab YouTube'i telerite sisselogimist ja sellel on piirangud:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Soovitused ja kategooriad pärinevad telerite YouTube'ist ning võivad ametliku rakenduse omadest erineda.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Te ei saa kommentaare kirjutada ega küsitlustes hääletada.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Teavitustes kuvatakse ainult teie tellimuste uued videod.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Kasuta QR-koodi</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Või avage teises seadmes youtube.com/activate ja sisestage see kood:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Logi sisse muul viisil</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Selle funktsiooni kasutamiseks logige sisse.</value>
   </data>
 </root>

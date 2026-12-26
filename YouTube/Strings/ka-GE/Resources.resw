@@ -49,7 +49,7 @@
     <value>ანგარიშები</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>ანგარიშების ჩატვირთვა ვერ მოხერხდა</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>გარეგნობა</value>
@@ -67,7 +67,7 @@
     <value>&lt; უკან</value>
   </data>
   <data name="CategoryActionAdventure" xml:space="preserve">
-    <value>მოქმედება/თავგადასავალი</value>
+    <value>მძაფრსიუჟეტიანი/სათავგადასავლო</value>
   </data>
   <data name="CategoryAll" xml:space="preserve">
     <value>ყველა</value>
@@ -109,7 +109,7 @@
     <value>თამაშები</value>
   </data>
   <data name="CategoryHorror" xml:space="preserve">
-    <value>საშინელება</value>
+    <value>საშინელებათა</value>
   </data>
   <data name="CategoryHowtoStyle" xml:space="preserve">
     <value>გზამკვლევები და სტილი</value>
@@ -175,7 +175,7 @@
     <value>ვიდეობლოგი</value>
   </data>
   <data name="CategoryVideoGames" xml:space="preserve">
-    <value>ვიდეო თამაშები</value>
+    <value>ვიდეოთამაშები</value>
   </data>
   <data name="Channel" xml:space="preserve">
     <value>არხი</value>
@@ -220,7 +220,7 @@
     <value>{0} დღის წინ</value>
   </data>
   <data name="DescriptionNotAvailable" xml:space="preserve">
-    <value>აღწერა მიუწვდომელია</value>
+    <value>აღწერილობა მიუწვდომელია</value>
   </data>
   <data name="Download" xml:space="preserve">
     <value>ჩამოტვირთვა</value>
@@ -334,7 +334,7 @@
     <value>რეკომენდაციების ჩვენება საწყის ეკრანზე</value>
   </data>
   <data name="LoadingDescription" xml:space="preserve">
-    <value>აღწერა იტვირთება...</value>
+    <value>აღწერილობა იტვირთება...</value>
   </data>
   <data name="LoadingFailed" xml:space="preserve">
     <value>ჩატვირთვა ვერ მოხერხდა</value>
@@ -361,7 +361,7 @@
     <value>ავტომატური სრულეკრანიანი რეჟიმი ჰორიზონტალურად</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>YouTube შეტყობინებების ფონური გაფრთხილებები</value>
+    <value>YouTube-ის ფონური შეტყობინებები</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>არხი</value>
@@ -388,7 +388,7 @@
     <value>დასაკრავი სიის ჩატვირთვა ვერ მოხერხდა</value>
   </data>
   <data name="Loc_Description_Text.Text" xml:space="preserve">
-    <value>აღწერა</value>
+    <value>აღწერილობა</value>
   </data>
   <data name="Loc_EveryHour_Text.Text" xml:space="preserve">
     <value>ყოველ საათში</value>
@@ -535,7 +535,7 @@
     <value>YouTube-ზე ძიება</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>ძიების წინასწარი ნახვა</value>
+    <value>წინასწარი ნახვა გადახვევისას</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>შეტყობინებების გაგზავნა</value>
@@ -547,7 +547,7 @@
     <value>გაზიარება</value>
   </data>
   <data name="Loc_ShareVia_Text.Text" xml:space="preserve">
-    <value>გაზიარება ...-ით</value>
+    <value>გაზიარების გზა...</value>
   </data>
   <data name="Loc_Shorts_Text.Text" xml:space="preserve">
     <value>Shorts</value>
@@ -559,7 +559,7 @@
     <value>QR კოდის ჩვენება</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>ძიებისას ვიდეოს ესკიზის ჩვენება</value>
+    <value>გადახვევისას ვიდეოს მინიატურის ჩვენება</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>გამოწერა</value>
@@ -571,7 +571,7 @@
     <value>სუბტიტრები</value>
   </data>
   <data name="Loc_TrendingSearches_Text.Text" xml:space="preserve">
-    <value>ტრენდული ძიებები</value>
+    <value>პოპულარული ძიებები</value>
   </data>
   <data name="Loc_TryAgain_Content.Content" xml:space="preserve">
     <value>ხელახლა ცდა</value>
@@ -634,10 +634,10 @@
     <value>მონაცემები არ არის</value>
   </data>
   <data name="NoDescription" xml:space="preserve">
-    <value>აღწერა არ არის.</value>
+    <value>აღწერილობა არ არის.</value>
   </data>
   <data name="NoDescriptionAvailable" xml:space="preserve">
-    <value>აღწერა მიუწვდომელია.</value>
+    <value>აღწერილობა მიუწვდომელია.</value>
   </data>
   <data name="NoName" xml:space="preserve">
     <value>სახელი არ არის</value>
@@ -652,7 +652,7 @@
     <value>შეტყობინებების პარამეტრის განახლება ვერ მოხერხდა.</value>
   </data>
   <data name="NotificationsFailed" xml:space="preserve">
-    <value>შეტყობინებები ვერ შესრულდა</value>
+    <value>შეტყობინებების ჩატვირთვა ვერ მოხერხდა</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
     <value>თქვენი გამოწერების ახალი განახლებები აქ გამოჩნდება.</value>
@@ -796,16 +796,16 @@
     <value>რეკლამის მონაკვეთები გადახვევის ზოლზე</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
-    <value>SponsorBlock-ის ფერადი დიაპაზონების ჩვენება</value>
+    <value>SponsorBlock-ის ფერადი მონაკვეთების ჩვენება</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
     <value>გამოწერა</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
-    <value>გამომწერები</value>
+    <value>გამომწერი</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>გამომწერები</value>
+    <value>გამომწერი</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>გამომწერი</value>
@@ -829,7 +829,7 @@
     <value>   გვიან (-0.25s)</value>
   </data>
   <data name="SubtitleReset" xml:space="preserve">
-    <value>ჩვეულებრივი წანაცვლების აღდგენა (0,00 წმ)</value>
+    <value>ჩვეულებრივზე დაბრუნება (0,00 წმ)</value>
   </data>
   <data name="Subtitles" xml:space="preserve">
     <value>სუბტიტრები</value>
@@ -919,7 +919,7 @@
     <value>ვიდეო დაემატა „{0}“-ს</value>
   </data>
   <data name="VideoFew" xml:space="preserve">
-    <value>ვიდეოები</value>
+    <value>ვიდეო</value>
   </data>
   <data name="VideoLinkCopied" xml:space="preserve">
     <value>ვიდეოს ბმული დაკოპირდა გაცვლის ბუფერში.</value>
@@ -931,7 +931,7 @@
     <value>ვიდეოს ჩატვირთვის დრო ამოიწურა. შეამოწმეთ ინტერნეტ კავშირი.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>ვიდეოები</value>
+    <value>ვიდეო</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
     <value>ვიდეო</value>
@@ -970,28 +970,28 @@
     <value>YouTube ვიდეო</value>
   </data>
   <data name="ClearDownloadedVideos" xml:space="preserve">
-    <value>Ჩამოტვირთული ვიდეოების წაშლა</value>
+    <value>ჩამოტვირთული ვიდეოების წაშლა</value>
   </data>
   <data name="ClearDownloadedVideosDescription" xml:space="preserve">
-    <value>Ყველა ჩამოტვირთული ვიდეოსა და ქეშირებული მინიატურის წაშლა</value>
+    <value>ყველა ჩამოტვირთული ვიდეოსა და ქეშირებული მინიატურის წაშლა</value>
   </data>
   <data name="ClearDownloadedVideosConfirmation" xml:space="preserve">
-    <value>Ყველა ჩამოტვირთული ვიდეო და მისი მინიატურა სამუდამოდ წაიშლება.</value>
+    <value>ყველა ჩამოტვირთული ვიდეო და მისი მინიატურა სამუდამოდ წაიშლება.</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
-    <value>გაწმენდა</value>
+    <value>გასუფთავება</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>გაწმენდა</value>
+    <value>წაშლა</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>შეწყვეტა</value>
+    <value>გაუქმება</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>ემბიენტ რეჟიმი</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>დამკვრელის გარშემო ვიდეოს ბუნდოვანი ფერების ჩვენება</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1051,10 +1051,10 @@
     <value>ძიების ზოლის ცენტრში ჩვენება</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
-    <value>მინი პლეერი ყოველთვის ზემოდან</value>
+    <value>მინიდამკვრელი ყოველთვის ზემოდან</value>
   </data>
   <data name="DesktopMiniPlayerWindowDescription" xml:space="preserve">
-    <value>გახსენით მინი პლეერი ცალკე, ყოველთვის ზემოდან მდებარე ფანჯარაში</value>
+    <value>გახსენით მინიდამკვრელი ცალკე, ყოველთვის ზემოდან მდებარე ფანჯარაში</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableMobile" xml:space="preserve">
     <value>Windows 10 Mobile-ზე მიუწვდომელია</value>
@@ -1069,13 +1069,13 @@
     <value>ბრაუზერში შესვლა</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>ამ ანგარიშის გამოყენება დაკვრისთვის</value>
+    <value>ამ ანგარიშის გამოყენება დაკვრისა და მთავარი გვერდის რეკომენდაციებისთვის</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>შესული ხართ · გასვლა</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>შედით Google-ის გვერდზე, დაბრუნდით YouTube-ზე და დააჭირეთ OK-ს.</value>
+    <value>შედით Google-ის გვერდზე, დაბრუნდით YouTube-ზე და დააჭირეთ ღილაკს „კარგი“.</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
     <value>ჯერ დაასრულეთ Google-ში შესვლა.</value>
@@ -1117,16 +1117,16 @@
     <value>ჩატთან ხელახლა დაკავშირება…</value>
   </data>
   <data name="LiveWaiting" xml:space="preserve">
-    <value>მაუწყებლობის მოლოდინი…</value>
+    <value>ტრანსლაციის მოლოდინი…</value>
   </data>
   <data name="LiveEnded" xml:space="preserve">
-    <value>მაუწყებლობა დასრულდა</value>
+    <value>ტრანსლაცია დასრულდა</value>
   </data>
   <data name="LiveGoToEdge" xml:space="preserve">
     <value>პირდაპირ ეთერზე გადასვლა</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
-    <value>არ მოწონების რაოდენობის ჩვენება</value>
+    <value>დაწუნებების რაოდენობის ჩვენება</value>
   </data>
   <data name="ShowDislikeCountDescription" xml:space="preserve">
     <value>Return YouTube Dislike-ის შეფასება</value>
@@ -1136,5 +1136,659 @@
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>ჰორიზონტალურ რეჟიმში Windows კომპიუტერსა და Continuum-ზე</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>ძილის ტაიმერი</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>ვიდეოს დასასრული</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>სტაბილური ხმა</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>ჩართული</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>თავები</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>ტრანსკრიპტი</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>ყველაზე ხშირად დაკრული</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>შრიფტის ზომა</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>შრიფტის ფერი</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>ფონის ფერი</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>ფონის გაუმჭვირვალობა</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>საწყისზე დაბრუნება</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>ჩვეულებრივი</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>თეთრი</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>ყვითელი</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>მწვანე</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>ფირუზისფერი</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>ლურჯი</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>მეწამული</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>წითელი</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>შავი</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>თავები</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>ტრანსკრიპტის ჩვენება</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>სხვა ქმედებები</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>მოქმედების დაბრუნება</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>პაუზა</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>დაკვრა</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>მოგვიანებით სანახავებში შენახვა</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>დასაკრავ სიაში შენახვა</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>მოგვიანებით სანახავი</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>დღეს</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>ყველა</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>ვიდეოები</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>პოსტები</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>უკან</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>ძიება</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>გაზიარება</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>მეტი</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>საუკეთესო</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>უახლესი</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>მეტი ვიდეო</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>ავტომატური დაკვრა</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>ავტომატურად დაკვრა ჩართულია</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>ავტომატურად დაკვრა გამორთულია</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>ავტომატური თარგმანი</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>წინა ვიდეო</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>შემდეგი ვიდეო</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>სრული ეკრანი</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>მეტი</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>ჩვეულებრივი</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>ვრცლად</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>ამ ვიდეოში</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>გამოწერილი</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>გამოწერის გაუქმება</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>დაწუნება</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>დაწუნების წაშლა</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>აღწერილობა</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>შენახვა</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>დასაკრავი სიები</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>ვიდეოები</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>ისტორია</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>ნახვა</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>ძიების ფილტრები</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>ტიპი</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>ხანგრძლივობა</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>ატვირთვის თარიღი</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>პრიორიტეტის მინიჭება</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>მახასიათებლები</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>ყველა</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>ვიდეოები</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>არხები</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>დასაკრავი სიები</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>3 წუთზე ნაკლები</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3-20 წუთი</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>20 წუთზე მეტი</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>დღეს</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>ამ კვირაში</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>ამ თვეში</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>ამ წელს</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>შესაბამისობა</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>პოპულარობა</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>სუბტიტრები/დახურული სუბტიტრები</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>მდებარეობა</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>შეძენილი</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>ზოგადი</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>დაკვრა</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>თქვენი მონაცემები YouTube-ში</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>დახმარება</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>ყველა</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>ახლახან ატვირთული</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>ვიდეო მიუწვდომელია</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>შესვლა</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>ისიამოვნეთ თქვენი საყვარელი ვიდეოებით</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>შედით თქვენ მიერ მოწონებულ ან შენახულ ვიდეოებზე წვდომისთვის</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>შესვლა</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>არ გამოგრჩეთ ახალი ვიდეოები</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>შედით თქვენი საყვარელი YouTube არხების განახლებების სანახავად</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>შედით ბრაუზერის ანგარიშით და იხილეთ იგივე რეკომენდაციები, რაც youtube.com-ზე.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>ძილის ტაიმერი დასრულდა. შეეხეთ ყურების გასაგრძელებლად.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} წთ</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>ვიდეოს გამეორება</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>ტრანსკრიპტის ჩატვირთვა ვერ მოხერხდა.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>ტელევიზორზე ტრანსლირება</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>ტელევიზორზე გახსენით YouTube და გადადით: პარამეტრები &gt; ტელევიზორის კოდით დაკავშირება. ნაჩვენები კოდი შეიყვანეთ აქ.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>ტელევიზორის კოდი (12 ციფრი)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>დაკავშირება</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>ტელევიზორის კოდი არასწორია. შეამოწმეთ 12 ციფრი და ცადეთ ხელახლა.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>ტელევიზორთან დაკავშირება ვერ მოხერხდა. ცადეთ ხელახლა.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>უკრავს მოწყობილობაზე: {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>დასაწყებად გახსენით YouTube ტელევიზორზე.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>კავშირის გაწყვეტა</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>ამ ტელევიზორის დავიწყება</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>სუბტიტრების სტილი</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>შრიფტი</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>სანს სერიფი</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>სერიფი</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>თანაბარი სიგანის</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>არ მაინტერესებს</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>არ მირჩიო ეს არხი</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>ვიდეო ამოშლილია</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>ამ არხის ვიდეოებს აღარ შემოგთავაზებთ</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube-მა მოთხოვნა არ მიიღო. ცადეთ ხელახლა.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>რიგში შემდეგად დაკვრა</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>ვიდეო რიგს დაემატა</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>ვიდეოს შენახვა სიაში…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>პირდაპირ ეთერში</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>ყველა გამოწერა</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>ა-ჰ</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>ახალი აქტივობა</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>ყველაზე შესაბამისი</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>არ მაინტერესებს</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>არხის ნახვა</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} მოწონება</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} დაწუნება</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>პასუხები</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>შეეხეთ განსაბლოკად</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>ახლა დაკვრა</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>სუბტიტრები გამორთულია</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>სუბტიტრები ჩართულია: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>სუბტიტრების გამორთვა</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>სუბტიტრების დრო</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>შემდეგი დაიწყება {0} წამში</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>ჩაკეცვა</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>ეკრანის ჩაკეტვა</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>ვიდეოს გამეორება</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>ავტომატური ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>მიმდინარე ვიდეოს ხარისხი</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>ავტომატური (რეკომენდებული)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>მორგებულია თქვენს პირობებზე საუკეთესო გამოცდილებისთვის</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>სურათის მაღალი ხარისხი</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>მეტ მონაცემს იყენებს</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>მონაცემთა დამზოგველი</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>სურათის დაბალი ხარისხი</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>გაფართოებული</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>აირჩიეთ კონკრეტული გარჩევადობა</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>ეს არჩევანი მხოლოდ მიმდინარე ვიდეოს ეხება. ყველა ვიდეოს ხარისხის შესაცვლელად გადადით: თქვენ &gt; პარამეტრები.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 საათი</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>ვიდეოში ძიება</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>სუბტიტრები მიუწვდომელია</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>გამოქვეყნდა</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>ანგარიშის გადართვა</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google ანგარიში</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>არხის ნახვა</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>თქვენი ვიდეოები</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>ნანახია: {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>ახალი დასაკრავი სია</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>აირჩიეთ სათაური</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>შექმნა</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>დასაკრავი სია შეიქმნა</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>დასაკრავი სიის შექმნა ვერ მოხერხდა</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>პირადი</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>სიაში არშესული</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>საჯარო</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>ახლახან დამატებული</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>ნახვის ისტორიაში ძიება</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>ნახვის ისტორიიდან ამოშლა</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>ამოიშალა ნახვის ისტორიიდან</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>მთელი ისტორიის მართვა</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>აიტვირთა: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>შეტყობინებები</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>პირადი</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>ნებისმიერი</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>ნებისმიერ დროს</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>პირდაპირ ეთერში</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>გამოყენება</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>ძიების ისტორიიდან ამოშლა</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>მონაცემთა დაზოგვა</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>ფონური რეჟიმი და ჩამოტვირთვები</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>შენაძენები და წევრობები</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>ანგარიშსწორება და გადახდები</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>კონფიდენციალურობა</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>ვიდეოსა და აუდიოს პარამეტრები</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>დახმარება და წესები</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube-ის მომსახურების პირობები</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>ავტორი: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube ამჟამად არ იღებს ამ მოწყობილობიდან შესვლას. თუ ეს გაგრძელდა, ხელახლა შედით ანგარიშში.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>აირჩიეთ, როგორ შეხვალთ თქვენს Google ანგარიშში.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>რეკომენდებული</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>ელფოსტა და პაროლი</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>ყველაფერი მუშაობს: იგივე რეკომენდაციები, რაც YouTube-ზე, ასევე კომენტარები, გამოკითხვები და შეტყობინებები.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>ელფოსტითა და პაროლით გაგრძელება</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>პაროლი შეგყავთ თავად Google-ის გვერდზე. აპს მასზე წვდომა არ აქვს.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>შედით სხვა ტელეფონით, პაროლის აქ აკრეფის გარეშე. ეს ხერხი იყენებს ტელევიზორის YouTube-ში შესვლას და აქვს შეზღუდვები:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>რეკომენდაციები და კატეგორიები ტელევიზორის YouTube-იდანაა და შეიძლება განსხვავდებოდეს ოფიციალური აპისგან.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>ვერ დაწერთ კომენტარებს და ვერ მიიღებთ მონაწილეობას გამოკითხვებში.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>შეტყობინებებში ჩანს მხოლოდ თქვენი გამოწერების ახალი ვიდეოები.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>QR კოდის გამოყენება</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>ან სხვა მოწყობილობაზე გადადით მისამართზე youtube.com/activate და შეიყვანეთ ეს კოდი:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>სხვა გზით შესვლა</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>ამ ფუნქციის გამოსაყენებლად შედით ანგარიშში.</value>
   </data>
 </root>

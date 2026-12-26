@@ -10,6 +10,8 @@
                     <Color x:Key="AppBackgroundColor">#0F0F0F</Color>
                     <Color x:Key="AppSurfaceColor">#272727</Color>
                     <Color x:Key="AppSurfaceAltColor">#1A1A1A</Color>
+                    <Color x:Key="AppSheetColor">#212121</Color>
+                    <Color x:Key="AppInputColor">#3F3F3F</Color>
                     <Color x:Key="AppSurfaceHoverColor">#222222</Color>
                     <Color x:Key="AppPrimaryTextColor">#FFFFFF</Color>
                     <Color x:Key="LoadingRingColor">#FFFFFF</Color>
@@ -19,6 +21,7 @@
                     <Color x:Key="NavbarSearchBorderColor">#303030</Color>
                     <Color x:Key="VideoPlaceholderColor">#000000</Color>
                     <Color x:Key="AvatarPlaceholderColor">#333333</Color>
+                    <Color x:Key="MembersBadgeColor">#2BA640</Color>
                     <Color x:Key="ToggleKnobColor">#202124</Color>
                     <Color x:Key="PrimaryActionBackgroundColor">#F1F1F1</Color>
                     <Color x:Key="PrimaryActionForegroundColor">#0F0F0F</Color>
@@ -27,6 +30,8 @@
                     <Color x:Key="AppBackgroundColor">#FFFFFF</Color>
                     <Color x:Key="AppSurfaceColor">#F2F2F2</Color>
                     <Color x:Key="AppSurfaceAltColor">#F7F7F7</Color>
+                    <Color x:Key="AppSheetColor">#FFFFFF</Color>
+                    <Color x:Key="AppInputColor">#E5E5E5</Color>
                     <Color x:Key="AppSurfaceHoverColor">#E8E8E8</Color>
                     <Color x:Key="AppPrimaryTextColor">#0F0F0F</Color>
                     <Color x:Key="LoadingRingColor">#000000</Color>
@@ -36,6 +41,7 @@
                     <Color x:Key="NavbarSearchBorderColor">#777777</Color>
                     <Color x:Key="VideoPlaceholderColor">#CECECE</Color>
                     <Color x:Key="AvatarPlaceholderColor">#D9D9D9</Color>
+                    <Color x:Key="MembersBadgeColor">#107516</Color>
                     <Color x:Key="ToggleKnobColor">#FFFFFF</Color>
                     <Color x:Key="PrimaryActionBackgroundColor">#0F0F0F</Color>
                     <Color x:Key="PrimaryActionForegroundColor">#FFFFFF</Color>
@@ -43,6 +49,8 @@
             </ResourceDictionary.ThemeDictionaries>
             <SolidColorBrush x:Key="AppBackgroundBrush" Color="{ThemeResource AppBackgroundColor}" />
             <SolidColorBrush x:Key="AppSurfaceBrush" Color="{ThemeResource AppSurfaceColor}" />
+            <SolidColorBrush x:Key="AppInputBrush" Color="{ThemeResource AppInputColor}" />
+            <SolidColorBrush x:Key="AppSheetBrush" Color="{ThemeResource AppSheetColor}" />
             <SolidColorBrush x:Key="AppSurfaceAltBrush" Color="{ThemeResource AppSurfaceAltColor}" />
             <SolidColorBrush x:Key="AppSurfaceHoverBrush" Color="{ThemeResource AppSurfaceHoverColor}" />
             <SolidColorBrush x:Key="AppPrimaryTextBrush" Color="{ThemeResource AppPrimaryTextColor}" />
@@ -53,6 +61,7 @@
             <SolidColorBrush x:Key="NavbarSearchBorderBrush" Color="{ThemeResource NavbarSearchBorderColor}" />
             <SolidColorBrush x:Key="VideoPlaceholderBrush" Color="{ThemeResource VideoPlaceholderColor}" />
             <SolidColorBrush x:Key="AvatarPlaceholderBrush" Color="{ThemeResource AvatarPlaceholderColor}" />
+            <SolidColorBrush x:Key="MembersBadgeBrush" Color="{ThemeResource MembersBadgeColor}" />
             <SolidColorBrush x:Key="ToggleKnobBrush" Color="{ThemeResource ToggleKnobColor}" />
             <SolidColorBrush x:Key="PrimaryActionBackgroundBrush" Color="{ThemeResource PrimaryActionBackgroundColor}" />
             <SolidColorBrush x:Key="PrimaryActionForegroundBrush" Color="{ThemeResource PrimaryActionForegroundColor}" />
@@ -216,7 +225,10 @@
                 <Setter Property="Maximum" Value="100" />
                 <Setter Property="IsTabStop" Value="False" />
             </Style>
-            <FontFamily x:Key="RobotoFont">/Assets/Roboto.ttf#Roboto</FontFamily>
+            <!-- The weights are separate files: Windows 10 Mobile does not read the variable font. -->
+            <FontFamily x:Key="RobotoFont">ms-appx:///Assets/Roboto-Regular.ttf#Roboto</FontFamily>
+            <FontFamily x:Key="RobotoMediumFont">ms-appx:///Assets/Roboto-Medium.ttf#Roboto Medium</FontFamily>
+            <FontFamily x:Key="RobotoBoldFont">ms-appx:///Assets/Roboto-Bold.ttf#RobotoBold</FontFamily>
             <FontFamily x:Key="CommentFont">ms-appx:///Assets/Roboto-Regular.ttf#Roboto</FontFamily>
             <Style TargetType="TextBlock">
                 <Setter Property="FontFamily" Value="{StaticResource RobotoFont}"/>
@@ -254,6 +266,94 @@
                                                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                                   VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                             </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="PillButtonStyle" TargetType="Button">
+                <Setter Property="Foreground" Value="{ThemeResource AppPrimaryTextBrush}"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Padding" Value="18,8"/>
+                <Setter Property="MinHeight" Value="36"/>
+                <Setter Property="MinWidth" Value="48"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="FontFamily" Value="{StaticResource RobotoMediumFont}"/>
+                <Setter Property="UseSystemFocusVisuals" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal"/>
+                                        <VisualState x:Name="PointerOver"/>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="Pill.Opacity" Value="0.75"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="Pill.Opacity" Value="0.45"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border x:Name="Pill" Background="{TemplateBinding Background}" CornerRadius="18" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter Content="{TemplateBinding Content}" TextWrapping="Wrap"
+                                                      Foreground="{TemplateBinding Foreground}"
+                                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="CategoryChipButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="{ThemeResource AppSurfaceBrush}"/>
+                <Setter Property="Foreground" Value="{ThemeResource AppPrimaryTextBrush}"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Padding" Value="14,0"/>
+                <Setter Property="Height" Value="36"/>
+                <Setter Property="MinWidth" Value="48"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="FontFamily" Value="{StaticResource RobotoMediumFont}"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="9"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter Content="{TemplateBinding Content}"
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="CardMenuButtonStyle" TargetType="Button">
+                <Setter Property="Width" Value="36"/>
+                <Setter Property="Height" Value="40"/>
+                <Setter Property="Margin" Value="0,-8,0,0"/>
+                <Setter Property="Foreground" Value="{ThemeResource AppPrimaryTextBrush}"/>
+                <Setter Property="VerticalAlignment" Value="Top"/>
+                <Setter Property="IsTabStop" Value="False"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid Background="Transparent">
+                                <TextBlock Text="&#xE712;" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                                           Foreground="{TemplateBinding Foreground}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           RenderTransformOrigin="0.5,0.5">
+                                    <TextBlock.RenderTransform>
+                                        <RotateTransform Angle="90" />
+                                    </TextBlock.RenderTransform>
+                                </TextBlock>
+                            </Grid>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>

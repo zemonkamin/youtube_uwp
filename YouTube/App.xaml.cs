@@ -110,6 +110,8 @@ namespace YouTube
 
         internal static event EventHandler ThemeChanged;
 
+        internal static bool IsDarkTheme { get { return !_useLightThemeAssets; } }
+
         public static Uri GetThemeAssetUri(string assetPath)
         {
             var normalized = NormalizeAssetPath(assetPath);
@@ -193,30 +195,41 @@ namespace YouTube
             ApplyThemeAsset(target, assetPath);
         }
 
+        private static readonly DependencyProperty IsThemeAssetTargetProperty =
+            DependencyProperty.RegisterAttached("IsThemeAssetTarget", typeof(bool), typeof(App), new PropertyMetadata(false));
+        private static int _themeAssetPruneCount = 256;
+
+        // The same few masks and icons are on every card. A bitmap may only be used by the thread
+        // which created it, and the desktop mini player has a thread of its own.
+        [ThreadStatic] private static Dictionary<Uri, BitmapImage> _themeBitmaps;
+
         private static void RegisterThemeAssetTarget(DependencyObject target)
         {
-            if (target == null)
+            // Every card brings several of these images, so the list must not be searched here.
+            if (target == null || (bool)target.GetValue(IsThemeAssetTargetProperty))
             {
                 return;
             }
+            target.SetValue(IsThemeAssetTargetProperty, true);
 
             lock (ThemeAssetTargetsLock)
             {
-                for (var i = ThemeAssetTargets.Count - 1; i >= 0; i--)
+                if (ThemeAssetTargets.Count >= _themeAssetPruneCount)
                 {
-                    var existing = ThemeAssetTargets[i].Target as DependencyObject;
-                    if (existing == null)
-                    {
-                        ThemeAssetTargets.RemoveAt(i);
-                    }
-                    else if (ReferenceEquals(existing, target))
-                    {
-                        return;
-                    }
+                    ThemeAssetTargets.RemoveAll(item => item.Target == null);
+                    _themeAssetPruneCount = Math.Max(256, ThemeAssetTargets.Count * 2);
                 }
-
                 ThemeAssetTargets.Add(new WeakReference(target));
             }
+        }
+
+        private static BitmapImage GetThemeBitmap(Uri uri)
+        {
+            if (_themeBitmaps == null) _themeBitmaps = new Dictionary<Uri, BitmapImage>();
+            BitmapImage bitmap;
+            if (!_themeBitmaps.TryGetValue(uri, out bitmap))
+                _themeBitmaps[uri] = bitmap = new BitmapImage(uri);
+            return bitmap;
         }
 
         private static void ApplyThemeAsset(DependencyObject target, string assetPath)
@@ -237,14 +250,14 @@ namespace YouTube
                 var image = target as Image;
                 if (image != null)
                 {
-                    image.Source = new BitmapImage(uri);
+                    image.Source = GetThemeBitmap(uri);
                     return;
                 }
 
                 var imageBrush = target as ImageBrush;
                 if (imageBrush != null)
                 {
-                    imageBrush.ImageSource = new BitmapImage(uri);
+                    imageBrush.ImageSource = GetThemeBitmap(uri);
                     return;
                 }
 
@@ -367,6 +380,7 @@ namespace YouTube
 
         private static void RaiseThemeChanged()
         {
+            TabPageCache.Forget();
             var handler = ThemeChanged;
             if (handler != null)
             {
@@ -683,6 +697,7 @@ namespace YouTube
         public App()
         {
             Localization.InitializeLanguage();
+            NetworkState.Prepare();
             this.InitializeComponent();
 
             _uiSettings = new UISettings();
@@ -827,6 +842,8 @@ namespace YouTube
                 rootFrame.NavigationFailed += OnNavigationFailed;
                 ApplySavedTheme(rootFrame);
                 Window.Current.Content = rootFrame;
+                TabPageCache.WatchMemory();
+                ActionSheet.Initialize();
             }
             else
             {
@@ -855,26 +872,12 @@ namespace YouTube
 
                 if (target != null)
                 {
-                    if (string.IsNullOrEmpty(Config.UserToken) && rootFrame.Content == null)
-                    {
-                        System.Diagnostics.Debug.WriteLine("[App] Deep link received, but user is not authenticated. Navigating to Login.");
-                        rootFrame.Navigate(typeof(Login));
-                    }
-                    else
-                    {
-                        NavigateToYouTubeTarget(rootFrame, target);
-                    }
+                    NavigateToYouTubeTarget(rootFrame, target);
                 }
                 else if (rootFrame.Content == null)
                 {
-                    if (!string.IsNullOrEmpty(Config.UserToken))
-                    {
-                        rootFrame.Navigate(typeof(Home), launchArguments);
-                    }
-                    else
-                    {
-                        rootFrame.Navigate(typeof(Login), launchArguments);
-                    }
+                    // An account is not needed to watch: signing in is offered in the "You" tab.
+                    rootFrame.Navigate(typeof(Home), launchArguments);
                 }
 
                 Window.Current.Activate();
@@ -918,6 +921,19 @@ namespace YouTube
             );
 
             rootFrame.Navigate(target.PageType, target.Parameter);
+
+            // A second link replaces the video, so that Back shrinks it instead of loading the first again.
+            var pages = rootFrame.BackStack;
+            while (target.PageType == typeof(Video) && pages.Count > 0 && pages[pages.Count - 1].SourcePageType == typeof(Video))
+                pages.RemoveAt(pages.Count - 1);
+
+            // A link may be what starts the app. Back then leads to Home, and the video can shrink
+            // into the mini player, which needs a page to lie over.
+            if (pages.Count == 0 && target.PageType != typeof(Home))
+            {
+                pages.Add(new PageStackEntry(typeof(Home), null, null));
+                SystemNavigationManager.GetForCurrentView().AppViewBackButtonVisibility = AppViewBackButtonVisibility.Visible;
+            }
         }
 
         private static YouTubeNavigationTarget ParseYouTubeNavigationTarget(string rawInput)

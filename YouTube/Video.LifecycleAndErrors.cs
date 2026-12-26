@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -532,7 +532,7 @@ namespace YouTube
 
         private void CustomVideoPlayer_SettingsRequested(object sender, object e)
         {
-            ShowSettingsBottomSheet();
+            ShowPlayerMenu();
         }
 
         private void CustomVideoPlayer_FullscreenStateChanged(bool isFullscreen)
@@ -540,6 +540,8 @@ namespace YouTube
             if (!isFullscreen)
             {
                 RestoreSettingsBottomSheetFromFullscreenPopup();
+                // The video may have changed in full screen, and with it the shape of the player.
+                UpdateVideoPlayerHeight(VideoPlayerContainer.ActualWidth);
             }
         }
 

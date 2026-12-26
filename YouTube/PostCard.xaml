@@ -1,0 +1,85 @@
+<UserControl
+    x:Class="YouTube.PostCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:YouTube"
+    HorizontalAlignment="Stretch">
+
+    <Grid x:Name="Root"
+          Background="{ThemeResource AppBackgroundBrush}"
+          BorderBrush="{ThemeResource AppDividerBrush}"
+          BorderThickness="0,0,0,1"
+          Padding="16,14,16,10"
+          Tapped="Root_Tapped">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition x:Name="SpaceRow" Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Button Style="{StaticResource CardButtonStyle}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                Click="Author_Click">
+            <Grid Background="Transparent">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid Width="36" Height="36" Margin="0,0,10,0">
+                    <Ellipse Fill="{ThemeResource AvatarPlaceholderBrush}" />
+                    <Ellipse>
+                        <Ellipse.Fill>
+                            <ImageBrush x:Name="AvatarBrush" Stretch="UniformToFill" />
+                        </Ellipse.Fill>
+                    </Ellipse>
+                </Grid>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock x:Name="AuthorText"
+                               Foreground="{ThemeResource AppPrimaryTextBrush}"
+                               FontFamily="{StaticResource RobotoMediumFont}" FontSize="14"
+                               TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="TimeText"
+                               Foreground="{ThemeResource AppMutedTextBrush}"
+                               FontFamily="{StaticResource RobotoFont}" FontSize="12" Margin="0,1,0,0" />
+                </StackPanel>
+            </Grid>
+        </Button>
+
+        <StackPanel Grid.Row="1" Margin="0,10,0,0">
+            <TextBlock x:Name="BodyText"
+                       Foreground="{ThemeResource AppPrimaryTextBrush}"
+                       FontFamily="{StaticResource RobotoFont}" FontSize="14" LineHeight="20"
+                       TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
+            <Button x:Name="ExpandButton"
+                    Style="{StaticResource CardButtonStyle}"
+                    HorizontalAlignment="Left"
+                    Click="Expand_Click">
+                <Border Background="Transparent" Padding="0,4,16,4">
+                    <TextBlock x:Name="ExpandText"
+                               Foreground="{ThemeResource AppMutedTextBrush}"
+                               FontFamily="{StaticResource RobotoMediumFont}" FontSize="13" />
+                </Border>
+            </Button>
+        </StackPanel>
+
+        <Grid x:Name="AttachmentHost" Grid.Row="2" Margin="0,10,0,0" SizeChanged="AttachmentHost_SizeChanged" />
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="-8,6,0,0">
+            <Button x:Name="LikeButton" Style="{StaticResource CardButtonStyle}" Click="Like_Click">
+                <StackPanel Orientation="Horizontal" Background="Transparent" Padding="8">
+                    <Image x:Name="LikeIcon" Width="18" Height="18" />
+                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="LikeText" Margin="7,0,0,0" FontSize="12" VerticalAlignment="Center"
+                               Foreground="{ThemeResource AppSecondaryTextBrush}" />
+                </StackPanel>
+            </Button>
+            <StackPanel x:Name="CommentsPanel" Orientation="Horizontal" Background="Transparent" Padding="8" Margin="14,0,0,0">
+                <Image Width="18" Height="18" local:ThemeAsset.Path="Assets/player/comments.png" />
+                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="CommentsText" Margin="7,0,0,0" FontSize="12" VerticalAlignment="Center"
+                           Foreground="{ThemeResource AppSecondaryTextBrush}" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

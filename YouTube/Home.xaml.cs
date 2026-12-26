@@ -5,9 +5,8 @@ using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Data.Xml.Dom;
-using Windows.Networking.Connectivity;
 using Windows.Storage;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
@@ -37,6 +36,7 @@ namespace YouTube
 
         private const int RecommendationPageSize = 12;
         private const int InitialCategoryChipCount = 10;
+        private const string AccountHintDismissedSetting = "home_web_account_hint_dismissed";
         private const double DefaultCardWidth = 360.0;
         private const double VideoThumbnailAspectRatio = 16.0 / 9.0;
         private const string ResponsiveCardTag = "ResponsiveCard";
@@ -45,8 +45,13 @@ namespace YouTube
 
         private bool isLoadingMore = false;
         private int _homeFeedGeneration;
+        // Changes when the list is emptied; leaving the page does not change it.
+        private int _homeListVersion;
+        private string _homeContentKey = string.Empty;
+        private DateTime _homeLoadedUtc;
         private int recommendationRequestCount = RecommendationPageSize;
         private string recommendationsContinuationToken = string.Empty;
+        private Config.HomeFeedSource recommendationsSource;
         private bool recommendationsReachedEnd = false;
         private DateTime lastLoadMoreAttemptUtc = DateTime.MinValue;
         private const int LoadMoreAttemptThrottleMs = 600;
@@ -55,6 +60,7 @@ namespace YouTube
         private const string LiveTileFolderName = "LiveTile";
         private const string LiveTileFallbackImage = "ms-appx:///Assets/Square150x150Logo.png";
         private int _liveTileUpdateVersion;
+        private int _emptyFeedRetries;
         private bool _postHomeStartupWorkScheduled;
         private bool _homeNotificationRefreshStarted;
         private int _renderedCategoryChipCount;
@@ -62,6 +68,8 @@ namespace YouTube
         public Home()
         {
             this.InitializeComponent();
+            NavigationCacheMode = NavigationCacheMode.Enabled;
+            tabbar.HomeTabClicked += Tabbar_HomeTabClicked;
             recommendationVideos = new FastObservableCollection<VideoCardItem>();
             placeholderCards = new ObservableCollection<object>();
             homeCategories = new List<HomeCategoryItem>();
@@ -84,20 +92,9 @@ namespace YouTube
             };
             OfflineDownloadsButtonText.Text = Localization.GetString("DownloadedVideos");
             TrendingSuggestionsList.ItemsSource = trendingSuggestions;
-            if (SkeletonCardsList != null)
-            {
-                SkeletonCardsList.ItemsSource = placeholderCards;
-            }
-
-            if (InlineSkeletonCardsList != null)
-            {
-                InlineSkeletonCardsList.ItemsSource = placeholderCards;
-            }
-
-            if (RecommendationsList != null)
-            {
-                RecommendationsList.ItemsSource = recommendationVideos;
-            }
+            InitializeFeedLists();
+            HidingHeader.Attach(MainScrollViewer, navbar);
+            PullToRefresh.Attach(MainScrollViewer, (Grid)Content, () => !isLoadingMore, RefreshFeedAsync);
         }
 
         /// <summary>
@@ -114,18 +111,60 @@ namespace YouTube
 
             // Set Home tab as active
             tabbar?.SetActiveTab(Tabbar.ActiveTab.Home);
-            
+
+            if (recommendationVideos.Count > 0 && TabPageCache.IsFresh(
+                _homeContentKey, _homeLoadedUtc, e.NavigationMode == NavigationMode.Back, TimeSpan.FromMinutes(30)))
+            {
+                // A request for more cards was dropped if the page was left meanwhile.
+                CompleteHomeFeedLoad(_homeFeedGeneration);
+                return;
+            }
+
             await LoadHomeDataAsync();
         }
 
-        private async Task LoadHomeDataAsync()
+        // As in the official app: the tab of the open page goes to the top, then refreshes.
+        private async void Tabbar_HomeTabClicked(object sender, EventArgs e)
         {
+            if (Frame == null || !ReferenceEquals(Frame.Content, this)) return;
+            if (MainScrollViewer.VerticalOffset > 1)
+            {
+                MainScrollViewer.ChangeView(null, 0, null);
+                return;
+            }
+            if (isLoadingMore) return;
+            InnertubeRequestCoordinator.InvalidateAll();
+            Config.ForgetPosts();
+            await LoadHomeDataAsync();
+        }
+
+        // Pulled down, as on Android: the cards stay until the new ones are here.
+        private async Task RefreshFeedAsync()
+        {
+            InnertubeRequestCoordinator.InvalidateAll();
+            Config.ForgetPosts();
+            if (selectedCategory == null || selectedCategory.IsAll) await LoadHomeDataAsync(recommendationVideos.Count > 0);
+            else await LoadSelectedCategoryVideosAsync();
+        }
+
+        private async Task LoadHomeDataAsync(bool keepCards = false)
+        {
+            RememberSeenCards();
             var generation = ++_homeFeedGeneration;
+            if (!keepCards)
+            {
+                ++_homeListVersion;
+                PostsShelf.Visibility = Visibility.Collapsed;
+                ShortsShelf.Visibility = Visibility.Collapsed;
+            }
+            var contentKey = TabPageCache.ContentKey;
+            _homeContentKey = string.Empty;
             isLoadingMore = true;
             try
             {
                 if (!IsInternetAvailable())
                 {
+                    if (keepCards) return;
                     recommendationVideos.Clear();
                     ShowOfflineState(true);
                     ShowCategoryPlaceholders(false);
@@ -134,14 +173,11 @@ namespace YouTube
 
                 ShowOfflineState(false);
 
-                if (SkeletonLoader != null)
-                {
-                    SkeletonLoader.Visibility = Visibility.Visible;
-                }
+                ShowSkeleton(!keepCards);
 
                 SetHomeLoading(false);
                 ShowInlineCardPlaceholders(false);
-                ShowCategoryPlaceholders(true);
+                ShowCategoryPlaceholders(!keepCards);
 
                 if (BottomLoadingPanel != null)
                 {
@@ -158,30 +194,57 @@ namespace YouTube
                 recommendationRequestCount = RecommendationPageSize;
                 recommendationsContinuationToken = string.Empty;
                 recommendationsReachedEnd = false;
-                recommendationVideos.Clear();
+                if (!keepCards) recommendationVideos.Clear();
 
                 var isGuest = string.IsNullOrWhiteSpace(Config.UserToken);
                 System.Diagnostics.Debug.WriteLine(isGuest
-                    ? "[Home][Guest] Loading Trending playlist page..."
+                    ? "[Home][Guest] Loading first page..."
                     : "[Home] Loading recommendations page...");
 
                 // Put the only critical network request on the wire before creating dozens of
                 // category Button controls. XAML construction is costly on Windows 10 Mobile.
-                var pageTask = GetAllHomePageAsync(null);
+                var pageTask = Config.GetHomeFeedPageAsync(
+                    Config.UserToken, null, null, Config.HomeFeedSource.Guest);
 
-                // Categories are fixed locally. Render only the initially visible strip now;
+                // With a browser account the chips arrive with the feed, as on youtube.com.
+                // A visitor has them too as soon as YouTube knows what was watched here.
+                // Otherwise they are fixed locally. Render only the initially visible strip now;
                 // append the off-screen chips at low dispatcher priority after cards appear.
-                var categories = await Config.GetHomeCategoriesAsync(Config.UserToken);
+                await WebAccountSession.InitializeAsync();
                 if (generation != _homeFeedGeneration) return;
-                homeCategories = categories != null ? categories : new List<HomeCategoryItem>();
-                selectedCategory = FindAllCategory(homeCategories);
-                RenderCategoryChips(InitialCategoryChipCount);
+                contentKey = TabPageCache.ContentKey;
+                UpdateAccountHint();
+                isGuest = !WebAccountSession.IsSignedIn && string.IsNullOrWhiteSpace(Config.UserToken);
+                var chipsComeWithFeed = WebAccountSession.IsSignedIn || (isGuest && GuestSession.HasWatched);
+                if (!chipsComeWithFeed)
+                {
+                    var categories = await Config.GetHomeCategoriesAsync(Config.UserToken);
+                    if (generation != _homeFeedGeneration) return;
+                    ShowHomeCategories(categories);
+                }
 
                 // One request returns both cards and the token for the real next page.
                 var page = await pageTask;
                 if (generation != _homeFeedGeneration) return;
+                if (chipsComeWithFeed)
+                {
+                    var categories = page.Categories.Count > 0
+                        ? page.Categories
+                        : await Config.GetHomeCategoriesAsync(
+                            page.Source == Config.HomeFeedSource.Guest ? string.Empty : Config.UserToken);
+                    if (generation != _homeFeedGeneration) return;
+                    ShowHomeCategories(categories);
+                }
 
-                var recommendations = page != null ? page.Videos : null;
+                ShowShortsShelf(page);
+                var recommendations = page != null ? MoveSeenCardsToEnd(page.Videos) : null;
+                if (keepCards)
+                {
+                    if (recommendations == null || recommendations.Count == 0) return;
+                    ++_homeListVersion;
+                    recommendationVideos.Clear();
+                }
+                recommendationsSource = page != null ? page.Source : Config.HomeFeedSource.Guest;
                 recommendationsContinuationToken =
                     page != null ? (page.ContinuationToken ?? string.Empty) : string.Empty;
                 recommendationsReachedEnd = string.IsNullOrWhiteSpace(recommendationsContinuationToken);
@@ -191,17 +254,16 @@ namespace YouTube
                     + (recommendations != null ? recommendations.Count.ToString() : "0")
                     + ", hasNext=" + (!recommendationsReachedEnd));
 
-                var added = AppendUniqueRecommendations(recommendations);
+                var adding = AppendUniqueRecommendationsAsync(recommendations);
                 BeginHomePageEnrichment(page);
                 UpdateResponsiveCardLayouts();
+                _homeLoadedUtc = DateTime.UtcNow;
+                _homeContentKey = contentKey;
 
                 // The feed is the only critical startup work. Hide its loader immediately after
                 // the cards are in the ObservableCollection, before starting notifications or
                 // any other network request. The text-only Live Tile update above is local.
-                if (SkeletonLoader != null)
-                {
-                    SkeletonLoader.Visibility = Visibility.Collapsed;
-                }
+                ShowSkeleton(false);
                 ShowCategoryPlaceholders(false);
                 ScheduleRemainingCategoryChips();
 
@@ -210,6 +272,19 @@ namespace YouTube
                 if (!isGuest)
                     SchedulePostHomeStartupWork();
 
+                if (recommendations == null || recommendations.Count == 0)
+                {
+                    // A phone which was just unlocked reports a connection before it has one.
+                    ShowOfflineState(true);
+                    RetryEmptyFeed(generation);
+                }
+                else
+                {
+                    _emptyFeedRetries = 0;
+                    LoadPostsShelf(generation);
+                }
+
+                var added = await adding;
                 System.Diagnostics.Debug.WriteLine(
                     "[Home] Added " + added + " videos, total: " + recommendationVideos.Count);
             }
@@ -217,11 +292,13 @@ namespace YouTube
             {
                 if (generation != _homeFeedGeneration) return;
                 System.Diagnostics.Debug.WriteLine("[Home] Exception: " + ex.Message);
+                if (keepCards) return;
                 recommendationVideos.Clear();
 
                 if (!IsInternetAvailable() || IsNetworkException(ex))
                 {
                     ShowOfflineState(true);
+                    RetryEmptyFeed(generation);
                 }
 
                 if (homeCategories == null || homeCategories.Count == 0)
@@ -237,12 +314,43 @@ namespace YouTube
             }
         }
 
+        private async void RetryEmptyFeed(int generation)
+        {
+            if (_emptyFeedRetries >= 3) return;
+            await Task.Delay(TimeSpan.FromSeconds(2 * ++_emptyFeedRetries));
+            if (generation == _homeFeedGeneration) await LoadEmptyFeedAsync();
+        }
+
+        private async void RetryEmptyFeedNow()
+        {
+            _emptyFeedRetries = 0;
+            await LoadEmptyFeedAsync();
+        }
+
+        private async Task LoadEmptyFeedAsync()
+        {
+            if (isLoadingMore || recommendationVideos.Count > 0 || !IsInternetAvailable() || !Window.Current.Visible) return;
+            await LoadHomeDataAsync();
+        }
+
+        private void Window_VisibilityChanged(object sender, VisibilityChangedEventArgs e)
+        {
+            if (e.Visible) RetryEmptyFeedNow();
+        }
+
+        private void ShowHomeCategories(List<HomeCategoryItem> categories)
+        {
+            homeCategories = categories ?? new List<HomeCategoryItem>();
+            selectedCategory = FindAllCategory(homeCategories);
+            RenderCategoryChips(InitialCategoryChipCount);
+        }
+
         private void CompleteHomeFeedLoad(int generation)
         {
             // A slower response from another category must not change the current loader.
             if (generation != _homeFeedGeneration) return;
             isLoadingMore = false;
-            if (SkeletonLoader != null) SkeletonLoader.Visibility = Visibility.Collapsed;
+            ShowSkeleton(false);
             if (BottomLoadingPanel != null) BottomLoadingPanel.Visibility = Visibility.Collapsed;
             if (BottomLoadingRing != null) BottomLoadingRing.IsActive = false;
             SetHomeLoading(false);
@@ -251,6 +359,7 @@ namespace YouTube
 
         private async void ScrollViewer_ViewChanged(object sender, ScrollViewerViewChangedEventArgs e)
         {
+            if (!e.IsIntermediate) RememberSeenCards();
             if (isLoadingMore) return;
 
             var scrollViewer = sender as ScrollViewer;
@@ -267,11 +376,10 @@ namespace YouTube
         {
             if (isLoadingMore || !IsInternetAvailable()) return;
 
-            // Both the main feed and Live follow the server's next-page cursor.
+            // The main feed and the account's chips follow the server's next-page cursor.
             var category = selectedCategory;
-            bool isAllRecommendations = selectedCategory == null || selectedCategory.IsAll;
-            bool isLiveRecommendations = Config.IsLiveHomeCategory(category);
-            if ((isAllRecommendations || isLiveRecommendations) && recommendationsReachedEnd)
+            var isFeed = Config.IsFeedHomeCategory(category);
+            if (isFeed && recommendationsReachedEnd)
             {
                 return;
             }
@@ -302,12 +410,11 @@ namespace YouTube
             {
                 int added;
 
-                if (isAllRecommendations || isLiveRecommendations)
+                if (isFeed)
                 {
                     var tokenUsed = recommendationsContinuationToken;
-                    var page = isLiveRecommendations
-                        ? await Config.GetLiveHomePageAsync(Config.UserToken, tokenUsed)
-                        : await GetAllHomePageAsync(tokenUsed);
+                    var page = await Config.GetHomeFeedPageAsync(
+                        Config.UserToken, category, tokenUsed, recommendationsSource);
                     if (generation != _homeFeedGeneration) return;
 
                     var moreRecommendations = page != null ? page.Videos : null;
@@ -317,8 +424,8 @@ namespace YouTube
                         string.IsNullOrWhiteSpace(recommendationsContinuationToken)
                         || string.Equals(tokenUsed, recommendationsContinuationToken, StringComparison.Ordinal);
 
-                    added = AppendUniqueRecommendations(moreRecommendations);
                     BeginHomePageEnrichment(page);
+                    added = await AppendUniqueRecommendationsAsync(moreRecommendations);
 
                     System.Diagnostics.Debug.WriteLine(
                         "[Home] Continuation page added " + added
@@ -330,9 +437,9 @@ namespace YouTube
                     // Search-backed chips retain their existing count-growth behavior.
                     var nextRequestCount = recommendationRequestCount + RecommendationPageSize;
                     var moreRecommendations =
-                        await GetSelectedCategoryVideosAsync(nextRequestCount, category);
+                        await Config.GetHomeCategoryVideosAsync(Config.UserToken, category, nextRequestCount);
                     if (generation != _homeFeedGeneration) return;
-                    added = AppendUniqueRecommendations(moreRecommendations);
+                    added = await AppendUniqueRecommendationsAsync(moreRecommendations);
                     recommendationRequestCount = nextRequestCount;
                 }
 
@@ -351,19 +458,21 @@ namespace YouTube
             }
         }
 
-        private int AppendUniqueRecommendations(IEnumerable<VideoCardItem> videos)
+        // The first cards are in the list when this returns its task; see AddGraduallyAsync.
+        private async Task<int> AppendUniqueRecommendationsAsync(IEnumerable<VideoCardItem> videos)
         {
             if (videos == null)
             {
                 return 0;
             }
 
-            var existingIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            // A mix starts with a video which may also be recommended on its own.
+            var existingIds = new HashSet<string>(StringComparer.Ordinal);
             foreach (var existing in recommendationVideos)
             {
                 if (existing != null && !string.IsNullOrWhiteSpace(existing.VideoId))
                 {
-                    existingIds.Add(existing.VideoId);
+                    existingIds.Add(existing.VideoId + "|" + existing.PlaylistId);
                 }
             }
 
@@ -375,13 +484,15 @@ namespace YouTube
                     continue;
                 }
 
-                if (existingIds.Add(video.VideoId))
+                if (existingIds.Add(video.VideoId + "|" + video.PlaylistId))
                 {
                     pending.Add(video);
                 }
             }
 
-            recommendationVideos.AddRange(pending);
+            var listVersion = _homeListVersion;
+            await TabPageCache.AddGraduallyAsync(
+                recommendationVideos, pending, Dispatcher, () => listVersion == _homeListVersion);
             return pending.Count;
         }
 
@@ -413,7 +524,10 @@ namespace YouTube
             }
 
             var generation = ++_homeFeedGeneration;
-            if (SkeletonLoader != null) SkeletonLoader.Visibility = Visibility.Collapsed;
+            ++_homeListVersion;
+            PostsShelf.Visibility = Visibility.Collapsed;
+            ShortsShelf.Visibility = Visibility.Collapsed;
+            ShowSkeleton(false);
             if (BottomLoadingPanel != null) BottomLoadingPanel.Visibility = Visibility.Collapsed;
             if (BottomLoadingRing != null) BottomLoadingRing.IsActive = false;
             ShowCategoryPlaceholders(false);
@@ -441,13 +555,21 @@ namespace YouTube
             try
             {
                 List<VideoCardItem> videos;
-                if (category.IsAll || Config.IsLiveHomeCategory(category))
+                if (Config.IsFeedHomeCategory(category))
                 {
-                    var page = Config.IsLiveHomeCategory(category)
-                        ? await Config.GetLiveHomePageAsync(Config.UserToken, null)
-                        : await GetAllHomePageAsync(null);
+                    var page = await Config.GetHomeFeedPageAsync(
+                        Config.UserToken, category, null, recommendationsSource);
                     if (generation != _homeFeedGeneration) return;
                     videos = page != null ? page.Videos : null;
+                    if (page != null) recommendationsSource = page.Source;
+                    // Returning to "All" renews the chips: their tokens belong to that response.
+                    if (page != null && page.Categories.Count > 0)
+                    {
+                        ShowShortsShelf(page);
+                        LoadPostsShelf(generation);
+                        ShowHomeCategories(page.Categories);
+                        ScheduleRemainingCategoryChips();
+                    }
                     recommendationsContinuationToken = page != null
                         ? (page.ContinuationToken ?? string.Empty)
                         : string.Empty;
@@ -457,11 +579,15 @@ namespace YouTube
                 }
                 else
                 {
-                    videos = await GetSelectedCategoryVideosAsync(recommendationRequestCount, category);
+                    videos = await Config.GetHomeCategoryVideosAsync(
+                        Config.UserToken, category, recommendationRequestCount);
                     if (generation != _homeFeedGeneration) return;
                 }
-                AppendUniqueRecommendations(videos);
+                var adding = AppendUniqueRecommendationsAsync(videos);
+                ShowInlineCardPlaceholders(false);
                 UpdateResponsiveCardLayouts();
+                await adding;
+                if (generation != _homeFeedGeneration) return;
                 UpdateLiveTileFromLoadedRecommendations();
 
                 // Category cards should become interactive immediately; Live Tile is non-critical.
@@ -485,17 +611,26 @@ namespace YouTube
             }
         }
 
-        private Task<Config.HomeRecommendationsPage> GetAllHomePageAsync(string continuationToken)
+        // A QR sign-in cannot open the WEB feed, so point those users at the browser sign-in.
+        private void UpdateAccountHint()
         {
-            if (string.IsNullOrWhiteSpace(Config.UserToken))
-            {
-                return Config.GetGuestHomePageAsync(continuationToken, RecommendationPageSize);
-            }
+            var hidden = WebAccountSession.IsSignedIn
+                || string.IsNullOrWhiteSpace(Config.UserToken)
+                || ApplicationData.Current.LocalSettings.Values.ContainsKey(AccountHintDismissedSetting);
+            AccountHintText.Text = Localization.GetString("HomeWebAccountHint");
+            AccountHintButton.Content = Localization.GetString("WebAccountSignIn");
+            AccountHintPanel.Visibility = hidden ? Visibility.Collapsed : Visibility.Visible;
+        }
 
-            return Config.GetRecommendationsPageAsync(
-                Config.UserToken,
-                continuationToken,
-                RecommendationPageSize);
+        private void AccountHintButton_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(GoogleSignIn));
+        }
+
+        private void AccountHintDismiss_Click(object sender, RoutedEventArgs e)
+        {
+            ApplicationData.Current.LocalSettings.Values[AccountHintDismissedSetting] = true;
+            AccountHintPanel.Visibility = Visibility.Collapsed;
         }
 
         private async void BeginHomePageEnrichment(Config.HomeRecommendationsPage page)
@@ -513,19 +648,6 @@ namespace YouTube
             {
                 System.Diagnostics.Debug.WriteLine("[Home] Deferred enrichment failed: " + ex.Message);
             }
-        }
-
-        private async Task<List<VideoCardItem>> GetSelectedCategoryVideosAsync(int count, HomeCategoryItem category)
-        {
-            if (category == null || category.IsAll)
-            {
-                var page = await GetAllHomePageAsync(null);
-                return page != null && page.Videos != null
-                    ? page.Videos
-                    : new List<VideoCardItem>();
-            }
-
-            return await Config.GetHomeCategoryVideosAsync(Config.UserToken, category, count);
         }
 
         private void RenderCategoryChips(int maxCount = int.MaxValue)
@@ -614,7 +736,7 @@ namespace YouTube
             {
                 Content = category.Title,
                 Tag = category,
-                Style = Resources["CategoryChipButtonStyle"] as Style,
+                Style = Application.Current.Resources["CategoryChipButtonStyle"] as Style,
                 Background = isSelected
                     ? (App.GetThemeBrush("PrimaryActionBackgroundBrush") ?? new SolidColorBrush(Windows.UI.Colors.White))
                     : (App.GetThemeBrush("AppSurfaceBrush") ?? new SolidColorBrush(Windows.UI.Color.FromArgb(255, 39, 39, 39))),
@@ -623,7 +745,7 @@ namespace YouTube
                     : (App.GetThemeBrush("AppPrimaryTextBrush") ?? new SolidColorBrush(Windows.UI.Colors.White)),
                 Margin = new Thickness(0, 0, 8, 0),
                 FontSize = 14,
-                FontWeight = Windows.UI.Text.FontWeights.SemiBold
+                FontFamily = AppFonts.Medium
             };
 
             button.Click += CategoryChip_Click;
@@ -663,17 +785,23 @@ namespace YouTube
             }
         }
 
+        // Hidden placeholders still cost time whenever the page enters the window again.
+        private void ShowSkeleton(bool show)
+        {
+            if (SkeletonLoader == null) return;
+            SkeletonCardsList.ItemsSource = show ? placeholderCards : null;
+            SkeletonLoader.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        }
+
         private void ShowInlineCardPlaceholders(bool show)
         {
             if (InlineSkeletonCardsList != null)
             {
+                InlineSkeletonCardsList.ItemsSource = show ? placeholderCards : null;
                 InlineSkeletonCardsList.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
             }
 
-            if (RecommendationsList != null)
-            {
-                RecommendationsList.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
-            }
+            RecommendationsList.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
 
             if (show)
             {
@@ -692,6 +820,8 @@ namespace YouTube
 
         private void ShowOfflineState(bool show)
         {
+            // Without the account there can be no cards and still a connection; the notice says so.
+            if (show && AccountSessionState.Ended && IsInternetAvailable()) show = false;
             if (OfflinePanel != null)
             {
                 OfflinePanel.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
@@ -699,10 +829,7 @@ namespace YouTube
 
             if (show)
             {
-                if (SkeletonLoader != null)
-                {
-                    SkeletonLoader.Visibility = Visibility.Collapsed;
-                }
+                ShowSkeleton(false);
 
                 SetHomeLoading(false);
                 ShowInlineCardPlaceholders(false);
@@ -726,16 +853,7 @@ namespace YouTube
 
         private static bool IsInternetAvailable()
         {
-            try
-            {
-                var profile = NetworkInformation.GetInternetConnectionProfile();
-                return profile != null
-                    && profile.GetNetworkConnectivityLevel() == NetworkConnectivityLevel.InternetAccess;
-            }
-            catch
-            {
-                return false;
-            }
+            return NetworkState.IsOnline;
         }
 
         private static bool IsNetworkException(Exception ex)
@@ -786,6 +904,7 @@ namespace YouTube
             try
             {
                 await Task.Delay(1500);
+                AccountNews.Refresh();
 
                 // Fetch notifications on Home as requested. It is no longer part of App startup,
                 // so it cannot hold up the first recommendations response.
@@ -845,6 +964,12 @@ namespace YouTube
                 .Take(LiveTileRecommendationCount)
                 .ToList();
 
+            // Files, XML and the tile service: nothing here needs the page.
+            await Task.Run(() => UpdateLiveTileAsync(sourceItems, updateVersion));
+        }
+
+        private async Task UpdateLiveTileAsync(List<VideoCardItem> sourceItems, int updateVersion)
+        {
             var tileItems = new List<LiveTileRecommendationItem>();
             foreach (var video in sourceItems)
             {
@@ -1178,14 +1303,21 @@ namespace YouTube
         {
             Window.Current.SizeChanged -= Window_SizeChanged;
             Window.Current.SizeChanged += Window_SizeChanged;
+            Window.Current.VisibilityChanged -= Window_VisibilityChanged;
+            Window.Current.VisibilityChanged += Window_VisibilityChanged;
+            NetworkState.Changed -= RetryEmptyFeedNow;
+            NetworkState.Changed += RetryEmptyFeedNow;
             UpdateResponsiveCardLayouts();
         }
 
         private void Page_Unloaded(object sender, RoutedEventArgs e)
         {
+            RememberSeenCards();
             ++_homeFeedGeneration;
             isLoadingMore = false;
             Window.Current.SizeChanged -= Window_SizeChanged;
+            Window.Current.VisibilityChanged -= Window_VisibilityChanged;
+            NetworkState.Changed -= RetryEmptyFeedNow;
         }
 
         private void Window_SizeChanged(object sender, Windows.UI.Core.WindowSizeChangedEventArgs e)
@@ -1195,6 +1327,7 @@ namespace YouTube
 
         private void CardsItemsControl_SizeChanged(object sender, SizeChangedEventArgs e)
         {
+            if (!ResponsiveLayout.WidthChanged(e)) return;
             UpdateResponsiveCardLayouts();
         }
 
@@ -1310,6 +1443,7 @@ namespace YouTube
 
         private void ResponsiveCard_SizeChanged(object sender, SizeChangedEventArgs e)
         {
+            if (!ResponsiveLayout.WidthChanged(e)) return;
             ApplyResponsiveCardMargin(sender as FrameworkElement);
         }
 
@@ -1346,6 +1480,7 @@ namespace YouTube
             if (element != null && IsResponsiveCardElement(element))
             {
                 ApplyResponsiveCardMargin(element);
+                return;
             }
 
             int childCount = VisualTreeHelper.GetChildrenCount(root);
@@ -1382,7 +1517,8 @@ namespace YouTube
                 CategoriesHost,
                 !ResponsiveLayout.IsCompactLandscape);
 
-            SetItemsControlPadding(RecommendationsList, isPortrait, new Thickness(8, 8, 8, 16));
+            SetItemsControlPadding(RecommendationsTopList, isPortrait, new Thickness(0, 8, 0, 0));
+            SetItemsControlPadding(RecommendationsList, isPortrait, new Thickness(8, 0, 8, 16));
             SetItemsControlPadding(SkeletonCardsList, isPortrait, new Thickness(8, 8, 8, 16));
             SetItemsControlPadding(InlineSkeletonCardsList, isPortrait, new Thickness(8, 8, 8, 16));
 
@@ -1392,9 +1528,11 @@ namespace YouTube
                 : DefaultCardWidth;
             var maxColumns = isPortrait ? 1 : 3;
 
+            UpdateItemsWrapGrid(RecommendationsTopList, itemWidth, maxColumns);
             UpdateItemsWrapGrid(RecommendationsList, itemWidth, maxColumns);
             UpdateItemsWrapGrid(SkeletonCardsList, itemWidth, maxColumns);
             UpdateItemsWrapGrid(InlineSkeletonCardsList, itemWidth, maxColumns);
+            UpdateResponsiveCardMargins(RecommendationsTopList);
             UpdateResponsiveCardMargins(RecommendationsList);
             UpdateResponsiveCardMargins(SkeletonCardsList);
             UpdateResponsiveCardMargins(InlineSkeletonCardsList);
@@ -1443,6 +1581,14 @@ namespace YouTube
             {
                 wrapGrid.ItemWidth = itemWidth;
                 wrapGrid.MaximumRowsOrColumns = maxColumns;
+                return;
+            }
+
+            var plainGrid = FindDescendant<VariableSizedWrapGrid>(root);
+            if (plainGrid != null)
+            {
+                plainGrid.ItemWidth = itemWidth;
+                plainGrid.MaximumRowsOrColumns = maxColumns;
             }
         }
 

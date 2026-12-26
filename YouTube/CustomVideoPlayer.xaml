@@ -68,7 +68,7 @@
 
                                     <!-- Passive rounded base. This fills tiny transparent corners, but it is not used by Slider logic. -->
                                     <Rectangle Fill="{TemplateBinding Background}"
-                                               Height="4"
+                                               Height="3"
                                                Grid.Row="1"
                                                Grid.Column="0"
                                                Grid.ColumnSpan="3"
@@ -80,7 +80,7 @@
                                     <!-- Required Slider part: keep it in column 2 so the thumb/value calculation continues to work. -->
                                     <Rectangle x:Name="HorizontalTrackRect"
                                                Fill="{TemplateBinding Background}"
-                                               Height="4"
+                                               Height="3"
                                                Grid.Row="1"
                                                Grid.Column="2"
                                                HorizontalAlignment="Stretch"
@@ -90,7 +90,7 @@
                                     <!-- Required Slider part: keep it as a Rectangle in column 0. Do not span into the thumb column. -->
                                     <Rectangle x:Name="HorizontalDecreaseRect"
                                                Fill="{TemplateBinding Foreground}"
-                                               Height="4"
+                                               Height="3"
                                                Grid.Row="1"
                                                Grid.Column="0"
                                                HorizontalAlignment="Stretch"
@@ -99,14 +99,14 @@
 
                                     <!-- Visual bridges under the thumb. They remove the rounded-corner gap without changing Slider layout. -->
                                     <Rectangle Fill="{TemplateBinding Foreground}"
-                                               Height="4"
+                                               Height="3"
                                                Width="8"
                                                Grid.Row="1"
                                                Grid.Column="1"
                                                HorizontalAlignment="Left"
                                                IsHitTestVisible="False"/>
                                     <Rectangle Fill="{TemplateBinding Background}"
-                                               Height="4"
+                                               Height="3"
                                                Width="8"
                                                Grid.Row="1"
                                                Grid.Column="1"
@@ -118,12 +118,12 @@
                                            Grid.Row="0"
                                            Grid.RowSpan="3"
                                            Grid.Column="1"
-                                           Height="16"
-                                           Width="16"
+                                           Height="13"
+                                           Width="13"
                                            AutomationProperties.AccessibilityView="Raw">
                                         <Thumb.Template>
                                             <ControlTemplate>
-                                                <Ellipse Fill="#f03" Width="16" Height="16"/>
+                                                <Ellipse Fill="#f03" Width="13" Height="13"/>
                                             </ControlTemplate>
                                         </Thumb.Template>
                                     </Thumb>
@@ -147,9 +147,22 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <Style x:Key="EndScreenElementStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalContentAlignment="Stretch"
+                                          VerticalContentAlignment="Stretch"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </UserControl.Resources>
 
-    <Grid x:Name="PlayerGrid" Background="Transparent" DoubleTapped="MediaPlayer_DoubleTapped"
+    <Grid x:Name="PlayerGrid" ManipulationMode="None"
+          PointerExited="PlayerGrid_PointerExited"
+          PointerWheelChanged="PlayerGrid_PointerWheelChanged" Background="Transparent" DoubleTapped="MediaPlayer_DoubleTapped"
           SizeChanged="PlayerGrid_SizeChanged"
           PointerPressed="PlayerGrid_PointerPressed"
           PointerMoved="PlayerGrid_PointerMoved"
@@ -208,6 +221,9 @@
                            Height="0"
                            Opacity="0" />
         
+        <!-- YouTube's end screen: placed over the picture, below the controls. -->
+        <Canvas x:Name="EndScreenLayer" Visibility="Collapsed"/>
+
         <!-- Subtitles. Above the video but below ControlsOverlay, so the controls stay readable
              when they fade in over a caption. -->
         <Border x:Name="SubtitleOverlay"
@@ -225,7 +241,7 @@
             <TextBlock x:Name="SubtitleText"
                        Foreground="White"
                        FontSize="15"
-                       FontWeight="SemiBold"
+                       FontFamily="{StaticResource RobotoMediumFont}"
                        TextAlignment="Center"
                        TextWrapping="Wrap"
                        MaxLines="3"/>
@@ -243,84 +259,219 @@
             <Border x:Name="SkipOverlayBorderFullscreen" HorizontalAlignment="Left" VerticalAlignment="Center" Background="Transparent" Padding="20" CornerRadius="8" Margin="20,0,0,0">
                 <StackPanel x:Name="SkipOverlayPanelFullscreen" Orientation="Horizontal">
                     <Image x:Name="SkipIconFullscreen" Width="48" Height="48" Margin="0,0,10,0"/>
-                    <TextBlock x:Name="SkipTextFullscreen" Text="-10" Foreground="White" FontSize="32" FontWeight="Bold"/>
+                    <TextBlock x:Name="SkipTextFullscreen" Text="-10" Foreground="White" FontSize="32" FontFamily="{StaticResource RobotoBoldFont}"/>
                 </StackPanel>
             </Border>
         </Grid>
         
         <!-- Overlay controls -->
         <Grid x:Name="ControlsOverlay" Background="Transparent" DoubleTapped="MediaPlayer_DoubleTapped">
-            <!-- Title + author, top-left, fullscreen only. Fades with the controls. The settings
-                 button occupies the top-right, so leave room for it. -->
-            <StackPanel x:Name="FullscreenTitlePanel"
-                        HorizontalAlignment="Left"
-                        VerticalAlignment="Top"
-                        Margin="16,10,64,0"
-                        Visibility="Collapsed"
-                        IsHitTestVisible="False">
-                <TextBlock x:Name="FullscreenTitleText"
-                           Foreground="White"
-                           FontSize="16"
-                           FontWeight="SemiBold"
-                           TextWrapping="NoWrap"
-                           TextTrimming="CharacterEllipsis" />
-                <TextBlock x:Name="FullscreenAuthorText"
-                           Foreground="#DDDDDD"
-                           FontSize="13"
-                           Margin="0,2,0,0"
-                           TextWrapping="NoWrap"
-                           TextTrimming="CharacterEllipsis" />
-            </StackPanel>
+            <!-- Everything that fades as one: the veil over the video, the buttons and the names. -->
+            <Grid x:Name="ControlsLayer">
+                <Border Background="#73000000" IsHitTestVisible="False"/>
 
-            <!-- Minimize to the floating mini-player. Hidden in fullscreen, where the top-left
-                 belongs to the title, and in mini mode. -->
-            <Button x:Name="MinimizeButton"
-                    Click="MinimizeButton_Click"
-                    PointerPressed="ControlButton_PointerPressed"
-                    Style="{StaticResource ControlButtonStyle}"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    Width="44"
-                    Height="44"
-                    Margin="6,6,0,0"
-                    Opacity="0.8"
-                    IsDoubleTapEnabled="False">
-                <Button.Content>
-                    <Image local:ThemeAsset.Path="Assets/Dark/player/down_arrow.png"
-                           Width="20"
-                           Height="20"/>
-                </Button.Content>
-            </Button>
+                <StackPanel x:Name="FullscreenTitlePanel"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Margin="56,10,220,0"
+                            Visibility="Collapsed"
+                            IsHitTestVisible="False">
+                    <TextBlock x:Name="FullscreenTitleText"
+                               Foreground="White"
+                               FontSize="16"
+                               FontFamily="{StaticResource RobotoBoldFont}"
+                               TextWrapping="NoWrap"
+                               TextTrimming="CharacterEllipsis" />
+                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="FullscreenAuthorText"
+                               Foreground="#CCCCCC"
+                               FontSize="12"
+                               Margin="0,2,0,0"
+                               TextWrapping="NoWrap"
+                               TextTrimming="CharacterEllipsis" />
+                </StackPanel>
 
-            <!-- Settings button in top right -->
-            <Button x:Name="SettingsButton"
-                    Click="SettingsButton_Click"
+                <!-- Minimizes to the mini player; leaves the full screen first. -->
+                <Button x:Name="MinimizeButton" Click="MinimizeButton_Click"
+                        PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0"
+                        HorizontalAlignment="Left" VerticalAlignment="Top" Width="48" Height="48">
+                    <Image local:ThemeAsset.Path="Assets/Dark/player/down_arrow.png" Width="16" Height="16"/>
+                </Button>
+
+                <StackPanel x:Name="TopActionsPanel" Orientation="Horizontal"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,0,0">
+                    <Button x:Name="AutoplayButton" Click="AutoplayButton_Click"
+                            PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0"
+                            Width="48" Height="48">
+                        <Grid Width="36" Height="20">
+                            <Rectangle Height="14" RadiusX="7" RadiusY="7" Fill="#80808080"/>
+                            <Grid x:Name="AutoplayKnob" Width="20" Height="20" HorizontalAlignment="Right">
+                                <Ellipse x:Name="AutoplayKnobFill" Fill="White"/>
+                                <Path x:Name="AutoplayOnMark" Data="M 0,0 L 0,8 L 6.5,4 Z" Fill="Black"
+                                      Width="7" Height="8" Margin="2,0,0,0"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Path x:Name="AutoplayOffMark" Data="M 0,0 L 2.2,0 L 2.2,8 L 0,8 Z M 4.6,0 L 6.8,0 L 6.8,8 L 4.6,8 Z"
+                                      Fill="White" Width="7" Height="8" Visibility="Collapsed"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Grid>
+                    </Button>
+                    <Button x:Name="CastButton" Click="CastButton_Click"
+                            PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0"
+                            Width="48" Height="48">
+                        <Viewbox Width="24" Height="24"><Canvas Width="24" Height="24"><Path x:Name="CastIcon" Fill="White"/></Canvas></Viewbox>
+                    </Button>
+                    <Button x:Name="CaptionsButton" Click="CaptionsButton_Click"
+                            PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0"
+                            Width="48" Height="48">
+                        <Viewbox Width="26" Height="26"><Canvas Width="24" Height="24"><Path x:Name="CaptionsIcon" Fill="White"/></Canvas></Viewbox>
+                    </Button>
+                    <Button x:Name="SettingsButton" Click="SettingsButton_Click"
+                            PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0"
+                            Width="48" Height="48">
+                        <Image x:Name="SettingsIcon" local:ThemeAsset.Path="Assets/Dark/player/settings.png" Width="25" Height="25"/>
+                    </Button>
+                </StackPanel>
+
+                <Button x:Name="PreviousButton" Click="PreviousButton_Click"
+                        PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}"
+                        Background="#4D000000" IsDoubleTapEnabled="False"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" Width="40" Height="40" Margin="0,0,224,0">
+                    <Path Data="M 0,0 L 2.2,0 L 2.2,16 L 0,16 Z M 17.5,0.5 L 17.5,15.5 L 4.5,8 Z" Fill="White" Width="18" Height="16"/>
+                </Button>
+                <Button x:Name="NextButton" Click="NextButton_Click"
+                        PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}"
+                        Background="#4D000000" IsDoubleTapEnabled="False"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" Width="40" Height="40" Margin="224,0,0,0">
+                    <Path Data="M 0,0.5 L 13,8 L 0,15.5 Z M 15.3,0 L 17.5,0 L 17.5,16 L 15.3,16 Z" Fill="White" Width="18" Height="16"/>
+                </Button>
+
+                <!-- Time, chapter and full screen -->
+                <Grid x:Name="BottomControlsPanel" VerticalAlignment="Bottom" Height="56">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="TimeDisplayBorder"
+                            VerticalAlignment="Center"
+                            Margin="6,0,0,0"
+                            Height="24"
+                            Background="#4D000000"
+                            CornerRadius="12">
+                        <StackPanel Orientation="Horizontal" Margin="8,0,8,0">
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="TimeDisplayText" Text="0:00" Foreground="White" FontSize="14" VerticalAlignment="Center"/>
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="TotalTimeText" Foreground="#CCCCCC" FontSize="14" VerticalAlignment="Center"/>
+                            <Button x:Name="LiveEdgeButton" Visibility="Collapsed" Click="LiveEdgeButton_Click"
+                                    Style="{StaticResource EndScreenElementStyle}" Margin="0">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="LiveEdgeDot" Width="6" Height="6" Fill="#FF0000" Margin="0,1,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="LiveEdgeText" Foreground="White" FontSize="14"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                    <Button x:Name="ChapterButton" Grid.Column="1" Click="ChapterButton_Click"
+                            PointerPressed="ControlButton_PointerPressed"
+                            Style="{StaticResource EndScreenElementStyle}"
+                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="2,0,4,0"
+                            Visibility="Collapsed" IsDoubleTapEnabled="False">
+                        <Border Background="#4D000000" CornerRadius="12" Height="24" Padding="12,0,12,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ChapterTitleText" Foreground="White" FontSize="14" VerticalAlignment="Center"
+                                           TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+                                <Path Grid.Column="1" Data="M 0.7,0.7 L 5,5 L 0.7,9.3" Stroke="White" StrokeThickness="1.4"
+                                      Width="6" Height="10" Margin="14,1,0,0" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                    </Button>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="DesktopMiniPlayerButton" Visibility="Collapsed" Click="DesktopMiniPlayerButton_Click"
+                                PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0"
+                                Width="48" Height="48">
+                            <Image Width="22" Height="22" local:ThemeAsset.Path="Assets/Dark/player/mini-player.png"/>
+                        </Button>
+                        <Button x:Name="FullscreenButton" Click="FullscreenButton_Click"
+                                PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0"
+                                Width="52" Height="48">
+                            <Image x:Name="FullscreenIcon" local:ThemeAsset.Path="Assets/Dark/player/fullscreen.png" Width="28" Height="28"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Full screen only: what the page offers under the video, and the related videos. -->
+                <Grid x:Name="QuickActionsPanel" VerticalAlignment="Bottom" Height="48" Margin="12,0,12,8" Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        <Button x:Name="QuickLikeButton" Tag="like" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
+                            <Image x:Name="QuickLikeIcon" Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/player/like.png"/>
+                        </Button>
+                        <Button x:Name="QuickDislikeButton" Tag="dislike" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
+                            <Image x:Name="QuickDislikeIcon" Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/player/dislike.png"/>
+                        </Button>
+                        <Button x:Name="QuickCommentsButton" Tag="comments" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
+                            <Image Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/player/comments.png"/>
+                        </Button>
+                        <Button x:Name="QuickSaveButton" Tag="save" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
+                            <Image Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/save.png"/>
+                        </Button>
+                        <Button x:Name="QuickShareButton" Tag="share" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
+                            <Image Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/player/send.png"/>
+                        </Button>
+                        <Button x:Name="QuickMoreButton" Tag="more" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
+                            <FontIcon Glyph="&#xE712;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="White"/>
+                        </Button>
+                    </StackPanel>
+                    <Button x:Name="MoreVideosButton" Click="MoreVideosButton_Click" HorizontalAlignment="Right" VerticalAlignment="Center"
+                            PointerPressed="ControlButton_PointerPressed" Style="{StaticResource EndScreenElementStyle}" IsDoubleTapEnabled="False">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <TextBlock x:Name="MoreVideosText" Foreground="White" FontSize="14" VerticalAlignment="Center"
+                                       FontFamily="{StaticResource RobotoMediumFont}"/>
+                            <Border Margin="8,0,0,0" BorderBrush="White" BorderThickness="1.5" CornerRadius="7" Width="58" Height="32">
+                                <Border.Background>
+                                    <ImageBrush x:Name="MoreVideosPicture" Stretch="UniformToFill"/>
+                                </Border.Background>
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Grid>
+
+            <!-- Card announced by the video ("i"). Sits under the settings button. -->
+            <Button x:Name="CardTeaserButton"
+                    Click="CardTeaserButton_Click"
                     PointerPressed="ControlButton_PointerPressed"
-                    Style="{StaticResource ControlButtonStyle}"
+                    Style="{StaticResource EndScreenElementStyle}"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Top"
-                    Width="44"
-                    Height="44"
-                    Margin="0,6,6,0"
-                    Opacity="0.8"
+                    Margin="60,56,6,0"
+                    Visibility="Collapsed"
                     IsDoubleTapEnabled="False">
-                <Button.Content>
-                    <Image x:Name="SettingsIcon" 
-                           local:ThemeAsset.Path="Assets/Dark/player/settings.png" 
-                           Width="20" 
-                           Height="20"/>
-                </Button.Content>
+                <Border Background="#CC000000" CornerRadius="4" Padding="10,8">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="CardTeaserText"
+                                   Foreground="White"
+                                   FontSize="13"
+                                   MaxWidth="240"
+                                   Margin="0,0,10,0"
+                                   TextWrapping="NoWrap"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <FontIcon Glyph="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="White"/>
+                    </StackPanel>
+                </Border>
             </Button>
-            
+
             <!-- Center play/pause button -->
             <Button x:Name="PlayPauseButton"
                     Click="PlayPauseButton_Click"
                     Style="{StaticResource ControlButtonStyle}"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Width="80"
-                    Height="80"
-                    Opacity="0.8"
+                    Width="56"
+                    Height="56"
+                    Background="#4D000000"
                     IsDoubleTapEnabled="False">
                 <Button.Content>
                     <Image x:Name="PlayPauseIcon" 
@@ -336,8 +487,9 @@
                     Style="{StaticResource ControlButtonStyle}"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Width="80"
-                    Height="80"
+                    Width="56"
+                    Height="56"
+                    Background="#4D000000"
                     Opacity="0"
                     Visibility="Collapsed"
                     IsDoubleTapEnabled="False">
@@ -367,110 +519,40 @@
                 </local:AndroidLoadingRing.Resources>
             </local:AndroidLoadingRing>
 
-            <!-- Bottom controls panel -->
-            <Grid x:Name="BottomControlsPanel" 
-                  VerticalAlignment="Bottom"
-                  Height="80"
-                  Margin="0,0,0,0">
-                <Grid.Background>
-                    <ImageBrush local:ThemeAsset.Path="Assets/player/bg.png" Stretch="Fill"/>
-                </Grid.Background>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-                
-                <!-- Top row: Time display, and Fullscreen button -->
-                <Grid Grid.Row="0" Height="40" Margin="0,8,0,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    
-                    <!-- Time display -->
-                    <Border Grid.Column="0"
-                              HorizontalAlignment="Left"
-                              VerticalAlignment="Center"
-                              Margin="16,0,8,0"
-                              Background="#80000000"
-                              CornerRadius="15">
-                        <StackPanel Orientation="Horizontal">
-                        <Button x:Name="LiveEdgeButton" Visibility="Collapsed" Click="LiveEdgeButton_Click"
-                                Background="Transparent" Foreground="White" BorderThickness="0" Padding="10,5"
-                                FontSize="14" FontWeight="SemiBold"/>
-                        <TextBlock x:Name="TimeDisplayText"
-                                   Text="0:00 / 0:00"
-                                   Foreground="White"
-                                   FontSize="14"
-                                   FontWeight="SemiBold"
-                                   TextWrapping="NoWrap"
-                                   TextTrimming="CharacterEllipsis"
-                                   Margin="10,5"/>
-                        </StackPanel>
-                    </Border>
-                    
-                    <!-- Desktop PiP and fullscreen share one control surface. -->
-                    <Border Grid.Column="1"
-                            Margin="0,0,16,0"
-                            Background="#66000000"
-                            CornerRadius="20"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center">
-                        <StackPanel Orientation="Horizontal">
-                            <Button x:Name="DesktopMiniPlayerButton"
-                                    Visibility="Collapsed"
-                                    Click="DesktopMiniPlayerButton_Click"
-                                    PointerPressed="ControlButton_PointerPressed"
-                                    Style="{StaticResource ControlButtonStyle}"
-                                    Background="Transparent"
-                                    Width="40" Height="40"
-                                    IsDoubleTapEnabled="False">
-                                <Image Width="20" Height="20"
-                                       local:ThemeAsset.Path="Assets/player/mini-player.png"/>
-                            </Button>
-                            <Button x:Name="FullscreenButton"
-                                    Click="FullscreenButton_Click"
-                                    PointerPressed="ControlButton_PointerPressed"
-                                    Style="{StaticResource ControlButtonStyle}"
-                                    Background="Transparent"
-                                    Width="40" Height="40"
-                                    HorizontalAlignment="Right"
-                                    VerticalAlignment="Center"
-                                    IsDoubleTapEnabled="False">
-                                <Button.Content>
-                                    <Image x:Name="FullscreenIcon"
-                                           local:ThemeAsset.Path="Assets/Dark/player/fullscreen.png"
-                                           Width="20" Height="20"/>
-                                </Button.Content>
-                            </Button>
-                        </StackPanel>
-                    </Border>
-                </Grid>
-                
-                <!-- Bottom row: Progress slider on full width -->
-                <Grid Grid.Row="1"
+            <!-- The line of time. On a portrait page it stays at the lower edge of the video. -->
+                <Grid x:Name="TimelinePanel"
                       Height="20"
                       VerticalAlignment="Bottom"
-                      Margin="16,0,16,8">
+                      Margin="12,0,12,4">
                     <!-- Real visible timeline. Chapter/timecode gaps are built into this grid,
                          not painted over a continuous Slider track. -->
                     <Grid x:Name="SegmentedProgressBar"
-                          Height="4"
+                          Height="3"
                           VerticalAlignment="Center"
                           HorizontalAlignment="Stretch"
                           IsHitTestVisible="False"
                           SizeChanged="SegmentedProgressBar_SizeChanged"/>
 
+                    <!-- "Most replayed": grows upwards from the track while seeking. -->
+                    <Canvas x:Name="HeatMapOverlay"
+                            Height="0"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Stretch"
+                            Visibility="Collapsed"
+                            IsHitTestVisible="False"/>
+
                     <!-- SponsorBlock ranges, painted over the track so they stay visible whether
                          or not that part has been watched. -->
                     <Canvas x:Name="SponsorOverlay"
-                            Height="4"
+                            Height="3"
                             VerticalAlignment="Center"
                             HorizontalAlignment="Stretch"
                             IsHitTestVisible="False"/>
 
                     <!-- Regular videos draw their chapter track in SegmentedProgressBar.
                          Live playback enables this Slider's plain track and thumb. -->
+                    <Rectangle x:Name="LiveTrack" Height="3" Fill="#f03" Visibility="Collapsed" IsHitTestVisible="False"/>
+
                     <Slider x:Name="ProgressSlider"
                             Minimum="0"
                             Maximum="100"
@@ -492,23 +574,25 @@
                     <!-- Full hit area maps touches to the segmented timeline. Taps on gaps snap to a chapter edge. -->
                     <Border x:Name="ProgressSliderHitArea"
                             Background="Transparent"
+                            Margin="0,-16,0,0"
                             VerticalAlignment="Stretch"
                             HorizontalAlignment="Stretch"
                             Tapped="ProgressSliderTrack_Tapped"
+                            PointerEntered="ProgressHitArea_PointerEntered"
+                            PointerExited="ProgressHitArea_PointerExited"
                             PointerPressed="ProgressSlider_PointerPressed"
                             PointerMoved="ProgressSlider_PointerMoved"
                             PointerReleased="ProgressSlider_PointerReleased"
                             PointerCanceled="ProgressSlider_PointerCanceled"
                             PointerCaptureLost="ProgressSlider_PointerCaptureLost"/>
                 </Grid>
-            </Grid>
-            
+
             <!-- Error message display at the bottom -->
             <TextBlock x:Name="ErrorMessageText"
                        Text=""
                        Foreground="Red"
                        FontSize="14"
-                       FontWeight="SemiBold"
+                       FontFamily="{StaticResource RobotoMediumFont}"
                        HorizontalAlignment="Center"
                        VerticalAlignment="Bottom"
                        Margin="0,0,0,5"
@@ -555,10 +639,71 @@
                            Text="0:00"
                            Foreground="White"
                            FontSize="12"
-                           FontWeight="SemiBold"
+                           FontFamily="{StaticResource RobotoMediumFont}"
                            HorizontalAlignment="Center"
                            Margin="0,6,0,0"/>
             </StackPanel>
+        </Border>
+
+        <!-- Shown while a TV plays the video: what the TV is doing and its controls. -->
+        <Grid x:Name="CastLayer"
+              Visibility="Collapsed"
+              Background="#FF0F0F0F"
+              Canvas.ZIndex="200"
+              RequestedTheme="Dark"
+              ManipulationMode="None"
+              PointerPressed="CastLayer_PointerHandled"
+              PointerMoved="CastLayer_PointerHandled"
+              PointerReleased="CastLayer_PointerHandled"
+              Tapped="CastLayer_Tapped"
+              DoubleTapped="CastLayer_DoubleTapped">
+            <StackPanel VerticalAlignment="Center" MaxWidth="460" Margin="16,8">
+                <TextBlock x:Name="CastTitleText"
+                           Foreground="White"
+                           FontSize="16"
+                           FontFamily="{StaticResource RobotoMediumFont}"
+                           TextAlignment="Center"
+                           TextTrimming="CharacterEllipsis"/>
+                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="CastHintText"
+                           Foreground="#FFAAAAAA"
+                           FontSize="12"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="0,4,0,0"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                    <Button x:Name="CastBackButton" Click="CastBack_Click" Background="Transparent" Foreground="White" Width="56" Height="44" Content="−10" AutomationProperties.Name="-10 s"/>
+                    <Button x:Name="CastPlayButton" Click="CastPlay_Click" Background="Transparent" Foreground="White" Width="56" Height="44">
+                        <FontIcon x:Name="CastPlayIcon" FontFamily="Segoe MDL2 Assets" Glyph="&#xE768;" FontSize="22"/>
+                    </Button>
+                    <Button x:Name="CastForwardButton" Click="CastForward_Click" Background="Transparent" Foreground="White" Width="56" Height="44" Content="+10" AutomationProperties.Name="+10 s"/>
+                </StackPanel>
+                <Slider x:Name="CastSlider"
+                        Minimum="0"
+                        Maximum="1"
+                        IsThumbToolTipEnabled="False"
+                        ValueChanged="CastSlider_ValueChanged"/>
+                <Grid>
+                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="CastTimeText" Foreground="#FFAAAAAA" FontSize="12" VerticalAlignment="Center"/>
+                    <Button x:Name="CastStopButton" Click="CastStop_Click" HorizontalAlignment="Right" Background="#33FFFFFF" Foreground="White" BorderThickness="0"/>
+                </Grid>
+            </StackPanel>
+        </Grid>
+
+        <!-- Short notices: zoom level, sleep timer. -->
+        <Border x:Name="PlayerMessage"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Margin="56,14,56,0"
+                Padding="14,7"
+                CornerRadius="16"
+                Background="#CC000000"
+                Visibility="Collapsed"
+                IsHitTestVisible="False">
+            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="PlayerMessageText"
+                       Foreground="White"
+                       FontSize="14"
+                       TextAlignment="Center"
+                       TextWrapping="WrapWholeWords"/>
         </Border>
 
         <!-- Fullscreen related videos. Kept inside the player so it follows the same control into
@@ -617,7 +762,7 @@
                                                         Padding="5,2"
                                                         CornerRadius="3"
                                                         Background="#CC000000">
-                                                    <TextBlock Text="{Binding Duration}"
+                                                    <TextBlock FontFamily="{StaticResource RobotoFont}" Text="{Binding Duration}"
                                                                Foreground="White"
                                                                FontSize="11"/>
                                                 </Border>
@@ -626,10 +771,10 @@
                                                 <TextBlock Text="{Binding Title}"
                                                            Foreground="White"
                                                            FontSize="13"
-                                                           FontWeight="SemiBold"
+                                                           FontFamily="{StaticResource RobotoMediumFont}"
                                                            TextWrapping="NoWrap"
                                                            TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="{Binding Author}"
+                                                <TextBlock FontFamily="{StaticResource RobotoFont}" Text="{Binding Author}"
                                                            Foreground="#BFFFFFFF"
                                                            FontSize="11"
                                                            Margin="0,3,0,0"
@@ -643,6 +788,50 @@
                         </ItemsControl>
                     </ScrollViewer>
             </Border>
+        </Grid>
+        <!-- Why a video cannot be played; only the top bar stays in reach. -->
+        <Grid x:Name="UnavailableLayer" Background="Black" Margin="0,48,0,0" Visibility="Collapsed" Canvas.ZIndex="300">
+            <StackPanel VerticalAlignment="Center" Margin="32,0,32,32">
+                <FontIcon Glyph="&#xE783;" FontFamily="Segoe MDL2 Assets" FontSize="32" Foreground="White" HorizontalAlignment="Center" />
+                <TextBlock x:Name="UnavailableTitle" FontFamily="{StaticResource RobotoMediumFont}" FontSize="16"
+                           Foreground="White" HorizontalAlignment="Center" Margin="0,10,0,0" />
+                <TextBlock x:Name="UnavailableReason" FontFamily="{StaticResource RobotoFont}" FontSize="14" Foreground="#FFAAAAAA"
+                           TextAlignment="Center" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" Margin="0,4,0,0" />
+            </StackPanel>
+        </Grid>
+        <!-- The screen lock: nothing answers until the pill is tapped. -->
+        <Grid x:Name="LockLayer" Background="Transparent" Visibility="Collapsed" Canvas.ZIndex="310" Tapped="LockLayer_Tapped">
+            <Button x:Name="UnlockButton" Click="UnlockButton_Click" Style="{StaticResource EndScreenElementStyle}"
+                    HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,28">
+                <Border Background="White" CornerRadius="18" Height="36" Padding="14,0,16,0">
+                    <StackPanel Orientation="Horizontal">
+                        <FontIcon Glyph="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="Black" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="UnlockText" Foreground="Black" FontSize="14" FontFamily="{StaticResource RobotoMediumFont}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Button>
+        </Grid>
+
+        <!-- What plays next, counted down when the video ends. -->
+        <Grid x:Name="UpNextLayer" Background="#D9000000" Visibility="Collapsed" Canvas.ZIndex="290">
+            <StackPanel VerticalAlignment="Center" Margin="16,0" MaxWidth="420">
+                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="UpNextCountText" Foreground="#CCCCCC" FontSize="13" TextAlignment="Center"/>
+                <TextBlock x:Name="UpNextTitleText" Foreground="White" FontSize="16" FontFamily="{StaticResource RobotoMediumFont}" Margin="0,6,0,0"
+                           TextAlignment="Center" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="UpNextAuthorText" Foreground="#AAAAAA" FontSize="12" Margin="0,4,0,0" TextAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14,0,0">
+                    <Button x:Name="UpNextCancelButton" Click="UpNextCancelButton_Click" Style="{StaticResource EndScreenElementStyle}">
+                        <Border Background="#33FFFFFF" CornerRadius="18" Height="36" Padding="20,0">
+                            <TextBlock x:Name="UpNextCancelText" Foreground="White" FontSize="14" FontFamily="{StaticResource RobotoMediumFont}" VerticalAlignment="Center"/>
+                        </Border>
+                    </Button>
+                    <Button x:Name="UpNextPlayButton" Click="UpNextPlayButton_Click" Style="{StaticResource EndScreenElementStyle}" Margin="12,0,0,0">
+                        <Border Background="White" CornerRadius="18" Height="36" Padding="20,0">
+                            <TextBlock x:Name="UpNextPlayText" Foreground="Black" FontSize="14" FontFamily="{StaticResource RobotoMediumFont}" VerticalAlignment="Center"/>
+                        </Border>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
         </Grid>
     </Grid>
 </UserControl>

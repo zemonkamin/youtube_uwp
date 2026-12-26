@@ -49,7 +49,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>ఖాతాలు</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>ఖాతాలను లోడ్ చేయలేకపోయాం</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>రూపం</value>
@@ -61,7 +61,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>ఆటో</value>
   </data>
   <data name="AutoTranslate" xml:space="preserve">
-    <value>స్వయంచాలక అనువాదం &gt;</value>
+    <value>స్వీయ-అనువాదం &gt;</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>&lt; వెనుకకు</value>
@@ -76,7 +76,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>అనిమే/యానిమేషన్</value>
   </data>
   <data name="CategoryAutosVehicles" xml:space="preserve">
-    <value>ఆటోలు &amp; వాహనాలు</value>
+    <value>కార్లు &amp; వాహనాలు</value>
   </data>
   <data name="CategoryClassics" xml:space="preserve">
     <value>క్లాసిక్స్</value>
@@ -112,7 +112,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>హారర్</value>
   </data>
   <data name="CategoryHowtoStyle" xml:space="preserve">
-    <value>హౌటు &amp; స్టైల్</value>
+    <value>ఎలా చేయాలి &amp; స్టయిల్</value>
   </data>
   <data name="CategoryLearning" xml:space="preserve">
     <value>లెర్నింగ్</value>
@@ -184,7 +184,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>ఛానెల్ చిహ్నాలు</value>
   </data>
   <data name="ChannelIconsDescription" xml:space="preserve">
-    <value>వీడియో కార్డ్‌లలో ఛానెల్ చిహ్నాలను చూపించు</value>
+    <value>వీడియో కార్డ్‌లలో ఛానెల్ చిహ్నాలను చూపించండి</value>
   </data>
   <data name="ChannelLoadingError" xml:space="preserve">
     <value>ఛానెల్ లోడ్ చేయడంలో లోపం</value>
@@ -193,7 +193,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>ఛానెల్ అందించబడలేదు</value>
   </data>
   <data name="Comments" xml:space="preserve">
-    <value>వ్యాఖ్యలు</value>
+    <value>కామెంట్లు</value>
   </data>
   <data name="ConfirmSignOutMessage" xml:space="preserve">
     <value>మీరు నిజంగా సైన్ అవుట్ కావాలనుకుంటున్నారా?</value>
@@ -205,7 +205,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>ఛానెల్‌ను లోడ్ చేయలేకపోయాం</value>
   </data>
   <data name="CouldNotLoadNotifications" xml:space="preserve">
-    <value>నోటిఫికేషన్లను లోడ్ చేయలేకపోయాం</value>
+    <value>నోటిఫికేషన్‌లను లోడ్ చేయలేకపోయాం</value>
   </data>
   <data name="CouldNotLoadPlaylist" xml:space="preserve">
     <value>ప్లేలిస్ట్‌ను లోడ్ చేయలేకపోయాం</value>
@@ -238,7 +238,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>డౌన్‌లోడ్ చేసిన వీడియోలను సేవ్ చేసే చోటును ఎంచుకోండి</value>
   </data>
   <data name="DownloadQualityTitle" xml:space="preserve">
-    <value>డౌన్‌లోడ్ నాణ్యత</value>
+    <value>డౌన్‌లోడ్ క్వాలిటీ</value>
   </data>
   <data name="Downloads" xml:space="preserve">
     <value>డౌన్‌లోడ్‌లు</value>
@@ -331,7 +331,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>లైవ్ టైల్</value>
   </data>
   <data name="LiveTileDescription" xml:space="preserve">
-    <value>ప్రారంభ స్క్రీన్‌లో సిఫార్సులను చూపించు</value>
+    <value>ప్రారంభ స్క్రీన్‌లో సిఫార్సులను చూపించండి</value>
   </data>
   <data name="LoadingDescription" xml:space="preserve">
     <value>వివరణ లోడ్ అవుతోంది...</value>
@@ -340,10 +340,10 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>లోడ్ విఫలమైంది</value>
   </data>
   <data name="Loc_0Subscribers0Videos_Text.Text" xml:space="preserve">
-    <value>0 సబ్‌స్క్రైబర్లు • 0 వీడియోలు</value>
+    <value>0 సబ్‌స్క్రయిబర్‌లు • 0 వీడియోలు</value>
   </data>
   <data name="Loc_About_Text.Text" xml:space="preserve">
-    <value>గురించి</value>
+    <value>పరిచయం</value>
   </data>
   <data name="Loc_Account_Text.Text" xml:space="preserve">
     <value>ఖాతా</value>
@@ -361,25 +361,25 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>ల్యాండ్‌స్కేప్‌లో ఆటో ఫుల్‌స్క్రీన్</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>YouTube నోటిఫికేషన్ల నుండి బ్యాక్‌గ్రౌండ్ టోస్ట్‌లు</value>
+    <value>YouTube నోటిఫికేషన్‌లను బ్యాక్‌గ్రౌండ్‌లో చూపించండి</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>ఛానెల్</value>
   </data>
   <data name="Loc_Channels_Text.Text" xml:space="preserve">
-    <value>ఛానెల్లు</value>
+    <value>ఛానెళ్లు</value>
   </data>
   <data name="Loc_CheckYourConnectionAndTryAgain_Text.Text" xml:space="preserve">
     <value>మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి</value>
   </data>
   <data name="Loc_Close_Content.Content" xml:space="preserve">
-    <value>మూసివేయి</value>
+    <value>మూసివేయండి</value>
   </data>
   <data name="Loc_Comments_Text.Text" xml:space="preserve">
-    <value>వ్యాఖ్యలు</value>
+    <value>కామెంట్లు</value>
   </data>
   <data name="Loc_CopyLink_Text.Text" xml:space="preserve">
-    <value>లింక్‌ను కాపీ చేయి</value>
+    <value>లింక్‌ను కాపీ చేయండి</value>
   </data>
   <data name="Loc_CouldNotLoadChannel_Text.Text" xml:space="preserve">
     <value>ఛానెల్‌ను లోడ్ చేయలేకపోయాం</value>
@@ -394,7 +394,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>ప్రతి గంటకు</value>
   </data>
   <data name="Loc_ExpandTheVideoWhenThePhoneRotates_Text.Text" xml:space="preserve">
-    <value>ఫోన్ తిరిగినప్పుడు వీడియోను విస్తరించు</value>
+    <value>ఫోన్ తిరిగినప్పుడు వీడియోను విస్తరించండి</value>
   </data>
   <data name="Loc_Frequency_Text.Text" xml:space="preserve">
     <value>ఫ్రీక్వెన్సీ</value>
@@ -424,7 +424,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>ఛానెల్ లోడ్ అవుతోంది...</value>
   </data>
   <data name="Loc_LoadingComments_Text.Text" xml:space="preserve">
-    <value>వ్యాఖ్యలు లోడ్ అవుతున్నాయి...</value>
+    <value>కామెంట్లు లోడ్ అవుతున్నాయి...</value>
   </data>
   <data name="Loc_LoadingMore_Text.Text" xml:space="preserve">
     <value>మరిన్ని లోడ్ అవుతున్నాయి...</value>
@@ -451,10 +451,10 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>...మరిన్ని</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>మీ సబ్‌స్క్రిప్షన్‌ల కొత్త నవీకరణలు ఇక్కడ కనిపిస్తాయి.</value>
+    <value>మీ సబ్‌స్క్రిప్షన్‌ల కొత్త అప్‌డేట్‌లు ఇక్కడ కనిపిస్తాయి.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
-    <value>వ్యాఖ్యలు కనుగొనబడలేదు.</value>
+    <value>కామెంట్లు కనుగొనబడలేదు.</value>
   </data>
   <data name="Loc_NoConnectionToTheInternet_Text.Text" xml:space="preserve">
     <value>ఇంటర్నెట్ కనెక్షన్ లేదు</value>
@@ -469,10 +469,10 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>ఏదీ లేదు</value>
   </data>
   <data name="Loc_NoNotifications_Text.Text" xml:space="preserve">
-    <value>నోటిఫికేషన్లు లేవు</value>
+    <value>నోటిఫికేషన్‌లు లేవు</value>
   </data>
   <data name="Loc_Notifications_Text.Text" xml:space="preserve">
-    <value>నోటిఫికేషన్లు</value>
+    <value>నోటిఫికేషన్‌లు</value>
   </data>
   <data name="Loc_NoVideosInThisPlaylist_Text.Text" xml:space="preserve">
     <value>ఈ ప్లేలిస్ట్‌లో వీడియోలు లేవు</value>
@@ -490,16 +490,16 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>ప్లేలిస్ట్</value>
   </data>
   <data name="Loc_Playlists_Text.Text" xml:space="preserve">
-    <value>ప్లేలిస్టులు</value>
+    <value>ప్లేలిస్ట్‌లు</value>
   </data>
   <data name="Loc_Posts_Text.Text" xml:space="preserve">
     <value>పోస్ట్‌లు</value>
   </data>
   <data name="Loc_PreferredShortsQuality_Text.Text" xml:space="preserve">
-    <value>ప్రాధాన్య Shorts నాణ్యత</value>
+    <value>ప్రాధాన్య Shorts క్వాలిటీ</value>
   </data>
   <data name="Loc_PreferredVideoQuality_Text.Text" xml:space="preserve">
-    <value>ప్రాధాన్య వీడియో నాణ్యత</value>
+    <value>ప్రాధాన్య వీడియో క్వాలిటీ</value>
   </data>
   <data name="Loc_Published_Text.Text" xml:space="preserve">
     <value>ప్రచురించబడింది</value>
@@ -508,46 +508,46 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>QR కోడ్</value>
   </data>
   <data name="Loc_Quality_Text.Text" xml:space="preserve">
-    <value>నాణ్యత</value>
+    <value>క్వాలిటీ</value>
   </data>
   <data name="Loc_RefreshQRCode_Content.Content" xml:space="preserve">
-    <value>QR కోడ్‌ను రిఫ్రెష్ చేయి</value>
+    <value>QR కోడ్‌ను రిఫ్రెష్ చేయండి</value>
   </data>
   <data name="Loc_ReloadVideo_Text.Text" xml:space="preserve">
-    <value>వీడియోను రీలోడ్ చేయి</value>
+    <value>వీడియోను రీలోడ్ చేయండి</value>
   </data>
   <data name="Loc_Retry_Content.Content" xml:space="preserve">
-    <value>మళ్లీ ప్రయత్నించు</value>
+    <value>మళ్లీ ప్రయత్నించండి</value>
   </data>
   <data name="Loc_ScanTheQRCodeToSignIn_Text.Text" xml:space="preserve">
     <value>సైన్ ఇన్ చేయడానికి QR కోడ్‌ను స్కాన్ చేయండి</value>
   </data>
   <data name="Loc_Search_PlaceholderText.PlaceholderText" xml:space="preserve">
-    <value>శోధన</value>
+    <value>సెర్చ్</value>
   </data>
   <data name="Loc_Searching_Text.Text" xml:space="preserve">
-    <value>శోధిస్తోంది...</value>
+    <value>సెర్చ్ చేస్తోంది...</value>
   </data>
   <data name="Loc_SearchYouTube_PlaceholderText.PlaceholderText" xml:space="preserve">
-    <value>YouTubeలో శోధించండి</value>
+    <value>YouTubeలో సెర్చ్ చేయండి</value>
   </data>
   <data name="Loc_SearchYouTube_Text.Text" xml:space="preserve">
-    <value>YouTubeలో శోధించండి</value>
+    <value>YouTubeలో సెర్చ్ చేయండి</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
     <value>సీక్ ప్రివ్యూ</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
-    <value>నోటిఫికేషన్లు పంపు</value>
+    <value>నోటిఫికేషన్‌లు పంపండి</value>
   </data>
   <data name="Loc_Settings_Text.Text" xml:space="preserve">
     <value>సెట్టింగ్‌లు</value>
   </data>
   <data name="Loc_Share_Text.Text" xml:space="preserve">
-    <value>షేర్ చేయి</value>
+    <value>షేర్ చేయండి</value>
   </data>
   <data name="Loc_ShareVia_Text.Text" xml:space="preserve">
-    <value>ద్వారా షేర్ చేయి...</value>
+    <value>దీని ద్వారా షేర్ చేయండి...</value>
   </data>
   <data name="Loc_Shorts_Text.Text" xml:space="preserve">
     <value>Shorts</value>
@@ -556,31 +556,31 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>Shorts లింక్ క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది</value>
   </data>
   <data name="Loc_ShowQRCode_Text.Text" xml:space="preserve">
-    <value>QR కోడ్ చూపించు</value>
+    <value>QR కోడ్ చూపించండి</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>సీక్ చేస్తున్నప్పుడు వీడియో థంబ్‌నెయిల్ చూపించు</value>
+    <value>సీక్ చేస్తున్నప్పుడు వీడియో థంబ్‌నెయిల్ చూపించండి</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
-    <value>సబ్‌స్క్రైబ్</value>
+    <value>సబ్‌స్క్రయిబ్ చేయండి</value>
   </data>
   <data name="Loc_Subscriptions_Text.Text" xml:space="preserve">
     <value>సబ్‌స్క్రిప్షన్‌లు</value>
   </data>
   <data name="Loc_Subtitles_Text.Text" xml:space="preserve">
-    <value>సబ్‌టైటిల్స్</value>
+    <value>సబ్‌టైటిల్‌లు</value>
   </data>
   <data name="Loc_TrendingSearches_Text.Text" xml:space="preserve">
-    <value>ట్రెండింగ్ శోధనలు</value>
+    <value>ట్రెండింగ్ సెర్చ్‌లు</value>
   </data>
   <data name="Loc_TryAgain_Content.Content" xml:space="preserve">
-    <value>మళ్లీ ప్రయత్నించు</value>
+    <value>మళ్లీ ప్రయత్నించండి</value>
   </data>
   <data name="Loc_Type_Text.Text" xml:space="preserve">
     <value>రకం</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>సబ్‌స్క్రిప్షన్ రద్దు చేయి</value>
+    <value>సబ్‌స్క్రిప్షన్‌ను తీసివేయండి</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>ధృవీకరణ కోడ్</value>
@@ -613,7 +613,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>సైన్ ఇన్ విజయవంతమైంది! మళ్లిస్తోంది...</value>
   </data>
   <data name="MeSignIn" xml:space="preserve">
-    <value>మీ హిస్టరీ మరియు ప్లేలిస్టులను చూడటానికి సైన్ ఇన్ చేయండి</value>
+    <value>మీ హిస్టరీ మరియు ప్లేలిస్ట్‌లను చూడటానికి సైన్ ఇన్ చేయండి</value>
   </data>
   <data name="Mix" xml:space="preserve">
     <value>మిక్స్</value>
@@ -625,10 +625,10 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>నెట్‌వర్క్ లోపం. మీ ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేయండి.</value>
   </data>
   <data name="No" xml:space="preserve">
-    <value>కాదు</value>
+    <value>వద్దు</value>
   </data>
   <data name="NoCommentsFound" xml:space="preserve">
-    <value>వ్యాఖ్యలు కనుగొనబడలేదు.</value>
+    <value>కామెంట్లు కనుగొనబడలేదు.</value>
   </data>
   <data name="NoData" xml:space="preserve">
     <value>డేటా లేదు</value>
@@ -643,7 +643,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>పేరు లేదు</value>
   </data>
   <data name="NoNotifications" xml:space="preserve">
-    <value>నోటిఫికేషన్లు లేవు</value>
+    <value>నోటిఫికేషన్‌లు లేవు</value>
   </data>
   <data name="NoShortsFound" xml:space="preserve">
     <value>Shorts కనుగొనబడలేదు.</value>
@@ -652,13 +652,13 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>నోటిఫికేషన్ ప్రాధాన్యతను నవీకరించలేకపోయాం.</value>
   </data>
   <data name="NotificationsFailed" xml:space="preserve">
-    <value>నోటిఫికేషన్లు విఫలమయ్యాయి</value>
+    <value>నోటిఫికేషన్‌లు విఫలమయ్యాయి</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>మీ సబ్‌స్క్రిప్షన్‌ల కొత్త నవీకరణలు ఇక్కడ కనిపిస్తాయి.</value>
+    <value>మీ సబ్‌స్క్రిప్షన్‌ల కొత్త అప్‌డేట్‌లు ఇక్కడ కనిపిస్తాయి.</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
-    <value>మీ YouTube నోటిఫికేషన్లను చూడటానికి సైన్ ఇన్ చేయండి.</value>
+    <value>మీ YouTube నోటిఫికేషన్‌లను చూడటానికి సైన్ ఇన్ చేయండి.</value>
   </data>
   <data name="NotificationsTryLater" xml:space="preserve">
     <value>ఈ పేజీని తర్వాత మళ్లీ తెరవండి.</value>
@@ -706,7 +706,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>QR ప్రదర్శన లోపం: {0}</value>
   </data>
   <data name="Quality" xml:space="preserve">
-    <value>నాణ్యత</value>
+    <value>క్వాలిటీ</value>
   </data>
   <data name="RatingFailed" xml:space="preserve">
     <value>రేటింగ్ విఫలమైంది</value>
@@ -721,16 +721,16 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>రిఫ్రెష్ టోకెన్‌ను యాక్సెస్ టోకెన్‌గా మార్చలేకపోయాం.</value>
   </data>
   <data name="Replies" xml:space="preserve">
-    <value>ప్రత్యుత్తరాలు</value>
+    <value>రిప్లయిలు</value>
   </data>
   <data name="RepliesFormat" xml:space="preserve">
-    <value>{0} ప్రత్యుత్తరాలు</value>
+    <value>{0} రిప్లయిలు</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>సేవ్ చేయండి</value>
   </data>
   <data name="SearchErrorFormat" xml:space="preserve">
-    <value>శోధన లోపం: {0}</value>
+    <value>సెర్చ్ లోపం: {0}</value>
   </data>
   <data name="SearchUnknown" xml:space="preserve">
     <value>తెలియదు</value>
@@ -763,10 +763,10 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>సిస్టమ్ డిఫాల్ట్</value>
   </data>
   <data name="ShareShortDescription" xml:space="preserve">
-    <value>ఈ YouTube Shortను షేర్ చేయి</value>
+    <value>ఈ YouTube Shortను షేర్ చేయండి</value>
   </data>
   <data name="ShareVideoDescription" xml:space="preserve">
-    <value>ఈ YouTube వీడియోను షేర్ చేయి</value>
+    <value>ఈ YouTube వీడియోను షేర్ చేయండి</value>
   </data>
   <data name="Shorts" xml:space="preserve">
     <value>Shorts</value>
@@ -778,7 +778,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>యాప్‌లో Shorts చూపించండి</value>
   </data>
   <data name="ShowLess" xml:space="preserve">
-    <value>తక్కువ చూపు</value>
+    <value>తక్కువ చూపండి</value>
   </data>
   <data name="ShowMore" xml:space="preserve">
     <value>మరిన్ని</value>
@@ -796,22 +796,22 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>సీక్ బార్‌పై ప్రకటన విభాగాలు</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
-    <value>రంగుల SponsorBlock పరిధులను చూపు</value>
+    <value>రంగుల SponsorBlock పరిధులను చూపండి</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
-    <value>సబ్‌స్క్రైబ్</value>
+    <value>సబ్‌స్క్రయిబ్ చేయండి</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
-    <value>సబ్‌స్క్రైబర్లు</value>
+    <value>సబ్‌స్క్రయిబర్‌లు</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>సబ్‌స్క్రైబర్లు</value>
+    <value>సబ్‌స్క్రయిబర్‌లు</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
-    <value>సబ్‌స్క్రైబర్</value>
+    <value>సబ్‌స్క్రయిబర్</value>
   </data>
   <data name="SubscribersVideosFormat" xml:space="preserve">
-    <value>{0} సబ్‌స్క్రైబర్లు • {1} వీడియోలు</value>
+    <value>{0} సబ్‌స్క్రయిబర్‌లు • {1} వీడియోలు</value>
   </data>
   <data name="SubscriptionFailed" xml:space="preserve">
     <value>సబ్‌స్క్రిప్షన్ విఫలమైంది</value>
@@ -829,10 +829,10 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>   తర్వాత (-0.25సె)</value>
   </data>
   <data name="SubtitleReset" xml:space="preserve">
-    <value>సాధారణ ఆఫ్‌సెట్‌ను పునరుద్ధరించు (0.00 సె)</value>
+    <value>సాధారణ స్థితికి రీసెట్ చేయండి (0.00 సె)</value>
   </data>
   <data name="Subtitles" xml:space="preserve">
-    <value>సబ్‌టైటిల్స్</value>
+    <value>సబ్‌టైటిల్‌లు</value>
   </data>
   <data name="SyncFormat" xml:space="preserve">
     <value>సింక్: {0}</value>
@@ -850,7 +850,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>ఈ వారం</value>
   </data>
   <data name="ThumbnailQuality" xml:space="preserve">
-    <value>థంబ్‌నెయిల్ నాణ్యత</value>
+    <value>థంబ్‌నెయిల్ క్వాలిటీ</value>
   </data>
   <data name="Today" xml:space="preserve">
     <value>ఈ రోజు</value>
@@ -859,7 +859,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>కామెడీ స్కెచ్‌లు</value>
   </data>
   <data name="TrendingCookingRecipes" xml:space="preserve">
-    <value>వంట వంటకాలు</value>
+    <value>వంట రెసిపీలు</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
     <value>DIY ట్యుటోరియల్స్</value>
@@ -877,7 +877,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>క్రీడా హైలైట్స్</value>
   </data>
   <data name="TrendingTechReviews" xml:space="preserve">
-    <value>టెక్ సమీక్షలు</value>
+    <value>టెక్ రివ్యూలు</value>
   </data>
   <data name="TvTokenExchangeFailed" xml:space="preserve">
     <value>TV రిఫ్రెష్ టోకెన్‌ను యాక్సెస్ టోకెన్‌గా మార్చలేకపోయాం.</value>
@@ -892,7 +892,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>TV రిఫ్రెష్ టోకెన్ కనుగొనబడలేదు. yt_refresh_token సేవ్ అయ్యేలా మళ్లీ సైన్ ఇన్ చేసి, తర్వాత ప్రయత్నించండి.</value>
   </data>
   <data name="UnableLoadComments" xml:space="preserve">
-    <value>వ్యాఖ్యలను లోడ్ చేయలేకపోయాం.</value>
+    <value>కామెంట్లను లోడ్ చేయలేకపోయాం.</value>
   </data>
   <data name="UnableLoadShorts" xml:space="preserve">
     <value>Shortsను లోడ్ చేయలేకపోయాం.</value>
@@ -937,7 +937,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>వీడియో</value>
   </data>
   <data name="VideoPlaybackLowerQuality" xml:space="preserve">
-    <value>వీడియో ప్లేబ్యాక్ లోపం. తక్కువ నాణ్యతను ఎంచుకుని ప్రయత్నించండి.</value>
+    <value>వీడియో ప్లేబ్యాక్ లోపం. తక్కువ క్వాలిటీని ఎంచుకుని ప్రయత్నించండి.</value>
   </data>
   <data name="VideoRemovedFromPlaylistFormat" xml:space="preserve">
     <value>వీడియో “{0}” నుండి తీసివేయబడింది</value>
@@ -970,28 +970,28 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>YouTube వీడియో</value>
   </data>
   <data name="ClearDownloadedVideos" xml:space="preserve">
-    <value>డౌన్ ‌ లోడ్ చేసిన వీడియోలను క్లియర్ చేయండి</value>
+    <value>డౌన్‌లోడ్ చేసిన వీడియోలను క్లియర్ చేయండి</value>
   </data>
   <data name="ClearDownloadedVideosDescription" xml:space="preserve">
-    <value>డౌన్ ‌ లోడ్ చేసిన అన్ని వీడియోలను మరియు కాష్ చేసిన సూక్ష్మచిత్రాలను తొలగించండి</value>
+    <value>డౌన్‌లోడ్ చేసిన అన్ని వీడియోలను, కాష్ చేసిన థంబ్‌నెయిల్‌లను తొలగించండి</value>
   </data>
   <data name="ClearDownloadedVideosConfirmation" xml:space="preserve">
-    <value>డౌన్ ‌ లోడ్ చేసిన అన్ని వీడియోలు మరియు వాటి సూక్ష్మచిత్రాలు శాశ్వతంగా తొలగించబడతాయి.</value>
+    <value>డౌన్‌లోడ్ చేసిన అన్ని వీడియోలు, వాటి థంబ్‌నెయిల్‌లు శాశ్వతంగా తొలగించబడతాయి.</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
-    <value>క్లియర్ చేయి</value>
+    <value>క్లియర్ చేయండి</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>క్లియర్ చేయి</value>
+    <value>తొలగించండి</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>రద్దు</value>
+    <value>రద్దు చేయండి</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>యాంబియెంట్ మోడ్</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>వీడియోలోని రంగులను ప్లేయర్ చుట్టూ బ్లర్‌గా చూపించండి</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1009,7 +1009,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>సబ్‌స్క్రిప్షన్‌లు</value>
   </data>
   <data name="DiscordStatusSearch" xml:space="preserve">
-    <value>శోధిస్తోంది...</value>
+    <value>సెర్చ్ చేస్తోంది...</value>
   </data>
   <data name="DiscordStatusDownloads" xml:space="preserve">
     <value>డౌన్‌లోడ్‌లు</value>
@@ -1018,7 +1018,7 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>హిస్టరీ</value>
   </data>
   <data name="DiscordStatusNotifications" xml:space="preserve">
-    <value>నోటిఫికేషన్లు</value>
+    <value>నోటిఫికేషన్‌లు</value>
   </data>
   <data name="DiscordStatusSettings" xml:space="preserve">
     <value>సెట్టింగ్‌లు</value>
@@ -1027,10 +1027,10 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>ఖాతా</value>
   </data>
   <data name="DiscordStatusLogin" xml:space="preserve">
-    <value>మీ హిస్టరీ మరియు ప్లేలిస్టులను చూడటానికి సైన్ ఇన్ చేయండి</value>
+    <value>మీ హిస్టరీ మరియు ప్లేలిస్ట్‌లను చూడటానికి సైన్ ఇన్ చేయండి</value>
   </data>
   <data name="DiscordStatusSearchFormat" xml:space="preserve">
-    <value>శోధిస్తోంది: {0}</value>
+    <value>సెర్చ్ చేస్తోంది: {0}</value>
   </data>
   <data name="DiscordStatusChannelFormat" xml:space="preserve">
     <value>ఛానెల్: {0}</value>
@@ -1045,31 +1045,31 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>పాజ్ చేయబడింది</value>
   </data>
   <data name="LandscapeNavbarSearchMode" xml:space="preserve">
-    <value>అడ్డ నావిగేషన్‌లో శోధన</value>
+    <value>అడ్డ నావిగేషన్‌లో సెర్చ్</value>
   </data>
   <data name="LandscapeNavbarSearchModeDescription" xml:space="preserve">
-    <value>శోధన పట్టీని మధ్యలో చూపించు</value>
+    <value>సెర్చ్ బార్‌ను మధ్యలో చూపించండి</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
-    <value>Mini player always on top</value>
+    <value>మినీ ప్లేయర్ ఎల్లప్పుడూ పైన</value>
   </data>
   <data name="DesktopMiniPlayerWindowDescription" xml:space="preserve">
-    <value>Open the mini player in a separate always-on-top window</value>
+    <value>మినీ ప్లేయర్‌ను ఎల్లప్పుడూ పైన ఉండే ప్రత్యేక విండోలో తెరవండి</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableMobile" xml:space="preserve">
-    <value>Unavailable on Windows 10 Mobile</value>
+    <value>Windows 10 Mobileలో అందుబాటులో లేదు</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableVS2015" xml:space="preserve">
-    <value>Available only in Visual Studio 2017 builds (SDK 15063+)</value>
+    <value>Visual Studio 2017 బిల్డ్‌లలో మాత్రమే అందుబాటులో ఉంటుంది (SDK 15063+)</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableOldWindows" xml:space="preserve">
-    <value>Requires Windows 10 version 1703 or newer</value>
+    <value>Windows 10 వెర్షన్ 1703 లేదా కొత్తది అవసరం</value>
   </data>
   <data name="WebAccountSignIn" xml:space="preserve">
     <value>బ్రౌజర్‌లో సైన్ ఇన్</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>ప్లేబ్యాక్ కోసం ఈ ఖాతాను ఉపయోగించండి</value>
+    <value>ప్లేబ్యాక్, హోమ్ సిఫార్సుల కోసం ఈ ఖాతాను ఉపయోగించండి</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>సైన్ ఇన్ అయింది · సైన్ అవుట్</value>
@@ -1084,28 +1084,28 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>సైన్ ఇన్ పూర్తి కాలేదు. మళ్లీ ప్రయత్నించండి.</value>
   </data>
   <data name="CommentPlaceholder" xml:space="preserve">
-    <value>వ్యాఖ్యను జోడించండి...</value>
+    <value>కామెంట్‌ను జోడించండి...</value>
   </data>
   <data name="CommentSend" xml:space="preserve">
     <value>పంపండి</value>
   </data>
   <data name="CommentSendFailed" xml:space="preserve">
-    <value>వ్యాఖ్యను పంపడం సాధ్యపడలేదు.</value>
+    <value>కామెంట్‌ను పంపడం సాధ్యపడలేదు.</value>
   </data>
   <data name="CommentWriteUnavailable" xml:space="preserve">
-    <value>ఈ వీడియోపై వ్యాఖ్యానించడానికి YouTube అనుమతించలేదు.</value>
+    <value>ఈ వీడియోపై కామెంట్ చేయడానికి YouTube అనుమతించలేదు.</value>
   </data>
   <data name="CommentBrowserSignInRequired" xml:space="preserve">
-    <value>వ్యాఖ్యలను పంపడానికి బ్రౌజర్‌లో సైన్ ఇన్ చేయండి.</value>
+    <value>కామెంట్లను పంపడానికి బ్రౌజర్‌లో సైన్ ఇన్ చేయండి.</value>
   </data>
   <data name="CommentOwnAuthor" xml:space="preserve">
     <value>మీరు</value>
   </data>
   <data name="LiveChatTitle" xml:space="preserve">
-    <value>ప్రత్యక్ష చాట్</value>
+    <value>లైవ్ చాట్</value>
   </data>
   <data name="LiveChatTop" xml:space="preserve">
-    <value>ముఖ్యమైన చాట్</value>
+    <value>టాప్ చాట్</value>
   </data>
   <data name="LiveChatAll" xml:space="preserve">
     <value>అన్ని సందేశాలు</value>
@@ -1123,10 +1123,10 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
     <value>ప్రసారం ముగిసింది</value>
   </data>
   <data name="LiveGoToEdge" xml:space="preserve">
-    <value>ప్రత్యక్ష ప్రసారానికి వెళ్లండి</value>
+    <value>లైవ్‌కు వెళ్లండి</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
-    <value>అయిష్టాల సంఖ్యను చూపించు</value>
+    <value>డిస్‌లైక్‌ల సంఖ్యను చూపించండి</value>
   </data>
   <data name="ShowDislikeCountDescription" xml:space="preserve">
     <value>Return YouTube Dislike అందించే అంచనా</value>
@@ -1136,5 +1136,659 @@ YouTube API Legacy మద్దతు అందిస్తోంది.
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>డెస్క్‌టాప్ Windows మరియు Continuum లో అడ్డంగా ఉండే మోడ్‌లో</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>నిద్ర టైమర్</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>వీడియో ముగింపు</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>స్థిరమైన వాల్యూమ్</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>ఆన్</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>చాప్టర్‌లు</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>టైప్ చేసిన మాటల ఫైల్</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>ఎక్కువగా రీప్లే చేయబడినవి</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>ఫాంట్ సైజ్‌</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>ఫాంట్ రంగు</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>నేపథ్య రంగు</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>నేపథ్య అస్పష్టత</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>రీసెట్ చేయండి</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>తెలుపు</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>పసుపు</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>ఆకుపచ్చ</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>సయాన్</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>నీలం</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>మెజెంటా</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>ఎరుపు</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>నలుపు</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>చాప్టర్‌లు</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>టైప్ చేసిన మాటలను చూడండి</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>మరిన్ని చర్యలు</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>చర్యరద్దు చేయి</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>పాజ్ చేయి</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>ప్లే చేయండి</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>తర్వాత చూడటానికి సేవ్ చేయండి</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>ప్లేలిస్ట్‌కు సేవ్ చేయండి</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>తర్వాత చూడండి</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>ఈ రోజు</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>అన్నీ</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>వీడియోలు</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>పోస్ట్‌లు</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>వెనుకకు</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>సెర్చ్</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>షేర్ చేయండి</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>మరిన్ని</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>టాప్ కామెంట్స్</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>అత్యంత ఇటీవలివి</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>మరిన్ని వీడియోలు</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>ఆటో ప్లే</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>ఆటోప్లే ఆన్ చేయబడింది</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>ఆటోప్లే ఆఫ్ చేయబడింది</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>స్వీయ-అనువాదం</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>మునుపటి వీడియో</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>తదుపరి వీడియో</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>ఫుల్-స్క్రీన్‌</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>మరిన్ని</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>సాధారణ</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>మరింత చదవండి</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>ఈ వీడియోలో</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>సబ్‌స్క్రయిబ్ చేశారు</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>సబ్‌స్క్రిప్షన్‌ను తీసివేయండి</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>డిస్‌లైక్</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>డిస్‌లైక్‌ను తీసివేయండి</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>వివరణ</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>సేవ్ చేయండి</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>ప్లేలిస్ట్‌లు</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>వీడియోలు</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>హిస్టరీ</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>వీక్షణలు</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>సెర్చ్ ఫిల్టర్‌లు</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>రకం</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>వ్యవధి</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>అప్‌లోడ్ తేదీ</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>ప్రాధాన్యత ఇవ్వండి</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>ఫీచర్‌లు</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>అన్నీ</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>వీడియోలు</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>ఛానెళ్లు</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>ప్లేలిస్ట్‌లు</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>3 నిమిషాల లోపు</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3 - 20 నిమిషాలు</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>20 నిమిషాలకు పైగా</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>ఈ రోజు</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>ఈ వారం</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>ఈ నెల</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>ఈ సంవత్సరం</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>ఔచిత్యము</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>జనాదరణ</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>స‌బ్‌టైటిల్‌లు</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>లొకేషన్</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>కొనుగోలు చేయబడింది</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>సాధారణం</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>ప్లేబ్యాక్</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>YouTubeలో మీ డేటా</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>సహాయం</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>అన్నీ</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>ఇటీవల అప్‌లోడ్ చేసినవి</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>వీడియో అందుబాటులో లేదు</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>సైన్ ఇన్ చేయండి</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>మీ ఇష్టమైన వీడియోలను ఆస్వాదించండి</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>మీరు లైక్ చేసిన లేదా సేవ్ చేసిన వీడియోలను యాక్సెస్ చేయడానికి సైన్ ఇన్ చేయండి</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>సైన్ ఇన్ చేయండి</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>కొత్త వీడియోలను తప్పక చూడండి</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>మీకు ఇష్టమైన YouTube ఛానెళ్ల నుండి అప్‌డేట్‌లను చూడటానికి సైన్ ఇన్ చేయండి</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>youtube.comలో ఉన్న సిఫార్సులనే ఇక్కడ చూడటానికి, మీ బ్రౌజర్ ఖాతాతో సైన్ ఇన్ చేయండి.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>నిద్ర టైమర్ ముగిసింది. చూడటం కొనసాగించడానికి ట్యాప్ చేయండి.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} నిమి.</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>వీడియోను లూప్ చేయండి</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>టైప్ చేసిన మాటల ఫైల్‌ను లోడ్ చేయడం సాధ్యపడలేదు.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>టీవీకి ప్రసారం చేయండి</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>టీవీలో YouTubeను తెరిచి, సెట్టింగ్‌లు &gt; టీవీ కోడ్‌తో లింక్ చేయండి ఆప్షన్‌కు వెళ్లండి. అక్కడ కనిపించే కోడ్‌ను ఇక్కడ టైప్ చేయండి.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>టీవీ కోడ్ (12 అంకెలు)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>కనెక్ట్ చేయండి</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>టీవీ కోడ్ చెల్లదు. 12 అంకెలను చెక్ చేసి, మళ్లీ ట్రై చేయండి.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>టీవీకి కనెక్ట్ చేయడం సాధ్యపడలేదు. మళ్లీ ట్రై చేయండి.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>{0}లో ప్లే అవుతోంది</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>ప్రారంభించడానికి టీవీలో YouTubeను తెరవండి.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>డిస్‌కనెక్ట్ చేయండి</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>ఈ టీవీని తీసివేయండి</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>క్యాప్షన్ స్టయిల్</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>ఫాంట్</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>సాన్స్ సెరిఫ్</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>సెరిఫ్</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>మోనోస్పేస్</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>క్యాజువల్</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>ఆసక్తి లేదు</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>ఛానెల్‌ను సిఫార్సు చేయవద్దు</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>వీడియో తీసివేయబడింది</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>ఈ ఛానెల్‌లోని వీడియోలను మేము మీకు మళ్లీ సిఫార్సు చేయము</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>రిక్వెస్ట్‌ను YouTube అంగీకరించలేదు. మళ్లీ ట్రై చేయండి.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>క్యూలో తర్వాత ప్లే చేయండి</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>వీడియో క్యూకు జోడించబడింది</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>వీడియోను ఇందులో సేవ్ చేయండి…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>లైవ్</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>అన్ని సబ్‌స్క్రిప్షన్‌లు</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>కొత్త యాక్టివిటీ</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>అత్యంత సందర్భోచితమైనవి</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>ఆసక్తి లేదు</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>ఛానెల్‌ను చూడండి</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} లైక్‌లు</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} డిస్‌లైక్‌లు</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>రిప్లయిలు</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>అన్‌లాక్ చేయడానికి ట్యాప్ చేయండి</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>ఇప్పుడే ప్లే చేయండి</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>క్యాప్షన్‌లు ఆఫ్‌లో ఉన్నాయి</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>క్యాప్షన్‌లు ఆన్: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>క్యాప్షన్‌లను ఆఫ్ చేయండి</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>క్యాప్షన్ టైమింగ్</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>{0} సెకన్లలో తర్వాతి వీడియో</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>కుదించండి</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>స్క్రీన్‌ను లాక్ చేయండి</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>వీడియోను లూప్ చేయండి</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>ఆటో ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>ప్రస్తుత వీడియో క్వాలిటీ</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>ఆటో (సిఫార్సు చేయబడింది)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>మీ పరిస్థితులకు తగిన ఉత్తమ అనుభవాన్ని అందించడానికి సర్దుబాటు అవుతుంది</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>అధిక పిక్చర్ క్వాలిటీ</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>ఎక్కువ డేటాను ఉపయోగిస్తుంది</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>డేటా సేవర్</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>తక్కువ పిక్చర్ క్వాలిటీ</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>అధునాతనం</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>నిర్దిష్ట రిజల్యూషన్‌ను ఎంచుకోండి</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>ఈ ఎంపిక ప్రస్తుత వీడియోకు మాత్రమే వర్తిస్తుంది. అన్ని వీడియోల క్వాలిటీని మార్చడానికి, మీరు &gt; సెట్టింగ్‌లకు వెళ్లండి.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 గంట</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>వీడియోలో సెర్చ్ చేయండి</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>స‌బ్‌టైటిల్‌లు అందుబాటులో లేవు</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>పబ్లిష్ చేసిన తేదీ</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>ఖాతాను మార్చండి</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google ఖాతా</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>ఛానెల్‌ను చూడండి</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>మీ వీడియోలు</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} చూశారు</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>కొత్త ప్లేలిస్ట్</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>టైటిల్‌ను ఎంచుకోండి</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>క్రియేట్ చేయండి</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>ప్లేలిస్ట్ క్రియేట్ చేయబడింది</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>ప్లేలిస్ట్‌ను క్రియేట్ చేయడం సాధ్యపడలేదు</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>ప్రైవేట్</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>అన్‌లిస్టెడ్</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>పబ్లిక్</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>ఇటీవల జోడించినవి</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>వీక్షణ హిస్టరీలో సెర్చ్ చేయండి</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>వీక్షణ హిస్టరీ నుండి తీసివేయండి</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>వీక్షణ హిస్టరీ నుండి తీసివేయబడింది</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>మొత్తం హిస్టరీని మేనేజ్ చేయండి</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>అప్‌లోడ్ చేయబడింది: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>నోటిఫికేషన్‌లు</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>ప్రైవేట్</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>ఏదైనా</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>ఎప్పుడైనా</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>లైవ్</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>వర్తింపజేయండి</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>సెర్చ్ హిస్టరీ నుండి తీసివేయండి</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>డేటా సేవింగ్</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>బ్యాక్‌గ్రౌండ్ &amp; డౌన్‌లోడ్‌లు</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>కొనుగోళ్లు, మెంబర్‌షిప్‌లు</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>బిల్లింగ్ &amp; పేమెంట్‌లు</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>గోప్యత</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>వీడియో, ఆడియో ప్రాధాన్యతలు</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>సహాయం, పాలసీ</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube సర్వీస్ నియమాలు</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>క్రియేటర్: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>ప్రస్తుతం ఈ పరికరం సైన్-ఇన్‌ను YouTube అంగీకరించడం లేదు. ఇది ఇలాగే కొనసాగితే, మళ్లీ సైన్ ఇన్ చేయండి.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>మీ Google ఖాతాకు ఎలా సైన్ ఇన్ చేయాలో ఎంచుకోండి.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>సిఫార్సు చేయబడింది</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>ఈమెయిల్, పాస్‌వర్డ్</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>అన్నీ పనిచేస్తాయి: YouTubeలో ఉన్న సిఫార్సులే, వాటితో పాటు కామెంట్లు, పోల్స్, నోటిఫికేషన్‌లు.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>ఈమెయిల్, పాస్‌వర్డ్‌తో కొనసాగండి</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>మీరు మీ పాస్‌వర్డ్‌ను Google సొంత పేజీలోనే ఎంటర్ చేస్తారు. ఈ యాప్‌నకు దానికి యాక్సెస్ ఉండదు.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>మీ పాస్‌వర్డ్‌ను ఇక్కడ టైప్ చేయకుండా, మరొక ఫోన్‌ను ఉపయోగించి సైన్ ఇన్ చేయండి. ఇది టీవీల కోసం ఉన్న YouTube సైన్-ఇన్‌ను ఉపయోగిస్తుంది, దీనికి కొన్ని పరిమితులు ఉన్నాయి:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>సిఫార్సులు, కేటగిరీలు టీవీల కోసం ఉన్న YouTube నుండి వస్తాయి, అవి అధికారిక యాప్‌లో ఉన్న వాటికి భిన్నంగా ఉండవచ్చు.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>మీరు కామెంట్లు రాయలేరు, పోల్స్‌లో ఓటు వేయలేరు.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>నోటిఫికేషన్‌లలో మీ సబ్‌స్క్రిప్షన్‌ల నుండి వచ్చే కొత్త వీడియోలు మాత్రమే కనిపిస్తాయి.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>QR కోడ్‌ను ఉపయోగించండి</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>లేదా మరొక పరికరంలో youtube.com/activateకు వెళ్లి, ఈ కోడ్‌ను ఎంటర్ చేయండి:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>మరొక విధంగా సైన్ ఇన్ చేయండి</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>ఈ ఫీచర్‌ను ఉపయోగించడానికి సైన్ ఇన్ చేయండి.</value>
   </data>
 </root>

@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -60,7 +60,7 @@ namespace YouTube
 
         private async void SubscribeButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!_hasSignedInAccount) return;
+            if (SignInPrompt.Stops()) return;
 
             if (_currentSubscriptionState == ChannelSubscriptionState.Subscribed)
             {
@@ -187,6 +187,7 @@ namespace YouTube
                 var response = await httpClient.SendAsync(request);
                 if (response.IsSuccessStatusCode)
                 {
+                    TabPageCache.SubscriptionsChanged = true;
                     System.Diagnostics.Debug.WriteLine("[Subscription] Innertube subscription update OK: " + (subscribe ? "subscribe" : "unsubscribe"));
                     return true;
                 }
@@ -375,11 +376,16 @@ namespace YouTube
                 return;
             }
 
-            var preliminaryResult = ExtractSubscriptionStateFromNext(
+            // Several walks over the whole answer: on a phone that is far too long for the UI thread.
+            var preliminaryResult = await Task.Run(() => ExtractSubscriptionStateFromNext(
                 alreadyLoadedNextRoot,
                 alreadyLoadedNextIsAuthenticated
                     ? "authenticated primary /next"
-                    : "public /next");
+                    : "public /next"));
+            if (loadGeneration != _subscriptionStateGeneration || !string.Equals(videoId, currentVideoId, StringComparison.Ordinal))
+            {
+                return;
+            }
             ApplySubscriptionEndpointData(preliminaryResult);
             if (string.IsNullOrWhiteSpace(currentChannelId) && preliminaryResult != null && !string.IsNullOrWhiteSpace(preliminaryResult.ChannelId))
             {

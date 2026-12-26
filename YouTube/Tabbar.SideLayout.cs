@@ -27,8 +27,9 @@ namespace YouTube
             if (_placementGrid == null || _placementGrid.ColumnDefinitions.Count != 2) return;
             _bottomRowIndex = Grid.GetRow(this);
             _bottomRowHeight = _placementGrid.RowDefinitions[_bottomRowIndex].Height;
-            _bottomPadding.Clear();
-            CollectBottomPadding(_placementGrid);
+            // A cached page comes back with the same marked elements, and a walk through all of it
+            // takes a phone a tenth of a second.
+            if (_bottomPadding.Count == 0) CollectBottomPadding(_placementGrid);
             WatchOverlappingHeaders();
             _sideLayoutLoaded = true;
             _placementWindow = Window.Current;
@@ -59,7 +60,6 @@ namespace YouTube
             ApplyPlacement(false);
             _placementGrid = null;
             _placementWindow = null;
-            _bottomPadding.Clear();
         }
 
         private void PlacementWindow_SizeChanged(object sender, WindowSizeChangedEventArgs e)

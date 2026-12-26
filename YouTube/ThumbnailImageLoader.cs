@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
 using Windows.UI.Xaml;
@@ -21,6 +22,7 @@ namespace YouTube
         }
 
         private static readonly SemaphoreSlim RoundedDecodeGate = new SemaphoreSlim(2, 2);
+        private static readonly SemaphoreSlim WideDecodeGate = new SemaphoreSlim(3, 3);
         private static readonly DependencyProperty LoadTokenProperty =
             DependencyProperty.RegisterAttached(
                 "LoadToken",
@@ -153,7 +155,11 @@ namespace YouTube
 
         private static void BoundImage_Unloaded(object sender, RoutedEventArgs e)
         {
-            CancelAssignment(sender as Image);
+            // A page kept in memory shows its pictures again at once instead of loading them anew.
+            var image = sender as Image;
+            if (image != null && (int)image.GetValue(LoadStateProperty) == 2
+                && Windows.System.MemoryManager.AppMemoryUsageLevel == Windows.System.AppMemoryUsageLevel.Low) return;
+            CancelAssignment(image);
         }
 
         public static void Assign(Image image, string primaryUrl, string fallbackUrl, int decodeWidth)
@@ -272,28 +278,18 @@ namespace YouTube
             }
         }
 
-        private static async void LoadCroppedYoutubeCandidateAsync(Image image, IList<string> urls, int index, int decodeWidth, object loadToken)
+        private static async Task<SoftwareBitmap> DecodeWideAsync(string url, int decodeWidth)
         {
-            if (!IsCurrentLoad(image, loadToken) || urls == null || index >= urls.Count)
-                return;
-
-            var url = urls[index];
-
+            await WideDecodeGate.WaitAsync().ConfigureAwait(false);
             try
             {
-                using (var input = await YouTubeThumbnailClient.OpenStreamAsync(url))
+                using (var input = await YouTubeThumbnailClient.OpenStreamAsync(url).ConfigureAwait(false))
                 using (var randomAccess = new InMemoryRandomAccessStream())
                 {
-                    if (!IsCurrentLoad(image, loadToken))
-                        return;
-
                     await RandomAccessStream.CopyAsync(input, randomAccess);
                     randomAccess.Seek(0);
 
                     var decoder = await BitmapDecoder.CreateAsync(randomAccess);
-                    if (!IsCurrentLoad(image, loadToken))
-                        return;
-
                     var sourceWidth = decoder.PixelWidth;
                     var sourceHeight = decoder.PixelHeight;
                     if (sourceWidth == 0 || sourceHeight == 0)
@@ -304,55 +300,60 @@ namespace YouTube
                         scaledWidth = (uint)decodeWidth;
 
                     var scaledHeight = (uint)Math.Max(1.0, Math.Round(sourceHeight * (scaledWidth / (double)sourceWidth)));
-                    var cropHeight = (uint)Math.Round(scaledWidth * 9.0 / 16.0);
-                    if (cropHeight < 1)
-                        cropHeight = 1;
-                    if (cropHeight > scaledHeight)
-                        cropHeight = scaledHeight;
-
-                    var cropY = (scaledHeight - cropHeight) / 2;
-                    var transform = new BitmapTransform
-                    {
-                        ScaledWidth = scaledWidth,
-                        ScaledHeight = scaledHeight,
-                        InterpolationMode = BitmapInterpolationMode.Fant,
-                        Bounds = new BitmapBounds
-                        {
-                            X = 0,
-                            Y = cropY,
-                            Width = scaledWidth,
-                            Height = cropHeight
-                        }
-                    };
-
-                    var softwareBitmap = await decoder.GetSoftwareBitmapAsync(
+                    var cropHeight = Math.Min(scaledHeight, Math.Max(1u, (uint)Math.Round(scaledWidth * 9.0 / 16.0)));
+                    return await decoder.GetSoftwareBitmapAsync(
                         BitmapPixelFormat.Bgra8,
                         BitmapAlphaMode.Premultiplied,
-                        transform,
+                        new BitmapTransform
+                        {
+                            ScaledWidth = scaledWidth,
+                            ScaledHeight = scaledHeight,
+                            InterpolationMode = BitmapInterpolationMode.Fant,
+                            Bounds = new BitmapBounds
+                            {
+                                X = 0,
+                                Y = (scaledHeight - cropHeight) / 2,
+                                Width = scaledWidth,
+                                Height = cropHeight
+                            }
+                        },
                         ExifOrientationMode.IgnoreExifOrientation,
                         ColorManagementMode.DoNotColorManage);
-
-                    try
-                    {
-                        if (!IsCurrentLoad(image, loadToken))
-                            return;
-
-                        var source = new SoftwareBitmapSource();
-                        await source.SetBitmapAsync(softwareBitmap);
-                        if (!IsCurrentLoad(image, loadToken))
-                        {
-                            source.Dispose();
-                            return;
-                        }
-
-                        image.Source = source;
-                        MarkLoadSucceeded(image, loadToken);
-                    }
-                    finally
-                    {
-                        softwareBitmap.Dispose();
-                    }
                 }
+            }
+            finally
+            {
+                WideDecodeGate.Release();
+            }
+        }
+
+        private static async void LoadCroppedYoutubeCandidateAsync(Image image, IList<string> urls, int index, int decodeWidth, object loadToken)
+        {
+            if (!IsCurrentLoad(image, loadToken) || urls == null || index >= urls.Count)
+                return;
+
+            var url = urls[index];
+
+            try
+            {
+                // Only the last step needs the page: a list of cards would otherwise fight with
+                // the scroll and with the page opening for every one of its pictures.
+                var softwareBitmap = await Task.Run(() => DecodeWideAsync(url, decodeWidth));
+                if (!IsCurrentLoad(image, loadToken))
+                {
+                    softwareBitmap.Dispose();
+                    return;
+                }
+
+                // From here on XAML owns the bitmap: its render thread reads it again whenever
+                // the image comes back to the screen. Closing it here crashed the app.
+                var source = new SoftwareBitmapSource();
+                await source.SetBitmapAsync(softwareBitmap);
+                if (!IsCurrentLoad(image, loadToken))
+                    return;
+
+                image.Source = source;
+                MarkLoadSucceeded(image, loadToken);
             }
             catch (Exception ex)
             {
@@ -508,23 +509,14 @@ namespace YouTube
                             (int)scaledWidth,
                             (int)outputHeight,
                             BitmapAlphaMode.Premultiplied);
-                        try
-                        {
-                            var source = new SoftwareBitmapSource();
-                            await source.SetBitmapAsync(softwareBitmap);
-                            if (!IsCurrentLoad(image, loadToken))
-                            {
-                                source.Dispose();
-                                return;
-                            }
+                        // XAML owns the bitmap from here on, as in LoadCroppedYoutubeCandidateAsync.
+                        var source = new SoftwareBitmapSource();
+                        await source.SetBitmapAsync(softwareBitmap);
+                        if (!IsCurrentLoad(image, loadToken))
+                            return;
 
-                            image.Source = source;
-                            MarkLoadSucceeded(image, loadToken);
-                        }
-                        finally
-                        {
-                            softwareBitmap.Dispose();
-                        }
+                        image.Source = source;
+                        MarkLoadSucceeded(image, loadToken);
                     }
                 }
                 catch (Exception ex)
@@ -631,7 +623,7 @@ namespace YouTube
                 || !ResponsiveLayout.IsPhoneDevice
                 || !string.Equals(
                     VideoThumbnailController.GetSelectedQuality(),
-                    VideoThumbnailController.MobileDefaultQuality,
+                    VideoThumbnailController.LightQuality,
                     StringComparison.OrdinalIgnoreCase))
                 return urls;
 

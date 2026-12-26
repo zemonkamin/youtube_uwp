@@ -62,6 +62,7 @@ namespace YouTube
         public Settings()
         {
             this.InitializeComponent();
+            TabPageCache.Forget();
             this.Loaded += Settings_Loaded;
             this.Unloaded += Settings_Unloaded;
         }
@@ -129,10 +130,13 @@ namespace YouTube
 
         private void UpdateWebAccountText()
         {
-            WebAccountLabelText.Text = Localization.GetString("WebAccountSignIn");
-            WebAccountDescriptionText.Text = Localization.GetString("WebAccountSignInDescription");
+            // With no account at all this is the way to the page with both kinds of sign-in.
+            var signedOut = !WebAccountSession.IsSignedIn && !Config.HasTvToken;
+            WebAccountLabelText.Text = Localization.GetString(signedOut ? "SignInAction" : "WebAccountSignIn");
+            WebAccountDescriptionText.Text = Localization.GetString(signedOut ? "LoginChoiceText" : "WebAccountSignInDescription");
             WebAccountValueText.Text = Localization.GetString(WebAccountSession.IsSignedIn
                 ? "WebAccountSignedIn" : "NotSignedIn");
+            if (signedOut) LogoutRow.Visibility = Visibility.Collapsed;
             if (tabbar != null) tabbar.UpdateShortsButtonState();
         }
 
@@ -147,6 +151,7 @@ namespace YouTube
                     await WebAccountSession.SignOutAsync();
                     UpdateWebAccountText();
                 }
+                else if (!Config.HasTvToken) SignInPromo.OpenSignIn();
                 else if (Frame != null) Frame.Navigate(typeof(GoogleSignIn));
             }
             catch (Exception)
@@ -255,6 +260,7 @@ namespace YouTube
             }
 
             Localization.SetLanguage(selectedLanguage);
+            TabPageCache.ForgetAll();
             UpdateLanguageText();
             BuildLanguageOptions();
             AnimateLanguageBottomSheet(false);
@@ -262,7 +268,7 @@ namespace YouTube
             // Recreate this page so x:Uid resources are applied with the new language immediately.
             if (Frame != null)
             {
-                Frame.Navigate(typeof(Settings), null, new SuppressNavigationTransitionInfo());
+                Frame.Navigate(typeof(Settings), _group, new SuppressNavigationTransitionInfo());
                 if (Frame.BackStack.Count > 0)
                     Frame.BackStack.RemoveAt(Frame.BackStack.Count - 1);
             }
@@ -270,8 +276,6 @@ namespace YouTube
 
         private void UpdateAppearanceTexts()
         {
-            if (AppearanceSectionText != null)
-                AppearanceSectionText.Text = Localization.GetString("Appearance");
             if (ThemeLabelText != null)
                 ThemeLabelText.Text = Localization.GetString("Theme");
             if (ThemeSheetTitleText != null)
@@ -502,7 +506,7 @@ namespace YouTube
             // Recreate the page so every code-created brush is rebuilt for the selected theme.
             if (Frame != null)
             {
-                Frame.Navigate(typeof(Settings), null, new SuppressNavigationTransitionInfo());
+                Frame.Navigate(typeof(Settings), _group, new SuppressNavigationTransitionInfo());
                 if (Frame.BackStack.Count > 0)
                     Frame.BackStack.RemoveAt(Frame.BackStack.Count - 1);
             }
@@ -927,6 +931,7 @@ namespace YouTube
 
         private void Settings_BackRequested(object sender, BackRequestedEventArgs e)
         {
+            if (e.Handled) return;
             e.Handled = true;
             NavigateBackOrCloseSheet();
         }
@@ -1542,7 +1547,7 @@ namespace YouTube
             if (ThumbnailQualityValueText != null)
             {
                 var option = VideoThumbnailController.GetSelectedOption();
-                ThumbnailQualityValueText.Text = option != null ? option.FileName : "hqdefault.jpg";
+                ThumbnailQualityValueText.Text = option != null ? option.FileName : "maxresdefault.jpg";
             }
         }
 

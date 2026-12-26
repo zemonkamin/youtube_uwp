@@ -5,15 +5,22 @@ using System.ComponentModel;
 
 namespace YouTube
 {
-    // ObservableCollection raises one UI notification per Add. On old UWP ItemsWrapGrid this
-    // can trigger dozens of measure/arrange passes for a single parsed page. Batch mutations
-    // raise one Reset notification and are compatible with VS2015/C# 6 and .NET Native.
+    // The first page goes in with a single Reset. Pages added later are reported card by card: a
+    // Reset there makes the list throw away and build again every card it already shows, which on
+    // a phone freezes the scroll for longer with each page. Layout still runs once per frame.
     public sealed class FastObservableCollection<T> : ObservableCollection<T>
     {
         public void AddRange(IEnumerable<T> values)
         {
             if (values == null)
             {
+                return;
+            }
+
+            if (Count > 0)
+            {
+                foreach (var value in values)
+                    Add(value);
                 return;
             }
 

@@ -242,21 +242,42 @@ namespace YouTube
 
         public static string GetPluralString(ulong value, string oneKey, string fewKey, string manyKey)
         {
-            var tag = EffectiveLanguageTag ?? string.Empty;
-            if (tag.StartsWith("ru", StringComparison.OrdinalIgnoreCase)
-                || tag.StartsWith("uk", StringComparison.OrdinalIgnoreCase)
-                || tag.StartsWith("be", StringComparison.OrdinalIgnoreCase))
+            var language = (EffectiveLanguageTag ?? string.Empty).Split('-')[0].ToLowerInvariant();
+            var mod10 = value % 10;
+            var mod100 = value % 100;
+            bool one, few;
+            switch (language)
             {
-                var mod10 = value % 10;
-                var mod100 = value % 100;
-                if (mod10 == 1 && mod100 != 11)
-                    return GetString(oneKey);
-                if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14))
-                    return GetString(fewKey);
-                return GetString(manyKey);
+                case "ru": case "uk": case "be": case "sr": case "hr": case "bs":
+                    one = mod10 == 1 && mod100 != 11;
+                    few = mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14);
+                    break;
+                case "pl":
+                    one = value == 1;
+                    few = mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14);
+                    break;
+                case "cs": case "sk":
+                    one = value == 1;
+                    few = value >= 2 && value <= 4;
+                    break;
+                case "sl":
+                    one = mod100 == 1;
+                    few = mod100 >= 2 && mod100 <= 4;
+                    break;
+                case "lt":
+                    one = mod10 == 1 && mod100 != 11;
+                    few = mod10 >= 2 && (mod100 < 11 || mod100 > 19);
+                    break;
+                case "lv": case "mk": case "is":
+                    one = mod10 == 1 && mod100 != 11;
+                    few = false;
+                    break;
+                default:
+                    one = value == 1;
+                    few = false;
+                    break;
             }
-
-            return GetString(value == 1 ? oneKey : manyKey);
+            return GetString(one ? oneKey : few ? fewKey : manyKey);
         }
 
         public static string AcceptLanguageHeader

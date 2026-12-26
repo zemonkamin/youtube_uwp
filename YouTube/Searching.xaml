@@ -10,7 +10,7 @@
              separate Border behind a transparent TextBox and keeps the visual
              identical without relying on the platform TextBox chrome. -->
         <Style x:Key="SearchTextBoxStyle" TargetType="TextBox">
-            <Setter Property="Height" Value="40" />
+            <Setter Property="Height" Value="36" />
             <Setter Property="Padding" Value="16,0,40,0" />
             <Setter Property="Background" Value="{ThemeResource AppDividerBrush}" />
             <Setter Property="BorderThickness" Value="0" />
@@ -38,7 +38,7 @@
                             <Border x:Name="SearchBoxBackground"
                                     Background="{TemplateBinding Background}"
                                     BorderThickness="0"
-                                    CornerRadius="20">
+                                    CornerRadius="18">
                                 <Grid>
                                     <ScrollViewer x:Name="ContentElement"
                                                   Padding="{TemplateBinding Padding}"
@@ -102,7 +102,7 @@
         <Style x:Key="FlatSearchListItemStyle" TargetType="ListViewItem">
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="Padding" Value="0" />
-            <Setter Property="MinHeight" Value="52" />
+            <Setter Property="MinHeight" Value="48" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Template">
                 <Setter.Value>
@@ -128,8 +128,7 @@
         <Grid
             x:Name="SearchNavbar"
             Grid.Row="0"
-            Height="64"
-            Padding="12,0"
+            Height="48"
             Canvas.ZIndex="20">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
@@ -139,13 +138,19 @@
 
             <Border x:Name="SearchNavbarGlassHost"
                     Grid.ColumnSpan="3"
-                    Margin="-12,0"
                     Background="Transparent"
                     IsHitTestVisible="False" />
 
+            <Button x:Name="BackButton" Style="{StaticResource FlatIconButtonStyle}" Width="56" Height="48" Margin="0" Padding="0"
+                    Click="BackButton_Click">
+                <Grid Width="56" Height="48" Background="Transparent">
+                    <FontIcon Glyph="&#xE72B;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="{ThemeResource AppPrimaryTextBrush}" />
+                </Grid>
+            </Button>
+
             <Grid
                 Grid.Column="1"
-                Margin="8,0"
+                Margin="0,0,8,0"
                 VerticalAlignment="Center">
                 <TextBox x:Uid="Loc_SearchYouTube_PlaceholderText"
                     x:Name="SearchInput"
@@ -189,58 +194,6 @@
 
         <Grid Grid.Row="0" Grid.RowSpan="2">
             <ListView
-                x:Name="SearchHistoryListView"
-                Padding="0,0,0,10"
-                IsItemClickEnabled="True"
-                ItemClick="SuggestionsListView_ItemClick"
-                SelectionMode="None"
-                Visibility="Collapsed">
-                <ListView.Header>
-                    <Border Height="74" />
-                </ListView.Header>
-                <ListView.ItemContainerStyle>
-                    <Style TargetType="ListViewItem" BasedOn="{StaticResource FlatSearchListItemStyle}" />
-                </ListView.ItemContainerStyle>
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <Grid Background="Transparent">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="56" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <Image
-                                Width="20"
-                                Height="20"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                local:ThemeAsset.Path="Assets/player/replay.png"
-                                Stretch="Uniform" />
-
-                            <TextBlock
-                                Grid.Column="1"
-                                VerticalAlignment="Center"
-                                FontFamily="Roboto"
-                                FontSize="14"
-                                Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                Text="{Binding SearchText}"
-                                TextTrimming="CharacterEllipsis" />
-
-                            <Button
-                                Grid.Column="2"
-                                Width="48"
-                                Height="48"
-                                Click="RemoveHistoryItem_Click"
-                                Content="&#xE106;"
-                                FontFamily="Segoe MDL2 Assets"
-                                Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                Style="{StaticResource FlatIconButtonStyle}" />
-                        </Grid>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
-
-            <ListView
                 x:Name="SuggestionsListView"
                 Padding="0,0,0,10"
                 IsItemClickEnabled="True"
@@ -248,34 +201,35 @@
                 SelectionMode="None"
                 Visibility="Collapsed">
                 <ListView.Header>
-                    <Border Height="74" />
+                    <Border Height="56" />
                 </ListView.Header>
                 <ListView.ItemContainerStyle>
                     <Style TargetType="ListViewItem" BasedOn="{StaticResource FlatSearchListItemStyle}" />
                 </ListView.ItemContainerStyle>
                 <ListView.ItemTemplate>
                     <DataTemplate>
-                        <Grid Background="Transparent">
+                        <Grid Background="Transparent" MinHeight="48" RightTapped="Row_RightTapped">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="56" />
+                                <ColumnDefinition Width="68" />
                                 <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="56" />
                             </Grid.ColumnDefinitions>
-                            <Image
-                                Width="20"
-                                Height="20"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                local:ThemeAsset.Path="Assets/search.png"
-                                Stretch="Uniform" />
-
-                            <TextBlock
-                                Grid.Column="1"
-                                VerticalAlignment="Center"
-                                FontFamily="Roboto"
-                                FontSize="14"
-                                Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                Text="{Binding}"
-                                TextTrimming="CharacterEllipsis" />
+                            <FontIcon Glyph="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="22" Margin="16,0,0,0" HorizontalAlignment="Left"
+                                      Foreground="{ThemeResource AppPrimaryTextBrush}" Visibility="{Binding HistoryVisibility}" />
+                            <Image Width="24" Height="24" Margin="16,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                   local:ThemeAsset.Path="Assets/search.png" Stretch="Uniform" Visibility="{Binding SuggestionVisibility}" />
+                            <TextBlock Grid.Column="1" VerticalAlignment="Center" Margin="0,8" FontFamily="{StaticResource RobotoFont}" FontSize="16"
+                                       Foreground="{ThemeResource AppPrimaryTextBrush}" TextWrapping="Wrap" MaxLines="3"
+                                       TextTrimming="CharacterEllipsis"><Run Text="{Binding Typed}" /><Run Text="{Binding Rest}" FontFamily="{StaticResource RobotoMediumFont}" /></TextBlock>
+                            <Button Grid.Column="2" Style="{StaticResource FlatIconButtonStyle}" Width="56" Height="48" Click="FillButton_Click">
+                                <Grid Width="56" Height="48" Background="Transparent">
+                                    <Viewbox Width="24" Height="24">
+                                        <Canvas Width="24" Height="24">
+                                            <Path Fill="{ThemeResource AppPrimaryTextBrush}" Data="M5,5 H15.5 V6.6 H7.75 L19.6,18.45 L18.45,19.6 L6.6,7.75 V15.5 H5 Z" />
+                                        </Canvas>
+                                    </Viewbox>
+                                </Grid>
+                            </Button>
                         </Grid>
                     </DataTemplate>
                 </ListView.ItemTemplate>

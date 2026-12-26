@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -786,7 +786,7 @@ namespace YouTube
             return string.Empty;
         }
 
-        private static string BuildSubscriptionPayload(string channelId, string parameters, string clickTrackingParams)
+        internal static string BuildSubscriptionPayload(string channelId, string parameters, string clickTrackingParams)
         {
             var context = new JsonObject();
             var client = new JsonObject();

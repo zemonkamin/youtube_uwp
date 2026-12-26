@@ -4,7 +4,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 
 namespace YouTube.Innertube
 {
@@ -16,6 +16,10 @@ namespace YouTube.Innertube
         public string Message { get; set; }
         public string Avatar { get; set; }
         public string Amount { get; set; }
+        public Windows.UI.Xaml.Visibility AmountVisibility
+        {
+            get { return string.IsNullOrEmpty(Amount) ? Windows.UI.Xaml.Visibility.Collapsed : Windows.UI.Xaml.Visibility.Visible; }
+        }
     }
 
     internal sealed class LiveChatPage

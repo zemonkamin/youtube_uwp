@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 
 namespace YouTube.Innertube
 {
@@ -78,6 +78,15 @@ namespace YouTube.Innertube
             lock (Gate)
             {
                 Entries.Remove(key);
+            }
+        }
+
+        // For a refresh the user asked for: the short cache would return the same list again.
+        internal static void InvalidateAll()
+        {
+            lock (Gate)
+            {
+                Entries.Clear();
             }
         }
 

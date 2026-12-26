@@ -49,7 +49,7 @@ Weergawe {0}</value>
     <value>Rekeninge</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Kon nie rekeninge laai nie</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Voorkoms</value>
@@ -70,7 +70,7 @@ Weergawe {0}</value>
     <value>Aksie/Avontuur</value>
   </data>
   <data name="CategoryAll" xml:space="preserve">
-    <value>Alles</value>
+    <value>Alle</value>
   </data>
   <data name="CategoryAnimeAnimation" xml:space="preserve">
     <value>Anime/Animasie</value>
@@ -112,7 +112,7 @@ Weergawe {0}</value>
     <value>Gruwel</value>
   </data>
   <data name="CategoryHowtoStyle" xml:space="preserve">
-    <value>Hoe-om en styl</value>
+    <value>Wenke en styl</value>
   </data>
   <data name="CategoryLearning" xml:space="preserve">
     <value>Leer</value>
@@ -166,7 +166,7 @@ Weergawe {0}</value>
     <value>Riller</value>
   </data>
   <data name="CategoryTrailers" xml:space="preserve">
-    <value>Sleepwaens</value>
+    <value>Lokprente</value>
   </data>
   <data name="CategoryTravelEvents" xml:space="preserve">
     <value>Reis en geleenthede</value>
@@ -229,7 +229,7 @@ Weergawe {0}</value>
     <value>Afgelaai</value>
   </data>
   <data name="DownloadedVideos" xml:space="preserve">
-    <value>Jou aflaaie</value>
+    <value>Afgelaaide video's</value>
   </data>
   <data name="DownloadFolder" xml:space="preserve">
     <value>Aflaaigids</value>
@@ -238,7 +238,7 @@ Weergawe {0}</value>
     <value>Kies waar afgelaaide video's gestoor word</value>
   </data>
   <data name="DownloadQualityTitle" xml:space="preserve">
-    <value>Aflaaikwaliteit</value>
+    <value>Aflaaigehalte</value>
   </data>
   <data name="Downloads" xml:space="preserve">
     <value>Aflaaie</value>
@@ -301,10 +301,10 @@ Weergawe {0}</value>
     <value>Meld aan om jou kykgeskiedenis te sien</value>
   </data>
   <data name="HomeAll" xml:space="preserve">
-    <value>Alles</value>
+    <value>Alle</value>
   </data>
   <data name="Language" xml:space="preserve">
-    <value>Programtaal</value>
+    <value>Apptaal</value>
   </data>
   <data name="LanguageEnglish" xml:space="preserve">
     <value>Engels</value>
@@ -322,7 +322,7 @@ Weergawe {0}</value>
     <value>Stelselverstek</value>
   </data>
   <data name="Like" xml:space="preserve">
-    <value>Hou van</value>
+    <value>Laaik</value>
   </data>
   <data name="LinkCopied" xml:space="preserve">
     <value>Skakel gekopieer</value>
@@ -349,7 +349,7 @@ Weergawe {0}</value>
     <value>Rekening</value>
   </data>
   <data name="Loc_All_Text.Text" xml:space="preserve">
-    <value>Alles</value>
+    <value>Alle</value>
   </data>
   <data name="Loc_AudioTrack_Text.Text" xml:space="preserve">
     <value>Oudiosnit</value>
@@ -361,7 +361,7 @@ Weergawe {0}</value>
     <value>Outomaties volskerm in landskap</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>Agtergrondkennisgewings van YouTube-kennisgewings</value>
+    <value>Agtergrondkennisgewings van YouTube</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>Kanaal</value>
@@ -409,10 +409,10 @@ Weergawe {0}</value>
     <value>Inligting</value>
   </data>
   <data name="Loc_Like_Text.Text" xml:space="preserve">
-    <value>Hou van</value>
+    <value>Laaik</value>
   </data>
   <data name="Loc_Likes_Text.Text" xml:space="preserve">
-    <value>Hou-van-merke</value>
+    <value>Laaiks</value>
   </data>
   <data name="Loc_LinkCopied_Text.Text" xml:space="preserve">
     <value>Skakel gekopieer</value>
@@ -448,7 +448,7 @@ Weergawe {0}</value>
     <value>Dit lyk of ons nie video's vir jou kan laai nie.</value>
   </data>
   <data name="Loc_More_Text.Text" xml:space="preserve">
-    <value>...meer</value>
+    <value>...nog</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
     <value>Nuwe opdaterings van jou intekeninge sal hier verskyn.</value>
@@ -529,13 +529,13 @@ Weergawe {0}</value>
     <value>Soek tans...</value>
   </data>
   <data name="Loc_SearchYouTube_PlaceholderText.PlaceholderText" xml:space="preserve">
-    <value>Soek YouTube</value>
+    <value>Soek op YouTube</value>
   </data>
   <data name="Loc_SearchYouTube_Text.Text" xml:space="preserve">
-    <value>Soek YouTube</value>
+    <value>Soek op YouTube</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Soekvoorskou</value>
+    <value>Voorskou tydens spoel</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Stuur kennisgewings</value>
@@ -559,7 +559,7 @@ Weergawe {0}</value>
     <value>Wys QR-kode</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Wys video-kleinkiekie tydens soek</value>
+    <value>Wys videoduimnael terwyl jy spoel</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Teken in</value>
@@ -598,7 +598,7 @@ Weergawe {0}</value>
     <value>Kyke</value>
   </data>
   <data name="Loc_You_Text.Text" xml:space="preserve">
-    <value>Jy</value>
+    <value>Myne</value>
   </data>
   <data name="LoginLoadingQr" xml:space="preserve">
     <value>Laai QR-kode...</value>
@@ -748,7 +748,7 @@ Weergawe {0}</value>
     <value>Gebruik die Windows-taal by verstek.</value>
   </data>
   <data name="SettingsLanguageLabel.Text" xml:space="preserve">
-    <value>Programtaal</value>
+    <value>Apptaal</value>
   </data>
   <data name="SettingsLanguageRussian.Content" xml:space="preserve">
     <value>Russies</value>
@@ -775,7 +775,7 @@ Weergawe {0}</value>
     <value>Shorts</value>
   </data>
   <data name="ShortsFeatureDescription" xml:space="preserve">
-    <value>Wys Shorts in die toepassing</value>
+    <value>Wys Shorts in die app</value>
   </data>
   <data name="ShowLess" xml:space="preserve">
     <value>Wys minder</value>
@@ -793,7 +793,7 @@ Weergawe {0}</value>
     <value>Meld aan om Shorts te kyk.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Advertensiesegmente op die soekbalk</value>
+    <value>Advertensiesegmente op die vorderingsbalk</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Wys gekleurde SponsorBlock-reekse</value>
@@ -850,7 +850,7 @@ Weergawe {0}</value>
     <value>Hierdie week</value>
   </data>
   <data name="ThumbnailQuality" xml:space="preserve">
-    <value>Duimnaelkwaliteit</value>
+    <value>Duimnaelgehalte</value>
   </data>
   <data name="Today" xml:space="preserve">
     <value>Vandag</value>
@@ -868,7 +868,7 @@ Weergawe {0}</value>
     <value>Speletjiehoogtepunte</value>
   </data>
   <data name="TrendingMovieTrailers" xml:space="preserve">
-    <value>Flieksleepwaens</value>
+    <value>Fliek-lokprente</value>
   </data>
   <data name="TrendingMusicVideos" xml:space="preserve">
     <value>Musiekvideo's</value>
@@ -928,7 +928,7 @@ Weergawe {0}</value>
     <value>Kon nie die video laai nie. Die skakel het dalk verval of die formaat word nie ondersteun nie.</value>
   </data>
   <data name="VideoLoadingTimedOut" xml:space="preserve">
-    <value>Videolaai het uitgetel. Gaan jou internetverbinding na.</value>
+    <value>Die video het te lank geneem om te laai. Gaan jou internetverbinding na.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
     <value>video's</value>
@@ -979,19 +979,19 @@ Weergawe {0}</value>
     <value>Alle afgelaaide video's en hul duimnaels sal permanent verwyder word.</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
-    <value>Maak skoon</value>
+    <value>Verwyder</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Maak skoon</value>
+    <value>Skrap</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Kanselleer</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Omgewingsbeligtingmodus</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Wys vervaagde kleure van die huidige video om die speler</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1069,7 +1069,7 @@ Weergawe {0}</value>
     <value>Aanmelding in die blaaier</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Gebruik hierdie rekening vir afspeel</value>
+    <value>Gebruik hierdie rekening vir terugspeel en aanbevelings op Tuis</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Aangemeld · Meld af</value>
@@ -1126,7 +1126,7 @@ Weergawe {0}</value>
     <value>Gaan na regstreeks</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
-    <value>Wys die aantal afkeure</value>
+    <value>Wys die aantal afduime</value>
   </data>
   <data name="ShowDislikeCountDescription" xml:space="preserve">
     <value>Skatting deur Return YouTube Dislike</value>
@@ -1136,5 +1136,659 @@ Weergawe {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>In landskap op Windows-rekenaars en Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Slaapafteller</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Einde van video</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Stabiele volume</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Aan</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Hoofstukke</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Transkripsie</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Die meeste herspeel</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Lettergrootte</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Lettertipekleur</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Agtergrondkleur</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Donkerheid van agtergrond</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Stel terug</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Informeel</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Wit</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Geel</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Groen</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Siaanblou</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Blou</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Rooi</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Swart</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Hoofstukke</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Wys transkripsie</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Meer handelinge</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Ontdoen</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Laat wag</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Speel</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Stoor na Kyk Later</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Stoor na snitlys</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Kyk later</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Vandag</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Video's</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Plasings</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Terug</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Soek</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Deel</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>nog</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Top-opmerkings</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Nuutste</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Meer video's</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Outospeel</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Outospeel is aan</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Outospeel is af</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Outo-vertaal</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Vorige video</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Volgende video</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Volskerm</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Nog</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Normaal</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Lees meer</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>In hierdie video</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Ingeteken</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Teken uit</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Laaik nie</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Verwyder afduim</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Beskrywing</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Stoor</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Snitlyste</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Video's</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Geskiedenis</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>kyke</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Soekfilters</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Tipe</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Tydsduur</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Oplaaidatum</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Prioritiseer</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Kenmerke</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Video's</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Kanale</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Snitlyste</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Korter as 3 minute</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3-20 minute</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Langer as 20 minute</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Vandag</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Vandeesweek</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Vandeesmaand</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Hierdie jaar</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Relevansie</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Gewildheid</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Onderskrifte</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Ligging</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Gekoop</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Algemeen</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Terugspeel</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Jou data in YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Hulp</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Onlangs opgelaai</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Video is onbeskikbaar</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Meld aan</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Geniet jou gunstelingvideo's</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Meld aan om toegang te kry tot video's wat jy gelaaik of gestoor het</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Meld aan</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Moenie nuwe video's misloop nie</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Meld aan om opdaterings vanaf jou gunsteling-YouTube-kanale te sien</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Meld met jou blaaierrekening aan om dieselfde aanbevelings as op youtube.com te sien.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Slaapafteller het geëindig. Tik om verder te kyk.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} min.</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Herhaal video</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Kon nie die transkripsie laai nie.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Saai uit na TV</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Maak YouTube op die TV oop en gaan na Instellings &gt; Koppel met TV-kode. Tik die kode wat dit wys hier in.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>TV-kode (12 syfers)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Koppel</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Die TV-kode is nie geldig nie. Gaan die 12 syfers na en probeer weer.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Kon nie aan die TV koppel nie. Probeer weer.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Speel tans op {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Maak YouTube op die TV oop om te begin.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Ontkoppel</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Vergeet hierdie TV</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Onderskrifstyl</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Lettertipe</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Sonder serif</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Met serif</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Vaste breedte</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Stel nie belang nie</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Moenie kanaal aanbeveel nie</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Video is verwyder</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Ons sal nie weer video's van hierdie kanaal vir jou aanbeveel nie</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube het nie die versoek aanvaar nie. Probeer weer.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Speel volgende in waglys</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Video is by waglys gevoeg</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Stoor video na …</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Regstreeks</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Alle intekeninge</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Nuwe aktiwiteit</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Mees relevant</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Stel nie belang nie</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Bekyk kanaal</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} laaiks</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} afduime</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Antwoorde</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Tik om te ontsluit</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Speel nou</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Onderskrifte is af</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Onderskrifte is aan: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Skakel onderskrifte af</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Tydsberekening van onderskrifte</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Volgende video oor {0}</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minimeer</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Sluit skerm</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Herhaal video</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Outo ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Gehalte vir huidige video</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Outo (aanbeveel)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Pas aan om jou die beste ervaring vir jou omstandighede te gee</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Hoër beeldgehalte</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Gebruik meer data</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Databespaarder</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Laer beeldgehalte</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Gevorderd</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Kies 'n spesifieke resolusie</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Hierdie keuse geld net vir die huidige video. Gaan na Myne &gt; Instellings om die gehalte vir alle video's te verander.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 uur</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Soek in video</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Onderskrifte is onbeskikbaar</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Gepubliseer</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Wissel rekening</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google-rekening</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Bekyk kanaal</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Jou video's</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} gekyk</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Nuwe snitlys</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Kies 'n titel</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Skep</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Snitlys is geskep</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Kon nie die snitlys skep nie</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Privaat</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Ongelys</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Openbaar</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Onlangs bygevoeg</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Deursoek kykgeskiedenis</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Verwyder uit kykgeskiedenis</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Uit kykgeskiedenis verwyder</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Bestuur alle geskiedenis</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Opgelaai: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Kennisgewings</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Privaat</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Enige</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Enige tyd</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Regstreeks</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Pas toe</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Verwyder uit soekgeskiedenis</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Databesparing</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Agtergrond en aflaaie</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Aankope en lidmaatskappe</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Fakturering en betalings</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Privaatheid</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Video- en oudiovoorkeure</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Hulp en beleid</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube-diensbepalings</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>deur {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube aanvaar tans nie hierdie toestel se aanmelding nie. Meld weer aan as dit aanhou.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Kies hoe om by jou Google-rekening aan te meld.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Aanbeveel</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>E-posadres en wagwoord</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Alles werk: dieselfde aanbevelings as op YouTube, plus opmerkings, peilings en kennisgewings.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Gaan voort met e-posadres en wagwoord</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Jy voer jou wagwoord op Google se eie bladsy in. Die app het nie toegang daartoe nie.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Meld met 'n ander foon aan sonder om jou wagwoord hier in te tik. Dit gebruik die YouTube-aanmelding vir TV's en het beperkings:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Aanbevelings en kategorieë kom van YouTube vir TV's en kan van die amptelike app verskil.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Jy kan nie opmerkings skryf of in peilings stem nie.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Kennisgewings wys net nuwe video's van jou intekeninge.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Gebruik die QR-kode</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Of gaan na youtube.com/activate op 'n ander toestel en voer hierdie kode in:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Meld op 'n ander manier aan</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Meld aan om hierdie kenmerk te gebruik.</value>
   </data>
 </root>

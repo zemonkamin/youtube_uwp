@@ -7,6 +7,7 @@ using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Controls.Primitives;
+using Windows.UI.Xaml.Input;
 using Windows.UI.Xaml.Media;
 using Windows.UI.Xaml.Media.Imaging;
 using Windows.UI.Xaml.Navigation;
@@ -23,6 +24,8 @@ namespace YouTube
         private static readonly Thickness LandscapeCardMargin = new Thickness(8, 0, 8, 16);
 
         private readonly FastObservableCollection<VideoCardItem> _videos = new FastObservableCollection<VideoCardItem>();
+        private const double PhoneCoverHeight = 213;
+        private const double TitleHeight = 44;
         private Frame _frame;
         private bool _systemBackRegistered;
         private string _playlistId = string.Empty;
@@ -37,6 +40,15 @@ namespace YouTube
             this.InitializeComponent();
             _frame = Window.Current.Content as Frame;
             VideosItemsControl.ItemsSource = _videos;
+            TitleBar.Title = PlaylistTitleText.Text;
+            TitleBar.ShowsTitle = false;
+            PlayText.Text = Localization.GetString("Play");
+            if (ResponsiveLayout.IsPhoneDevice)
+            {
+                VideosItemsControl.ItemsPanel = (ItemsPanelTemplate)Resources["RowsPanel"];
+                VideosItemsControl.ItemTemplate = (DataTemplate)Resources["RowTemplate"];
+                PlaylistHeaderImageBorder.Height = PhoneCoverHeight;
+            }
 
             this.Loaded += Page_Loaded;
             this.Unloaded += Page_Unloaded;
@@ -89,7 +101,7 @@ namespace YouTube
             if (!string.IsNullOrWhiteSpace(item.Title))
             {
                 PlaylistTitleText.Text = item.Title;
-                PlaylistBarTitleText.Text = item.Title;
+                TitleBar.Title = item.Title;
             }
 
             SetPlaylistCover(item.ThumbnailUrl);
@@ -98,10 +110,7 @@ namespace YouTube
             PlaylistMetaText.Text = meta;
             PlaylistMetaText.Visibility = string.IsNullOrWhiteSpace(meta) ? Visibility.Collapsed : Visibility.Visible;
 
-            OwnerText.Text = item.AuthorName ?? string.Empty;
-            OwnerText.Visibility = string.IsNullOrWhiteSpace(OwnerText.Text)
-                ? Visibility.Collapsed
-                : Visibility.Visible;
+            ShowOwner(item.AuthorName, null);
         }
 
         private static string BuildSeedMeta(PlaylistItem item)
@@ -158,25 +167,15 @@ namespace YouTube
             if (!string.IsNullOrWhiteSpace(details.Title) && !string.Equals(details.Title, "Playlist", StringComparison.OrdinalIgnoreCase))
             {
                 PlaylistTitleText.Text = details.Title;
-                PlaylistBarTitleText.Text = details.Title;
+                TitleBar.Title = details.Title;
             }
 
             YouTube.Discord.DiscordPresenceService.SetPlaylist(_playlistId, PlaylistTitleText.Text, details.ThumbnailUrl);
 
             SetPlaylistCover(details.ThumbnailUrl);
 
-            var hasOwnerName = !string.IsNullOrWhiteSpace(details.OwnerName);
-
-            if (hasOwnerName)
-            {
-                OwnerText.Text = details.OwnerName;
-                OwnerText.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                OwnerText.Text = string.Empty;
-                OwnerText.Visibility = Visibility.Collapsed;
-            }
+            ShowOwner(details.OwnerName, details.OwnerThumbnailUrl);
+            ShowDescription(details.Description);
 
             PlaylistMetaText.Text = details.MetadataText ?? string.Empty;
             PlaylistMetaText.Visibility = string.IsNullOrWhiteSpace(PlaylistMetaText.Text) ? Visibility.Collapsed : Visibility.Visible;
@@ -208,15 +207,13 @@ namespace YouTube
                     && !string.Equals(details.Title, "Playlist", StringComparison.OrdinalIgnoreCase))
                 {
                     PlaylistTitleText.Text = details.Title;
-                    PlaylistBarTitleText.Text = details.Title;
+                    TitleBar.Title = details.Title;
                 }
                 if (!string.IsNullOrWhiteSpace(details.ThumbnailUrl))
                     SetPlaylistCover(details.ThumbnailUrl);
                 if (!string.IsNullOrWhiteSpace(details.OwnerName))
-                {
-                    OwnerText.Text = details.OwnerName;
-                    OwnerText.Visibility = Visibility.Visible;
-                }
+                    ShowOwner(details.OwnerName, details.OwnerThumbnailUrl);
+                ShowDescription(details.Description);
                 if (!string.IsNullOrWhiteSpace(details.MetadataText))
                 {
                     PlaylistMetaText.Text = details.MetadataText;
@@ -345,6 +342,41 @@ namespace YouTube
             }
         }
 
+        private void ShowOwner(string name, string picture)
+        {
+            OwnerText.Text = string.IsNullOrWhiteSpace(name) ? string.Empty : Localization.Format("PlaylistByFormat", name);
+            OwnerRow.Visibility = string.IsNullOrWhiteSpace(name) ? Visibility.Collapsed : Visibility.Visible;
+            OwnerPictureHost.Visibility = string.IsNullOrWhiteSpace(picture) ? Visibility.Collapsed : Visibility.Visible;
+            if (!string.IsNullOrWhiteSpace(picture)) OwnerPicture.Source = new BitmapImage(new Uri(picture)) { DecodePixelWidth = 96 };
+        }
+
+        private void ShowDescription(string text)
+        {
+            DescriptionText.Text = (text ?? string.Empty).Trim();
+            DescriptionText.Visibility = DescriptionText.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private void DescriptionText_Tapped(object sender, TappedRoutedEventArgs e)
+        {
+            DescriptionText.MaxLines = DescriptionText.MaxLines == 0 ? 2 : 0;
+        }
+
+        private void PlayButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (_videos.Count > 0) OpenVideo(_videos[0]);
+        }
+
+        private static void LoadPlaylistCover(ImageBrush brush, IList<string> urls, int index)
+        {
+            var picture = new BitmapImage();
+            picture.ImageFailed += (sender, args) =>
+            {
+                if (index + 1 < urls.Count) LoadPlaylistCover(brush, urls, index + 1);
+            };
+            brush.ImageSource = picture;
+            picture.UriSource = new Uri(urls[index]);
+        }
+
         private void SetPlaylistCover(string url)
         {
             if (PlaylistHeaderImageBorder == null)
@@ -359,11 +391,9 @@ namespace YouTube
 
             try
             {
-                PlaylistHeaderImageBorder.Background = new ImageBrush
-                {
-                    ImageSource = new BitmapImage(new Uri(url)),
-                    Stretch = Stretch.UniformToFill
-                };
+                var brush = new ImageBrush { Stretch = Stretch.UniformToFill };
+                LoadPlaylistCover(brush, VideoThumbnailController.GetCoverCandidateUrls(url), 0);
+                PlaylistHeaderImageBorder.Background = brush;
                 PlaylistHeaderImageBorder.Visibility = Visibility.Visible;
                 ResponsiveLayout.ShowInRegularLayout(
                     PlaylistHeaderImageBorder,
@@ -414,6 +444,7 @@ namespace YouTube
 
         private async void MainContent_ViewChanged(object sender, ScrollViewerViewChangedEventArgs e)
         {
+            TitleBar.ShowsTitle = MainContent.VerticalOffset > PlaylistHeaderImageBorder.ActualHeight + TitleHeight;
             if (e != null && e.IsIntermediate)
             {
                 return;
@@ -469,6 +500,7 @@ namespace YouTube
 
         private void SystemBackButton_BackRequested(object sender, BackRequestedEventArgs e)
         {
+            if (e.Handled) return;
             if (_frame != null && _frame.CanGoBack)
             {
                 e.Handled = true;
@@ -486,6 +518,11 @@ namespace YouTube
             if (item == null || string.IsNullOrWhiteSpace(item.VideoId))
                 return;
 
+            OpenVideo(item);
+        }
+
+        private void OpenVideo(VideoCardItem item)
+        {
             if (_frame != null)
             {
                 // Carry the playlist context so the video page shows the queue and, for an
@@ -567,6 +604,7 @@ namespace YouTube
 
         private void VideosItemsControl_SizeChanged(object sender, SizeChangedEventArgs e)
         {
+            if (!ResponsiveLayout.WidthChanged(e)) return;
             ScheduleResponsiveCardLayoutUpdate();
         }
 
@@ -577,6 +615,7 @@ namespace YouTube
 
         private void ResponsiveCard_SizeChanged(object sender, SizeChangedEventArgs e)
         {
+            if (!ResponsiveLayout.WidthChanged(e)) return;
             ApplyResponsiveCardMargin(sender as FrameworkElement);
         }
 
@@ -592,7 +631,7 @@ namespace YouTube
             var compact = ResponsiveLayout.IsCompactLandscape;
             ResponsiveLayout.ShowInRegularLayout(PlaylistHeaderImageBorder, !compact);
             if (PlaylistTitleText != null)
-                PlaylistTitleText.FontSize = compact ? 22.0 : 30.0;
+                PlaylistTitleText.FontSize = compact ? 22.0 : (ResponsiveLayout.IsPhoneDevice ? 24.0 : 30.0);
             if (PlaylistInfoPanel != null)
                 PlaylistInfoPanel.Margin = compact
                     ? new Thickness(16, 6, 16, 8)
@@ -637,7 +676,10 @@ namespace YouTube
 
             var element = root as FrameworkElement;
             if (element != null && IsResponsiveCardElement(element))
+            {
                 ApplyResponsiveCardMargin(element);
+                return;
+            }
 
             int childCount = VisualTreeHelper.GetChildrenCount(root);
             for (int i = 0; i < childCount; i++)

@@ -23,6 +23,13 @@ namespace YouTube
             get { return PhoneDevice; }
         }
 
+        // A thumbnail gets its height after its width, so every card and then its whole list
+        // change size several times while a page loads. Card layout only depends on the width.
+        internal static bool WidthChanged(SizeChangedEventArgs e)
+        {
+            return Math.Abs(e.NewSize.Width - e.PreviousSize.Width) > 0.5;
+        }
+
         public static bool IsLandscape
         {
             get

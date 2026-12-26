@@ -41,7 +41,7 @@
   </resheader>
   <data name="AboutText" xml:space="preserve">
     <value>LegacyProjects taldeak garatua.
-YouTube API Legacy-k onartua.
+YouTube API Legacy-ren laguntzarekin.
 
 {0} bertsioa</value>
   </data>
@@ -49,7 +49,7 @@ YouTube API Legacy-k onartua.
     <value>Kontuak</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Ezin izan dira kontuak kargatu</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Itxura</value>
@@ -220,7 +220,7 @@ YouTube API Legacy-k onartua.
     <value>Duela {0} egun</value>
   </data>
   <data name="DescriptionNotAvailable" xml:space="preserve">
-    <value>Deskribapena ez dago erabilgarri</value>
+    <value>Azalpena ez dago erabilgarri</value>
   </data>
   <data name="Download" xml:space="preserve">
     <value>Deskargatu</value>
@@ -298,7 +298,7 @@ YouTube API Legacy-k onartua.
     <value>Ezin izan da historia kargatu</value>
   </data>
   <data name="HistorySignIn" xml:space="preserve">
-    <value>Hasi saioa ikustaldien historia ikusteko</value>
+    <value>Hasi saioa ikusitakoen historia ikusteko</value>
   </data>
   <data name="HomeAll" xml:space="preserve">
     <value>Guztiak</value>
@@ -322,7 +322,7 @@ YouTube API Legacy-k onartua.
     <value>Sistemaren lehenetsia</value>
   </data>
   <data name="Like" xml:space="preserve">
-    <value>Atsegin dut</value>
+    <value>Gustatzen zait</value>
   </data>
   <data name="LinkCopied" xml:space="preserve">
     <value>Esteka kopiatu da</value>
@@ -331,10 +331,10 @@ YouTube API Legacy-k onartua.
     <value>Lauza dinamikoa</value>
   </data>
   <data name="LiveTileDescription" xml:space="preserve">
-    <value>Erakutsi gomendioak Hasi pantailan</value>
+    <value>Erakutsi gomendioak hasierako pantailan</value>
   </data>
   <data name="LoadingDescription" xml:space="preserve">
-    <value>Deskribapena kargatzen...</value>
+    <value>Azalpena kargatzen...</value>
   </data>
   <data name="LoadingFailed" xml:space="preserve">
     <value>Kargak huts egin du</value>
@@ -388,7 +388,7 @@ YouTube API Legacy-k onartua.
     <value>Ezin izan da erreprodukzio-zerrenda kargatu</value>
   </data>
   <data name="Loc_Description_Text.Text" xml:space="preserve">
-    <value>Deskribapena</value>
+    <value>Azalpena</value>
   </data>
   <data name="Loc_EveryHour_Text.Text" xml:space="preserve">
     <value>Orduro</value>
@@ -403,16 +403,16 @@ YouTube API Legacy-k onartua.
     <value>Historia</value>
   </data>
   <data name="Loc_Home_Text.Text" xml:space="preserve">
-    <value>Hasiera</value>
+    <value>Orri nagusia</value>
   </data>
   <data name="Loc_Information_Text.Text" xml:space="preserve">
     <value>Informazioa</value>
   </data>
   <data name="Loc_Like_Text.Text" xml:space="preserve">
-    <value>Atsegin dut</value>
+    <value>Gustatzen zait</value>
   </data>
   <data name="Loc_Likes_Text.Text" xml:space="preserve">
-    <value>Atsegiteak</value>
+    <value>Gustatzen zait</value>
   </data>
   <data name="Loc_LinkCopied_Text.Text" xml:space="preserve">
     <value>Esteka kopiatu da</value>
@@ -529,13 +529,13 @@ YouTube API Legacy-k onartua.
     <value>Bilatzen...</value>
   </data>
   <data name="Loc_SearchYouTube_PlaceholderText.PlaceholderText" xml:space="preserve">
-    <value>Bilatu YouTuben</value>
+    <value>Bilatu YouTube-n</value>
   </data>
   <data name="Loc_SearchYouTube_Text.Text" xml:space="preserve">
-    <value>Bilatu YouTuben</value>
+    <value>Bilatu YouTube-n</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Bilaketa-aurrebista</value>
+    <value>Aurrebista bideoan mugitzean</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Bidali jakinarazpenak</value>
@@ -559,7 +559,7 @@ YouTube API Legacy-k onartua.
     <value>Erakutsi QR kodea</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Erakutsi bideoaren miniatura bilatzean</value>
+    <value>Erakutsi miniatura bideoan aurrera edo atzera egitean</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Harpidetu</value>
@@ -634,10 +634,10 @@ YouTube API Legacy-k onartua.
     <value>Daturik ez</value>
   </data>
   <data name="NoDescription" xml:space="preserve">
-    <value>Deskribapenik ez.</value>
+    <value>Azalpenik ez.</value>
   </data>
   <data name="NoDescriptionAvailable" xml:space="preserve">
-    <value>Ez dago deskribapenik erabilgarri.</value>
+    <value>Ez dago azalpenik erabilgarri.</value>
   </data>
   <data name="NoName" xml:space="preserve">
     <value>Izenik ez</value>
@@ -688,7 +688,7 @@ YouTube API Legacy-k onartua.
     <value>Erreprodukzio-abiadura</value>
   </data>
   <data name="PlayerNotInitialized" xml:space="preserve">
-    <value>Ezin izan da bideoa erreproduzitu. Erreproduzitzailea ez dago hasieratuta.</value>
+    <value>Ezin izan da bideoa erreproduzitu. Erreproduzigailua ez dago hasieratuta.</value>
   </data>
   <data name="Playlist" xml:space="preserve">
     <value>Erreprodukzio-zerrenda</value>
@@ -712,7 +712,7 @@ YouTube API Legacy-k onartua.
     <value>Balorazioak huts egin du</value>
   </data>
   <data name="RatingRejectedDetailed" xml:space="preserve">
-    <value>YouTubek balorazio-eskaera baztertu du. Egiaztatu TV tokena baliozkoa dela eta YouTube balorazio-baimena duela.</value>
+    <value>YouTube-k baztertu egin du balorazio-eskaera. Egiaztatu TV tokena baliozkoa dela eta YouTube-n baloratzeko baimena duela.</value>
   </data>
   <data name="RecommendedVideo" xml:space="preserve">
     <value>Gomendatutako bideoa</value>
@@ -793,7 +793,7 @@ YouTube API Legacy-k onartua.
     <value>Hasi saioa Shorts ikusteko.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Publizitate-segmentuak bilaketa-barran</value>
+    <value>Publizitate-segmentuak aurrerapen-barran</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Erakutsi SponsorBlock tarteak kolorez</value>
@@ -802,10 +802,10 @@ YouTube API Legacy-k onartua.
     <value>Harpidetu</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
-    <value>harpidedunak</value>
+    <value>harpidedun</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>harpidedunak</value>
+    <value>harpidedun</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>harpidedun</value>
@@ -817,10 +817,10 @@ YouTube API Legacy-k onartua.
     <value>Harpidetzak huts egin du</value>
   </data>
   <data name="SubscriptionRejected" xml:space="preserve">
-    <value>YouTubek harpidetza-eskaera baztertu du.</value>
+    <value>YouTube-k baztertu egin du harpidetza-eskaera.</value>
   </data>
   <data name="SubscriptionRejectedDetailed" xml:space="preserve">
-    <value>YouTubek harpidetza-eskaera baztertu du. Egiaztatu TV tokena baliozkoa dela eta kanalaren IDa aurkitu dela.</value>
+    <value>YouTube-k baztertu egin du harpidetza-eskaera. Egiaztatu TV tokena baliozkoa dela eta kanalaren IDa aurkitu dela.</value>
   </data>
   <data name="SubtitleEarlier" xml:space="preserve">
     <value>   Lehenago (+0.25s)</value>
@@ -877,7 +877,7 @@ YouTube API Legacy-k onartua.
     <value>Kiroletako une aipagarriak</value>
   </data>
   <data name="TrendingTechReviews" xml:space="preserve">
-    <value>Teknologia-iritziak</value>
+    <value>Teknologia-analisiak</value>
   </data>
   <data name="TvTokenExchangeFailed" xml:space="preserve">
     <value>Ezin izan da TV freskatze-tokena sarbide-token batekin trukatu.</value>
@@ -919,7 +919,7 @@ YouTube API Legacy-k onartua.
     <value>Bideoa «{0}» zerrendan gehitu da</value>
   </data>
   <data name="VideoFew" xml:space="preserve">
-    <value>bideoak</value>
+    <value>bideo</value>
   </data>
   <data name="VideoLinkCopied" xml:space="preserve">
     <value>Bideoaren esteka arbelera kopiatu da.</value>
@@ -931,7 +931,7 @@ YouTube API Legacy-k onartua.
     <value>Bideoaren kargak denbora-muga gainditu du. Egiaztatu Interneteko konexioa.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>bideoak</value>
+    <value>bideo</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
     <value>bideo</value>
@@ -982,16 +982,16 @@ YouTube API Legacy-k onartua.
     <value>Garbitu</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Garbitu</value>
+    <value>Ezabatu</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Utzi</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Ingurunea argitzeko modua</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Lausotu bideoaren uneko koloreak erreproduzigailuaren inguruan</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1003,7 +1003,7 @@ YouTube API Legacy-k onartua.
     <value>Windows 10 Mobile</value>
   </data>
   <data name="DiscordStatusHome" xml:space="preserve">
-    <value>Hasiera</value>
+    <value>Orri nagusia</value>
   </data>
   <data name="DiscordStatusSubscriptions" xml:space="preserve">
     <value>Harpidetzak</value>
@@ -1051,10 +1051,10 @@ YouTube API Legacy-k onartua.
     <value>Erakutsi bilaketa-barra erdian</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
-    <value>Mini player always on top</value>
+    <value>Erreproduzigailu txikia beti gainean</value>
   </data>
   <data name="DesktopMiniPlayerWindowDescription" xml:space="preserve">
-    <value>Open the mini player in a separate always-on-top window</value>
+    <value>Ireki erreproduzigailu txikia beti gainean dagoen leiho bereizi batean</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableMobile" xml:space="preserve">
     <value>Unavailable on Windows 10 Mobile</value>
@@ -1066,16 +1066,16 @@ YouTube API Legacy-k onartua.
     <value>Requires Windows 10 version 1703 or newer</value>
   </data>
   <data name="WebAccountSignIn" xml:space="preserve">
-    <value>Saioa hasi arakatzailean</value>
+    <value>Hasi saioa arakatzailean</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Erabili kontu hau erreproduzitzeko</value>
+    <value>Erabili kontu hau erreproduzitzeko eta orri nagusiko gomendioetarako</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Saioa hasita · Amaitu saioa</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Hasi saioa Google-ren orrian, itzuli YouTube-ra eta sakatu OK.</value>
+    <value>Hasi saioa Google-ren orrian, itzuli YouTube-ra eta sakatu Ados.</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
     <value>Amaitu lehenik Google-n saioa hastea.</value>
@@ -1093,7 +1093,7 @@ YouTube API Legacy-k onartua.
     <value>Ezin izan da iruzkina argitaratu.</value>
   </data>
   <data name="CommentWriteUnavailable" xml:space="preserve">
-    <value>YouTubek ez du bideo honetan iruzkinak idaztea baimendu.</value>
+    <value>YouTube-k ez du baimendu bideo honetan iruzkinak idaztea.</value>
   </data>
   <data name="CommentBrowserSignInRequired" xml:space="preserve">
     <value>Hasi saioa arakatzailean iruzkinak argitaratzeko.</value>
@@ -1126,7 +1126,7 @@ YouTube API Legacy-k onartua.
     <value>Joan zuzenekora</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
-    <value>Erakutsi ez-gustukoen kopurua</value>
+    <value>Erakutsi «Ez zait gustatzen» kopurua</value>
   </data>
   <data name="ShowDislikeCountDescription" xml:space="preserve">
     <value>Return YouTube Dislike-ren estimazioa</value>
@@ -1136,5 +1136,659 @@ YouTube API Legacy-k onartua.
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Horizontalean mahaigaineko Windows eta Continuum-en</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Desaktibatzeko tenporizadorea</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Bideoaren amaieran</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Bolumen egonkorra</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Aktibatuta</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Kapituluak</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Transkripzioa</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Gehien erreproduzitutakoak</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Letra-tamaina</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Letra-kolorea</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Atzeko planoaren kolorea</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Atzeko planoaren opakutasuna</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Berrezarri</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Informala</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Zuria</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Horia</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Berdea</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Ziana</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Urdina</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Gorria</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Beltza</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Kapituluak</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Erakutsi transkripzioa</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Ekintza gehiago</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Desegin</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pausatu</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Erreproduzitu</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Gorde "Geroago ikusteko" zerrendan</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Gorde erreprodukzio-zerrendan</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Geroago ikusteko</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Gaurkoak</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Guztiak</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Bideoak</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Argitalpenak</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Atzera</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Bilatu</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Partekatu</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>gehiago</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Nagusiak</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Berrienak</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Bideo gehiago</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Erreprodukzio automatikoa</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Aktibatuta dago erreprodukzio automatikoa</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Erreprodukzio automatikoa desaktibatuta dago</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Itzulpen automatikoa</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Aurreko bideoa</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Hurrengo bideoa</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Pantaila osoa</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Gehiago</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Normala</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Irakurri gehiago</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Bideo honetan</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Harpidetuta</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Kendu harpidetza</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Ez zait gustatzen</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Kendu gustatu ez izanaren adierazpena</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Azalpena</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Gorde</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Erreprodukzio-zerrendak</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Bideoak</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Historia</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>ikustaldi</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Bilaketa-iragazkiak</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Mota</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Iraupena</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Kargatze-data</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Lehenetsi</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Eginbideak</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Guztiak</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Bideoak</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Kanalak</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Erreprodukzio-zerrendak</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>3 minututik beherakoak</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3-20 minutukoak</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>20 minututik gorakoak</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Gaurkoak</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Aste honetakoak</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Hilabete honetakoak</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Urte honetan</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Egokitasuna</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Ospea</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Azpitituluak</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Kokapena</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Erositakoak</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Orokorrak</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Erreprodukzioa</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>YouTube-n dituzun datuak</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Laguntza</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Guztiak</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Azkenaldian kargatutakoak</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Bideoa ez dago erabilgarri</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Hasi saioa</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Gozatu gogoko dituzun bideoez</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Hasi saioa gustatu zaizkizun edo gorde dituzun bideoak ikusteko</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Hasi saioa</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Ez galdu bideo berririk</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Hasi saioa gogoko gisa markatu dituzun YouTube-ko kanalei buruzko informazio eguneratua ikusteko</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Hasi saioa arakatzaileko kontuarekin youtube.com webguneko gomendio berberak ikusteko.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Amaitu da tenporizadorea. Sakatu ikusten jarraitzeko.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Errepikatu bideoa</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Ezin izan da kargatu transkripzioa.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Igorri telebistara</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Telebistan, ireki YouTube eta joan Ezarpenak &gt; Lotu telebistako kodearekin atalera. Idatzi hemen han agertzen den kodea.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Telebistako kodea (12 digitu)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Konektatu</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Telebistako kodeak ez du balio. Egiaztatu 12 digituak eta saiatu berriro.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Ezin izan da konektatu telebistara. Saiatu berriro.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Hemen erreproduzitzen: {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Hasteko, ireki YouTube telebistan.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Deskonektatu</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Ahaztu telebista hau</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Azpitituluen estiloa</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Letra-mota</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Serifarik gabea</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Serifaduna</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Zabalera finkokoa</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Ez zait interesatzen</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Ez gomendatu kanala</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Kendu da bideoa</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Ez dizugu kanal honetako bideorik gomendatuko berriro</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube-k ez du onartu eskaera. Saiatu berriro.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Erreproduzitu hurrena</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Gehitu da bideoa ilaran</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Gorde bideoa hemen:</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Zuzenean</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Harpidetza guztiak</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Jarduera berriak</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Garrantzitsuenak</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Ez zait interesatzen</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Ikusi kanala</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} Gustatzen zait</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} Ez zait gustatzen</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Erantzunak</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Sakatu desblokeatzeko</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Erreproduzitu orain</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Azpitituluak desaktibatuta daude</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Azpitituluak aktibatuta: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Desaktibatu azpitituluak</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Azpitituluen sinkronizazioa</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Hurrengoa: {0} segundo barru</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minimizatu</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Blokeatu pantaila</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Errepikatu bideoa</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Automatikoa ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Uneko bideoaren kalitatea</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Automatikoa (gomendatua)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Baldintzetara egokitzen da ahalik eta esperientziarik onena eskaintzeko</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Irudi-kalitate hobea</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Datu gehiago erabiltzen ditu</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Datu-aurrezlea</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Irudi-kalitate txikiagoa</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Aurreratua</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Hautatu bereizmen jakin bat</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Aukera hau uneko bideoari bakarrik aplikatzen zaio. Bideo guztien kalitatea aldatzeko, joan Zu &gt; Ezarpenak atalera.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 ordu</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Bilatu bideoan</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Azpitituluak ez daude erabilgarri</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Argitaratze-data</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Aldatu kontua</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google-ko kontua</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Ikusi kanala</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Zure bideoak</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} ikusita</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Erreprodukzio-zerrenda berria</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Aukeratu izen bat</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Sortu</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Sortu da erreprodukzio-zerrenda</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Ezin izan da sortu erreprodukzio-zerrenda</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Pribatua</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Zerrendatu gabea</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Publikoa</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Gehitutako azkenak</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Bilatu ikusitakoen historian</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Kendu ikusitakoen historiatik</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Kendu da ikusitakoen historiatik</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Kudeatu historia osoa</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Kargatuta: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Jakinarazpenak</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Pribatua</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Edozein</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Edonoizkoak</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Zuzenean</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Aplikatu</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Kendu bilaketa-historiatik</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Datu-aurrezpena</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Atzeko planoa eta deskargak</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Erosketak eta kidetzak</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Fakturazioa eta ordainketak</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Pribatutasuna</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Bideo- eta audio-hobespenak</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Laguntza eta gidalerroak</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube-ren zerbitzu-baldintzak</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>egilea: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>Une honetan, YouTube ez da onartzen ari gailu honetako saioa. Horrela jarraitzen badu, hasi saioa berriro.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Aukeratu nola hasi nahi duzun saioa Google-ko kontuan.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Gomendatua</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Helbide elektronikoa eta pasahitza</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Dena dabil: YouTube-ko gomendio berberak, eta iruzkinak, inkestak eta jakinarazpenak ere bai.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Jarraitu helbide elektronikoarekin eta pasahitzarekin</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Google-ren orrian bertan idatziko duzu pasahitza. Aplikazioak ezin du atzitu.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Hasi saioa beste telefono batekin, pasahitza hemen idatzi gabe. Telebistetarako YouTube-ren saio-hasiera erabiltzen du, eta muga batzuk ditu:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Gomendioak eta kategoriak telebistetarako YouTube-koak dira, eta aplikazio ofizialekoen desberdinak izan daitezke.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Ezin duzu iruzkinik idatzi, ezta inkestetan botorik eman ere.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Jakinarazpenetan harpidetzetako bideo berriak bakarrik agertzen dira.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Erabili QR kodea</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Bestela, joan youtube.com/activate helbidera beste gailu batean eta idatzi kode hau:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Hasi saioa beste modu batera</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Hasi saioa eginbide hau erabiltzeko.</value>
   </data>
 </root>

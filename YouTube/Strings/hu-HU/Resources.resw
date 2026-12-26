@@ -49,7 +49,7 @@ Verzió: {0}</value>
     <value>Fiókok</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Nem sikerült betölteni a fiókokat</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Megjelenés</value>
@@ -172,7 +172,7 @@ Verzió: {0}</value>
     <value>Utazás és események</value>
   </data>
   <data name="CategoryVideoblogging" xml:space="preserve">
-    <value>Videóblogolás</value>
+    <value>Vlog</value>
   </data>
   <data name="CategoryVideoGames" xml:space="preserve">
     <value>Videojátékok</value>
@@ -535,7 +535,7 @@ Verzió: {0}</value>
     <value>Keresés a YouTube-on</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Keresési előnézet</value>
+    <value>Előnézet tekeréskor</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Értesítések küldése</value>
@@ -559,7 +559,7 @@ Verzió: {0}</value>
     <value>QR-kód megjelenítése</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Videó bélyegképének megjelenítése keresés közben</value>
+    <value>Bélyegkép megjelenítése a videó tekerése közben</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Feliratkozás</value>
@@ -652,7 +652,7 @@ Verzió: {0}</value>
     <value>Az értesítési beállítás nem frissíthető.</value>
   </data>
   <data name="NotificationsFailed" xml:space="preserve">
-    <value>Az értesítések sikertelenek</value>
+    <value>Értesítési hiba</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
     <value>A feliratkozásaid új frissítései itt jelennek meg.</value>
@@ -736,7 +736,7 @@ Verzió: {0}</value>
     <value>Ismeretlen</value>
   </data>
   <data name="SelectAccount" xml:space="preserve">
-    <value>Válasszon fiókot</value>
+    <value>Válassz fiókot</value>
   </data>
   <data name="SelectPlaylist" xml:space="preserve">
     <value>Válassz lejátszási listát</value>
@@ -793,7 +793,7 @@ Verzió: {0}</value>
     <value>Jelentkezz be Shorts-videók megtekintéséhez.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Hirdetési szakaszok a keresősávon</value>
+    <value>Hirdetési szakaszok a folyamatjelző sávon</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Színes SponsorBlock-tartományok megjelenítése</value>
@@ -802,10 +802,10 @@ Verzió: {0}</value>
     <value>Feliratkozás</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
-    <value>feliratkozók</value>
+    <value>feliratkozó</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>feliratkozók</value>
+    <value>feliratkozó</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>feliratkozó</value>
@@ -859,13 +859,13 @@ Verzió: {0}</value>
     <value>Humoros jelenetek</value>
   </data>
   <data name="TrendingCookingRecipes" xml:space="preserve">
-    <value>Főzési receptek</value>
+    <value>Receptek</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
     <value>Barkácsútmutatók</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
-    <value>Játékkiemelések</value>
+    <value>Legjobb játékpillanatok</value>
   </data>
   <data name="TrendingMovieTrailers" xml:space="preserve">
     <value>Filmelőzetesek</value>
@@ -874,10 +874,10 @@ Verzió: {0}</value>
     <value>Zenei videók</value>
   </data>
   <data name="TrendingSportsHighlights" xml:space="preserve">
-    <value>Sportkiemelések</value>
+    <value>Sportösszefoglalók</value>
   </data>
   <data name="TrendingTechReviews" xml:space="preserve">
-    <value>Technológiai értékelések</value>
+    <value>Kütyütesztek</value>
   </data>
   <data name="TvTokenExchangeFailed" xml:space="preserve">
     <value>A TV frissítési tokenje nem cserélhető hozzáférési tokenre.</value>
@@ -919,7 +919,7 @@ Verzió: {0}</value>
     <value>A videó hozzáadva ehhez: „{0}”</value>
   </data>
   <data name="VideoFew" xml:space="preserve">
-    <value>videók</value>
+    <value>videó</value>
   </data>
   <data name="VideoLinkCopied" xml:space="preserve">
     <value>A videó hivatkozása a vágólapra került.</value>
@@ -931,7 +931,7 @@ Verzió: {0}</value>
     <value>A videó betöltése időtúllépés miatt megszakadt. Ellenőrizd az internetkapcsolatot.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>videók</value>
+    <value>videó</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
     <value>videó</value>
@@ -988,10 +988,10 @@ Verzió: {0}</value>
     <value>Mégse</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Videó hangulatfénye</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>A videó aktuális színeinek elmosása a lejátszó körül</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1069,7 +1069,7 @@ Verzió: {0}</value>
     <value>Bejelentkezés a böngészőben</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>E fiók használata a lejátszáshoz</value>
+    <value>E fiók használata a lejátszáshoz és a kezdőlapi ajánlásokhoz</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Bejelentkezve · Kijelentkezés</value>
@@ -1084,22 +1084,22 @@ Verzió: {0}</value>
     <value>A bejelentkezés nem sikerült. Próbáld újra.</value>
   </data>
   <data name="CommentPlaceholder" xml:space="preserve">
-    <value>Írjon hozzászólást...</value>
+    <value>Írj megjegyzést...</value>
   </data>
   <data name="CommentSend" xml:space="preserve">
     <value>Küldés</value>
   </data>
   <data name="CommentSendFailed" xml:space="preserve">
-    <value>Nem sikerült elküldeni a hozzászólást.</value>
+    <value>Nem sikerült elküldeni a megjegyzést.</value>
   </data>
   <data name="CommentWriteUnavailable" xml:space="preserve">
-    <value>A YouTube nem engedélyezte a hozzászólást ehhez a videóhoz.</value>
+    <value>A YouTube nem engedélyezte a megjegyzések írását ehhez a videóhoz.</value>
   </data>
   <data name="CommentBrowserSignInRequired" xml:space="preserve">
-    <value>Hozzászóláshoz jelentkezzen be a böngészőben.</value>
+    <value>Megjegyzés írásához jelentkezz be a böngészőben.</value>
   </data>
   <data name="CommentOwnAuthor" xml:space="preserve">
-    <value>Ön</value>
+    <value>Te</value>
   </data>
   <data name="LiveChatTitle" xml:space="preserve">
     <value>Élő csevegés</value>
@@ -1136,5 +1136,659 @@ Verzió: {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Fekvő módban asztali Windowson és Continuumban</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Hang stabilizálása</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Fejezetek</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Átirat</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Legtöbbször újrajátszott</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Fejezetek</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Átirat megjelenítése</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>További műveletek</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Visszavonás</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Szüneteltetés</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Lejátszás</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Mentés a Megnézendő videók közé</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Mentés lejátszási listára</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Megnézendő videók</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Ma</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Mind</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Videók</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Bejegyzések</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Vissza</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Keresés</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Megosztás</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>több</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Legjobb</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Legújabb</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>További videók</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Automatikus lejátszás bekapcsolva</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Automatikus lejátszás kikapcsolva</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Automatikus fordítás</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Előző videó</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Következő videó</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Több</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Normál</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Bővebben</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Ebben a videóban</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Feliratkozva</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Leiratkozás</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Nem tetszik</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Diszlájk eltávolítása</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Leírás</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Mentés</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Lejátszási listák</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Videók</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Előzmények</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>megtekintés</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Keresési szűrők</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Típus</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Időtartam</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Feltöltés dátuma</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Előnyben részesítés</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Jellemzők</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Mind</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Videók</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Csatornák</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Lejátszási listák</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>3 percnél rövidebb</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3–20 perc</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>20 percnél hosszabb</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Ma</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Ezen a héten</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Ebben a hónapban</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Idén</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Relevancia</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Népszerűség</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Feliratok</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Hely</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Megvásárolva</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Általános</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Lejátszás</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Adataid a YouTube szolgáltatásban</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Súgó</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Mind</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Nemrég feltöltött</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>A videó nem áll rendelkezésre</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Bejelentkezés</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Élvezd kedvenc videóidat</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Jelentkezz be az általad kedvelt vagy elmentett videók eléréséhez</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Bejelentkezés</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Ne maradj le az új videókról</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Jelentkezz be, hogy megnézhesd kedvenc YouTube-csatornáid frissítéseit</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Jelentkezz be a böngészőben használt fiókoddal, és ugyanazokat az ajánlásokat látod majd, mint a youtube.com oldalon.</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Elalvási időzítő</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Az elalvási időzítő lejárt. Koppints a folytatáshoz.</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>A videó vége</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} perc</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Videó ismétlése</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Be</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Az átiratot nem sikerült betölteni.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Átküldés tévére</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Nyisd meg a YouTube-ot a tévén, majd válaszd a Beállítások &gt; Összekapcsolás tévékóddal lehetőséget. Írd be ide az ott megjelenő kódot.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Tévékód (12 számjegy)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Csatlakozás</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>A tévékód érvénytelen. Ellenőrizd a 12 számjegyet, és próbáld újra.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Nem sikerült csatlakozni a tévéhez. Próbáld újra.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Lejátszás itt: {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>A kezdéshez nyisd meg a YouTube-ot a tévén.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Leválasztás</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Tévé elfelejtése</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Feliratok stílusa</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Betűméret</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Betűtípus</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Betűszín</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Háttérszín</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Háttér átlátszatlansága</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Visszaállítás</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Talpatlan</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Talpas</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Rögzített szélességű</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Laza</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Fehér</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Sárga</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Zöld</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Ciánkék</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Kék</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Bíbor</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Piros</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Fekete</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Nem érdekel</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Ne ajánld ezt a csatornát</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Videó eltávolítva</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Többé nem ajánlunk neked videókat erről a csatornáról</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>A YouTube nem fogadta el a kérést. Próbáld újra.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Lejátszás következőként a sorban</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Videó hozzáadva a lejátszási sorhoz</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Videó mentése ide…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Élő</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Összes feliratkozás</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A–Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Új tevékenység</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Legrelevánsabb</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Nem érdekel</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Csatorna megtekintése</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} kedvelés</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} nemtetszés</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Válaszok</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Koppints a feloldáshoz</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Lejátszás most</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Automatikus lejátszás</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Feliratok kikapcsolva</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Feliratok bekapcsolva: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Feliratok kikapcsolása</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Feliratok időzítése</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>A következő videó {0} mp múlva</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Kis méret</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Teljes képernyő</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Képernyő zárolása</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Videó ismétlése</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Automatikus ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Az aktuális videó minősége</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Automatikus (ajánlott)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>A körülményekhez igazodva nyújtja a legjobb élményt</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Jobb képminőség</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Több adatot használ</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Adatforgalom-csökkentő</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Gyengébb képminőség</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Speciális</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Konkrét felbontás kiválasztása</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>A beállítás csak az aktuális videóra vonatkozik. Az összes videó minőségét a Te &gt; Beállítások részben módosíthatod.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 óra</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Keresés a videóban</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Nincs elérhető felirat</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Közzétéve</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Fiókváltás</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google-fiók</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Csatorna megtekintése</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Saját videók</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} megnézve</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Új lejátszási lista</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Válassz címet</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Létrehozás</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Lejátszási lista létrehozva</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Nem sikerült létrehozni a lejátszási listát</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Privát</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Nem listázott</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Nyilvános</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Nemrég hozzáadott</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Keresés a megtekintési előzményekben</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Eltávolítás a megtekintési előzményekből</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Eltávolítva a megtekintési előzményekből</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Összes előzmény kezelése</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Feltöltve: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Értesítések</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Privát</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Bármilyen</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Bármikor</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Élő</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Alkalmaz</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Eltávolítás a keresési előzményekből</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Adatforgalom-csökkentés</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Háttérben lejátszás és letöltések</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Vásárlások és tagságok</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Számlázás és fizetés</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Adatvédelem</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Videó- és hangbeállítások</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Súgó és irányelvek</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>A YouTube Általános Szerződési Feltételei</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>készítette: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>A YouTube jelenleg nem fogadja el ennek az eszköznek a bejelentkezését. Ha ez továbbra is fennáll, jelentkezz be újra.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Válaszd ki, hogyan szeretnél bejelentkezni a Google-fiókodba.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Ajánlott</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>E-mail-cím és jelszó</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Minden működik: ugyanazok az ajánlások, mint a YouTube-on, valamint a megjegyzések, a szavazások és az értesítések.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Folytatás e-mail-címmel és jelszóval</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>A jelszavadat a Google saját oldalán adod meg. Az alkalmazás nem fér hozzá.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Jelentkezz be egy másik telefonnal, anélkül, hogy itt beírnád a jelszavadat. Ez a YouTube tévés bejelentkezését használja, és korlátozásokkal jár:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Az ajánlások és a kategóriák a YouTube tévés változatából származnak, ezért eltérhetnek a hivatalos alkalmazásban láthatóktól.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Nem írhatsz megjegyzéseket, és nem szavazhatsz.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Az értesítések között csak a feliratkozásaid új videói jelennek meg.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>QR-kód használata</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Vagy nyisd meg a youtube.com/activate oldalt egy másik eszközön, és írd be ezt a kódot:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Bejelentkezés más módon</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>A funkció használatához jelentkezz be.</value>
   </data>
 </root>

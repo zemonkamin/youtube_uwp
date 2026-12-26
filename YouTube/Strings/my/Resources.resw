@@ -49,7 +49,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>အကောင့်များ</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>အကောင့်များကို ဖွင့်၍မရပါ</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>အသွင်အပြင်</value>
@@ -61,7 +61,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>အလိုအလျောက်</value>
   </data>
   <data name="AutoTranslate" xml:space="preserve">
-    <value>အလိုအလျောက် ဘာသာပြန် &gt;</value>
+    <value>အလိုအလျောက် ဘာသာပြန်ရန် &gt;</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>&lt; နောက်သို့</value>
@@ -166,7 +166,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>သည်းထိတ်ရင်ဖို</value>
   </data>
   <data name="CategoryTrailers" xml:space="preserve">
-    <value>အမြည်းများ</value>
+    <value>ထရေလာများ</value>
   </data>
   <data name="CategoryTravelEvents" xml:space="preserve">
     <value>ခရီးသွား &amp; ပွဲများ</value>
@@ -187,7 +187,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>ဗီဒီယိုကတ်များပေါ်တွင် ချန်နယ်အိုင်ကွန်များကို ပြပါ</value>
   </data>
   <data name="ChannelLoadingError" xml:space="preserve">
-    <value>ချန်နယ်တင်ရာတွင် အမှား</value>
+    <value>ချန်နယ်ဖွင့်ရာတွင် အမှား</value>
   </data>
   <data name="ChannelWasNotProvided" xml:space="preserve">
     <value>ချန်နယ် မပေးထားပါ</value>
@@ -196,22 +196,22 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>မှတ်ချက်များ</value>
   </data>
   <data name="ConfirmSignOutMessage" xml:space="preserve">
-    <value>အကောင့်ထွက်ရန် သေချာပါသလား?</value>
+    <value>လက်မှတ်ထိုးထွက်ရန် သေချာပါသလား?</value>
   </data>
   <data name="ConfirmSignOutTitle" xml:space="preserve">
-    <value>အကောင့်ထွက်ခြင်း အတည်ပြု</value>
+    <value>လက်မှတ်ထိုးထွက်ခြင်းကို အတည်ပြုရန်</value>
   </data>
   <data name="CouldNotLoadChannel" xml:space="preserve">
-    <value>ချန်နယ်ကို တင်၍မရပါ</value>
+    <value>ချန်နယ်ကို ဖွင့်၍မရပါ</value>
   </data>
   <data name="CouldNotLoadNotifications" xml:space="preserve">
-    <value>အသိပေးချက်များကို တင်၍မရပါ</value>
+    <value>အသိပေးချက်များကို ဖွင့်၍မရပါ</value>
   </data>
   <data name="CouldNotLoadPlaylist" xml:space="preserve">
-    <value>အစီအစဉ်စာရင်းကို တင်၍မရပါ</value>
+    <value>အစီအစဉ်ကို ဖွင့်၍မရပါ</value>
   </data>
   <data name="CouldNotLoadVideoTryAgain" xml:space="preserve">
-    <value>ဗီဒီယိုကို တင်၍မရပါ။ ထပ်ကြိုးစားပါ။</value>
+    <value>ဗီဒီယိုကို ဖွင့်၍မရပါ။ ထပ်ကြိုးစားပါ။</value>
   </data>
   <data name="CouldNotPlayVideo" xml:space="preserve">
     <value>ဗီဒီယိုကို ဖွင့်၍မရပါ။</value>
@@ -220,7 +220,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>လွန်ခဲ့သော {0} ရက်</value>
   </data>
   <data name="DescriptionNotAvailable" xml:space="preserve">
-    <value>ဖော်ပြချက် မရနိုင်ပါ</value>
+    <value>အကြောင်းအရာ မရနိုင်ပါ</value>
   </data>
   <data name="Download" xml:space="preserve">
     <value>ဒေါင်းလုဒ်လုပ်ရန်</value>
@@ -289,16 +289,16 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>စာရင်းသွင်းမှုများမှ</value>
   </data>
   <data name="GlassEffect" xml:space="preserve">
-    <value>မှန်အကျိုးသက်ရောက်မှု</value>
+    <value>မှန်ကဲ့သို့ အသွင်အပြင်</value>
   </data>
   <data name="GlassEffectDescription" xml:space="preserve">
     <value>လမ်းညွှန်ဘားများကို မှုန်ဝါးစေမည်</value>
   </data>
   <data name="HistoryLoadFailed" xml:space="preserve">
-    <value>မှတ်တမ်း တင်ခြင်း မအောင်မြင်ပါ</value>
+    <value>မှတ်တမ်း ဖွင့်ခြင်း မအောင်မြင်ပါ</value>
   </data>
   <data name="HistorySignIn" xml:space="preserve">
-    <value>သင်၏ ကြည့်ရှုမှတ်တမ်းကို ကြည့်ရန် အကောင့်ဝင်ပါ</value>
+    <value>သင်၏ ကြည့်ရှုမှတ်တမ်းကို ကြည့်ရန် လက်မှတ်ထိုးဝင်ပါ</value>
   </data>
   <data name="HomeAll" xml:space="preserve">
     <value>အားလုံး</value>
@@ -334,10 +334,10 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>စတင်မျက်နှာပြင်တွင် အကြံပြုချက်များကို ပြပါ</value>
   </data>
   <data name="LoadingDescription" xml:space="preserve">
-    <value>ဖော်ပြချက် တင်နေသည်...</value>
+    <value>အကြောင်းအရာ ဖွင့်နေသည်...</value>
   </data>
   <data name="LoadingFailed" xml:space="preserve">
-    <value>တင်ခြင်း မအောင်မြင်ပါ</value>
+    <value>ဖွင့်ခြင်း မအောင်မြင်ပါ</value>
   </data>
   <data name="Loc_0Subscribers0Videos_Text.Text" xml:space="preserve">
     <value>စာရင်းသွင်းသူ 0 • ဗီဒီယို 0</value>
@@ -358,10 +358,10 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>အလိုအလျောက်</value>
   </data>
   <data name="Loc_AutoFullscreenInLandscape_Text.Text" xml:space="preserve">
-    <value>အလျားလိုက်တွင် အလိုအလျောက် မျက်နှာပြင်အပြည့်</value>
+    <value>အလျားလိုက်တွင် ဖန်သားပြင်ပြည့် အလိုအလျောက်ပြရန်</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>YouTube အသိပေးချက်များမှ နောက်ခံ toast</value>
+    <value>YouTube အသိပေးချက်များကို နောက်ခံတွင် ပြရန်</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>ချန်နယ်</value>
@@ -382,13 +382,13 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>လင့်ခ် ကူးပါ</value>
   </data>
   <data name="Loc_CouldNotLoadChannel_Text.Text" xml:space="preserve">
-    <value>ချန်နယ်ကို တင်၍မရပါ</value>
+    <value>ချန်နယ်ကို ဖွင့်၍မရပါ</value>
   </data>
   <data name="Loc_CouldNotLoadPlaylist_Text.Text" xml:space="preserve">
-    <value>အစီအစဉ်စာရင်းကို တင်၍မရပါ</value>
+    <value>အစီအစဉ်ကို ဖွင့်၍မရပါ</value>
   </data>
   <data name="Loc_Description_Text.Text" xml:space="preserve">
-    <value>ဖော်ပြချက်</value>
+    <value>အကြောင်းအရာ</value>
   </data>
   <data name="Loc_EveryHour_Text.Text" xml:space="preserve">
     <value>တစ်နာရီတိုင်း</value>
@@ -397,7 +397,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>ဖုန်းလှည့်သည့်အခါ ဗီဒီယိုကို ချဲ့ပါ</value>
   </data>
   <data name="Loc_Frequency_Text.Text" xml:space="preserve">
-    <value>ကြိမ်နှုန်း</value>
+    <value>အကြိမ်ရေ</value>
   </data>
   <data name="Loc_History_Text.Text" xml:space="preserve">
     <value>မှတ်တမ်း</value>
@@ -418,34 +418,34 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>လင့်ခ် ကူးပြီးပြီ</value>
   </data>
   <data name="Loc_Loading_Text.Text" xml:space="preserve">
-    <value>တင်နေသည်...</value>
+    <value>ဖွင့်နေသည်...</value>
   </data>
   <data name="Loc_LoadingChannel_Text.Text" xml:space="preserve">
-    <value>ချန်နယ် တင်နေသည်...</value>
+    <value>ချန်နယ် ဖွင့်နေသည်...</value>
   </data>
   <data name="Loc_LoadingComments_Text.Text" xml:space="preserve">
-    <value>မှတ်ချက်များ တင်နေသည်...</value>
+    <value>မှတ်ချက်များ ဖွင့်နေသည်...</value>
   </data>
   <data name="Loc_LoadingMore_Text.Text" xml:space="preserve">
-    <value>နောက်ထပ် တင်နေသည်...</value>
+    <value>နောက်ထပ် ဖွင့်နေသည်...</value>
   </data>
   <data name="Loc_LoadingMoreHistory_Text.Text" xml:space="preserve">
-    <value>မှတ်တမ်း နောက်ထပ် တင်နေသည်...</value>
+    <value>မှတ်တမ်း နောက်ထပ် ဖွင့်နေသည်...</value>
   </data>
   <data name="Loc_LoadingMoreResults_Text.Text" xml:space="preserve">
-    <value>ရလဒ် နောက်ထပ် တင်နေသည်...</value>
+    <value>ရလဒ် နောက်ထပ် ဖွင့်နေသည်...</value>
   </data>
   <data name="Loc_LoadingMoreVideos_Text.Text" xml:space="preserve">
-    <value>ဗီဒီယို နောက်ထပ် တင်နေသည်...</value>
+    <value>ဗီဒီယို နောက်ထပ် ဖွင့်နေသည်...</value>
   </data>
   <data name="Loc_LoadingPlaylist_Text.Text" xml:space="preserve">
-    <value>အစီအစဉ်စာရင်း တင်နေသည်...</value>
+    <value>အစီအစဉ် ဖွင့်နေသည်...</value>
   </data>
   <data name="Loc_LogOut_Text.Text" xml:space="preserve">
-    <value>အကောင့်ထွက်</value>
+    <value>လက်မှတ်ထိုးထွက်ရန်</value>
   </data>
   <data name="Loc_LooksLikeWeCanTLoadVideosForYou_Text.Text" xml:space="preserve">
-    <value>သင့်အတွက် ဗီဒီယိုများကို တင်မရသလို ဖြစ်နေသည်။</value>
+    <value>သင့်အတွက် ဗီဒီယိုများကို ဖွင့်မရသလို ဖြစ်နေသည်။</value>
   </data>
   <data name="Loc_More_Text.Text" xml:space="preserve">
     <value>...နောက်ထပ်</value>
@@ -475,7 +475,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>အသိပေးချက်များ</value>
   </data>
   <data name="Loc_NoVideosInThisPlaylist_Text.Text" xml:space="preserve">
-    <value>ဤအစီအစဉ်စာရင်းတွင် ဗီဒီယို မရှိပါ</value>
+    <value>ဤအစီအစဉ်တွင် ဗီဒီယို မရှိပါ</value>
   </data>
   <data name="Loc_OK_Content.Content" xml:space="preserve">
     <value>အိုကေ</value>
@@ -484,13 +484,13 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>သင့်အတွက် စိတ်ကြိုက်</value>
   </data>
   <data name="Loc_PlaybackSpeed_Text.Text" xml:space="preserve">
-    <value>ဖွင့်နှုန်း</value>
+    <value>ဗီဒီယို အမြန်နှုန်း</value>
   </data>
   <data name="Loc_Playlist_Text.Text" xml:space="preserve">
-    <value>အစီအစဉ်စာရင်း</value>
+    <value>အစီအစဉ်</value>
   </data>
   <data name="Loc_Playlists_Text.Text" xml:space="preserve">
-    <value>အစီအစဉ်စာရင်းများ</value>
+    <value>အစီအစဉ်များ</value>
   </data>
   <data name="Loc_Posts_Text.Text" xml:space="preserve">
     <value>ပို့စ်များ</value>
@@ -511,16 +511,16 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>အရည်အသွေး</value>
   </data>
   <data name="Loc_RefreshQRCode_Content.Content" xml:space="preserve">
-    <value>QR ကုဒ် ပြန်လည်စစ်ပါ</value>
+    <value>QR ကုဒ်အသစ် ယူရန်</value>
   </data>
   <data name="Loc_ReloadVideo_Text.Text" xml:space="preserve">
-    <value>ဗီဒီယို ပြန်တင်ပါ</value>
+    <value>ဗီဒီယို ပြန်ဖွင့်ရန်</value>
   </data>
   <data name="Loc_Retry_Content.Content" xml:space="preserve">
     <value>ထပ်ကြိုးစားပါ</value>
   </data>
   <data name="Loc_ScanTheQRCodeToSignIn_Text.Text" xml:space="preserve">
-    <value>အကောင့်ဝင်ရန် QR ကုဒ်ကို စကင်ဖတ်ပါ</value>
+    <value>လက်မှတ်ထိုးဝင်ရန် QR ကုဒ်ကို စကင်ဖတ်ပါ</value>
   </data>
   <data name="Loc_Search_PlaceholderText.PlaceholderText" xml:space="preserve">
     <value>ရှာဖွေ</value>
@@ -544,16 +544,16 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>ဆက်တင်များ</value>
   </data>
   <data name="Loc_Share_Text.Text" xml:space="preserve">
-    <value>မျှဝေ</value>
+    <value>မျှဝေရန်</value>
   </data>
   <data name="Loc_ShareVia_Text.Text" xml:space="preserve">
-    <value>ဖြင့် မျှဝေ...</value>
+    <value>မျှဝေမည့်နည်းလမ်း...</value>
   </data>
   <data name="Loc_Shorts_Text.Text" xml:space="preserve">
     <value>Shorts</value>
   </data>
   <data name="Loc_ShortsLinkHasBeenCopiedToClipboard_Text.Text" xml:space="preserve">
-    <value>Shorts လင့်ခ်ကို clipboard သို့ ကူးပြီးပြီ</value>
+    <value>Shorts လင့်ခ်ကို ကလစ်ဘုတ်သို့ ကူးပြီးပြီ</value>
   </data>
   <data name="Loc_ShowQRCode_Text.Text" xml:space="preserve">
     <value>QR ကုဒ် ပြပါ</value>
@@ -562,7 +562,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>ရွှေ့ရှာနေစဉ် ဗီဒီယို ပုံသေး ပြပါ</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
-    <value>စာရင်းသွင်း</value>
+    <value>စာရင်းသွင်းရန်</value>
   </data>
   <data name="Loc_Subscriptions_Text.Text" xml:space="preserve">
     <value>စာရင်းသွင်းမှုများ</value>
@@ -580,7 +580,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>အမျိုးအစား</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>စာရင်းမှ ပယ်ဖျက်</value>
+    <value>စာရင်းမှထွက်ရန်</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>အတည်ပြုကုဒ်</value>
@@ -601,19 +601,19 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>သင်</value>
   </data>
   <data name="LoginLoadingQr" xml:space="preserve">
-    <value>QR ကုဒ် တင်နေသည်...</value>
+    <value>QR ကုဒ် ဖွင့်နေသည်...</value>
   </data>
   <data name="LoginQrFailed" xml:space="preserve">
-    <value>QR ကုဒ် တင်ခြင်း မအောင်မြင်ပါ။</value>
+    <value>QR ကုဒ် ဖွင့်ခြင်း မအောင်မြင်ပါ။</value>
   </data>
   <data name="LoginScanQr" xml:space="preserve">
     <value>သင့်ဖုန်းကင်မရာကို ဖွင့်ပြီး QR ကုဒ်ကို စကင်ဖတ်ပါ။</value>
   </data>
   <data name="LoginSuccess" xml:space="preserve">
-    <value>အကောင့်ဝင်ခြင်း အောင်မြင်ပါသည်! ပြန်ညွှန်းနေသည်...</value>
+    <value>လက်မှတ်ထိုးဝင်ခြင်း အောင်မြင်ပါသည်! ပြန်ညွှန်းနေသည်...</value>
   </data>
   <data name="MeSignIn" xml:space="preserve">
-    <value>သင်၏ မှတ်တမ်းနှင့် အစီအစဉ်စာရင်းများကို ကြည့်ရန် အကောင့်ဝင်ပါ</value>
+    <value>သင်၏ မှတ်တမ်းနှင့် အစီအစဉ်များကို ကြည့်ရန် လက်မှတ်ထိုးဝင်ပါ</value>
   </data>
   <data name="Mix" xml:space="preserve">
     <value>Mix</value>
@@ -634,10 +634,10 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>ဒေတာ မရှိပါ</value>
   </data>
   <data name="NoDescription" xml:space="preserve">
-    <value>ဖော်ပြချက် မရှိပါ။</value>
+    <value>အကြောင်းအရာ မရှိပါ။</value>
   </data>
   <data name="NoDescriptionAvailable" xml:space="preserve">
-    <value>ဖော်ပြချက် မရနိုင်ပါ။</value>
+    <value>အကြောင်းအရာ မရနိုင်ပါ။</value>
   </data>
   <data name="NoName" xml:space="preserve">
     <value>အမည် မရှိပါ</value>
@@ -658,7 +658,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>သင်စာရင်းသွင်းထားသော အရာများမှ အပ်ဒိတ်အသစ်များ ဤနေရာတွင် ပေါ်လာမည်။</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
-    <value>သင်၏ YouTube အသိပေးချက်များကို ကြည့်ရန် အကောင့်ဝင်ပါ။</value>
+    <value>သင်၏ YouTube အသိပေးချက်များကို ကြည့်ရန် လက်မှတ်ထိုးဝင်ပါ။</value>
   </data>
   <data name="NotificationsTryLater" xml:space="preserve">
     <value>ဤစာမျက်နှာကို နောက်မှ ထပ်ဖွင့်ပါ။</value>
@@ -667,10 +667,10 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>ခေါင်းစဉ် မရှိပါ</value>
   </data>
   <data name="NotSignedIn" xml:space="preserve">
-    <value>အကောင့် မဝင်ထားပါ</value>
+    <value>လက်မှတ်ထိုးဝင်မထားပါ</value>
   </data>
   <data name="Off" xml:space="preserve">
-    <value>ပိတ်</value>
+    <value>ပိတ်ထားသည်</value>
   </data>
   <data name="OK" xml:space="preserve">
     <value>အိုကေ</value>
@@ -685,13 +685,13 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>ဖွင့်ခြင်း မအောင်မြင်ပါ</value>
   </data>
   <data name="PlaybackSpeed" xml:space="preserve">
-    <value>ဖွင့်နှုန်း</value>
+    <value>ဗီဒီယို အမြန်နှုန်း</value>
   </data>
   <data name="PlayerNotInitialized" xml:space="preserve">
     <value>ဗီဒီယိုကို ဖွင့်၍မရပါ။ ပလေယာကို စတင်မထားပါ။</value>
   </data>
   <data name="Playlist" xml:space="preserve">
-    <value>အစီအစဉ်စာရင်း</value>
+    <value>အစီအစဉ်</value>
   </data>
   <data name="PlaylistIdEmpty" xml:space="preserve">
     <value>playlist id သည် ဗလာဖြစ်သည်</value>
@@ -721,10 +721,10 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>refresh token ကို access token သို့ ပြောင်းမရပါ။</value>
   </data>
   <data name="Replies" xml:space="preserve">
-    <value>ပြန်စာများ</value>
+    <value>စာပြန်မှုများ</value>
   </data>
   <data name="RepliesFormat" xml:space="preserve">
-    <value>{0} ပြန်စာများ</value>
+    <value>စာပြန်မှု {0}</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>သိမ်းရန်</value>
@@ -784,22 +784,22 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>နောက်ထပ်</value>
   </data>
   <data name="SignInAgain" xml:space="preserve">
-    <value>TV refresh token ကို access token သို့ ပြောင်းမရပါ။ ထပ်မံ အကောင့်ဝင်ပြီး refresh token သည် အသုံးပြုနိုင်သေးကြောင်း စစ်ဆေးပါ။</value>
+    <value>TV refresh token ကို access token သို့ ပြောင်းမရပါ။ ထပ်မံ လက်မှတ်ထိုးဝင်ပြီး refresh token သည် အသုံးပြုနိုင်သေးကြောင်း စစ်ဆေးပါ။</value>
   </data>
   <data name="SignInRequired" xml:space="preserve">
-    <value>အကောင့်ဝင်ရန် လိုအပ်သည်</value>
+    <value>လက်မှတ်ထိုးဝင်ရန် လိုအပ်သည်</value>
   </data>
   <data name="SignInWatchShorts" xml:space="preserve">
-    <value>Shorts ကြည့်ရန် အကောင့်ဝင်ပါ။</value>
+    <value>Shorts ကြည့်ရန် လက်မှတ်ထိုးဝင်ပါ။</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>ရှာဖွေဘားပေါ်ရှိ ကြော်ငြာအပိုင်းများ</value>
+    <value>ဗီဒီယို အချိန်တန်းပေါ်ရှိ ကြော်ငြာအပိုင်းများ</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>အရောင်ဖြင့် SponsorBlock အပိုင်းများကို ပြရန်</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
-    <value>စာရင်းသွင်း</value>
+    <value>စာရင်းသွင်းရန်</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
     <value>စာရင်းသွင်းသူများ</value>
@@ -847,7 +847,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>အလင်း</value>
   </data>
   <data name="ThisWeek" xml:space="preserve">
-    <value>ဒီပတ်</value>
+    <value>ယခုအပတ်</value>
   </data>
   <data name="ThumbnailQuality" xml:space="preserve">
     <value>ပုံသေး အရည်အသွေး</value>
@@ -868,7 +868,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>ဂိမ်း အထူးအသားပေးများ</value>
   </data>
   <data name="TrendingMovieTrailers" xml:space="preserve">
-    <value>ရုပ်ရှင် အမြည်းများ</value>
+    <value>ရုပ်ရှင် ထရေလာများ</value>
   </data>
   <data name="TrendingMusicVideos" xml:space="preserve">
     <value>တေးဂီတ ဗီဒီယိုများ</value>
@@ -883,19 +883,19 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>TV refresh token ကို access token သို့ ပြောင်းမရပါ။</value>
   </data>
   <data name="TvTokenExchangeFailedDetailed" xml:space="preserve">
-    <value>TV refresh token ကို access token သို့ ပြောင်းမရပါ။ ထပ်မံ အကောင့်ဝင်ပြီး refresh token သည် အသုံးပြုနိုင်သေးကြောင်း စစ်ဆေးပါ။</value>
+    <value>TV refresh token ကို access token သို့ ပြောင်းမရပါ။ ထပ်မံ လက်မှတ်ထိုးဝင်ပြီး refresh token သည် အသုံးပြုနိုင်သေးကြောင်း စစ်ဆေးပါ။</value>
   </data>
   <data name="TvTokenMissing" xml:space="preserve">
-    <value>TV refresh token မတွေ့ပါ။ ထပ်မံ အကောင့်ဝင်ပြီး ထပ်ကြိုးစားပါ။</value>
+    <value>TV refresh token မတွေ့ပါ။ ထပ်မံ လက်မှတ်ထိုးဝင်ပြီး ထပ်ကြိုးစားပါ။</value>
   </data>
   <data name="TvTokenMissingDetailed" xml:space="preserve">
-    <value>TV refresh token မတွေ့ပါ။ yt_refresh_token သိမ်းရန် ထပ်မံ အကောင့်ဝင်ပြီးနောက် ထပ်ကြိုးစားပါ။</value>
+    <value>TV refresh token မတွေ့ပါ။ yt_refresh_token သိမ်းရန် ထပ်မံ လက်မှတ်ထိုးဝင်ပြီးနောက် ထပ်ကြိုးစားပါ။</value>
   </data>
   <data name="UnableLoadComments" xml:space="preserve">
-    <value>မှတ်ချက်များကို တင်၍မရပါ။</value>
+    <value>မှတ်ချက်များကို ဖွင့်၍မရပါ။</value>
   </data>
   <data name="UnableLoadShorts" xml:space="preserve">
-    <value>Shorts ကို တင်၍မရပါ။</value>
+    <value>Shorts ကို ဖွင့်၍မရပါ။</value>
   </data>
   <data name="UnablePlayShort" xml:space="preserve">
     <value>ဤ Short ကို ဖွင့်၍မရပါ</value>
@@ -922,13 +922,13 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>ဗီဒီယိုများ</value>
   </data>
   <data name="VideoLinkCopied" xml:space="preserve">
-    <value>ဗီဒီယိုလင့်ခ်ကို clipboard သို့ ကူးပြီးပြီ။</value>
+    <value>ဗီဒီယိုလင့်ခ်ကို ကလစ်ဘုတ်သို့ ကူးပြီးပြီ။</value>
   </data>
   <data name="VideoLinkExpired" xml:space="preserve">
-    <value>ဗီဒီယိုကို တင်၍မရပါ။ လင့်ခ် သက်တမ်းကုန်သွားနိုင်သည် သို့မဟုတ် ဖော်မတ်ကို မပံ့ပိုးပါ။</value>
+    <value>ဗီဒီယိုကို ဖွင့်၍မရပါ။ လင့်ခ် သက်တမ်းကုန်သွားနိုင်သည် သို့မဟုတ် ဖော်မတ်ကို မပံ့ပိုးပါ။</value>
   </data>
   <data name="VideoLoadingTimedOut" xml:space="preserve">
-    <value>ဗီဒီယို တင်ချိန်ကုန်သွားသည်။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။</value>
+    <value>ဗီဒီယို ဖွင့်ချိန်ကုန်သွားသည်။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
     <value>ဗီဒီယိုများ</value>
@@ -973,25 +973,25 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>ဒေါင်းလုဒ်လုပ်ထားသော ဗီဒီယိုများကို ရှင်းလင်းပါ</value>
   </data>
   <data name="ClearDownloadedVideosDescription" xml:space="preserve">
-    <value>Download လုပ်ထားသောဗီဒီယိုများနှင့် cached thumbnails အားလုံးကိုဖျက်ပါ</value>
+    <value>ဒေါင်းလုဒ်လုပ်ထားသော ဗီဒီယိုများနှင့် ကက်ရှ်လုပ်ထားသော ပုံသေးအားလုံးကို ဖျက်ရန်</value>
   </data>
   <data name="ClearDownloadedVideosConfirmation" xml:space="preserve">
-    <value>ဒေါင်းလုပ်လုပ်ထားသော ဗွီဒီယိုများနှင့် ၎ င်းတို့ ၏ thumbnails အားလုံးကို အမြဲတမ်း ဖျက်ပစ်ပါမည် ။</value>
+    <value>ဒေါင်းလုဒ်လုပ်ထားသော ဗီဒီယိုများနှင့် ၎င်းတို့၏ ပုံသေးအားလုံးကို အပြီးအပိုင် ဖျက်ပါမည်။</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
-    <value>ရှင်းလင်းမည်</value>
+    <value>ရှင်းလင်းရန်</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>ရှင်းလင်းမည်</value>
+    <value>ဖျက်ရန်</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>ပယ္ဖ်က္မည္</value>
+    <value>မလုပ်တော့</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>ဝန်းကျင်မုဒ်</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>ပလေယာပတ်လည်တွင် ဗီဒီယိုအရောင်များကို မှုန်ဝါးဝါး ပြရန်</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1027,7 +1027,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>အကောင့်</value>
   </data>
   <data name="DiscordStatusLogin" xml:space="preserve">
-    <value>သင်၏ မှတ်တမ်းနှင့် အစီအစဉ်စာရင်းများကို ကြည့်ရန် အကောင့်ဝင်ပါ</value>
+    <value>သင်၏ မှတ်တမ်းနှင့် အစီအစဉ်များကို ကြည့်ရန် လက်မှတ်ထိုးဝင်ပါ</value>
   </data>
   <data name="DiscordStatusSearchFormat" xml:space="preserve">
     <value>ရှာဖွေနေသည်: {0}</value>
@@ -1036,7 +1036,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>ချန်နယ်: {0}</value>
   </data>
   <data name="DiscordStatusPlaylistFormat" xml:space="preserve">
-    <value>အစီအစဉ်စာရင်း: {0}</value>
+    <value>အစီအစဉ်: {0}</value>
   </data>
   <data name="DiscordStatusShortsFormat" xml:space="preserve">
     <value>Shorts: {0}</value>
@@ -1051,37 +1051,37 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>ရှာဖွေရေးဘားကို အလယ်တွင် ပြပါ</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
-    <value>Mini player always on top</value>
+    <value>မီနီပလေယာကို အပေါ်ဆုံးတွင် အမြဲထားရန်</value>
   </data>
   <data name="DesktopMiniPlayerWindowDescription" xml:space="preserve">
-    <value>Open the mini player in a separate always-on-top window</value>
+    <value>မီနီပလေယာကို အပေါ်ဆုံးတွင် အမြဲရှိသော သီးခြားဝင်းဒိုးဖြင့် ဖွင့်ရန်</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableMobile" xml:space="preserve">
-    <value>Unavailable on Windows 10 Mobile</value>
+    <value>Windows 10 Mobile တွင် မရနိုင်ပါ</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableVS2015" xml:space="preserve">
-    <value>Available only in Visual Studio 2017 builds (SDK 15063+)</value>
+    <value>Visual Studio 2017 ဗားရှင်းများတွင်သာ ရနိုင်သည် (SDK 15063+)</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableOldWindows" xml:space="preserve">
-    <value>Requires Windows 10 version 1703 or newer</value>
+    <value>Windows 10 ဗားရှင်း 1703 သို့မဟုတ် ပိုသစ်သော ဗားရှင်း လိုအပ်သည်</value>
   </data>
   <data name="WebAccountSignIn" xml:space="preserve">
-    <value>ဘရောက်ဇာတွင် ဝင်ရောက်ရန်</value>
+    <value>ဘရောက်ဇာဖြင့် လက်မှတ်ထိုးဝင်ရန်</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>ပြန်ဖွင့်ရန် ဤအကောင့်ကို အသုံးပြုရန်</value>
+    <value>ဗီဒီယိုဖွင့်ရန်နှင့် ပင်မစာမျက်နှာ အကြံပြုချက်များအတွက် ဤအကောင့်ကို သုံးရန်</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
-    <value>ဝင်ရောက်ပြီး · ထွက်ရန်</value>
+    <value>လက်မှတ်ထိုးဝင်ထားသည် · ထွက်ရန်</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Google စာမျက်နှာတွင် ဝင်ရောက်ပြီး YouTube သို့ ပြန်လာကာ OK ကို နှိပ်ပါ။</value>
+    <value>Google စာမျက်နှာတွင် လက်မှတ်ထိုးဝင်ပြီး YouTube သို့ ပြန်လာကာ OK ကို နှိပ်ပါ။</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
-    <value>ဦးစွာ Google သို့ ဝင်ရောက်မှုကို အပြီးသတ်ပါ။</value>
+    <value>ဦးစွာ Google သို့ လက်မှတ်ထိုးဝင်မှုကို အပြီးသတ်ပါ။</value>
   </data>
   <data name="WebAccountSignInFailed" xml:space="preserve">
-    <value>ဝင်ရောက်မှုကို မပြီးမြောက်နိုင်ပါ။ ထပ်မံကြိုးစားပါ။</value>
+    <value>လက်မှတ်ထိုးဝင်မှုကို အပြီးမသတ်နိုင်ပါ။ ထပ်စမ်းကြည့်ပါ။</value>
   </data>
   <data name="CommentPlaceholder" xml:space="preserve">
     <value>မှတ်ချက် ထည့်ပါ...</value>
@@ -1096,7 +1096,7 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
     <value>ဤဗီဒီယိုတွင် မှတ်ချက်ရေးရန် YouTube က ခွင့်မပြုပါ။</value>
   </data>
   <data name="CommentBrowserSignInRequired" xml:space="preserve">
-    <value>မှတ်ချက်ရေးရန် ဘရောက်ဇာတွင် ဝင်ရောက်ပါ။</value>
+    <value>မှတ်ချက်ရေးရန် ဘရောက်ဇာတွင် လက်မှတ်ထိုးဝင်ပါ။</value>
   </data>
   <data name="CommentOwnAuthor" xml:space="preserve">
     <value>သင်</value>
@@ -1136,5 +1136,659 @@ YouTube API Legacy မှ ပံ့ပိုးထားသည်။
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Desktop Windows နှင့် Continuum တွင် အလျားလိုက်မုဒ်ဖြင့်</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>အိပ်စက်မှု တိုင်မာ</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>ဗီဒီယို အဆုံး</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>တည်ငြိမ်အသံ</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>ဖွင့်ထားသည်</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>အခန်းများ</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>စာသား</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>ပြန်ဖွင့်မှု အများဆုံး</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>ဖောင့်အရွယ်</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>ဖောင့်အရောင်</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>နောက်ခံအရောင်</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>နောက်ခံအလင်းကာနှုန်း</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>ပြန်သတ်မှတ်ပါ</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>ပုံမှန်</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>အဖြူ</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>အဝါ</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>အစိမ်း</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>စိမ်းပြာရောင်</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>အပြာ</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>ပန်းခရမ်းရောင်</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>အနီ</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>အနက်</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>အခန်းများ</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>စာသားမှတ်တမ်း ပြရန်</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>နောက်ထပ် လုပ်ဆောင်မှုများ</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>နောက်ပြန်ရန်</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>နားရန်</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>ဖွင့်</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>‘နောက်မှကြည့်မည်’ တွင် သိမ်းရန်</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>အစီအစဉ်တွင် သိမ်းရန်</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>နောက်မှကြည့်ရန်</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>ယနေ့</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>အားလုံး</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>ဗီဒီယို</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>ပို့စ်</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>နောက်သို့</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>ရှာဖွေပါ</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>မျှဝေရန်</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>နောက်ထပ်</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>ထိပ်တန်း</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>အသစ်ဆုံး</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>နောက်ထပ် ဗီဒီယိုများ</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>အော်တိုဖွင့်ရန်</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>အလိုအလျောက်ဖွင့်ခြင်းကို ဖွင့်ထားသည်</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>အလိုအလျောက်ဖွင့်ခြင်းကို ပိတ်ထားသည်</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>အလိုအလျောက် ဘာသာပြန်ရန်</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>ယခင် ဗီဒီယို</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>နောက်ဗီဒီယို</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>ဖန်သားပြင်ပြည့်</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>နောက်ထပ်</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>ပုံမှန်</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>ပိုမိုဖတ်ရှုရန်</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>ဤဗီဒီယိုတွင်</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>စာရင်းသွင်းထားသည်</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>စာရင်းမှထွက်ရန်</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>မကြိုက်</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>မကြိုက်ကြောင်း ပြထားမှု ဖယ်ရှားရန်</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>အကြောင်းအရာ</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>သိမ်းရန်</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>အစီအစဉ်များ</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>ဗီဒီယို</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>မှတ်တမ်း</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>ကြည့်ရှုမှုများ</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>ရှာဖွေရေး စစ်ထုတ်မှု</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>အမျိုးအစား</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>ကြာချိန်</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>အပ်လုဒ်တင်သော ရက်စွဲ</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>ဦးစားပေးရန်</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>အထူးစီစဉ်မှုများ</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>အားလုံး</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>ဗီဒီယို</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>ချန်နယ်များ</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>အစီအစဉ်များ</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>၃ မိနစ်အောက်</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>၃ - ၂၀ မိနစ်</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>၂၀ မိနစ် အထက်</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>ယနေ့</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>ယခုအပတ်</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>ယခုလ</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>ယခုနှစ်</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>ဆက်စပ်မှု</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>လူကြိုက်များမှု</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>စာတမ်းထိုးများ/CC</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>တည်နေရာ</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>ဝယ်ယူထားပါသည်</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>အထွေထွေ</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>ဗီဒီယိုဖွင့်ခြင်း</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>YouTube ရှိ သင့်ဒေတာ</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>အကူအညီ</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>အားလုံး</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>လတ်တလော အပ်လုဒ်</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>ဗီဒီယိုကို မရနိုင်ပါ</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>လက်မှတ်ထိုးဝင်ရန်</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>သင်အကြိုက်ဆုံး ဗီဒီယိုများကို နှစ်သက်စွာကြည့်ရှုလိုက်ပါ</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>သင်လိုက်ခ်လုပ်ထားသော သို့မဟုတ် သိမ်းထားသော ဗီဒီယိုများကို ရယူသုံးစွဲရန် လက်မှတ်ထိုးဝင်ပါ</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>လက်မှတ်ထိုးဝင်ရန်</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>ဗီဒီယိုသစ်များကို လက်မလွတ်ပါစေနှင့်</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>သင်အကြိုက်ဆုံး YouTube ချန်နယ်များမှ အပ်ဒိတ်များကိုကြည့်ရန် လက်မှတ်ထိုးဝင်ပါ</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>youtube.com တွင်မြင်ရသည့် အကြံပြုချက်များအတိုင်း ကြည့်ရန် သင့်ဘရောက်ဇာအကောင့်ဖြင့် လက်မှတ်ထိုးဝင်ပါ။</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>အိပ်စက်မှု တိုင်မာ ပြီးသွားပါပြီ။ ဆက်ကြည့်ရန် တို့ပါ။</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} မိနစ်</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>ဗီဒီယို ထပ်ကျော့ရန်</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>စာသားမှတ်တမ်းကို ဖွင့်၍မရပါ။</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>TV သို့ ကာစ်လုပ်ရန်</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>TV တွင် YouTube ကိုဖွင့်ပြီး ‘ဆက်တင်များ &gt; TV ကုဒ်ဖြင့် ချိတ်ဆက်ရန်’ သို့ သွားပါ။ ထိုနေရာတွင် ပြထားသည့် ကုဒ်ကို ဤနေရာတွင် ရိုက်ထည့်ပါ။</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>TV ကုဒ် (ဂဏန်း ၁၂ လုံး)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>ချိတ်ဆက်ရန်</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>TV ကုဒ် မမှန်ပါ။ ဂဏန်း ၁၂ လုံးကို စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>TV နှင့် ချိတ်ဆက်၍မရပါ။ ထပ်စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>{0} တွင် ဖွင့်နေသည်</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>စတင်ရန် TV တွင် YouTube ကို ဖွင့်ပါ။</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>ချိတ်ဆက်မှု ဖြုတ်ရန်</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>ဤ TV ကို ဖယ်ရှားရန်</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>စာတန်းထိုး ပုံစံ</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>ဖောင့်</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>ဆန်းစ် ဆဲရစ်ဖ်</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>ဆဲရစ်ဖ်</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>အကျယ်တူ</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>စိတ်မဝင်စားပါ</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>ချန်နယ်ကို အကြံမပြုပါနှင့်</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>ဗီဒီယို ဖယ်ရှားလိုက်ပါပြီ</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>ဤချန်နယ်မှ ဗီဒီယိုများကို သင့်အား ထပ်မံအကြံပြုတော့မည် မဟုတ်ပါ</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube က တောင်းဆိုချက်ကို လက်မခံပါ။ ထပ်စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>တန်းစီစာရင်းတွင် နောက်တစ်ခုအဖြစ် ဖွင့်ရန်</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>ဗီဒီယိုကို တန်းစီစာရင်းသို့ ထည့်ပြီးပါပြီ</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>ဗီဒီယို သိမ်းမည့်နေရာ…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>တိုက်ရိုက်လွှင့်</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>စာရင်းသွင်းမှုအားလုံး</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>လုပ်ဆောင်ချက်အသစ်</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>အသက်ဆိုင်ဆုံး</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>စိတ်မဝင်စားပါ</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>ချန်နယ်ကို ကြည့်ရန်</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>ကြိုက်သူ {0}</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>မကြိုက်သူ {0}</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>စာပြန်မှုများ</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>လော့ခ်ဖွင့်ရန် တို့ပါ</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>ယခု ဖွင့်ရန်</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>စာတန်းများ ပိတ်ထားသည်</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>စာတန်းများ ဖွင့်ထားသည်- {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>စာတန်းများ ပိတ်ရန်</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>စာတန်း အချိန်ကိုက်ခြင်း</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>{0} စက္ကန့်အကြာတွင် နောက်ဗီဒီယို</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>ချုံ့ရန်</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>ဖန်သားပြင် လော့ခ်ချရန်</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>ဗီဒီယို ထပ်ကျော့ရန်</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>အော်တို ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>လက်ရှိဗီဒီယို အရည်အသွေး</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>အော်တို (အကြံပြုထားသည်)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>သင့်အခြေအနေအတွက် အကောင်းဆုံးဖြစ်စေရန် ချိန်ညှိပေးသည်</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>ပိုမြင့်သော ရုပ်ပုံအရည်အသွေး</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>ဒေတာ ပိုသုံးသည်</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>ဒေတာချွေတာမှု</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>ပိုနိမ့်သော ရုပ်ပုံအရည်အသွေး</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>အဆင့်မြင့်</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>သီးခြား ပုံရိပ်ပြတ်သားမှု ရွေးရန်</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>ဤရွေးချယ်မှုသည် လက်ရှိဗီဒီယိုအတွက်သာ ဖြစ်သည်။ ဗီဒီယိုအားလုံး၏ အရည်အသွေးကို ပြောင်းရန် ‘သင် &gt; ဆက်တင်များ’ သို့ သွားပါ။</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>၁ နာရီ</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>ဗီဒီယိုတွင် ရှာရန်</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>စာတန်းထိုး မရနိုင်ပါ</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>ထုတ်လွှင့်သည့်ရက်</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>အကောင့်ပြောင်းရန်</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google အကောင့်</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>ချန်နယ်ကို ကြည့်ရန်</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>သင့်ဗီဒီယိုများ</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} ခု ကြည့်ပြီး</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>အစီအစဉ်အသစ်</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>ခေါင်းစဉ်ရွေးရန်</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>ပြုလုပ်ရန်</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>အစီအစဉ် ပြုလုပ်ပြီးပါပြီ</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>အစီအစဉ်ကို ပြုလုပ်၍မရပါ</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>သီးသန့်</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>စာရင်းမဖော်ပြ</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>အများမြင်</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>မကြာသေးမီက ထည့်ထားသည်များ</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>ကြည့်ရှုမှုမှတ်တမ်းတွင် ရှာရန်</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>ကြည့်ရှုမှုမှတ်တမ်းမှ ဖယ်ရှားရန်</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>ကြည့်ရှုမှုမှတ်တမ်းမှ ဖယ်ရှားပြီးပါပြီ</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>မှတ်တမ်းအားလုံးကို စီမံရန်</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>အပ်လုဒ်လုပ်ပြီးပါပြီ- {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>အသိပေးချက်များ</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>သီးသန့်</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>မည်သည်မဆို</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>အချိန်မရွေး</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>တိုက်ရိုက်လွှင့်</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>အသုံးပြုရန်</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>ရှာဖွေမှုမှတ်တမ်းမှ ဖယ်ရှားရန်</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>ဒေတာချွေတာခြင်း</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>နောက်ခံနှင့် ဒေါင်းလုဒ်များ</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>ဝယ်ယူမှုနှင့် အသင်းဝင်မှုများ</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>ငွေတောင်းခံမှုနှင့် ငွေပေးချေမှုများ</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>ကိုယ်ရေးအချက်အလက်</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>ဗီဒီယိုနှင့် အသံ ရွေးချယ်မှုများ</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>အကူအညီနှင့် မူဝါဒ</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube ဝန်ဆောင်မှုစည်းမျဉ်းများ</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>ပြုလုပ်သူ- {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>လောလောဆယ် YouTube က ဤစက်၏ လက်မှတ်ထိုးဝင်မှုကို လက်မခံပါ။ ဆက်ဖြစ်နေပါက ထပ်မံ လက်မှတ်ထိုးဝင်ပါ။</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>သင့် Google အကောင့်သို့ လက်မှတ်ထိုးဝင်မည့် နည်းလမ်းကို ရွေးပါ။</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>အကြံပြုထားသည်</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>အီးမေးလ်နှင့် စကားဝှက်</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>အားလုံး အလုပ်လုပ်သည်- YouTube ရှိ အကြံပြုချက်များအတိုင်းဖြစ်ပြီး မှတ်ချက်၊ စစ်တမ်းနှင့် အသိပေးချက်များလည်း ပါဝင်သည်။</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>အီးမေးလ်နှင့် စကားဝှက်ဖြင့် ရှေ့ဆက်ရန်</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>စကားဝှက်ကို Google ၏ ကိုယ်ပိုင်စာမျက်နှာတွင် ထည့်ရပါမည်။ ဤအက်ပ်က ၎င်းကို မမြင်နိုင်ပါ။</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>စကားဝှက်ကို ဤနေရာတွင် မရိုက်ဘဲ အခြားဖုန်းသုံး၍ လက်မှတ်ထိုးဝင်ပါ။ ၎င်းသည် TV အတွက် YouTube လက်မှတ်ထိုးဝင်မှုကို သုံးပြီး ကန့်သတ်ချက်များ ရှိသည်-</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>အကြံပြုချက်နှင့် အမျိုးအစားများသည် TV အတွက် YouTube မှဖြစ်ပြီး တရားဝင်အက်ပ်နှင့် ကွဲပြားနိုင်သည်။</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>မှတ်ချက်ရေးခြင်း သို့မဟုတ် စစ်တမ်းများတွင် မဲပေးခြင်း မပြုလုပ်နိုင်ပါ။</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>အသိပေးချက်များတွင် သင်စာရင်းသွင်းထားသည့် ချန်နယ်များမှ ဗီဒီယိုအသစ်များကိုသာ ပြသည်။</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>QR ကုဒ်ကို သုံးရန်</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>သို့မဟုတ် အခြားစက်တွင် youtube.com/activate သို့သွားပြီး ဤကုဒ်ကို ထည့်ပါ-</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>အခြားနည်းဖြင့် လက်မှတ်ထိုးဝင်ရန်</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>ဤဝန်ဆောင်မှုကို သုံးရန် လက်မှတ်ထိုးဝင်ပါ။</value>
   </data>
 </root>

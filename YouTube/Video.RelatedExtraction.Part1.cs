@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -63,7 +63,7 @@ namespace YouTube
             return ExtractTextFromField(first.GetNamedObject("lineItemRenderer"), "text", string.Empty);
         }
 
-        private void CollectPlaylistQueue(Windows.Data.Json.IJsonValue value, int depth, List<RelatedVideoCardItem> target)
+        private void CollectPlaylistQueue(YouTube.Json.IJsonValue value, int depth, List<RelatedVideoCardItem> target)
         {
             if (value == null || depth > 24)
             {
@@ -172,6 +172,7 @@ namespace YouTube
                 videoItem.video_id = videoId;
                 videoItem.playlist_id = ExtractPlaylistIdFromWatchEndpoint(renderer);
                 videoItem.WatchedPercent = Config.ExtractWatchedPercent(renderer);
+                videoItem.MembersBadge = Config.ReadMembersBadge(renderer);
                 videoItem.thumbnail = ExtractThumbnailFromRenderer(renderer);
                 if (string.IsNullOrWhiteSpace(videoItem.thumbnail))
                 {

@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -35,7 +35,7 @@ namespace YouTube
 {
     public sealed partial class Video
     {
-        private static string ExtractLikeCountFromNext(Windows.Data.Json.JsonObject nextRoot)
+        private static string ExtractLikeCountFromNext(YouTube.Json.JsonObject nextRoot)
         {
             try
             {
@@ -70,7 +70,7 @@ namespace YouTube
                                         var firstItem = contentsArray[0];
                                         if (
                                             firstItem.ValueType
-                                            == Windows.Data.Json.JsonValueType.Object
+                                            == YouTube.Json.JsonValueType.Object
                                         )
                                         {
                                             var itemObj = firstItem.GetObject();
@@ -118,10 +118,7 @@ namespace YouTube
                                                                 var firstButton = buttons[0];
                                                                 if (
                                                                     firstButton.ValueType
-                                                                    == Windows
-                                                                        .Data
-                                                                        .Json
-                                                                        .JsonValueType
+                                                                    == JsonValueType
                                                                         .Object
                                                                 )
                                                                 {
@@ -360,7 +357,7 @@ namespace YouTube
             return string.Empty;
         }
 
-        private static string ExtractPublishDateFromNext(Windows.Data.Json.JsonObject nextRoot)
+        private static string ExtractPublishDateFromNext(YouTube.Json.JsonObject nextRoot)
         {
             try
             {
@@ -389,7 +386,7 @@ namespace YouTube
                                         var firstItem = contentsArray[0];
                                         if (
                                             firstItem.ValueType
-                                            == Windows.Data.Json.JsonValueType.Object
+                                            == YouTube.Json.JsonValueType.Object
                                         )
                                         {
                                             var itemObj = firstItem.GetObject();
@@ -494,7 +491,7 @@ namespace YouTube
                         {
                             if (
                                 rowContents[i].ValueType
-                                != Windows.Data.Json.JsonValueType.Object
+                                != YouTube.Json.JsonValueType.Object
                             )
                             {
                                 continue;
@@ -514,7 +511,7 @@ namespace YouTube
                                 {
                                     if (
                                         runs[r].ValueType
-                                        == Windows.Data.Json.JsonValueType.Object
+                                        == YouTube.Json.JsonValueType.Object
                                     )
                                     {
                                         runsText.Append(
@@ -554,7 +551,7 @@ namespace YouTube
             return string.Empty;
         }
 
-        private static string ExtractChannelAvatarFromNext(Windows.Data.Json.JsonObject nextRoot)
+        private static string ExtractChannelAvatarFromNext(YouTube.Json.JsonObject nextRoot)
         {
             try
             {
@@ -588,7 +585,7 @@ namespace YouTube
                                         var secondItem = contentsArray[1];
                                         if (
                                             secondItem.ValueType
-                                            == Windows.Data.Json.JsonValueType.Object
+                                            == YouTube.Json.JsonValueType.Object
                                         )
                                         {
                                             var itemObj = secondItem.GetObject();
@@ -706,7 +703,7 @@ namespace YouTube
             return string.Empty;
         }
 
-        private static string ExtractSubscriberCountFromNext(Windows.Data.Json.JsonObject nextRoot)
+        private static string ExtractSubscriberCountFromNext(YouTube.Json.JsonObject nextRoot)
         {
             try
             {
@@ -741,7 +738,7 @@ namespace YouTube
                                         var secondItem = contentsArray[1];
                                         if (
                                             secondItem.ValueType
-                                            == Windows.Data.Json.JsonValueType.Object
+                                            == YouTube.Json.JsonValueType.Object
                                         )
                                         {
                                             var itemObj = secondItem.GetObject();
@@ -885,16 +882,16 @@ namespace YouTube
             return string.Empty;
         }
 
-        private static string ExtractTextFromRunsOrSimpleText(Windows.Data.Json.IJsonValue value)
+        private static string ExtractTextFromRunsOrSimpleText(YouTube.Json.IJsonValue value)
         {
             try
             {
-                if (value.ValueType == Windows.Data.Json.JsonValueType.String)
+                if (value.ValueType == YouTube.Json.JsonValueType.String)
                 {
                     return value.GetString();
                 }
 
-                if (value.ValueType == Windows.Data.Json.JsonValueType.Object)
+                if (value.ValueType == YouTube.Json.JsonValueType.Object)
                 {
                     var obj = value.GetObject();
                     if (obj.ContainsKey("simpleText"))

@@ -49,7 +49,7 @@ Različica {0}</value>
     <value>Računi</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Računov ni bilo mogoče naložiti</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Videz</value>
@@ -298,7 +298,7 @@ Različica {0}</value>
     <value>Zgodovine ni bilo mogoče naložiti</value>
   </data>
   <data name="HistorySignIn" xml:space="preserve">
-    <value>Prijavite se za ogled zgodovine gledanja</value>
+    <value>Prijavite se za ogled zgodovine ogledov</value>
   </data>
   <data name="HomeAll" xml:space="preserve">
     <value>Vse</value>
@@ -358,7 +358,7 @@ Različica {0}</value>
     <value>Samodejno</value>
   </data>
   <data name="Loc_AutoFullscreenInLandscape_Text.Text" xml:space="preserve">
-    <value>Samodejni celozaslonski način ležeče</value>
+    <value>Samodejno celoten zaslon v ležečem položaju</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
     <value>Obvestila YouTube v ozadju</value>
@@ -403,7 +403,7 @@ Različica {0}</value>
     <value>Zgodovina</value>
   </data>
   <data name="Loc_Home_Text.Text" xml:space="preserve">
-    <value>Domov</value>
+    <value>Domača stran</value>
   </data>
   <data name="Loc_Information_Text.Text" xml:space="preserve">
     <value>Informacije</value>
@@ -451,7 +451,7 @@ Različica {0}</value>
     <value>...več</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>Nove posodobitve vaših naročnin bodo prikazane tukaj.</value>
+    <value>Novosti iz vaših naročnin bodo prikazane tukaj.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
     <value>Ni najdenih komentarjev.</value>
@@ -535,7 +535,7 @@ Različica {0}</value>
     <value>Iskanje v YouTubu</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Predogled pri iskanju</value>
+    <value>Predogled pri previjanju</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Pošiljaj obvestila</value>
@@ -553,13 +553,13 @@ Različica {0}</value>
     <value>Shorts</value>
   </data>
   <data name="Loc_ShortsLinkHasBeenCopiedToClipboard_Text.Text" xml:space="preserve">
-    <value>Povezava Short je bila kopirana v odložišče</value>
+    <value>Povezava do videoposnetka Shorts je bila kopirana v odložišče</value>
   </data>
   <data name="Loc_ShowQRCode_Text.Text" xml:space="preserve">
     <value>Prikaži kodo QR</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Prikaži sličico videoposnetka med iskanjem</value>
+    <value>Prikaži sličico videoposnetka med previjanjem</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Naroči se</value>
@@ -580,7 +580,7 @@ Različica {0}</value>
     <value>Vrsta</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>Odjavi se</value>
+    <value>Odjavi</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>Koda za preverjanje</value>
@@ -652,10 +652,10 @@ Različica {0}</value>
     <value>Nastavitve obvestil ni bilo mogoče posodobiti.</value>
   </data>
   <data name="NotificationsFailed" xml:space="preserve">
-    <value>Obvestila niso uspela</value>
+    <value>Napaka pri obvestilih</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>Nove posodobitve vaših naročnin bodo prikazane tukaj.</value>
+    <value>Novosti iz vaših naročnin bodo prikazane tukaj.</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
     <value>Prijavite se za ogled obvestil YouTube.</value>
@@ -805,7 +805,7 @@ Različica {0}</value>
     <value>naročniki</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>naročniki</value>
+    <value>naročnikov</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>naročnik</value>
@@ -856,28 +856,28 @@ Različica {0}</value>
     <value>Danes</value>
   </data>
   <data name="TrendingComedySketches" xml:space="preserve">
-    <value>Komedijski skeči</value>
+    <value>Komični skeči</value>
   </data>
   <data name="TrendingCookingRecipes" xml:space="preserve">
     <value>Kuharski recepti</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
-    <value>Navodila naredi sam</value>
+    <value>Naredi sam</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
-    <value>Vrhunci igranja</value>
+    <value>Najboljši trenutki iz iger</value>
   </data>
   <data name="TrendingMovieTrailers" xml:space="preserve">
     <value>Filmski napovedniki</value>
   </data>
   <data name="TrendingMusicVideos" xml:space="preserve">
-    <value>Glasbeni videoposnetki</value>
+    <value>Glasbeni videospoti</value>
   </data>
   <data name="TrendingSportsHighlights" xml:space="preserve">
     <value>Športni vrhunci</value>
   </data>
   <data name="TrendingTechReviews" xml:space="preserve">
-    <value>Tehnološke ocene</value>
+    <value>Recenzije tehnologije</value>
   </data>
   <data name="TvTokenExchangeFailed" xml:space="preserve">
     <value>Osvežitvenega žetona TV ni bilo mogoče zamenjati za dostopni žeton.</value>
@@ -916,7 +916,7 @@ Različica {0}</value>
     <value>Naložen videoposnetek »{0}«</value>
   </data>
   <data name="VideoAddedToPlaylistFormat" xml:space="preserve">
-    <value>Videoposnetek je dodan na »{0}«</value>
+    <value>Videoposnetek je dodan na seznam »{0}«</value>
   </data>
   <data name="VideoFew" xml:space="preserve">
     <value>videoposnetki</value>
@@ -931,7 +931,7 @@ Različica {0}</value>
     <value>Nalaganje videoposnetka je poteklo. Preverite internetno povezavo.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>videoposnetki</value>
+    <value>videoposnetkov</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
     <value>videoposnetek</value>
@@ -940,7 +940,7 @@ Različica {0}</value>
     <value>Napaka pri predvajanju videoposnetka. Poskusite izbrati nižjo kakovost.</value>
   </data>
   <data name="VideoRemovedFromPlaylistFormat" xml:space="preserve">
-    <value>Videoposnetek je odstranjen iz »{0}«</value>
+    <value>Videoposnetek je odstranjen s seznama »{0}«</value>
   </data>
   <data name="VideosCountFormat" xml:space="preserve">
     <value>{0} videoposnetkov</value>
@@ -982,16 +982,16 @@ Različica {0}</value>
     <value>Počisti</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Počisti</value>
+    <value>Izbriši</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Prekliči</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Ambientalni način</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Prikaži zamegljene barve videoposnetka okoli predvajalnika</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1003,7 +1003,7 @@ Različica {0}</value>
     <value>Windows 10 Mobile</value>
   </data>
   <data name="DiscordStatusHome" xml:space="preserve">
-    <value>Domov</value>
+    <value>Domača stran</value>
   </data>
   <data name="DiscordStatusSubscriptions" xml:space="preserve">
     <value>Naročnine</value>
@@ -1069,13 +1069,13 @@ Različica {0}</value>
     <value>Prijava v brskalniku</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Uporabi ta račun za predvajanje</value>
+    <value>Uporabi ta račun za predvajanje in priporočila na domači strani</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
-    <value>Prijavljeni · Odjava</value>
+    <value>Prijavljeni ste · Odjava</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Prijavite se na Googlovi strani, vrnite se na YouTube in pritisnite OK.</value>
+    <value>Prijavite se na Googlovi strani, vrnite se v YouTube in pritisnite V redu.</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
     <value>Najprej dokončajte prijavo v Google.</value>
@@ -1136,5 +1136,659 @@ Različica {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>V ležečem načinu v namiznem Windowsu in Continuumu</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Odštevalnik časa do zaustavitve</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Konec videoposnetka</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Stabilna glasnost</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Vklopljeno</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Poglavja</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Prepis</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Največkrat znova predvajano</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Velikost pisave</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Barva pisave</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Barva ozadja</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Neprosojnost ozadja</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Ponastavi</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Vsakdanja</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Bela</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Rumena</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Zelena</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Cijan</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Modra</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Rdeča</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Črna</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Poglavja</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Prikaži prepis</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Več dejanj</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Razveljavi</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Začasno ustavi</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Predvajaj</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Shrani na seznam »Poznejši ogled«</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Shrani na seznam predvajanja</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Poznejši ogled</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Danes</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Vse</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Videoposnetki</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Objave</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Nazaj</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Išči</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Deli</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>več</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Najvišje uvrščeni</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Najnovejši</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Več videoposnetkov</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Samodejno predvajanje</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Samodejno predvajanje je vklopljeno</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Samodejno predvajanje je izklopljeno</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Samodejni prevod</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Prejšnji videoposnetek</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Naslednji videoposnetek</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Celoten zaslon</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Več</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Običajna</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Preberi več</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>V tem videoposnetku</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Naročeni ste</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Odjavi</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Ni mi všeč</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Odstrani nevšeček</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Opis</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Shrani</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Seznami predvajanja</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Videoposnetki</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Zgodovina</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>ogledov</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Iskalni filtri</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Vrsta</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Trajanje</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Datum nalaganja</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Prednost</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Lastnosti</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Vse</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Videoposnetki</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Kanali</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Seznami predvajanja</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Krajši od 3 minut</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3–20 minut</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Daljši od 20 minut</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Danes</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Ta teden</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Ta mesec</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>To leto</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Ustreznost</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Priljubljenost</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Podnapisi</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Lokacija</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Kupljen</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Splošno</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Predvajanje</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Vaši podatki v YouTubu</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Pomoč</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Vse</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Nedavno naloženo</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Videoposnetek ni na voljo</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Prijava</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Uživajte v najljubših videoposnetkih</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Če želite dostopati do videoposnetkov, ki so vam všeč ali ste jih shranili, se prijavite</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Prijava</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Ne zamudite novih videoposnetkov</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Če želite prejemati novice iz najljubših YouTubovih kanalov, se prijavite</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Če želite videti enaka priporočila kot na youtube.com, se prijavite z računom v brskalniku.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Odštevalnik časa se je iztekel. Dotaknite se za nadaljevanje ogleda.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Ponavljaj videoposnetek</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Prepisa ni bilo mogoče naložiti.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Predvajaj na televizorju</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Na televizorju odprite YouTube in izberite Nastavitve &gt; Povezava s kodo za TV. Tukaj vnesite prikazano kodo.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Koda za TV (12 števk)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Poveži</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Koda za TV ni veljavna. Preverite 12 števk in poskusite znova.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Povezave s televizorjem ni bilo mogoče vzpostaviti. Poskusite znova.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Predvajanje v napravi {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Za začetek odprite YouTube na televizorju.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Prekini povezavo</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Pozabi ta televizor</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Slog podnapisov</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Pisava</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Brez serifov</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>S serifi</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Enake širine</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Me ne zanima</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Ne priporočaj kanala</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Videoposnetek je odstranjen</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Videoposnetkov s tega kanala vam ne bomo več priporočali</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube ni sprejel zahteve. Poskusite znova.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Predvajaj kot naslednje v čakalni vrsti</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Videoposnetek je dodan v čakalno vrsto</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Shrani videoposnetek v …</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>V živo</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Vse naročnine</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A–Ž</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Nova dejavnost</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Najustreznejši</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Me ne zanima</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Ogled kanala</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>Všečki: {0}</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>Nevšečki: {0}</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Odgovori</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Dotaknite se za odklepanje</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Predvajaj zdaj</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Podnapisi so izklopljeni</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Podnapisi so vklopljeni: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Izklopi podnapise</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Časovna uskladitev podnapisov</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Naslednji čez {0} s</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minimiraj</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Zakleni zaslon</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Ponavljaj videoposnetek</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Samodejno ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Kakovost trenutnega videoposnetka</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Samodejno (priporočeno)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Prilagodi se za najboljšo izkušnjo glede na vaše razmere</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Višja kakovost slike</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Porabi več podatkov</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Varčevanje s podatki</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Nižja kakovost slike</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Napredno</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Izberite točno določeno ločljivost</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Ta izbira velja samo za trenutni videoposnetek. Če želite spremeniti kakovost za vse videoposnetke, odprite Vi &gt; Nastavitve.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 ura</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Iskanje v videoposnetku</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Podnapisi niso na voljo</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Objavljeno</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Preklop računa</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Račun Google</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Ogled kanala</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Vaši videoposnetki</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>Ogledano: {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Nov seznam predvajanja</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Izberite naslov</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Ustvari</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Seznam predvajanja je ustvarjen</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Seznama predvajanja ni bilo mogoče ustvariti</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Zasebno</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Ni na seznamu</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Javno</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Nedavno dodano</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Iskanje po zgodovini ogledov</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Odstrani iz zgodovine ogledov</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Odstranjeno iz zgodovine ogledov</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Upravljanje celotne zgodovine</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Naloženo: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Obvestila</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Zasebno</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Poljubno</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Kadar koli</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>V živo</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Uporabi</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Odstrani iz zgodovine iskanja</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Varčevanje s podatki</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Ozadje in prenosi</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Nakupi in članstva</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Obračunavanje in plačila</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Zasebnost</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Nastavitve videa in zvoka</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Pomoč in pravilniki</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>Pogoji storitve YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>avtor: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube trenutno ne sprejema prijave te naprave. Če se to nadaljuje, se prijavite znova.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Izberite način prijave v račun Google.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Priporočeno</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>E-pošta in geslo</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Vse deluje: enaka priporočila kot v YouTubu ter komentarji, ankete in obvestila.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Nadaljuj z e-pošto in geslom</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Geslo vnesete na Googlovi strani. Aplikacija nima dostopa do njega.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Prijavite se z drugim telefonom, ne da bi tukaj vnesli geslo. Ta način uporablja prijavo v YouTube za televizorje in ima omejitve:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Priporočila in kategorije so iz YouTuba za televizorje in se lahko razlikujejo od tistih v uradni aplikaciji.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Ne morete pisati komentarjev ali glasovati v anketah.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Obvestila prikazujejo samo nove videoposnetke iz vaših naročnin.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Uporabi kodo QR</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Lahko pa v drugi napravi odprete youtube.com/activate in vnesete to kodo:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Drug način prijave</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Če želite uporabljati to funkcijo, se prijavite.</value>
   </data>
 </root>

@@ -4,7 +4,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 
 namespace YouTube.Innertube
 {
@@ -307,7 +307,8 @@ namespace YouTube.Innertube
             var visitor = Read(Object(root, "responseContext"), "visitorData");
             if (string.IsNullOrWhiteSpace(visitor) || owner != AccountKey) return;
             lock (VisitorGate)
-                if (_visitorOwner != owner || string.IsNullOrWhiteSpace(_visitorData))
+                if (!RejectedVisitors.Contains(visitor)
+                    && (_visitorOwner != owner || string.IsNullOrWhiteSpace(_visitorData)))
                 { _visitorOwner = owner; _visitorData = visitor; }
         }
 
@@ -321,6 +322,7 @@ namespace YouTube.Innertube
             var seed = await SendAsync(videoId, "WEB", "2.20260626.01.00", "1", WebUserAgent, null, null, false, false);
             CaptureVisitor(owner, seed);
             var fresh = Read(Object(seed, "responseContext"), "visitorData");
+            lock (VisitorGate) if (RejectedVisitors.Contains(fresh)) fresh = string.Empty;
             return !string.IsNullOrWhiteSpace(fresh) ? fresh : Uri.UnescapeDataString(FallbackVisitorData);
         }
 
@@ -338,18 +340,34 @@ namespace YouTube.Innertube
                 // trying every finite-video client before showing the waiting state.
                 return Finish(primary, IosUserAgent);
             }
-            var visitor = await VisitorAsync(owner, videoId);
-            var vision = await SendAsync(videoId, "VISIONOS", "1.02", "101", VisionUserAgent, visitor, null, false, false);
-            CaptureVisitor(owner, vision);
-            if (HasStreams(vision)) return Finish(vision, VisionUserAgent);
+            JsonObject cut = null;
+            string cutAgent = null;
+            string visitor = null;
+            for (var attempt = 0; attempt < VisitorAttempts; attempt++)
+            {
+                visitor = await VisitorAsync(owner, videoId, attempt > 0);
+                var vision = await SendAsync(videoId, "VISIONOS", "1.02", "101", VisionUserAgent, visitor, null, false, false);
+                CaptureVisitor(owner, vision);
+                if (!HasStreams(vision)) break;
+                if (await IsWholeAsync(vision, VisionUserAgent, visitor)) return Finish(vision, VisionUserAgent);
+                cut = vision;
+                cutAgent = VisionUserAgent;
+                RejectVisitor(visitor);
+            }
 
             var vr = await SendAsync(videoId, "ANDROID_VR", "1.65.10", "28", VrUserAgent, visitor, null, false, false);
             CaptureVisitor(owner, vr);
-            if (HasStreams(vr)) return Finish(vr, VrUserAgent);
-            visitor = await VisitorAsync(owner, videoId, true);
-            var retry = await SendAsync(videoId, "ANDROID_VR", "1.65.10", "28", VrUserAgent, visitor, null, false, false);
-            CaptureVisitor(owner, retry);
-            if (HasStreams(retry)) return Finish(retry, VrUserAgent);
+            if (!HasStreams(vr))
+            {
+                visitor = await VisitorAsync(owner, videoId, true);
+                vr = await SendAsync(videoId, "ANDROID_VR", "1.65.10", "28", VrUserAgent, visitor, null, false, false);
+                CaptureVisitor(owner, vr);
+            }
+            if (HasStreams(vr))
+            {
+                if (await IsWholeAsync(vr, VrUserAgent)) return Finish(vr, VrUserAgent);
+                if (cut == null) { cut = vr; cutAgent = VrUserAgent; }
+            }
 
             JsonObject fallback = null;
             string fallbackAgent = null;
@@ -376,17 +394,107 @@ namespace YouTube.Innertube
                 if (HasStreams(web)) { fallback = web; fallbackAgent = WebUserAgent; }
             }
 
-            if (HasStreams(primary)) return Finish(primary, IosUserAgent);
-            if (!string.IsNullOrWhiteSpace(bearer))
+            if (HasStreams(primary))
+            {
+                if (await IsWholeAsync(primary, IosUserAgent)) return Finish(primary, IosUserAgent);
+                if (cut == null) { cut = primary; cutAgent = IosUserAgent; }
+            }
+            if (cut == null && !string.IsNullOrWhiteSpace(bearer))
             {
                 var signedIos = await SendAsync(videoId, "IOS", "20.49.6", "5", IosUserAgent, visitor, bearer, false, false);
                 CaptureVisitor(owner, signedIos);
                 if (HasStreams(signedIos)) return Finish(signedIos, IosUserAgent);
             }
             if (fallback != null) return Finish(fallback, fallbackAgent);
+            // Better the first minute than nothing: the player asks again when it gets there.
+            if (cut != null) return Finish(cut, cutAgent);
             if (HasHls(primary)) return Finish(primary, IosUserAgent);
 
-            return Finish(primary ?? retry ?? vr, IosUserAgent);
+            return Finish(primary ?? vr, IosUserAgent);
+        }
+
+        // --- Links that stop after the first minute -------------------------------------------
+        //
+        // YouTube gives some anonymous visitors links which answer only for about the first minute
+        // of a video and with HTTP 403 for everything after it. It is decided per visitor, so one
+        // bad visitor spoils every video of the session: seeking forward failed in all of them.
+        // A request for two bytes near the end tells the difference before playback starts.
+        private const int VisitorAttempts = 4;
+        private const int ChecksPerVisitor = 3;
+        private const int ShortestLimitedMs = 60000;
+        private static readonly HashSet<string> RejectedVisitors = new HashSet<string>();
+        private static string _checkedVisitor = string.Empty;
+        private static int _visitorChecks;
+
+        private static async Task<bool> IsWholeAsync(JsonObject root, string agent, string visitor = null)
+        {
+            // A few videos are complete for everybody, so one good answer proves little.
+            if (!string.IsNullOrEmpty(visitor))
+                lock (VisitorGate)
+                    if (_checkedVisitor == visitor && _visitorChecks >= ChecksPerVisitor) return true;
+            string url = null;
+            long length = long.MaxValue;
+            var data = Object(root, "streamingData");
+            foreach (var field in new[] { "adaptiveFormats", "formats" })
+                foreach (var value in LiveJson.Array(data, field))
+                {
+                    if (value.ValueType != JsonValueType.Object) continue;
+                    var format = value.GetObject();
+                    var candidate = Read(format, "url");
+                    long size, duration;
+                    if (candidate.Length == 0 || !long.TryParse(Read(format, "contentLength"), out size)
+                        || size <= 0 || size >= length) continue;
+                    if (long.TryParse(Read(format, "approxDurationMs"), out duration) && duration < ShortestLimitedMs) return true;
+                    url = candidate;
+                    length = size;
+                }
+            if (url == null) return true;
+            var whole = true;
+            try
+            {
+                using (var request = new HttpRequestMessage(HttpMethod.Get, url))
+                using (var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(4)))
+                {
+                    var offset = length / 100 * 95;
+                    request.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(offset, Math.Min(length - 1, offset + 1));
+                    request.Headers.TryAddWithoutValidation("User-Agent", agent);
+                    using (var response = await YouTubeHttpClient.Shared.RawClient.SendAsync(
+                        request, HttpCompletionOption.ResponseHeadersRead, timeout.Token).ConfigureAwait(false))
+                        whole = response.StatusCode != System.Net.HttpStatusCode.Forbidden;
+                }
+            }
+            catch (Exception ex)
+            {
+                // No answer says nothing about the links; playback has its own retries.
+                System.Diagnostics.Debug.WriteLine("[Playback] End check unanswered: " + ex.GetType().Name);
+                return true;
+            }
+            System.Diagnostics.Debug.WriteLine("[Playback] Links " + (whole ? "reach the end" : "stop early"));
+            if (whole && !string.IsNullOrEmpty(visitor))
+                lock (VisitorGate)
+                {
+                    if (_checkedVisitor != visitor) { _checkedVisitor = visitor; _visitorChecks = 0; }
+                    _visitorChecks++;
+                }
+            return whole;
+        }
+
+        private static void RejectVisitor(string visitor)
+        {
+            if (string.IsNullOrEmpty(visitor)) return;
+            lock (VisitorGate)
+            {
+                if (RejectedVisitors.Count >= 50) RejectedVisitors.Clear();
+                RejectedVisitors.Add(visitor);
+                if (_visitorData == visitor) _visitorData = string.Empty;
+                if (_checkedVisitor == visitor) _checkedVisitor = string.Empty;
+            }
+        }
+
+        // Playback failed on links that had been taken for complete: look again from now on.
+        internal static void ForgetVisitorCheck()
+        {
+            lock (VisitorGate) { _checkedVisitor = string.Empty; _visitorChecks = 0; }
         }
 
         private static async Task<string> ResolveShortsAsync(string videoId, string owner)

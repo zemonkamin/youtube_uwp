@@ -239,6 +239,7 @@ namespace YouTube
 
         private void ResponsiveCard_SizeChanged(object sender, SizeChangedEventArgs e)
         {
+            if (!ResponsiveLayout.WidthChanged(e)) return;
             ApplyResponsiveCardLayout(sender as FrameworkElement);
         }
 
@@ -383,6 +384,7 @@ namespace YouTube
 
         private void Downloads_BackRequested(object sender, BackRequestedEventArgs e)
         {
+            if (e.Handled) return;
             if (DownloadActionsSheet != null && DownloadActionsSheet.Visibility == Visibility.Visible)
             {
                 e.Handled = true;

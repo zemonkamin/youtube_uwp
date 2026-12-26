@@ -1137,4 +1137,658 @@ Version {0}</value>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>In landscape on desktop Windows and Continuum</value>
   </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>See the same recommendations as youtube.com by signing in with your browser account.</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Sleep timer</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Sleep timer ended. Tap to keep watching.</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>End of video</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Loop video</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Stable volume</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Chapters</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Transcript</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>The transcript could not be loaded.</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Most replayed</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Cast to TV</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>On the TV, open YouTube and go to Settings &gt; Link with TV code. Type the code it shows here.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>TV code (12 digits)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>The TV code is not valid. Check the 12 digits and try again.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Could not connect to the TV. Try again.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Playing on {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Open YouTube on the TV to start.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Disconnect</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Forget this TV</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Caption style</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Font size</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Font colour</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Background colour</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Background opacity</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Sans serif</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Serif</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Monospaced</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Casual</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>White</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Cyan</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Black</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Chapters</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Show transcript</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>More actions</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Not interested</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Don't recommend channel</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Video removed</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>We won't recommend videos from this channel to you again</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube did not accept the request. Try again.</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Play next in queue</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Video added to queue</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Save to Watch Later</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Save to playlist</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Save video to…</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Watch Later</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>All subscriptions</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>New activity</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Most relevant</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Not interested</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Videos</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Posts</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>View channel</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Share</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>more</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} likes</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} dislikes</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Replies</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Top</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Newest</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>More videos</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Tap to unlock</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Play now</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Auto-play</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Auto-play is on</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Auto-play is off</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Captions are off</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Captions on: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Turn off captions</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Auto-translate</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Caption timing</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Up next in {0}</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Previous video</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Next video</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minimise</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Full screen</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Lock screen</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Loop video</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Auto ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Quality for current video</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Auto (recommended)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Adjusts to give you the best experience for your conditions</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Higher picture quality</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Uses more data</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Data saver</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Lower picture quality</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Select a specific resolution</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>This selection only applies to the current video. To change the quality for all videos, go to You &gt; Settings.</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 hour</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Read more</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>In this video</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Search in video</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Subscribed</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Unsubscribe</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Dislike</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Remove dislike</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Subtitles unavailable</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Published</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Switch account</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google Account</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>View channel</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Your videos</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} watched</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Playlists</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>New playlist</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Choose a title</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Playlist created</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Could not create the playlist</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Private</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Unlisted</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Public</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Recently added</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Search watch history</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Remove from watch history</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Removed from watch history</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Manage all history</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Videos</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Uploaded: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>views</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Private</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Search filters</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Upload date</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Prioritise</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Features</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Videos</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Channels</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Playlists</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Any</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Under 3 minutes</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3–20 minutes</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Over 20 minutes</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Any time</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>This week</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>This month</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>This year</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Relevance</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Popularity</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Subtitles/CC</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Purchased</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Remove from search history</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Playback</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Data saving</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Background &amp; downloads</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Purchases and memberships</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Billing &amp; payments</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Your data in YouTube</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Video and audio preferences</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Help and policy</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube Terms of Service</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Recently uploaded</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>by {0}</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Video unavailable</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube is not accepting this device's sign-in right now. If this continues, sign in again.</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Enjoy your favourite videos</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Sign in to access videos that you've liked or saved</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Don't miss new videos</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Sign in to see updates from your favourite YouTube channels</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Choose how to sign in to your Google Account.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Recommended</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Email and password</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Everything works: the same recommendations as on YouTube, plus comments, polls and notifications.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Continue with email and password</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>You enter your password on Google’s own page. The app has no access to it.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Sign in without typing your password here, using another phone. This uses the YouTube sign-in for TVs and has limitations:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Recommendations and categories are the ones from YouTube for TVs and can differ from the official app.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>You can’t write comments or vote in polls.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Notifications only show new videos from your subscriptions.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Use the QR code</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Or go to youtube.com/activate on another device and enter this code:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Sign in another way</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Sign in to use this feature.</value>
+  </data>
 </root>

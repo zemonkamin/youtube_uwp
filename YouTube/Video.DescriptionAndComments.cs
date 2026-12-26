@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -59,9 +59,10 @@ namespace YouTube
         {
             if (e == null || e.Comment == null || _offlineMode || !IsStillCurrentVideo(e.VideoId)) return;
             _postedComments.Insert(0, e.Comment);
-            var comments = new List<CommentItem>(_currentComments ?? new List<CommentItem>());
-            comments.Insert(0, e.Comment);
-            ApplyComments(comments);
+            _currentComments.Insert(0, e.Comment);
+            var shown = CommentsItemsControl.ItemsSource as CommentFeed;
+            if (shown != null && shown != _currentComments) shown.Insert(0, e.Comment);
+            ShowCommentsOnPage();
         }
         private void ShowDescriptionButton_Click(object sender, RoutedEventArgs e)
         {
@@ -83,6 +84,17 @@ namespace YouTube
                 return;
             }
 
+            await FetchRepliesAsync(comment);
+        }
+
+        private async Task LoadRepliesAsync(CommentItem comment)
+        {
+            if (!string.IsNullOrWhiteSpace(currentVideoId) && comment.TryBeginLoadingReplies())
+                await FetchRepliesAsync(comment);
+        }
+
+        private async Task FetchRepliesAsync(CommentItem comment)
+        {
             try
             {
                 var replies = await Config.GetCommentRepliesAsync(
@@ -107,6 +119,11 @@ namespace YouTube
         private void ShowDescriptionBottomSheet()
         {
             UpdateDescriptionSheetHeight();
+            FillDescriptionChapters();
+            Shorts.ShowDate(DescriptionDayText, DescriptionYearText, VideoUploadDateText.Text);
+            // The video above the sheet stays usable.
+            var player = VideoPlayerContainer.ActualHeight;
+            DescriptionOverlayGrid.Margin = new Thickness(0, MainScrollViewer.ActualHeight - player > 200 ? player : 0, 0, 0);
 
             // Set the description text with link support
             if (!string.IsNullOrEmpty(_currentVideoDescription))
@@ -134,6 +151,18 @@ namespace YouTube
 
             // Animate the bottom sheet up
             AnimateDescriptionBottomSheet(true);
+        }
+
+        private static readonly Brush LinkBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0x3E, 0xA6, 0xFF));
+
+        // Blue and without a line below, like every link of the official app.
+        private static Hyperlink CreateLink(string text)
+        {
+            var link = new Hyperlink { Foreground = LinkBrush };
+            if (Windows.Foundation.Metadata.ApiInformation.IsPropertyPresent("Windows.UI.Xaml.Documents.Hyperlink", "UnderlineStyle"))
+                link.UnderlineStyle = UnderlineStyle.None;
+            link.Inlines.Add(new Run { Text = text });
+            return link;
         }
 
         private void SetDescriptionWithLinks(string description)
@@ -227,10 +256,7 @@ namespace YouTube
 
                 if (match.Groups["url"].Success)
                 {
-                    var hyperlink = new Hyperlink();
-                    var linkRun = new Run();
-                    linkRun.Text = match.Value;
-                    hyperlink.Inlines.Add(linkRun);
+                    var hyperlink = CreateLink(match.Value);
                     hyperlink.Click += Hyperlink_Click;
                     paragraph.Inlines.Add(hyperlink);
                 }
@@ -239,10 +265,7 @@ namespace YouTube
                     TimeSpan timestamp;
                     if (TryParseDescriptionTimecode(match.Value, out timestamp))
                     {
-                        var hyperlink = new Hyperlink();
-                        var linkRun = new Run();
-                        linkRun.Text = match.Value;
-                        hyperlink.Inlines.Add(linkRun);
+                        var hyperlink = CreateLink(match.Value);
                         TimeSpan targetTimestamp = timestamp;
                         hyperlink.Click += (sender, args) => SeekToDescriptionTimestamp(targetTimestamp);
                         paragraph.Inlines.Add(hyperlink);
@@ -293,8 +316,15 @@ namespace YouTube
                 return;
             }
 
-            var text = richTextBlock.Tag as string;
-            SetCommentTextWithTimecodeLinks(richTextBlock, text ?? string.Empty);
+            if (richTextBlock.Blocks.Count == 0)
+                SetCommentTextWithTimecodeLinks(richTextBlock, richTextBlock.Tag as string ?? string.Empty);
+        }
+
+        // The list gives the place of a comment which was scrolled away to the next one.
+        private void CommentTextRichTextBlock_DataContextChanged(FrameworkElement sender, DataContextChangedEventArgs args)
+        {
+            var comment = args.NewValue as CommentItem;
+            SetCommentTextWithTimecodeLinks(sender as RichTextBlock, comment == null ? string.Empty : comment.Text);
         }
 
         private void SetCommentTextWithTimecodeLinks(RichTextBlock richTextBlock, string text)
@@ -331,10 +361,7 @@ namespace YouTube
                     TimeSpan timestamp;
                     if (TryParseDescriptionTimecode(match.Value, out timestamp))
                     {
-                        var hyperlink = new Hyperlink();
-                        var linkRun = new Run();
-                        linkRun.Text = match.Value;
-                        hyperlink.Inlines.Add(linkRun);
+                        var hyperlink = CreateLink(match.Value);
                         TimeSpan targetTimestamp = timestamp;
                         hyperlink.Click += (hyperlinkSender, args) => SeekToCommentTimestamp(targetTimestamp);
                         paragraph.Inlines.Add(hyperlink);
@@ -346,10 +373,7 @@ namespace YouTube
                 }
                 else if (match.Groups["url"].Success)
                 {
-                    var hyperlink = new Hyperlink();
-                    var linkRun = new Run();
-                    linkRun.Text = match.Value;
-                    hyperlink.Inlines.Add(linkRun);
+                    var hyperlink = CreateLink(match.Value);
                     hyperlink.Click += Hyperlink_Click;
                     paragraph.Inlines.Add(hyperlink);
                 }
@@ -727,42 +751,13 @@ namespace YouTube
             if (SheetCommentComposer != null) SheetCommentComposer.Refresh();
             System.Diagnostics.Debug.WriteLine("[Comments] ShowCommentsBottomSheet called");
 
-            // Materialize the modal list only while it is open. Keeping a third comment visual
-            // tree alive behind the page caused avoidable layout work on Windows 10 Mobile.
-            if (_currentComments != null && _currentComments.Count > 0)
-            {
-                System.Diagnostics.Debug.WriteLine(
-                    $"[Comments] Setting CommentsItemsControl.ItemsSource with items"
-                );
-
-                if (CommentsItemsControl != null)
-                    CommentsItemsControl.ItemsSource = _currentComments;
-                else
-                    System.Diagnostics.Debug.WriteLine(
-                        "[Comments] ERROR: CommentsItemsControl is null!"
-                    );
-            }
-            else
-            {
-                System.Diagnostics.Debug.WriteLine("[Comments] No comments to show");
-            }
-
-            // Show the overlay and bottom sheet
-            if (OverlayGrid != null)
-                OverlayGrid.Visibility = Visibility.Visible;
-            if (CommentsBottomSheetPanel != null)
-            {
-                CommentsBottomSheetPanel.Visibility = Visibility.Visible;
-                System.Diagnostics.Debug.WriteLine(
-                    "[Comments] CommentsBottomSheetPanel set to Visible"
-                );
-            }
-            else
-            {
-                System.Diagnostics.Debug.WriteLine(
-                    "[Comments] ERROR: CommentsBottomSheetPanel is null!"
-                );
-            }
+            // The video above the sheet stays bright and can be used, so there is no dark layer.
+            ShowCommentsPage(false);
+            PageChips.Select(CommentSortChips, 0);
+            ShowCommentFeed(_currentComments);
+            CommentsBottomSheetPanel.Height = GetSheetHeight();
+            CommentsBottomSheetPanel.Visibility = Visibility.Visible;
+            CommentsBottomSheetTransform.Y = CommentsBottomSheetPanel.DismissDistance;
 
             // Animate the bottom sheet up
             AnimateCommentsBottomSheet(true);
@@ -798,8 +793,7 @@ namespace YouTube
                 {
                     if (CommentsBottomSheetPanel != null)
                         CommentsBottomSheetPanel.Visibility = Visibility.Collapsed;
-                    if (CommentsItemsControl != null)
-                        CommentsItemsControl.ItemsSource = null;
+                    ShowCommentFeed(null);
                     if (OverlayGrid != null)
                         OverlayGrid.Visibility = Visibility.Collapsed;
                 };

@@ -4,10 +4,11 @@ using System.Net.Http;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Foundation;
 using Windows.Storage;
 using Windows.Storage.Streams;
+using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Media.Imaging;
@@ -31,6 +32,76 @@ namespace YouTube
         public Login()
         {
             this.InitializeComponent();
+            TabPageCache.Forget();
+            ChoiceTitle.Text = Localization.GetString("LoginChoiceTitle");
+            ChoiceSubtitle.Text = Localization.GetString("LoginChoiceText");
+            RecommendedText.Text = Localization.GetString("LoginRecommended");
+            EmailTitle.Text = Localization.GetString("LoginEmailTitle");
+            EmailText.Text = Localization.GetString("LoginEmailText");
+            EmailButton.Content = CreateButtonText("LoginEmailButton");
+            EmailNote.Text = Localization.GetString("LoginEmailNote");
+            QrTitle.Text = Localization.GetString("QrCode");
+            QrText.Text = Localization.GetString("LoginQrText");
+            foreach (var key in new[] { "LoginQrLimitFeed", "LoginQrLimitComments", "LoginQrLimitNotifications" })
+                QrLimits.Children.Add(CreateLimit(Localization.GetString(key)));
+            QrButton.Content = CreateButtonText("LoginQrButton");
+            ActivateText.Text = Localization.GetString("LoginActivateHint");
+            OtherWayButton.Content = CreateButtonText("LoginOtherWay");
+            Loaded += (s, e) => ApplyTheme();
+        }
+
+        private static TextBlock CreateButtonText(string key)
+        {
+            return new TextBlock { Text = Localization.GetString(key), FontFamily = AppFonts.Medium, FontSize = 14,
+                TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center };
+        }
+
+        private static Grid CreateLimit(string text)
+        {
+            var row = new Grid { Margin = new Thickness(0, 4, 0, 0) };
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(16) });
+            row.ColumnDefinitions.Add(new ColumnDefinition());
+            var dot = new TextBlock { Text = "\u2022", FontSize = 14 };
+            var line = new TextBlock { Text = text, FontFamily = AppFonts.Regular, FontSize = 14, LineHeight = 20, TextWrapping = TextWrapping.Wrap };
+            Grid.SetColumn(line, 1);
+            row.Children.Add(dot);
+            row.Children.Add(line);
+            return row;
+        }
+
+        private void ApplyTheme()
+        {
+            SignInPromo.PaintAccentButton(EmailButton);
+            EmailCard.BorderBrush = EmailButton.Background;
+            var ink = App.GetThemeColor("AppPrimaryTextColor", App.IsDarkTheme ? Windows.UI.Colors.White : Windows.UI.Colors.Black);
+            QrButton.Background = new Windows.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(0x1E, ink.R, ink.G, ink.B));
+            RecommendedBadge.Background = EmailButton.Background;
+            RecommendedText.Foreground = ((TextBlock)EmailButton.Content).Foreground;
+            foreach (Grid row in QrLimits.Children)
+                foreach (TextBlock text in row.Children) text.Foreground = App.GetThemeBrush("AppSecondaryTextBrush");
+        }
+
+        private void EmailButton_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(GoogleSignIn));
+        }
+
+        private async void QrButton_Click(object sender, RoutedEventArgs e)
+        {
+            ShowCode(true);
+            await BeginAuthFlowAsync();
+        }
+
+        private void OtherWayButton_Click(object sender, RoutedEventArgs e)
+        {
+            StopAuthFlow();
+            ShowCode(false);
+        }
+
+        private void ShowCode(bool show)
+        {
+            QrView.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            ChoiceView.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
         }
 
         /// <summary>
@@ -38,20 +109,47 @@ namespace YouTube
         /// </summary>
         /// <param name="e">Event data that describes how this page was reached.
         /// This parameter is typically used to configure the page.</param>
+        internal const string SignInAgain = "again";
+
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
-            // Check if already authenticated
+            SystemNavigationManager.GetForCurrentView().BackRequested += BackRequested;
+            // Came back from a sign-in which is done, or one that ended and needs its code again.
             Config.LoadUserToken();
-            if (!string.IsNullOrEmpty(Config.UserToken))
+            if (SignInAgain.Equals(e.Parameter))
             {
-                Frame.Navigate(typeof(MainPage));
-                return;
+                ShowCode(true);
+                var ignored = BeginAuthFlowAsync();
             }
+            else if (!string.IsNullOrEmpty(Config.UserToken)) OpenHome();
+        }
 
-            BeginAuthFlowAsync();
+        private void BackRequested(object sender, BackRequestedEventArgs e)
+        {
+            if (e.Handled || QrView.Visibility != Visibility.Visible) return;
+            e.Handled = true;
+            StopAuthFlow();
+            ShowCode(false);
+        }
+
+        // The sign-in pages must not be there on the way back.
+        internal static void OpenHome()
+        {
+            var frame = Window.Current.Content as Frame;
+            if (frame == null) return;
+            frame.Navigate(typeof(Home));
+            for (var i = frame.BackStack.Count - 1; i >= 0; i--)
+                if (frame.BackStack[i].SourcePageType == typeof(Login) || frame.BackStack[i].SourcePageType == typeof(GoogleSignIn))
+                    frame.BackStack.RemoveAt(i);
         }
 
         protected override void OnNavigatedFrom(NavigationEventArgs e)
+        {
+            SystemNavigationManager.GetForCurrentView().BackRequested -= BackRequested;
+            StopAuthFlow();
+        }
+
+        private void StopAuthFlow()
         {
             if (authCancellation != null)
             {
@@ -131,8 +229,7 @@ namespace YouTube
                     
                     StatusText.Text = Localization.GetString("LoginSuccess");
                     
-                    // Navigate to Home page
-                    Frame.Navigate(typeof(Home));
+                    OpenHome();
                     return;
                 }
 

@@ -41,7 +41,7 @@
   </resheader>
   <data name="AboutText" xml:space="preserve">
     <value>Desenvolupat per l’equip de LegacyProjects.
-Compatible amb YouTube API Legacy.
+Amb el suport de YouTube API Legacy.
 
 Versió {0}</value>
   </data>
@@ -49,7 +49,7 @@ Versió {0}</value>
     <value>Comptes</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>No s’han pogut carregar els comptes</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Aparença</value>
@@ -70,7 +70,7 @@ Versió {0}</value>
     <value>Acció/Aventura</value>
   </data>
   <data name="CategoryAll" xml:space="preserve">
-    <value>Tot</value>
+    <value>Tots</value>
   </data>
   <data name="CategoryAnimeAnimation" xml:space="preserve">
     <value>Anime/Animació</value>
@@ -103,7 +103,7 @@ Versió {0}</value>
     <value>Cinema i animació</value>
   </data>
   <data name="CategoryForeign" xml:space="preserve">
-    <value>Estranger</value>
+    <value>Cinema estranger</value>
   </data>
   <data name="CategoryGaming" xml:space="preserve">
     <value>Videojocs</value>
@@ -133,13 +133,13 @@ Versió {0}</value>
     <value>Notícies i política</value>
   </data>
   <data name="CategoryNonprofitsActivism" xml:space="preserve">
-    <value>Organitzacions sense ànim de lucre i activisme</value>
+    <value>ONG i activisme</value>
   </data>
   <data name="CategoryPeopleBlogs" xml:space="preserve">
     <value>Persones i blogs</value>
   </data>
   <data name="CategoryPetsAnimals" xml:space="preserve">
-    <value>Animals de companyia i animals</value>
+    <value>Mascotes i animals</value>
   </data>
   <data name="CategoryPodcasts" xml:space="preserve">
     <value>Pòdcasts</value>
@@ -301,7 +301,7 @@ Versió {0}</value>
     <value>Inicia la sessió per veure l’historial de visualitzacions</value>
   </data>
   <data name="HomeAll" xml:space="preserve">
-    <value>Tot</value>
+    <value>Tots</value>
   </data>
   <data name="Language" xml:space="preserve">
     <value>Idioma de l’aplicació</value>
@@ -319,7 +319,7 @@ Versió {0}</value>
     <value>Idioma</value>
   </data>
   <data name="LanguageSystem" xml:space="preserve">
-    <value>Valor predeterminat del sistema</value>
+    <value>Idioma del sistema</value>
   </data>
   <data name="Like" xml:space="preserve">
     <value>M’agrada</value>
@@ -349,7 +349,7 @@ Versió {0}</value>
     <value>Compte</value>
   </data>
   <data name="Loc_All_Text.Text" xml:space="preserve">
-    <value>Tot</value>
+    <value>Tots</value>
   </data>
   <data name="Loc_AudioTrack_Text.Text" xml:space="preserve">
     <value>Pista d’àudio</value>
@@ -412,7 +412,7 @@ Versió {0}</value>
     <value>M’agrada</value>
   </data>
   <data name="Loc_Likes_Text.Text" xml:space="preserve">
-    <value>M’agrades</value>
+    <value>M’agrada</value>
   </data>
   <data name="Loc_LinkCopied_Text.Text" xml:space="preserve">
     <value>Enllaç copiat</value>
@@ -445,13 +445,13 @@ Versió {0}</value>
     <value>Tanca la sessió</value>
   </data>
   <data name="Loc_LooksLikeWeCanTLoadVideosForYou_Text.Text" xml:space="preserve">
-    <value>Sembla que no podem carregar vídeos per a tu.</value>
+    <value>Sembla que no podem carregar els vídeos.</value>
   </data>
   <data name="Loc_More_Text.Text" xml:space="preserve">
     <value>...més</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>Les noves actualitzacions de les teves subscripcions apareixeran aquí.</value>
+    <value>Les novetats de les teves subscripcions apareixeran aquí.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
     <value>No s’han trobat comentaris.</value>
@@ -535,7 +535,7 @@ Versió {0}</value>
     <value>Cerca a YouTube</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Previsualització de cerca</value>
+    <value>Previsualització en desplaçar-se</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Envia notificacions</value>
@@ -559,10 +559,10 @@ Versió {0}</value>
     <value>Mostra el codi QR</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Mostra la miniatura del vídeo durant la cerca</value>
+    <value>Mostra una miniatura en desplaçar-se pel vídeo</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
-    <value>Subscriu-m’hi</value>
+    <value>Subscriu-me</value>
   </data>
   <data name="Loc_Subscriptions_Text.Text" xml:space="preserve">
     <value>Subscripcions</value>
@@ -655,7 +655,7 @@ Versió {0}</value>
     <value>Error de notificacions</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>Les noves actualitzacions de les teves subscripcions apareixeran aquí.</value>
+    <value>Les novetats de les teves subscripcions apareixeran aquí.</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
     <value>Inicia la sessió per veure les notificacions de YouTube.</value>
@@ -676,7 +676,7 @@ Versió {0}</value>
     <value>D’acord</value>
   </data>
   <data name="Older" xml:space="preserve">
-    <value>Més antic</value>
+    <value>Anteriors</value>
   </data>
   <data name="PlaybackError" xml:space="preserve">
     <value>Error de reproducció</value>
@@ -760,10 +760,10 @@ Versió {0}</value>
     <value>Idioma</value>
   </data>
   <data name="SettingsLanguageSystem.Content" xml:space="preserve">
-    <value>Valor predeterminat del sistema</value>
+    <value>Idioma del sistema</value>
   </data>
   <data name="ShareShortDescription" xml:space="preserve">
-    <value>Comparteix aquest YouTube Short</value>
+    <value>Comparteix aquest Short de YouTube</value>
   </data>
   <data name="ShareVideoDescription" xml:space="preserve">
     <value>Comparteix aquest vídeo de YouTube</value>
@@ -793,13 +793,13 @@ Versió {0}</value>
     <value>Inicia la sessió per veure Shorts.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Segments publicitaris a la barra de cerca</value>
+    <value>Segments publicitaris a la barra de progrés</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Mostra els intervals de SponsorBlock en color</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
-    <value>Subscriu-m’hi</value>
+    <value>Subscriu-me</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
     <value>subscriptors</value>
@@ -865,7 +865,7 @@ Versió {0}</value>
     <value>Tutorials de bricolatge</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
-    <value>Moments destacats de videojocs</value>
+    <value>Millors moments de videojocs</value>
   </data>
   <data name="TrendingMovieTrailers" xml:space="preserve">
     <value>Tràilers de pel·lícules</value>
@@ -874,7 +874,7 @@ Versió {0}</value>
     <value>Vídeos musicals</value>
   </data>
   <data name="TrendingSportsHighlights" xml:space="preserve">
-    <value>Moments destacats d’esports</value>
+    <value>Millors moments esportius</value>
   </data>
   <data name="TrendingTechReviews" xml:space="preserve">
     <value>Ressenyes de tecnologia</value>
@@ -913,7 +913,7 @@ Versió {0}</value>
     <value>Ha penjat un vídeo</value>
   </data>
   <data name="UploadedVideoTitleFormat" xml:space="preserve">
-    <value>Ha penjat un vídeo «{0}»</value>
+    <value>Ha penjat el vídeo «{0}»</value>
   </data>
   <data name="VideoAddedToPlaylistFormat" xml:space="preserve">
     <value>El vídeo s’ha afegit a «{0}»</value>
@@ -982,16 +982,16 @@ Versió {0}</value>
     <value>Esborra</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Esborra</value>
+    <value>Suprimeix</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel·la</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Mode ambient</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Difumina els colors del vídeo al voltant del reproductor</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1069,13 +1069,13 @@ Versió {0}</value>
     <value>Inici de sessió al navegador</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Fes servir aquest compte per a la reproducció</value>
+    <value>Fes servir aquest compte per a la reproducció i les recomanacions d’Inici</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Sessió iniciada · Surt</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Inicia la sessió a la pàgina de Google, torna a YouTube i prem OK.</value>
+    <value>Inicia la sessió a la pàgina de Google, torna a YouTube i prem D’acord.</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
     <value>Primer completa l&apos;inici de sessió a Google.</value>
@@ -1136,5 +1136,659 @@ Versió {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>En horitzontal al Windows d’escriptori i al Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Temporitzador</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Final del vídeo</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Volum estable</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Activat</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Capítols</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Transcripció</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Més reproduït</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Cos de font</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Color de font</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Color del fons</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Opacitat del fons</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Restableix</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Informal</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Blanc</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Groc</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Verd</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Cian</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Blau</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Vermell</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Negre</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Capítols</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Mostra la transcripció</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Més accions</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Desfés</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Posa en pausa</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Reprodueix</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Desa a Visualitza més tard</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Desa en una llista de reproducció</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Visualitza més tard</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Avui</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Tots</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Vídeos</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Publicacions</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Enrere</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Cerca</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Comparteix</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>més</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Principals</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Més recents</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Més vídeos</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Reproducció automàtica</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>La reproducció automàtica està activada</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>La reproducció automàtica està desactivada</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Traducció automàtica</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Vídeo anterior</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Vídeo següent</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Pantalla completa</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Més</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Llegeix-ne més</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>En aquest vídeo</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Amb subscripció</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Cancel·la la subscripció</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>No m'agrada</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Suprimeix el no m'agrada</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Descripció</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Desa</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Llistes de reproducció</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Vídeos</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Historial</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>visualitzacions</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Filtres de cerca</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Tipus</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Durada</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Data de pujada</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Prioritza</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Funcions</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Tots</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Vídeos</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Canals</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Llistes de reproducció</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Menys de 3 minuts</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>Entre 3 i 20 minuts</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Més de 20 minuts</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Avui</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Aquesta setmana</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Aquest mes</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Aquest any</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Rellevància</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Popularitat</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Subtítols</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Ubicació</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Comprat</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Reproducció</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Les teves dades a YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Ajuda</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Tots</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Penjat recentment</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Vídeo no disponible</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Inicia la sessió</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Gaudeix dels teus vídeos preferits</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Inicia la sessió per accedir als vídeos que t'agraden o que has guardat</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Inicia la sessió</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>No et perdis els vídeos nous</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Inicia la sessió per veure les actualitzacions dels teus canals preferits de YouTube</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Inicia la sessió amb el compte del navegador per veure les mateixes recomanacions que a youtube.com.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>El temporitzador ha finalitzat. Toca per continuar mirant.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Reprodueix en bucle</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>No s'ha pogut carregar la transcripció.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Emet al televisor</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Al televisor, obre YouTube i ves a Configuració &gt; Enllaça amb el codi de TV. Escriu aquí el codi que s'hi mostra.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Codi de TV (12 dígits)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Connecta</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>El codi de TV no és vàlid. Comprova els 12 dígits i torna-ho a provar.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>No s'ha pogut connectar amb el televisor. Torna-ho a provar.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>S'està reproduint a {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Obre YouTube al televisor per començar.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Desconnecta</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Oblida aquest televisor</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Estil dels subtítols</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Sans serif</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Serif</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Monoespaiada</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>No m'interessa</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>No recomanis el canal</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>S'ha suprimit el vídeo</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>No et tornarem a recomanar vídeos d'aquest canal</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube no ha acceptat la sol·licitud. Torna-ho a provar.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Reprodueix a continuació a la cua</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>S'ha afegit el vídeo a la cua</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Desa el vídeo a…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>En directe</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Totes les subscripcions</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Activitat nova</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Més rellevants</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>No m'interessa</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Mostra el canal</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} M'agrada</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} No m'agrada</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Respostes</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Toca per desbloquejar</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Reprodueix ara</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Els subtítols estan desactivats</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Subtítols activats: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Desactiva els subtítols</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Sincronització dels subtítols</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>A continuació en {0}</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minimitza</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Bloqueja la pantalla</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Reprodueix en bucle</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Automàtica ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Qualitat del vídeo actual</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Automàtica (recomanada)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>S'ajusta per oferir-te la millor experiència segons les teves condicions</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Qualitat d'imatge superior</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Utilitza més dades</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Estalvi de dades</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Qualitat d'imatge inferior</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Opcions avançades</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Selecciona una resolució específica</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Aquesta selecció només s'aplica al vídeo actual. Per canviar la qualitat de tots els vídeos, ves a Tu &gt; Configuració.</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 hora</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Cerca al vídeo</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Subtítols no disponibles</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Data de publicació</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Canvia de compte</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Compte de Google</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Mostra el canal</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Els teus vídeos</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} vistos</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Llista de reproducció nova</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Tria un títol</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Crea</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>S'ha creat la llista de reproducció</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>No s'ha pogut crear la llista de reproducció</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Privada</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>No llistada</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Pública</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Afegits recentment</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Cerca a l'historial de visualitzacions</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Suprimeix de l'historial de visualitzacions</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>S'ha suprimit de l'historial de visualitzacions</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Gestiona tot l'historial</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Vídeo penjat: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Notificacions</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Privada</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Qualsevol</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Qualsevol data</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>En directe</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Aplica</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Suprimeix de l'historial de cerques</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Estalvi de dades</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Segon pla i baixades</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Compres i subscripcions</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Facturació i pagaments</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Privadesa</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Preferències de vídeo i àudio</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Ajuda i polítiques</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>Condicions del Servei de YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>de {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>Ara mateix YouTube no accepta l'inici de sessió d'aquest dispositiu. Si el problema continua, torna a iniciar la sessió.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Tria com vols iniciar la sessió al teu compte de Google.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Recomanat</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Correu electrònic i contrasenya</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Tot funciona: les mateixes recomanacions que a YouTube, a més de comentaris, enquestes i notificacions.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Continua amb el correu i la contrasenya</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>La contrasenya s'introdueix a la pàgina de Google. L'aplicació no hi té accés.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Inicia la sessió amb un altre telèfon, sense escriure la contrasenya aquí. S'utilitza l'inici de sessió de YouTube per a televisors, que té limitacions:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Les recomanacions i les categories són les de YouTube per a televisors i poden ser diferents de les de l'aplicació oficial.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>No pots escriure comentaris ni votar en enquestes.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Les notificacions només mostren vídeos nous de les teves subscripcions.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Utilitza el codi QR</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>O bé ves a youtube.com/activate en un altre dispositiu i introdueix aquest codi:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Inicia la sessió d'una altra manera</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Inicia la sessió per utilitzar aquesta funció.</value>
   </data>
 </root>

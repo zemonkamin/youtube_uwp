@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -38,7 +38,6 @@ namespace YouTube
         private async Task LoadVideoDetailsAsync(string videoId)
         {
             Task<InnertubeRequestCoordinator.JsonResponse> playerTask = null;
-            Task<WatchNextResponse> nextTask = null;
             Task warmupAndroidPlayerTask = null;
             Task sideDataTask = null;
 
@@ -48,6 +47,9 @@ namespace YouTube
 
                 SetSkeletonVisibility(true);
                 ResetSecondaryContentForFastLoad();
+                CustomVideoPlayer.HideUnavailable();
+                _currentChannelThumbnailUrl = string.Empty;
+                if (ChannelImage != null) ChannelImage.ImageSource = null;
 
                 // Start all independent network requests immediately. The old flow waited for
                 // player -> next -> rating/subscription -> comments -> related -> playback.
@@ -56,7 +58,7 @@ namespace YouTube
                 // response, then the stream URLs. Firing next/comments in parallel here added two
                 // more simultaneous requests to the very moment YouTube is deciding whether this
                 // looks like a bot, which made the CAPTCHA wall show up more often. Those
-                // secondary requests now start AFTER playback is bound.
+                // secondary requests start once YouTube has answered this one.
                 playerTask = PostInnertubeJsonAsync("player", BuildPlayerPayload(videoId));
 
                 var playerResponse = await playerTask;
@@ -84,31 +86,37 @@ namespace YouTube
                     // A broadcast's proof, prefill or native decoder can take time or fail.
                     // Its page metadata and chat must load independently of that work.
                     if (_liveVideoId != videoId) { _liveVideoId = videoId; _liveWatchedFrom = DateTime.UtcNow; }
-                    SetSkeletonVisibility(false);
-                    nextTask = GetWatchNextResponseAsync(videoId, currentPlaylistId);
-                    sideDataTask = LoadSideDataAsync(videoId, nextTask);
                 }
 
-                // For finite videos, keep source delivery ahead of optional metadata.
-                await BindPlayerSourceAsync(playerRoot, true);
+                // The title and the channel are known: show the page now and fill the rest while
+                // the player prepares its source. Preparing it can take seconds on a phone, and
+                // the lower half used to start loading only after that.
+                // Again here: a page which is just coming back to the screen ignores the first call.
+                ScrollVideoPageToTop();
+                SetSkeletonVisibility(false);
+                var playerReady = new TaskCompletionSource<bool>();
+                sideDataTask = LoadSideDataAsync(videoId, playerReady.Task);
+
+                try
+                {
+                    await BindPlayerSourceAsync(playerRoot, true);
+                }
+                finally
+                {
+                    playerReady.TrySetResult(true);
+                }
 
                 if (!IsStillCurrentVideo(videoId))
                 {
                     return;
                 }
 
-                // Playback is ready; do not keep the full-page skeleton until comments/related finish.
-                SetSkeletonVisibility(false);
-
-                // Only now start the secondary requests, so the earlier burst is smaller.
-                if (nextTask == null) nextTask = GetWatchNextResponseAsync(videoId, currentPlaylistId);
                 // The Android response is only a quality-menu warmup. On a phone it consumed a
                 // full extra request immediately after playback became ready; fetch it lazily if
                 // the user actually opens quality settings.
                 warmupAndroidPlayerTask = ResponsiveLayout.IsPhoneDevice || IsLivePage
                     ? null
                     : WarmUpAndroidPlayerAsync(videoId);
-                if (sideDataTask == null) sideDataTask = LoadSideDataAsync(videoId, nextTask);
 
                 // Start watch-history sampling; it reports only once playback advances.
                 var historyTask = ReportWatchHistoryAsync(videoId);
@@ -124,97 +132,133 @@ namespace YouTube
                 System.Diagnostics.Debug.WriteLine("[Video] Stack: " + ex.StackTrace);
 
                 SetSkeletonVisibility(false);
+                if (IsStillCurrentVideo(videoId) && CustomVideoPlayer != null)
+                    CustomVideoPlayer.ShowUnavailable(ReadUnavailableReason(_lastPlayerJson));
                 await ObserveBackgroundTaskAsync(sideDataTask, "side video data after main load failure");
-                await ObserveBackgroundTaskAsync(nextTask, "next request after main load failure");
                 await ObserveBackgroundTaskAsync(warmupAndroidPlayerTask, "Android player warmup after main load failure");
             }
         }
 
-        private async Task LoadSideDataAsync(
-            string videoId,
-            Task<WatchNextResponse> nextTask)
+        private string ReadUnavailableReason(string json)
+        {
+            var root = string.IsNullOrWhiteSpace(json) ? null : ParsePlayerJsonObject(json);
+            if (root == null || !root.ContainsKey("playabilityStatus")) return string.Empty;
+            return GetJsonString(root.GetNamedObject("playabilityStatus"), "reason");
+        }
+
+        // The public page and, with a QR sign-in, the personal TV answer are two requests. Each
+        // part of the screen waits only for the one it needs.
+        private async Task LoadSideDataAsync(string videoId, Task playerReady)
+        {
+            var next = await StartWatchNextAsync(videoId, currentPlaylistId);
+            if (!IsStillCurrentVideo(videoId))
+            {
+                return;
+            }
+
+            var pageTask = ApplyWatchPageAsync(videoId, next.Page);
+            var personalTask = ApplyPersonalWatchDataAsync(videoId, next);
+            var commentsTask = ApplyCommentsWhenReadyAsync(
+                videoId, LoadWatchCommentsAsync(videoId, next, playerReady));
+            await ObserveBackgroundTaskAsync(pageTask, "watch page");
+            await ObserveBackgroundTaskAsync(personalTask, "personal watch data");
+
+            // Chapters, "most replayed" and end screens need two more requests. They go last so
+            // that they do not compete with the part of the page the user is looking at.
+            if (IsStillCurrentVideo(videoId))
+            {
+                LoadVideoExtras(videoId);
+            }
+            await ObserveBackgroundTaskAsync(commentsTask, "comments");
+        }
+
+        private async Task ApplyWatchPageAsync(
+            string videoId, Task<InnertubeRequestCoordinator.JsonResponse> pageTask)
+        {
+            var root = (await pageTask).Root;
+            // The texts sit deep inside a tree of several thousand nodes: read them off the UI thread.
+            var metadata = await Task.Run(() => ReadNextMetadata(root));
+            if (IsStillCurrentVideo(videoId))
+            {
+                ApplyNextMetadata(metadata);
+            }
+        }
+
+        private async Task ApplyPersonalWatchDataAsync(string videoId, WatchNextRequest next)
         {
             Task<List<RelatedVideoCardItem>> relatedVideosTask = null;
-            Task relatedApplyTask = null;
-            Task<List<CommentItem>> commentsTask = null;
-            Task ratingTask = null;
-            Task subscriptionTask = null;
+            var stateTasks = new List<Task>();
 
             try
             {
-                var nextResponse = await nextTask;
-                var nextRoot = nextResponse.Response.Root;
-                var authenticatedNextRoot = nextResponse.AuthenticatedResponse != null
-                    ? nextResponse.AuthenticatedResponse.Root
-                    : null;
-                var personalizedNextRoot = authenticatedNextRoot ?? nextRoot;
+                var personal = await next.Personal;
+                var isPersonal = personal != null && personal.Root != null;
+                var root = isPersonal ? personal.Root : (await next.Page).Root;
                 if (!IsStillCurrentVideo(videoId))
                 {
                     return;
                 }
 
-                ApplyNextMetadata(nextRoot);
-                ConfigureLiveChatFromNext(personalizedNextRoot);
-
-                // Related cards are already in this parsed /next. Start their CPU extraction and
-                // binding before comments open a large continuation response or a playlist asks
-                // for an authenticated queue. This makes the visible lower half fill much sooner.
-                relatedVideosTask = ExtractRelatedVideosFromNextRootAsync(personalizedNextRoot);
-                relatedApplyTask = ApplyRelatedVideosWhenReadyAsync(videoId, relatedVideosTask);
-                commentsTask = LoadCommentsFromNextSafeAsync(
-                    videoId, nextRoot, nextResponse.PageIsAuthenticatedMweb);
+                ConfigureLiveChatFromNext(root);
+                relatedVideosTask = ExtractRelatedVideosFromNextRootAsync(root);
 
                 // Watch queue for the current playlist / mix (jam), if we were opened with one.
-                // Mixes are personalized, so the queue is refetched signed in; without that the
-                // anonymous /next above answers with a generic mix built from the seed video only.
-                // The primary TV response already contains the personalized queue. Do not issue
-                // the old second authenticated /next just for playlist data.
-                if (nextResponse.IsTvLayout && authenticatedNextRoot != null)
-                    ExtractPlaylistQueueFromNext(null, authenticatedNextRoot);
-                else if (authenticatedNextRoot != null)
-                    ExtractPlaylistQueueFromNext(authenticatedNextRoot, null);
+                // Mixes are personalized, so the signed-in answer is preferred: the anonymous one
+                // has a generic mix built from the seed video only.
+                if (isPersonal && next.PersonalIsTv)
+                    ExtractPlaylistQueueFromNext(null, root);
                 else
-                    ExtractPlaylistQueueFromNext(nextRoot, null);
+                    ExtractPlaylistQueueFromNext(root, null);
                 ApplyPlaylistQueueUi();
 
                 // These may do authenticated calls. Start both immediately; Config.RefreshAccessTokenAsync
                 // already serializes token refreshes so duplicate OAuth calls are avoided.
-                ratingTask = LoadUserVideoRatingAsync(
-                    videoId, authenticatedNextRoot ?? nextRoot,
-                    authenticatedNextRoot != null || nextResponse.PageIsAuthenticatedMweb);
-                subscriptionTask = LoadChannelSubscriptionStateAsync(
-                    videoId, authenticatedNextRoot ?? nextRoot,
-                    authenticatedNextRoot != null || nextResponse.PageIsAuthenticatedMweb);
-
+                stateTasks.Add(LoadUserVideoRatingAsync(videoId, root, isPersonal));
+                stateTasks.Add(LoadChannelSubscriptionStateAsync(videoId, root, isPersonal));
             }
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine("[Video] /next side data failed: " + ex.Message);
-                if (commentsTask == null)
-                    commentsTask = LoadCommentsSafeAsync(videoId);
                 if (relatedVideosTask == null)
                     relatedVideosTask = LoadRelatedVideosSafeAsync(videoId);
             }
 
-            // Bind comments and related independently so a slow comments request cannot hold back related videos.
-            var commentsApplyTask = ApplyCommentsWhenReadyAsync(videoId, commentsTask);
-            if (relatedApplyTask == null)
-                relatedApplyTask = ApplyRelatedVideosWhenReadyAsync(videoId, relatedVideosTask);
-            await ObserveBackgroundTaskAsync(Task.WhenAll(commentsApplyTask, relatedApplyTask), "comments/related bind");
+            await ObserveBackgroundTaskAsync(
+                ApplyRelatedVideosWhenReadyAsync(videoId, relatedVideosTask), "related bind");
+            await ObserveBackgroundTaskAsync(Task.WhenAll(stateTasks), "rating/subscription state");
+        }
 
-            var stateTasks = new List<Task>();
-            if (ratingTask != null)
+        private async Task<List<CommentItem>> LoadWatchCommentsAsync(
+            string videoId, WatchNextRequest next, Task playerReady)
+        {
+            // A browser account keeps the page's own token: writing a comment depends on it. For
+            // everyone else the first page of comments can be requested by video id, without
+            // waiting for the whole watch page.
+            if (!WebAccountSession.IsSignedIn && !IsLivePage)
             {
-                stateTasks.Add(ratingTask);
+                await Task.WhenAny(playerReady, next.Page);
+                if (!IsStillCurrentVideo(videoId))
+                {
+                    return new List<CommentItem>();
+                }
+
+                var direct = await Task.Run(() => Config.GetCommentsByVideoIdAsync(videoId));
+                if (direct.Count > 0)
+                {
+                    return direct;
+                }
             }
-            if (subscriptionTask != null)
+
+            JsonObject root;
+            try
             {
-                stateTasks.Add(subscriptionTask);
+                root = (await next.Page).Root;
             }
-            if (stateTasks.Count > 0)
+            catch (Exception)
             {
-                await ObserveBackgroundTaskAsync(Task.WhenAll(stateTasks), "rating/subscription state");
+                return await LoadCommentsSafeAsync(videoId);
             }
+            return await Task.Run(() => LoadCommentsFromNextSafeAsync(videoId, root, false));
         }
 
         private async Task ApplyCommentsWhenReadyAsync(string videoId, Task<List<CommentItem>> commentsTask)
@@ -257,7 +301,7 @@ namespace YouTube
         {
             return Task.Run<JsonObject>(delegate
             {
-                return Windows.Data.Json.JsonValue.Parse(json).GetObject();
+                return YouTube.Json.JsonValue.Parse(json).GetObject();
             });
         }
 
@@ -363,6 +407,7 @@ namespace YouTube
         private void ResetSecondaryContentForFastLoad()
         {
             ClearDislikeCount();
+            ResetCompactMetadata();
             ResetLivePage();
             if (CustomVideoPlayer != null)
                 CustomVideoPlayer.SetRelatedVideos(null);
@@ -375,7 +420,7 @@ namespace YouTube
             {
                 CommentsList.ItemsSource = null;
             }
-            _currentComments = new List<CommentItem>();
+            _currentComments = new CommentFeed(null, null);
             if (LandscapeCommentsList != null)
                 LandscapeCommentsList.ItemsSource = null;
             if (LandscapeCommentsPanel != null)
@@ -383,7 +428,7 @@ namespace YouTube
 
             // During fast loading, keep the related-video area visually filled with
             // placeholder cards. The real related cards replace these in ShowRelatedVideos().
-            _currentRelatedVideos = new List<RelatedVideoCardItem>();
+            _currentRelatedVideos = new FastObservableCollection<RelatedVideoCardItem>();
             _relatedFallbackVisible = true;
             ApplyRelatedContentForOrientation(IsCurrentViewPortrait());
             if (RelatedVideosLoadingRing != null)
@@ -460,6 +505,8 @@ namespace YouTube
                     if (VideoViewsText != null)
                     {
                         VideoViewsText.Text = FormatCount(viewCount);
+                        ulong exactViews;
+                        FullViewsText.Text = ulong.TryParse(viewCount, out exactViews) ? CompactNumber.FormatFull(exactViews) : viewCount;
                     }
                     System.Diagnostics.Debug.WriteLine("[Video] Views: " + FormatCount(viewCount));
                 }
@@ -518,6 +565,8 @@ namespace YouTube
                 LoadSponsorBlockSegments(currentVideoId);
                 RefreshDislikeCount();
                 LoadSubtitleTracks(playerRoot);
+                ResetVideoExtras();
+                if (_castVideoId != currentVideoId) { var ignoredCast = CastCurrentVideoAsync(true); }
 
                 // Audio-track choice does not carry across videos.
                 _selectedAudioTrackId = null;
@@ -547,6 +596,7 @@ namespace YouTube
                 {
                     currentChannelId = ReadPlayerMetadataText(videoDetails, "channelId");
                     System.Diagnostics.Debug.WriteLine("[Video] Channel ID: " + currentChannelId);
+                    ShowChannelPictureAsync(currentVideoId, currentChannelId, currentChannelName);
                 }
 
                 UpdateSystemMediaMetadataForCurrentVideo();
@@ -567,71 +617,123 @@ namespace YouTube
                 ? value.GetNumber().ToString(CultureInfo.InvariantCulture) : string.Empty;
         }
 
-        private void ApplyNextMetadata(JsonObject nextRoot)
+        // The picture comes from the cards seen before, or from a request of half a kilobyte, well
+        // before the watch page which also carries it.
+        private async void ShowChannelPictureAsync(string videoId, string channelId, string channelName)
         {
-            // Extract publish date from /next response (preferred) - now shown in description bottom sheet
-            string publishDateFromNext = ExtractPublishDateFromNext(nextRoot);
-            if (!string.IsNullOrEmpty(publishDateFromNext))
+            try
             {
-                if (VideoUploadDateText != null)
+                var url = await Config.GetChannelAvatarAsync(channelId, channelName);
+                if (IsStillCurrentVideo(videoId) && string.IsNullOrEmpty(_currentChannelThumbnailUrl))
                 {
-                    VideoUploadDateText.Text = publishDateFromNext;
+                    ApplyChannelPicture(url);
                 }
-                System.Diagnostics.Debug.WriteLine("[Video] PublishDate (from /next): " + publishDateFromNext);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("[Video] Channel picture lookup failed: " + ex.Message);
+            }
+        }
+
+        private void ApplyChannelPicture(string url)
+        {
+            if (string.IsNullOrWhiteSpace(url) || ChannelImage == null)
+            {
+                return;
             }
 
-            // Extract channel avatar from /next response
-            string channelAvatarUrl = ExtractChannelAvatarFromNext(nextRoot);
-            _currentChannelThumbnailUrl = channelAvatarUrl ?? string.Empty;
-            if (!string.IsNullOrEmpty(channelAvatarUrl) && ChannelImage != null)
+            // The same picture arrives with different size suffixes; do not load it twice.
+            var isSamePicture = ChannelImage.ImageSource != null
+                && string.Equals(url.Split('=')[0], (_currentChannelThumbnailUrl ?? string.Empty).Split('=')[0],
+                    StringComparison.Ordinal);
+            _currentChannelThumbnailUrl = url;
+            if (isSamePicture)
             {
-                try
-                {
-                    var bitmap = new Windows.UI.Xaml.Media.Imaging.BitmapImage(new Uri(channelAvatarUrl));
-                    ChannelImage.ImageSource = bitmap;
-                    System.Diagnostics.Debug.WriteLine("[Video] Channel avatar loaded");
-                }
-                catch (Exception ex)
-                {
-                    System.Diagnostics.Debug.WriteLine("[Video] Error loading channel avatar: " + ex.Message);
-                }
-            }
-            else
-            {
-                System.Diagnostics.Debug.WriteLine("[Video] No channel avatar URL found");
+                return;
             }
 
-            // Extract like count from /next response
-            if (LikeCountText != null)
+            try
             {
-                string likeCount = ExtractLikeCountFromNext(nextRoot);
-                if (!string.IsNullOrEmpty(likeCount))
-                {
-                    LikeCountText.Text = likeCount;
-                    System.Diagnostics.Debug.WriteLine("[Video] Likes: " + LikeCountText.Text);
-                }
-                else
-                {
-                    System.Diagnostics.Debug.WriteLine("[Video] Could not extract like count");
-                }
+                ChannelImage.ImageSource = new BitmapImage(new Uri(ChannelIconController.NormalizeUrl(url, 176)));
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("[Video] Error loading channel avatar: " + ex.Message);
+            }
+        }
+
+        private sealed class NextMetadata
+        {
+            public string PublishDate { get; set; }
+            public string ChannelAvatarUrl { get; set; }
+            public string LikeCount { get; set; }
+            public string SubscriberCount { get; set; }
+            public string Handle { get; set; }
+            public string ShortViews { get; set; }
+            public string FullViews { get; set; }
+            public string CommentCount { get; set; }
+            public List<RelatedChip> RelatedChips { get; } = new List<RelatedChip>();
+        }
+
+        private static NextMetadata ReadNextMetadata(JsonObject nextRoot)
+        {
+            var metadata = new NextMetadata
+            {
+                PublishDate = ExtractPublishDateFromNext(nextRoot),
+                ChannelAvatarUrl = ExtractChannelAvatarFromNext(nextRoot),
+                LikeCount = ExtractLikeCountFromNext(nextRoot),
+                SubscriberCount = Regex
+                    .Replace(ExtractSubscriberCountFromNext(nextRoot) ?? string.Empty,
+                        @"subscribers?", "", RegexOptions.IgnoreCase)
+                    .Trim()
+            };
+            ReadCompactMetadata(nextRoot, metadata);
+            return metadata;
+        }
+
+        private void ApplyNextMetadata(NextMetadata metadata)
+        {
+            // The /next date is preferred; it is shown in the description sheet.
+            if (!string.IsNullOrEmpty(metadata.PublishDate) && VideoUploadDateText != null)
+            {
+                VideoUploadDateText.Text = metadata.PublishDate;
             }
 
-            // Extract subscriber count from /next response
-            if (SubscriberCountText != null)
+            ApplyChannelPicture(metadata.ChannelAvatarUrl);
+            Config.RememberChannelAvatar(currentChannelId, currentChannelName, metadata.ChannelAvatarUrl);
+
+            if (!string.IsNullOrEmpty(metadata.LikeCount) && LikeCountText != null)
             {
-                string subscriberCount = ExtractSubscriberCountFromNext(nextRoot);
-                string cleanedCount = Regex
-                    .Replace(subscriberCount, @"subscribers?", "", RegexOptions.IgnoreCase)
-                    .Trim();
-                if (!string.IsNullOrEmpty(cleanedCount))
+                LikeCountText.Text = metadata.LikeCount;
+            }
+
+            if (!string.IsNullOrEmpty(metadata.SubscriberCount) && SubscriberCountText != null)
+            {
+                SubscriberCountText.Text = metadata.SubscriberCount;
+            }
+            ApplyCompactMetadata(metadata);
+        }
+
+        private static async void LoadRelatedChannelPictures(List<RelatedVideoCardItem> relatedVideos)
+        {
+            var lookups = new List<VideoCardItem>();
+            foreach (var related in relatedVideos.Where(v => string.IsNullOrWhiteSpace(v.channel_thumbnail)))
+            {
+                var target = related;
+                var lookup = new VideoCardItem
                 {
-                    SubscriberCountText.Text = cleanedCount;
-                    System.Diagnostics.Debug.WriteLine("[Video] Subscribers: " + SubscriberCountText.Text);
-                }
-                else
-                {
-                    System.Diagnostics.Debug.WriteLine("[Video] Could not extract subscriber count");
-                }
+                    VideoId = target.video_id,
+                    ChannelTitle = target.author,
+                    PlaylistId = target.playlist_id
+                };
+                lookup.PropertyChanged += (s, e) => target.channel_thumbnail = lookup.ChannelThumbnailUrl;
+                lookups.Add(lookup);
+            }
+
+            try { await Config.HydrateMissingChannelThumbnailsAsync(lookups, string.Empty); }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("[RelatedVideos] Channel pictures failed: " + ex.Message);
             }
         }
 
@@ -640,8 +742,18 @@ namespace YouTube
             if (CustomVideoPlayer != null)
                 CustomVideoPlayer.SetRelatedVideos(relatedVideos);
 
+            _pageRelatedVideos = relatedVideos;
+            UpdatePlaylistTransportControls();
+            if (CustomVideoPlayer != null)
+                CustomVideoPlayer.SetQuickActions(WebAccountSession.IsSignedIn && !_offlineMode, !_offlineMode && !IsLivePage,
+                    WebAccountSession.IsSignedIn && !_offlineMode);
+            // The user may have chosen a filter before the list of the page arrived.
+            if (_chipListShown) return;
+
             if (relatedVideos != null && relatedVideos.Count > 0)
             {
+                // Pictures known from the feeds are already there when the cards are built.
+                LoadRelatedChannelPictures(relatedVideos);
                 ShowRelatedVideos(relatedVideos);
                 System.Diagnostics.Debug.WriteLine("[Video] Related videos bound to related video containers: " + relatedVideos.Count);
             }
@@ -659,81 +771,28 @@ namespace YouTube
             if (e == null || string.IsNullOrWhiteSpace(e.VideoId))
                 return;
 
-            // SwitchToVideoAsync expects the player back in its page host. Exit the Popup first;
-            // the selected related video then follows the same complete reset/load path as a page card.
-            if (CustomVideoPlayer != null && CustomVideoPlayer.IsFullscreen)
-                CustomVideoPlayer.ToggleFullscreen();
-
             await SwitchToVideoAsync(e.VideoId, e.PlaylistId, null);
         }
 
         private void ApplyComments(List<CommentItem> comments)
         {
-            comments = new List<CommentItem>(comments ?? new List<CommentItem>());
+            var feed = new CommentFeed(currentVideoId, comments);
             // A slower initial load must not erase a comment that was just posted.
             for (var i = _postedComments.Count - 1; i >= 0; i--)
-            {
-                var own = _postedComments[i];
-                if (!comments.Any(item => ReferenceEquals(item, own)
-                    || (!string.IsNullOrEmpty(own.ToolbarStateKey) && item.ToolbarStateKey == own.ToolbarStateKey)
-                    || (item.Author == own.Author && item.Text == own.Text))) comments.Insert(0, own);
-            }
-            _currentComments = comments;
+                if (!feed.Any(item => item.IsSameComment(_postedComments[i]))) feed.Insert(0, _postedComments[i]);
+            _currentComments = feed;
+            if (CommentsBottomSheetPanel != null && CommentsBottomSheetPanel.Visibility == Visibility.Visible)
+                ShowCommentFeed(feed);
+            System.Diagnostics.Debug.WriteLine("[Video] Loaded " + feed.Count + " comments");
+            ShowCommentsOnPage();
+        }
+
+        private void ShowCommentsOnPage()
+        {
             if (LandscapeCommentComposer != null) LandscapeCommentComposer.Refresh();
             if (SheetCommentComposer != null) SheetCommentComposer.Refresh();
-            if (CommentsItemsControl != null && CommentsBottomSheetPanel != null
-                && CommentsBottomSheetPanel.Visibility == Visibility.Visible) CommentsItemsControl.ItemsSource = comments;
-            System.Diagnostics.Debug.WriteLine("[Video] Loaded " + comments.Count + " comments");
-
-            // Show last comment preview if comments exist
-            if (comments.Count > 0)
-            {
-                var lastComment = comments[0];
-
-                if (CommentsContainerButton != null)
-                {
-                    CommentsContainerButton.Visibility = Visibility.Visible;
-                }
-
-                if (LastCommentAuthor != null)
-                {
-                    LastCommentAuthor.Text = lastComment.Author;
-                }
-
-                if (LastCommentTime != null)
-                {
-                    LastCommentTime.Text = lastComment.PublishedAt;
-                }
-
-                if (LastCommentText != null)
-                {
-                    LastCommentText.Text =
-                        lastComment.Text.Length > 100
-                            ? lastComment.Text.Substring(0, 100) + "..."
-                            : lastComment.Text;
-                }
-
-                // Load through the explicit 64px avatar loader. Direct string -> ImageBrush
-                // conversion is unreliable on older Windows 10 Mobile builds.
-                if (LastCommentAuthorImage != null)
-                {
-                    ChannelIconController.AssignAlways(
-                        LastCommentAuthorImage == null ? null : LastCommentAuthorImage.Fill as ImageBrush,
-                        lastComment.AuthorThumbnail);
-                }
-
-                System.Diagnostics.Debug.WriteLine("[Video] Last comment preview shown: " + lastComment.Author);
-            }
-            else
-            {
-                if (CommentsContainerButton != null)
-                {
-                    CommentsContainerButton.Visibility = Visibility.Collapsed;
-                }
-                System.Diagnostics.Debug.WriteLine("[Video] No comments to display");
-            }
-
             UpdateLandscapeDetailsVisibility(IsCurrentViewPortrait());
+            StartCommentSlides();
         }
 
     }

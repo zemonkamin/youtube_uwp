@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -37,13 +37,9 @@ namespace YouTube
     {
         private async void DownloadButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!_hasSignedInAccount || _offlineMode || string.IsNullOrWhiteSpace(currentVideoId)) return;
+            if (_offlineMode || string.IsNullOrWhiteSpace(currentVideoId) || SignInPrompt.Stops()) return;
 
-            if (MainSettingsPanel != null) MainSettingsPanel.Visibility = Visibility.Collapsed;
-            if (QualitySettingsPanel != null) QualitySettingsPanel.Visibility = Visibility.Collapsed;
-            if (SpeedSettingsPanel != null) SpeedSettingsPanel.Visibility = Visibility.Collapsed;
-            if (SubtitlesSettingsPanel != null) SubtitlesSettingsPanel.Visibility = Visibility.Collapsed;
-            if (AudioTrackSettingsPanel != null) AudioTrackSettingsPanel.Visibility = Visibility.Collapsed;
+            if (ExtraSettingsPanel != null) ExtraSettingsPanel.Visibility = Visibility.Collapsed;
             if (DownloadSettingsPanel != null) DownloadSettingsPanel.Visibility = Visibility.Visible;
 
             var populateTask = PopulateDownloadQualityOptionsAsync();

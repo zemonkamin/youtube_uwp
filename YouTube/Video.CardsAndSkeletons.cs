@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -381,7 +381,11 @@ namespace YouTube
 
         private void ShowRelatedVideos(List<RelatedVideoCardItem> relatedVideos)
         {
-            _currentRelatedVideos = relatedVideos ?? new List<RelatedVideoCardItem>();
+            var cards = new FastObservableCollection<RelatedVideoCardItem>();
+            _currentRelatedVideos = cards;
+            var ignored = TabPageCache.AddGraduallyAsync(
+                cards, relatedVideos ?? new List<RelatedVideoCardItem>(), Dispatcher,
+                () => ReferenceEquals(cards, _currentRelatedVideos));
             _relatedFallbackVisible = false;
             ApplyRelatedContentForOrientation(IsCurrentViewPortrait());
 
@@ -400,7 +404,7 @@ namespace YouTube
 
         private void ShowRelatedVideosFallback()
         {
-            _currentRelatedVideos = new List<RelatedVideoCardItem>();
+            _currentRelatedVideos = new FastObservableCollection<RelatedVideoCardItem>();
             _relatedFallbackVisible = true;
             ApplyRelatedContentForOrientation(IsCurrentViewPortrait());
 
@@ -419,7 +423,7 @@ namespace YouTube
 
         private void HideRelatedVideosLoadingPlaceholders()
         {
-            _currentRelatedVideos = new List<RelatedVideoCardItem>();
+            _currentRelatedVideos = new FastObservableCollection<RelatedVideoCardItem>();
             _relatedFallbackVisible = false;
             ApplyRelatedContentForOrientation(IsCurrentViewPortrait());
 
