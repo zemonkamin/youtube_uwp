@@ -1,8 +1,16 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 using YouTube.Innertube;
+
+// "Videos", "Shorts", "Music"... as YouTube offers them for this account.
+internal sealed class HistoryFilter
+{
+    public string Title { get; set; }
+    public string Params { get; set; }
+}
 
 public static partial class Config
 {
@@ -44,6 +52,42 @@ public static partial class Config
             if (firstTab == null) firstTab = tabContent;
         }
         return firstTab ?? contents;
+    }
+
+    private static void ReadHistoryFilters(IJsonValue contents, List<HistoryFilter> filters)
+    {
+        foreach (var obj in EnumerateObjects(contents, 200000))
+        {
+            var chip = GetObjectFromJsonObject(obj, "chipViewModel");
+            if (chip == null) continue;
+            filters.Add(new HistoryFilter
+            {
+                Title = GetJsonString(chip, "text"),
+                Params = Uri.UnescapeDataString(GetJsonString(
+                    GetHomeObject(chip, "tapCommand", "innertubeCommand", "browseEndpoint"), "params") ?? string.Empty)
+            });
+        }
+    }
+
+    // "25 mi" -> "25 mi de visualiza\u00E7\u00F5es"
+    private static string FormatHistoryViews(string count)
+    {
+        if (string.IsNullOrEmpty(count) || !char.IsDigit(count[0])) return count;
+        if (count.Length > 8) return count;
+        var isRound = Hl.StartsWith("pt", StringComparison.OrdinalIgnoreCase)
+            && (count.EndsWith(" mi", StringComparison.Ordinal) || count.EndsWith(" bi", StringComparison.Ordinal));
+        var isJoined = Hl.StartsWith("ja", StringComparison.OrdinalIgnoreCase) || Hl.StartsWith("zh", StringComparison.OrdinalIgnoreCase)
+            || Hl.StartsWith("ko", StringComparison.OrdinalIgnoreCase);
+        return count + (isJoined ? string.Empty : " ") + (isRound ? "de " : string.Empty) + YouTube.Localization.GetString("ViewsWord").TrimStart();
+    }
+
+    // The label read aloud is "<title>, 26 mil visualiza\u00E7\u00F5es - <what a tap does>".
+    private static string ReadShortViews(string label)
+    {
+        if (string.IsNullOrEmpty(label)) return string.Empty;
+        var end = label.LastIndexOf(" - ", StringComparison.Ordinal);
+        var start = end > 0 ? label.LastIndexOf(", ", end, StringComparison.Ordinal) : -1;
+        return start < 0 || !char.IsDigit(label[start + 2]) ? string.Empty : label.Substring(start + 2, end - start - 2);
     }
 
     private static bool IsHistoryResponseSignedOut(JsonObject root)
@@ -110,6 +154,7 @@ public static partial class Config
     {
         internal string Owner;
         internal string RefreshToken;
+        internal string Visitor;
         internal bool Web;
         internal string Version;
         internal string PlaybackUrl;
@@ -124,7 +169,8 @@ public static partial class Config
     {
         await WebAccountSession.InitializeAsync().ConfigureAwait(false);
         var web = WebAccountSession.IsSignedIn;
-        if (string.IsNullOrEmpty(videoId) || (!web && string.IsNullOrEmpty(refreshToken))) return null;
+        if (string.IsNullOrEmpty(videoId)) return null;
+        if (!web && string.IsNullOrEmpty(refreshToken)) return await CreateGuestWatchSessionAsync(videoId).ConfigureAwait(false);
         var owner = PlaybackResolver.AccountKey;
         var accessToken = web ? string.Empty : await RefreshAccessTokenAsync(refreshToken).ConfigureAwait(false);
         if (!web && string.IsNullOrEmpty(accessToken)) return null;
@@ -179,8 +225,8 @@ public static partial class Config
         var duration = length > 0 ? length : session.Length;
         var common = "&cpn=" + Uri.EscapeDataString(session.Cpn)
             + "&ver=2&fs=0&volume=100&muted=0&state=playing"
-            + "&c=" + (session.Web ? "WEB" : "TVHTML5") + "&cver=" + session.Version + "&cplayer=UNIPLAYER"
-            + (session.Web ? "&cos=Windows&cosver=10.0&cplatform=DESKTOP"
+            + "&c=" + (session.Visitor != null ? "ANDROID_VR" : session.Web ? "WEB" : "TVHTML5") + "&cver=" + session.Version + "&cplayer=UNIPLAYER"
+            + (session.Visitor != null ? "&cos=Android&cosver=12L&cplatform=MOBILE" : session.Web ? "&cos=Windows&cosver=10.0&cplatform=DESKTOP"
                 : "&cmodel=SmartTV&cos=Tizen&cosver=5.0&cplatform=TV&ctheme=CLASSIC")
             + "&hl=" + Uri.EscapeDataString(Hl) + "&cr=" + Uri.EscapeDataString(Gl);
         var ok = false;
@@ -211,6 +257,7 @@ public static partial class Config
         try
         {
             if (session.Owner != PlaybackResolver.AccountKey) return false;
+            if (session.Visitor != null) return await SendGuestStatsPingAsync(url, session).ConfigureAwait(false);
             var token = session.Web ? string.Empty : await RefreshAccessTokenAsync(session.RefreshToken).ConfigureAwait(false);
             if (session.Owner != PlaybackResolver.AccountKey || (!session.Web && string.IsNullOrEmpty(token))) return false;
             using (var request = new HttpRequestMessage(HttpMethod.Get, url))

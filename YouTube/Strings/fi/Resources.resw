@@ -49,7 +49,7 @@ Versio {0}</value>
     <value>Tilit</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Tilejä ei voitu ladata</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Ulkoasu</value>
@@ -133,7 +133,7 @@ Versio {0}</value>
     <value>Uutiset ja politiikka</value>
   </data>
   <data name="CategoryNonprofitsActivism" xml:space="preserve">
-    <value>Voittoa tavoittelemattomat ja aktivismi</value>
+    <value>Järjestöt ja aktivismi</value>
   </data>
   <data name="CategoryPeopleBlogs" xml:space="preserve">
     <value>Ihmiset ja blogit</value>
@@ -361,7 +361,7 @@ Versio {0}</value>
     <value>Automaattinen koko näyttö vaakatilassa</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>YouTube-ilmoitusten taustailmoitukset</value>
+    <value>YouTuben taustailmoitukset</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>Kanava</value>
@@ -403,7 +403,7 @@ Versio {0}</value>
     <value>Historia</value>
   </data>
   <data name="Loc_Home_Text.Text" xml:space="preserve">
-    <value>Etusivu</value>
+    <value>Koti</value>
   </data>
   <data name="Loc_Information_Text.Text" xml:space="preserve">
     <value>Tiedot</value>
@@ -493,7 +493,7 @@ Versio {0}</value>
     <value>Soittolistat</value>
   </data>
   <data name="Loc_Posts_Text.Text" xml:space="preserve">
-    <value>Julkaisut</value>
+    <value>Postaukset</value>
   </data>
   <data name="Loc_PreferredShortsQuality_Text.Text" xml:space="preserve">
     <value>Ensisijainen Shorts-laatu</value>
@@ -535,7 +535,7 @@ Versio {0}</value>
     <value>Hae YouTubesta</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Haun esikatselu</value>
+    <value>Esikatselu kelattaessa</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Lähetä ilmoituksia</value>
@@ -559,7 +559,7 @@ Versio {0}</value>
     <value>Näytä QR-koodi</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Näytä videon pikkukuva haettaessa</value>
+    <value>Näytä videon pikkukuva kelattaessa</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Tilaa</value>
@@ -580,7 +580,7 @@ Versio {0}</value>
     <value>Tyyppi</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>Peruuta tilaus</value>
+    <value>Peru tilaus</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>Vahvistuskoodi</value>
@@ -670,7 +670,7 @@ Versio {0}</value>
     <value>Ei kirjautuneena</value>
   </data>
   <data name="Off" xml:space="preserve">
-    <value>Pois</value>
+    <value>Ei käytössä</value>
   </data>
   <data name="OK" xml:space="preserve">
     <value>OK</value>
@@ -793,7 +793,7 @@ Versio {0}</value>
     <value>Kirjaudu sisään katsoaksesi Shortseja.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Mainososuudet hakupalkissa</value>
+    <value>Mainososuudet edistymispalkissa</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Näytä värilliset SponsorBlock-alueet</value>
@@ -856,10 +856,10 @@ Versio {0}</value>
     <value>Tänään</value>
   </data>
   <data name="TrendingComedySketches" xml:space="preserve">
-    <value>Komediasketsejä</value>
+    <value>Komediasketsit</value>
   </data>
   <data name="TrendingCookingRecipes" xml:space="preserve">
-    <value>Ruoanlaittoreseptit</value>
+    <value>Ruokareseptit</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
     <value>Tee se itse -ohjeet</value>
@@ -982,16 +982,16 @@ Versio {0}</value>
     <value>Tyhjennä</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Tyhjennä</value>
+    <value>Poista</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>Peruuta</value>
+    <value>Peru</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Tunnelmavalaistus</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Näytä nykyisen videon värit sumennettuina soittimen ympärillä</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1003,7 +1003,7 @@ Versio {0}</value>
     <value>Windows 10 Mobile</value>
   </data>
   <data name="DiscordStatusHome" xml:space="preserve">
-    <value>Etusivu</value>
+    <value>Koti</value>
   </data>
   <data name="DiscordStatusSubscriptions" xml:space="preserve">
     <value>Tilaukset</value>
@@ -1069,7 +1069,7 @@ Versio {0}</value>
     <value>Kirjautuminen selaimessa</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Käytä tätä tiliä toistoon</value>
+    <value>Käytä tätä tiliä toistoon ja kotisivun suosituksiin</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Kirjautunut · Kirjaudu ulos</value>
@@ -1123,7 +1123,7 @@ Versio {0}</value>
     <value>Lähetys päättyi</value>
   </data>
   <data name="LiveGoToEdge" xml:space="preserve">
-    <value>Siirry suoraan lähetykseen</value>
+    <value>Siirry livelähetykseen</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
     <value>Näytä ei-tykkäysten määrä</value>
@@ -1136,5 +1136,659 @@ Versio {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Vaakatilassa Windows-tietokoneella ja Continuumissa</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Nukahtamisajastin</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Videon lopussa</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Tasainen äänenvoimakkuus</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Käytössä</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Osat</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Litteraatti</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Toistettu eniten uudelleen</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Fonttikoko</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Fontin väri</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Taustaväri</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Taustan läpinäkymättömyys</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Palauta oletukset</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Tavallinen</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Valkoinen</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Keltainen</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Vihreä</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Syaani</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Sininen</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Punainen</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Musta</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Osat</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Näytä transkriptio</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Lisää toimintoja</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Kumoa</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Keskeytä</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Toista</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Tallenna soittolistaan Katso myöhemmin</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Tallenna soittolistaan</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Katso myöhemmin</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Tänään</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Kaikki</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Videot</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Postaukset</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Takaisin</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Haku</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Jaa</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>lisää</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Parhaat</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Uusin</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Lisää videoita</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Automaattinen toisto</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Automaattinen toisto on käytössä</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Automaattinen toisto ei ole käytössä</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Automaattinen käännös</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Edellinen video</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Seuraava video</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Koko näyttö</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Lisää</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Normaali</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Lue lisää</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Tässä videossa</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Tilattu</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Peru tilaus</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>En tykkää</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Poista ei-tykkäys</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Kuvaus</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Tallenna</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Soittolistat</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Videot</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Historia</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>katselukertaa</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Hakusuodattimet</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Tyyppi</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Kesto</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Latauspäivä</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Aseta etusijalle</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Ominaisuudet</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Kaikki</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Videot</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Kanavat</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Soittolistat</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Alle 3 minuuttia</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3–20 minuuttia</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Yli 20 minuuttia</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Tänään</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Tällä viikolla</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Tässä kuussa</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Tänä vuonna</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Osuvuus</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Suosio</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Tekstitykset</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Sijainti</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Ostettu</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Yleiset</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Toisto</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Datasi YouTubessa</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Ohje</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Kaikki</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Äskettäin ladatut</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Video ei ole käytettävissä</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Kirjaudu sisään</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Katso suosikkivideoitasi</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Kirjaudu sisään päästäksesi katsomaan tykkäämiäsi ja tallentamiasi videoita</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Kirjaudu sisään</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Älä missaa uusia videoita</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Kirjaudu sisään nähdäksesi uutta sisältöä suosikkikanaviltasi</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Kirjaudu sisään selaintililläsi, niin näet samat suositukset kuin youtube.com-sivustolla.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Nukahtamisajastin päättyi. Jatka katselua napauttamalla.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Toista videota jatkuvasti</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Litteraattia ei voitu ladata.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Striimaa televisioon</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Avaa YouTube televisiossa ja valitse Asetukset &gt; Yhdistä TV-koodilla. Kirjoita näkyviin tuleva koodi tähän.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>TV-koodi (12 numeroa)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Yhdistä</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>TV-koodi ei kelpaa. Tarkista 12 numeroa ja yritä uudelleen.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Televisioon ei saatu yhteyttä. Yritä uudelleen.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Toistetaan: {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Aloita avaamalla YouTube televisiossa.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Katkaise yhteys</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Unohda tämä televisio</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Tekstityksen tyyli</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Fontti</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Päätteetön</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Päätteellinen</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Tasalevyinen</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Ei kiinnosta</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Älä suosittele kanavaa</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Video poistettu</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Emme enää suosittele sinulle tämän kanavan videoita</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube ei hyväksynyt pyyntöä. Yritä uudelleen.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Toista jonossa seuraavana</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Video lisätty jonoon</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Tallenna video…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Kaikki tilaukset</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A–Ö</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Uusi toiminta</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Osuvimmat</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Ei kiinnosta</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Näytä kanava</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} tykkäystä</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} ei-tykkäystä</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Vastaukset</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Avaa lukitus napauttamalla</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Toista nyt</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Tekstitykset eivät ole käytössä</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Tekstitykset käytössä: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Laita tekstitykset pois päältä</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Tekstityksen ajoitus</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Seuraavaan videoon: {0}</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Pienennä</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Lukitse näyttö</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Toista videota jatkuvasti</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Automaattinen ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Nykyisen videon laatu</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Automaattinen (suositus)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Mukautuu olosuhteisiin, jotta katselukokemus on mahdollisimman hyvä</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Parempi kuvanlaatu</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Käyttää enemmän dataa</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Datansäästö</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Heikompi kuvanlaatu</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Lisäasetukset</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Valitse tietty resoluutio</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Tämä valinta koskee vain nykyistä videota. Voit muuttaa kaikkien videoiden laatua valitsemalla Sinä &gt; Asetukset.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 tunti</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Hae videosta</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Tekstityksiä ei ole saatavilla</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Julkaistu</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Vaihda tiliä</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google-tili</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Näytä kanava</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Omat videot</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} katsottu</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Uusi soittolista</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Valitse nimi</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Luo</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Soittolista luotu</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Soittolistaa ei voitu luoda</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Yksityinen</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Piilotettu</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Julkinen</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Äskettäin lisätyt</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Hae katseluhistoriasta</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Poista katseluhistoriasta</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Poistettu katseluhistoriasta</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Hallinnoi koko historiaa</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Ladattu palveluun: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Ilmoitukset</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Yksityinen</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Mikä tahansa</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Milloin tahansa</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Käytä</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Poista hakuhistoriasta</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Datansäästö</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Tausta ja lataukset</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Ostokset ja jäsenyydet</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Laskutus ja maksut</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Yksityisyys</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Video- ja ääniasetukset</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Ohje ja käytännöt</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTuben käyttöehdot</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>tekijä: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube ei juuri nyt hyväksy tämän laitteen kirjautumista. Jos ongelma jatkuu, kirjaudu sisään uudelleen.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Valitse, miten kirjaudut Google-tilillesi.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Suositus</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Sähköpostiosoite ja salasana</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Kaikki toimii: samat suositukset kuin YouTubessa sekä kommentit, kyselyt ja ilmoitukset.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Jatka sähköpostiosoitteella ja salasanalla</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Annat salasanasi Googlen omalla sivulla. Sovellus ei pääse näkemään sitä.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Kirjaudu sisään toisella puhelimella kirjoittamatta salasanaa tähän. Tämä käyttää television YouTube-kirjautumista, jossa on rajoituksia:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Suositukset ja luokat tulevat television YouTubesta ja voivat poiketa virallisesta sovelluksesta.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Et voi kirjoittaa kommentteja tai äänestää kyselyissä.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Ilmoituksissa näkyvät vain tilaustesi uudet videot.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Käytä QR-koodia</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Tai siirry toisella laitteella osoitteeseen youtube.com/activate ja anna tämä koodi:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Kirjaudu sisään toisella tavalla</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Kirjaudu sisään, jotta voit käyttää tätä ominaisuutta.</value>
   </data>
 </root>

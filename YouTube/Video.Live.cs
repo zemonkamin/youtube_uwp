@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
 using YouTube.Innertube;
@@ -357,6 +357,8 @@ namespace YouTube
         {
             if (!IsLivePage) return;
             if (LiveChatWindow.IsOpen) { CloseLiveChat(); return; }
+            LiveChatWindow.Height = GetSheetHeight();
+            LiveChatContent.SetViewers(FullViewsText.Text);
             LiveChatWindow.Open();
             LiveChatContent.Open(currentVideoId, _liveChatSeed);
         }
@@ -365,6 +367,8 @@ namespace YouTube
             LiveChatContent.Stop();
             CollapseVideoOverlayIfNoSheetOpen();
         }
+        private void LiveChatContent_CloseRequested(object sender, EventArgs e) { CloseLiveChat(); }
+
         private void CloseLiveChat(bool immediately = false)
         {
             if (LiveChatContent != null) LiveChatContent.Stop();

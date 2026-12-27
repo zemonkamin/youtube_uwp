@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
@@ -13,17 +14,22 @@ namespace YouTube
 {
     public sealed partial class Notifications : Page
     {
+        private const double RowHeight = 94;
         private bool _systemBackRegistered;
 
         public Notifications()
         {
             this.InitializeComponent();
+            TitleBar.Title = Localization.GetString("NotificationsTitle");
+            NavigationCacheMode = NavigationCacheMode.Enabled;
         }
 
         protected async override void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
             RegisterSystemBackButton();
+            tabbar.SetActiveTab(Tabbar.ActiveTab.None);
+            if (e.NavigationMode == NavigationMode.Back && NotificationsPanel.Children.Count > 0) return;
             await LoadNotificationsAsync();
         }
 
@@ -70,6 +76,7 @@ namespace YouTube
 
         private void SystemBackButton_BackRequested(object sender, BackRequestedEventArgs e)
         {
+            if (e.Handled) return;
             if (Frame != null && Frame.CanGoBack)
             {
                 e.Handled = true;
@@ -86,17 +93,24 @@ namespace YouTube
                 Config.LoadUserToken();
                 if (string.IsNullOrWhiteSpace(Config.UserToken))
                 {
-                    ShowEmpty(Localization.GetString("SignInRequired"), Localization.GetString("NotificationsSignIn"));
+                    HideLoading();
+                    if (MainScrollViewer != null) MainScrollViewer.Visibility = Visibility.Collapsed;
+                    SignedOutView.Visibility = Visibility.Visible;
                     return;
                 }
 
-                var items = await Config.GetNotificationsAsync(Config.UserToken, 60);
+                SignedOutView.Visibility = Visibility.Collapsed;
+                List<NotificationItem> items = null;
+                try { items = await Config.GetBellNotificationsAsync(); }
+                catch (Exception ex) { System.Diagnostics.Debug.WriteLine("[Notifications] Bell failed: " + ex.Message); }
+                if (items == null || items.Count == 0) items = await Config.GetNotificationsAsync(Config.UserToken, 60);
                 if (items == null || items.Count == 0)
                 {
                     ShowEmpty(Localization.GetString("NoNotifications"), Localization.GetString("NotificationsNewUpdates"));
                     return;
                 }
 
+                AccountNews.MarkNotificationsSeen();
                 RenderNotifications(items);
             }
             catch (Exception ex)
@@ -153,184 +167,121 @@ namespace YouTube
         private void RenderNotifications(List<NotificationItem> items)
         {
             HideLoading();
-
-            if (NotificationsPanel == null)
-                return;
-
             NotificationsPanel.Children.Clear();
-            for (var i = 0; i < items.Count; i++)
+            string section = null;
+            foreach (var item in items)
             {
-                NotificationsPanel.Children.Add(CreateNotificationRow(items[i]));
+                if (item == null) continue;
+                var itemSection = item.Section;
+                if (itemSection != null && itemSection != section)
+                {
+                    section = itemSection;
+                    NotificationsPanel.Children.Add(CreateText(Localization.GetString(section), 14, 1, AppFonts.Medium,
+                        "AppSecondaryTextBrush", new Thickness(16, 12, 16, 20)));
+                }
+                NotificationsPanel.Children.Add(CreateNotificationRow(item));
             }
-
-            if (MainScrollViewer != null)
-                MainScrollViewer.Visibility = Visibility.Visible;
-
-            if (EmptyPanel != null)
-                EmptyPanel.Visibility = Visibility.Collapsed;
+            MainScrollViewer.Visibility = Visibility.Visible;
+            EmptyPanel.Visibility = Visibility.Collapsed;
         }
 
-        private void AddSectionHeader(string text)
+        private static TextBlock CreateText(string text, double size, int lines, FontFamily font, string brush, Thickness margin)
         {
-            var header = new TextBlock
+            return new TextBlock
             {
-                Text = text,
-                Foreground = (App.GetThemeBrush("AppSecondaryTextBrush") ?? new SolidColorBrush(Windows.UI.Color.FromArgb(255, 170, 170, 170))),
-                FontSize = 20,
-                FontWeight = Windows.UI.Text.FontWeights.SemiBold,
-                Margin = new Thickness(20, 8, 20, 18)
+                Text = text ?? string.Empty,
+                FontFamily = font,
+                FontSize = size,
+                LineHeight = Math.Round(size * 1.27),
+                MaxLines = lines,
+                Margin = margin,
+                TextWrapping = lines > 1 ? TextWrapping.Wrap : TextWrapping.NoWrap,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                Foreground = App.GetThemeBrush(brush)
             };
-
-            NotificationsPanel.Children.Add(header);
         }
 
         private FrameworkElement CreateNotificationRow(NotificationItem item)
         {
-            var button = new Button
-            {
-                Style = Resources["FlatButtonStyle"] as Style,
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                HorizontalContentAlignment = HorizontalAlignment.Stretch,
-                Margin = new Thickness(0, 0, 0, 8),
-                Tag = item
-            };
-            button.Click += NotificationRow_Click;
+            var row = new Grid { Height = RowHeight, Background = new SolidColorBrush(Windows.UI.Colors.Transparent) };
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(72) });
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(115) });
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(30) });
 
-            var root = new Grid
-            {
-                MinHeight = 68,
-                Padding = new Thickness(0, 0, 16, 0)
-            };
-
-            root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(10) });
-            root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(52) });
-            root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(104) });
-
-            if (item != null && !item.IsRead)
-            {
-                var unreadDot = new Ellipse
+            if (!item.IsRead)
+                row.Children.Add(new Ellipse
                 {
                     Width = 4,
                     Height = 4,
-                    Fill = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 58, 138, 220)),
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    VerticalAlignment = VerticalAlignment.Center
-                };
-                Grid.SetColumn(unreadDot, 0);
-                root.Children.Add(unreadDot);
+                    Margin = new Thickness(6, 18, 0, 0),
+                    HorizontalAlignment = HorizontalAlignment.Left,
+                    VerticalAlignment = VerticalAlignment.Top,
+                    Fill = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x3E, 0xA6, 0xFF))
+                });
+
+            var avatar = new Image { Stretch = Stretch.UniformToFill };
+            ChannelIconController.AssignAlways(avatar, item.AvatarUrl, ChannelIconController.SubscriptionStripDecodeSize);
+            row.Children.Add(CreatePicture(avatar, 36, 36, 18, new Thickness(20, 2, 0, 0)));
+
+            var texts = new StackPanel { Margin = new Thickness(0, 0, 10, 0) };
+            if (!string.IsNullOrEmpty(item.Title))
+                texts.Children.Add(CreateText(item.Title, 14, 1, AppFonts.Medium, "AppPrimaryTextBrush", new Thickness(0)));
+            texts.Children.Add(CreateText(item.Message, 14, string.IsNullOrEmpty(item.Title) ? 3 : 2, AppFonts.Regular,
+                "AppPrimaryTextBrush", new Thickness(0)));
+            texts.Children.Add(CreateText(item.TimeText, 12, 1, AppFonts.Regular, "AppSecondaryTextBrush", new Thickness(0, 1, 0, 0)));
+            Grid.SetColumn(texts, 1);
+            row.Children.Add(texts);
+
+            if (!string.IsNullOrEmpty(item.ThumbnailUrl))
+            {
+                var picture = new Image { Stretch = Stretch.UniformToFill, VerticalAlignment = VerticalAlignment.Center };
+                ThumbnailImageLoader.Assign(picture, item.ThumbnailUrl, null, 240);
+                var card = CreatePicture(picture, 115, 64, 8, new Thickness(0));
+                Grid.SetColumn(card, 2);
+                row.Children.Add(card);
             }
 
-            var avatar = new Ellipse
+            var open = new Button
             {
-                Width = 38,
-                Height = 38,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Top,
-                Margin = new Thickness(0, 2, 0, 0),
-                Fill = CreateImageBrush(item == null ? string.Empty : item.AvatarUrl, Stretch.UniformToFill, App.GetThemeColor("AvatarPlaceholderBrush", Windows.UI.Color.FromArgb(255, 32, 32, 32)))
+                Style = (Style)Application.Current.Resources["CardButtonStyle"],
+                Content = row,
+                Margin = new Thickness(0),
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                Tag = item
             };
-            Grid.SetColumn(avatar, 1);
-            root.Children.Add(avatar);
-
-            var textStack = new StackPanel
+            open.Click += NotificationRow_Click;
+            var root = new Grid();
+            root.Children.Add(open);
+            if (!string.IsNullOrEmpty(item.VideoId))
             {
-                Margin = new Thickness(8, 0, 10, 0),
-                VerticalAlignment = VerticalAlignment.Top
-            };
-
-            var title = new TextBlock
-            {
-                Text = item == null ? string.Empty : item.Title,
-                Foreground = (App.GetThemeBrush("AppPrimaryTextBrush") ?? new SolidColorBrush(Windows.UI.Colors.White)),
-                FontSize = 15,
-                FontWeight = Windows.UI.Text.FontWeights.SemiBold,
-                TextTrimming = TextTrimming.CharacterEllipsis,
-                TextWrapping = TextWrapping.NoWrap,
-                MaxLines = 1
-            };
-            textStack.Children.Add(title);
-
-            var message = new TextBlock
-            {
-                Text = item == null ? string.Empty : item.Message,
-                Foreground = (App.GetThemeBrush("AppPrimaryTextBrush") ?? new SolidColorBrush(Windows.UI.Colors.White)),
-                FontSize = 13,
-                TextWrapping = TextWrapping.Wrap,
-                TextTrimming = TextTrimming.CharacterEllipsis,
-                MaxLines = 2,
-                Margin = new Thickness(0, 1, 0, 0)
-            };
-            textStack.Children.Add(message);
-
-            var time = new TextBlock
-            {
-                Text = item == null ? string.Empty : item.TimeText,
-                Foreground = (App.GetThemeBrush("AppSecondaryTextBrush") ?? new SolidColorBrush(Windows.UI.Color.FromArgb(255, 170, 170, 170))),
-                FontSize = 12,
-                TextTrimming = TextTrimming.CharacterEllipsis,
-                TextWrapping = TextWrapping.NoWrap,
-                MaxLines = 1,
-                Margin = new Thickness(0, 2, 0, 0)
-            };
-            textStack.Children.Add(time);
-
-            Grid.SetColumn(textStack, 2);
-            root.Children.Add(textStack);
-
-            var thumbnail = new Border
-            {
-                Width = 96,
-                Height = 54,
-                CornerRadius = new CornerRadius(6),
-                Background = CreateImageBrush(item == null ? string.Empty : item.ThumbnailUrl, Stretch.UniformToFill, App.GetThemeColor("VideoPlaceholderBrush", Windows.UI.Color.FromArgb(255, 55, 55, 55))),
-                HorizontalAlignment = HorizontalAlignment.Right,
-                VerticalAlignment = VerticalAlignment.Top,
-                Margin = new Thickness(0, 0, 0, 0)
-            };
-            Grid.SetColumn(thumbnail, 3);
-            root.Children.Add(thumbnail);
-
-
-            button.Content = root;
-            return button;
-        }
-
-        private Brush CreateImageBrush(string url, Stretch stretch, Windows.UI.Color fallbackColor)
-        {
-            var source = CreateBitmapImage(url);
-            if (source == null)
-            {
-                return new SolidColorBrush(fallbackColor);
-            }
-
-            return new ImageBrush
-            {
-                ImageSource = source,
-                Stretch = stretch
-            };
-        }
-
-        private BitmapImage CreateBitmapImage(string url)
-        {
-            if (string.IsNullOrWhiteSpace(url))
-            {
-                return null;
-            }
-
-            try
-            {
-                if (url.StartsWith("//", StringComparison.Ordinal))
+                var menu = new Button
                 {
-                    url = "https:" + url;
-                }
+                    Style = (Style)Application.Current.Resources["CardMenuButtonStyle"],
+                    Margin = new Thickness(0, -10, 0, 0),
+                    HorizontalAlignment = HorizontalAlignment.Right
+                };
+                menu.Click += (s, e) => CardMenu.Create(item.VideoId, item.VideoTitle ?? item.Message, item.IsShort).Show();
+                root.Children.Add(menu);
+            }
+            return root;
+        }
 
-                return new BitmapImage(new Uri(url));
-            }
-            catch
+        private static Grid CreatePicture(Image image, double width, double height, double corner, Thickness margin)
+        {
+            var grid = new Grid
             {
-                return null;
-            }
+                Width = width,
+                Height = height,
+                Margin = margin,
+                HorizontalAlignment = HorizontalAlignment.Left,
+                VerticalAlignment = VerticalAlignment.Top,
+                Background = App.GetThemeBrush("VideoPlaceholderBrush")
+            };
+            grid.Children.Add(image);
+            grid.Children.Add(RoundedCorners.Create(corner));
+            return grid;
         }
 
         private void NotificationRow_Click(object sender, RoutedEventArgs e)
@@ -342,15 +293,7 @@ namespace YouTube
                 return;
             }
 
-            Frame.Navigate(typeof(Video), item.VideoId);
-        }
-
-        private void SearchButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (Frame != null)
-            {
-                Frame.Navigate(typeof(Searching));
-            }
+            Frame.Navigate(item.IsShort ? typeof(Shorts) : typeof(Video), item.VideoId);
         }
     }
 }

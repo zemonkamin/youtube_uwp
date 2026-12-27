@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using Windows.Foundation;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.UI;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
@@ -63,7 +63,7 @@ namespace YouTube
             public bool IsToggled { get; set; }
         }
 
-        private readonly Dictionary<string, List<CommentItem>> _commentsCache = new Dictionary<string, List<CommentItem>>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, CommentFeed> _commentsCache = new Dictionary<string, CommentFeed>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, bool> _commentsAuthenticatedMwebContext = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, string> _descriptionCache = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private string _commentsLoadedVideoId = string.Empty;
@@ -85,13 +85,9 @@ namespace YouTube
         private bool _descriptionIsDragging;
         private bool _shareWithTimestamp;
         private Storyboard _shareToggleStoryboard;
-        private MediaPlayerElement _cachedShortsMediaPlayerElement;
         private bool _keyboardShortcutsAttached;
 
         // Shorts settings-sheet drag state. Matches the Video page bottom-sheet gesture.
-        private double _shortsSettingsInitialY;
-        private double _shortsSettingsInitialTransformY;
-        private bool _shortsSettingsIsDragging;
 
         private const double SwipeThreshold = 80.0;
         private const double SwipeStartThreshold = 8.0;
@@ -133,6 +129,9 @@ namespace YouTube
             {
                 tabbar.SetActiveTab(Tabbar.ActiveTab.Shorts);
             }
+
+            // The small player would keep talking over the Short.
+            if (MiniPlayer.IsActive) MiniPlayer.Close();
 
             ApplyShortsStatusBarStyle();
             System.Diagnostics.Debug.WriteLine("[Shorts] Status bar styled; starting initial load");
@@ -204,19 +203,7 @@ namespace YouTube
 
                     // Fill the rest of the Shorts feed in the background so swiping still works.
                     // Either the browser session or the device token can supply the feed.
-                    Config.LoadUserToken();
-                    if (WebAccountSession.IsSignedIn || !string.IsNullOrWhiteSpace(Config.UserToken))
-                    {
-                        var ignored = LoadMoreShortsAsync();
-                    }
-                    return;
-                }
-
-                Config.LoadUserToken();
-                if (!WebAccountSession.IsSignedIn && string.IsNullOrWhiteSpace(Config.UserToken))
-                {
-                    SetLoading(false);
-                    ShowMessage(Localization.GetString("SignInWatchShorts"));
+                    var ignored = LoadMoreShortsAsync();
                     return;
                 }
 
@@ -250,7 +237,10 @@ namespace YouTube
             _isLoading = true;
             try
             {
-                var feed = await Config.GetShortsAsync(_sequenceToken);
+                // These calls read answers of hundreds of kilobytes where they continue. Started from
+                // the UI thread that is the UI thread, and the page stood still for seconds.
+                var sequenceToken = _sequenceToken;
+                var feed = await Task.Run(() => Config.GetShortsAsync(sequenceToken));
                 if (feed == null)
                 {
                     return false;
@@ -440,7 +430,7 @@ namespace YouTube
 
                     // Bounded: this call has no timeout of its own, and a hung request here holds
                     // the load gate, which freezes the whole feed — swipes then do nothing.
-                    var urlTask = Config.ResolveShortPlaybackAsync(item);
+                    var urlTask = Task.Run(() => Config.ResolveShortPlaybackAsync(item));
                     var finished = await Task.WhenAny(urlTask, Task.Delay(TimeSpan.FromSeconds(10)));
                     if (finished != urlTask)
                     {
@@ -468,8 +458,10 @@ namespace YouTube
                 ShortsPlayer.RequestedQualityHeight = _shortsQualityOverride > 0
                     ? _shortsQualityOverride : Config.GetShortPlaybackQualityHeight();
                 {
-                    var formatsTask = Config.GetShortDemuxFormatsAsync(
-                        item.VideoId, _shortsAudioTrackId, _shortsQualityOverride, item.PlayerJson);
+                    var audioTrackId = _shortsAudioTrackId;
+                    var quality = _shortsQualityOverride;
+                    var formatsTask = Task.Run(() => Config.GetShortDemuxFormatsAsync(
+                        item.VideoId, audioTrackId, quality, item.PlayerJson));
                     var finished = await Task.WhenAny(formatsTask, Task.Delay(TimeSpan.FromSeconds(10)));
                     if (finished == formatsTask && generation == _showGeneration)
                     {
@@ -555,11 +547,14 @@ namespace YouTube
         // type is simply absent and this must stay a no-op rather than throw.
         private void ApplyShortsStatusBarStyle()
         {
-            if (!ApiInformation.IsTypePresent("Windows.UI.ViewManagement.StatusBar"))
-            {
-                return;
-            }
+            if (ApiInformation.IsTypePresent("Windows.UI.ViewManagement.StatusBar")) BlackenStatusBar();
+        }
 
+        // Apart from the check above: without .NET Native, entering a method that names a missing
+        // type already throws.
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static void BlackenStatusBar()
+        {
             try
             {
                 var statusBar = StatusBar.GetForCurrentView();
@@ -760,9 +755,8 @@ namespace YouTube
 
         private void ShortsPlayer_PlaybackFailed(object sender, CustomVideoPlayer.CustomVideoPlayerMediaFailedEventArgs e)
         {
-            if (e.Error == Windows.Media.Playback.MediaPlayerError.NetworkError
-                || e.Error == Windows.Media.Playback.MediaPlayerError.SourceNotSupported)
-                e.Handled = QueueShortPlaybackRetry();
+            // A fresh address settles most failures, also those the phone reports as "unknown".
+            e.Handled = QueueShortPlaybackRetry();
         }
 
         private bool QueueShortPlaybackRetry()
@@ -815,58 +809,6 @@ namespace YouTube
                 _currentIndex - 1 >= 0 ? _shorts[_currentIndex - 1] : null);
         }
 
-        // Pulls the first chunk of a stream and throws it away. The bytes themselves are not the
-        // point — DNS, TLS and the CDN edge are, and they are what the player pays for at swipe
-        // time. Deliberately small: this phone has little memory and the data is discarded.
-        private async Task WarmUpStreamAsync(string url, string mediaUserAgent, int generation)
-        {
-            if (string.IsNullOrWhiteSpace(url))
-            {
-                return;
-            }
-
-            try
-            {
-                using (var request = new HttpRequestMessage(HttpMethod.Get, url))
-                {
-                    request.Headers.Range = new RangeHeaderValue(0, 131071); // first 128 KB
-                    request.Headers.TryAddWithoutValidation("User-Agent", mediaUserAgent);
-                    request.Headers.TryAddWithoutValidation("Referer", "https://www.youtube.com/");
-
-                    using (var response = await _httpClient.SendAsync(
-                        request, HttpCompletionOption.ResponseHeadersRead))
-                    {
-                        if (generation != _showGeneration)
-                        {
-                            return;
-                        }
-
-                        using (var stream = await response.Content.ReadAsStreamAsync())
-                        {
-                            var buffer = new byte[16384];
-                            var total = 0;
-                            int read;
-                            while ((read = await stream.ReadAsync(buffer, 0, buffer.Length)) > 0)
-                            {
-                                total += read;
-                                if (total >= 131072 || generation != _showGeneration)
-                                {
-                                    break;
-                                }
-                            }
-
-                            System.Diagnostics.Debug.WriteLine(
-                                "[Shorts] Warmed up next stream (" + total + " bytes)");
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine("[Shorts] Stream warm-up failed: " + ex.Message);
-            }
-        }
-
         // Resolves the next short's stream URL ahead of time, so swiping forward does not have to
         // wait for it. Kept to the immediate neighbour only — this runs on a phone.
         private async Task PrefetchNeighbourStreamAsync(int generation)
@@ -885,11 +827,9 @@ namespace YouTube
                     return;
                 }
 
-                // The URL may already be known from an earlier pass — in that case skip straight
-                // to opening the stream rather than returning, which would leave it unprepared.
                 if (next.PlaybackAccountKey != PlaybackResolver.AccountKey || string.IsNullOrWhiteSpace(next.PlayerJson))
                 {
-                    await Config.ResolveShortPlaybackAsync(next);
+                    await Task.Run(() => Config.ResolveShortPlaybackAsync(next));
                     if (generation != _showGeneration || string.IsNullOrWhiteSpace(next.PlayerJson))
                     {
                         return;
@@ -898,14 +838,17 @@ namespace YouTube
                     System.Diagnostics.Debug.WriteLine("[Shorts] Prefetched stream for " + next.VideoId);
                 }
 
-                // Resolving the URL only removes the API round trip. The rest of the wait is
-                // network setup to the CDN, so fetch the head of the stream now: it resolves DNS,
-                // completes the TLS handshake and pulls the MP4 header through the edge, all of
-                // which the player would otherwise do from cold at swipe time.
-                if (generation == _showGeneration)
-                {
-                    await WarmUpStreamAsync(next.VideoUrl, next.MediaUserAgent, generation);
-                }
+                // The network belongs to the current short until it plays.
+                for (var i = 0; i < 40 && generation == _showGeneration && !ShortsPlayer.HasPlaybackStarted; i++)
+                    await Task.Delay(100);
+                if (generation != _showGeneration) return;
+
+                var audioTrackId = _shortsAudioTrackId;
+                var quality = _shortsQualityOverride;
+                var formats = await Task.Run(() => Config.GetShortDemuxFormatsAsync(
+                    next.VideoId, audioTrackId, quality, next.PlayerJson));
+                if (formats != null && generation == _showGeneration)
+                    ShortsPlayer.PrepareNext(formats.Video, formats.Audio);
             }
             catch (Exception ex)
             {
@@ -921,14 +864,8 @@ namespace YouTube
             }
 
             ShortTitleText.Text = string.IsNullOrWhiteSpace(item.Title) ? Localization.GetString("Shorts") : item.Title;
-            ChannelNameText.Text = string.IsNullOrWhiteSpace(item.ChannelName) ? "YouTube" : item.ChannelName;
-            YouTube.Discord.DiscordPresenceService.SetShort(item.VideoId, ShortTitleText.Text, ChannelNameText.Text, item.ThumbnailUrl);
-            LikeCountText.Text = string.IsNullOrWhiteSpace(item.LikeCount) ? Localization.GetString("Like") : item.LikeCount;
+            YouTube.Discord.DiscordPresenceService.SetShort(item.VideoId, ShortTitleText.Text, item.ChannelName, item.ThumbnailUrl);
             RefreshShortDislikeCount();
-            if (CommentCountText != null)
-            {
-                CommentCountText.Text = string.IsNullOrWhiteSpace(item.CommentCount) ? Localization.GetString("Comments") : item.CommentCount;
-            }
             item.RatingState = NormalizeShortRatingState(item.RatingState);
             if (item.RatingState == "none")
             {
@@ -943,35 +880,8 @@ namespace YouTube
             var ratingGeneration = ++_ratingStateGeneration;
             var ignoredRatingLoad = LoadCurrentShortRatingStateAsync(item, ratingGeneration);
 
-            // Only a real channel avatar belongs here. This used to fall back to the video's own
-            // thumbnail, and since the TV feed leaves the avatar out for most Shorts, the result
-            // was a frame of the video sitting in the channel circle.
-            var avatarUrl = item.ChannelThumbnailUrl;
-
-            if (ChannelAvatarBrush != null)
-            {
-                // The URL comes straight from the API response and is not guaranteed to be a
-                // well-formed absolute URI — new Uri() throws on a bad one, and this runs on the
-                // swipe path where an exception is fatal.
-                Uri avatarUri;
-                if (!string.IsNullOrWhiteSpace(avatarUrl)
-                    && Uri.TryCreate(avatarUrl, UriKind.Absolute, out avatarUri))
-                {
-                    try
-                    {
-                        ChannelAvatarBrush.ImageSource = new BitmapImage(avatarUri);
-                    }
-                    catch (Exception ex)
-                    {
-                        System.Diagnostics.Debug.WriteLine("[Shorts] Avatar load failed: " + ex.Message);
-                        ChannelAvatarBrush.ImageSource = null;
-                    }
-                }
-                else
-                {
-                    ChannelAvatarBrush.ImageSource = null;
-                }
-            }
+            // Only a real channel avatar belongs here, never a frame of the video.
+            LoadShortDetails(item);
         }
 
         // async void: an exception escaping here terminates the process with no usable log, so the
@@ -1209,7 +1119,7 @@ namespace YouTube
         private async void LikeButton_Click(object sender, RoutedEventArgs e)
         {
             var item = CurrentShort;
-            if (item == null || _ratingInProgress)
+            if (item == null || _ratingInProgress || SignInPrompt.Stops())
             {
                 return;
             }
@@ -1222,7 +1132,7 @@ namespace YouTube
         private async void DislikeButton_Click(object sender, RoutedEventArgs e)
         {
             var item = CurrentShort;
-            if (item == null || _ratingInProgress)
+            if (item == null || _ratingInProgress || SignInPrompt.Stops())
             {
                 return;
             }
@@ -1403,8 +1313,7 @@ namespace YouTube
                         return null;
                     }
 
-                    var root = JsonValue.Parse(json);
-                    return FindRatingCommandInValue(root, rating);
+                    return await Task.Run(() => FindRatingCommandInValue(JsonValue.Parse(json), rating));
                 }
             }
             catch (Exception ex)
@@ -1740,410 +1649,6 @@ namespace YouTube
             }
         }
 
-        private async void MoreTopButton_Click(object sender, RoutedEventArgs e)
-        {
-            await ShowDescriptionBottomSheetAsync();
-        }
-
-        // --- Shorts settings (quality / speed / subtitles / audio) ----------------------------
-
-        private int _shortsQualityOverride;          // 0 = follow Settings, >0 = pinned height
-        private double _shortsSpeed = 1.0;
-        private string _shortsAudioTrackId;          // null = default/locale
-        private Subtitles.SubtitleTrack _shortsSubtitleTrack;
-        private List<Config.AudioTrackInfo> _currentShortAudioTracks = new List<Config.AudioTrackInfo>();
-
-        // Cached per short so opening the sheet does not re-hit the network each time.
-        private List<int> _shortHeightsCache = new List<int>();
-        private Subtitles.TrackList _shortSubtitlesCache;
-        private string _settingsForShortId;
-
-        private async void ShortsSettingsButton_Click(object sender, RoutedEventArgs e)
-        {
-            var item = CurrentShort;
-            if (item == null)
-            {
-                return;
-            }
-
-            ShowShortsSettingsSheet();
-
-            // Fetch the height list and captions once per short, then refresh the open sheet.
-            if (!string.Equals(_settingsForShortId, item.VideoId, StringComparison.Ordinal))
-            {
-                _settingsForShortId = item.VideoId;
-                _shortHeightsCache = new List<int>();
-
-                // The Shorts settings menu intentionally has no subtitles row, so opening it
-                // should not waste a network request on caption tracks.
-                var heights = await Config.GetShortAvailableHeightsAsync(item.VideoId);
-                if (string.Equals(CurrentShort != null ? CurrentShort.VideoId : null, item.VideoId, StringComparison.Ordinal))
-                {
-                    _shortHeightsCache = heights;
-                    UpdateShortsSettingsRowValues();
-                }
-            }
-        }
-
-        private void ShowShortsSettingsSheet()
-        {
-            // Always opens on the main list.
-            if (ShortsMainSettingsPanel != null)
-                ShortsMainSettingsPanel.Visibility = Visibility.Visible;
-            if (ShortsSubSettingsPanel != null)
-                ShortsSubSettingsPanel.Visibility = Visibility.Collapsed;
-
-            UpdateShortsSettingsRowValues();
-
-            AnimateShortsSettingsSheet(true);
-        }
-
-        private void CloseShortsSettingsSheet()
-        {
-            AnimateShortsSettingsSheet(false);
-        }
-
-        private void AnimateShortsSettingsSheet(bool show)
-        {
-            if (ShortsSettingsSheetTransform == null)
-            {
-                return;
-            }
-
-            if (show)
-            {
-                ShortsSettingsOverlay.Visibility = Visibility.Visible;
-                ShortsSettingsSheet.Visibility = Visibility.Visible;
-            }
-
-            var storyboard = new Windows.UI.Xaml.Media.Animation.Storyboard();
-            var slide = new Windows.UI.Xaml.Media.Animation.DoubleAnimation
-            {
-                To = show ? 0 : ShortsSettingsSheet.DismissDistance,
-                Duration = TimeSpan.FromMilliseconds(220),
-                EasingFunction = new Windows.UI.Xaml.Media.Animation.CubicEase
-                {
-                    EasingMode = show
-                        ? Windows.UI.Xaml.Media.Animation.EasingMode.EaseOut
-                        : Windows.UI.Xaml.Media.Animation.EasingMode.EaseIn
-                }
-            };
-
-            if (!show)
-            {
-                slide.Completed += (s, e) =>
-                {
-                    if (!_shortsSettingsIsDragging)
-                    {
-                        ShortsSettingsOverlay.Visibility = Visibility.Collapsed;
-                        ShortsSettingsSheet.Visibility = Visibility.Collapsed;
-                    }
-                };
-            }
-
-            Windows.UI.Xaml.Media.Animation.Storyboard.SetTarget(slide, ShortsSettingsSheetTransform);
-            Windows.UI.Xaml.Media.Animation.Storyboard.SetTargetProperty(slide, "Y");
-            storyboard.Children.Add(slide);
-            storyboard.Begin();
-        }
-
-        private void ShortsSettingsOverlay_Tapped(object sender, TappedRoutedEventArgs e)
-        {
-            CloseShortsSettingsSheet();
-        }
-
-        // Tapping the handle closes the sheet, same as on the video page.
-        private void ShortsSettingsDragArea_Tapped(object sender, TappedRoutedEventArgs e)
-        {
-            CloseShortsSettingsSheet();
-            e.Handled = true;
-        }
-
-        private void ShortsSettingsDragArea_PointerPressed(object sender, PointerRoutedEventArgs e)
-        {
-            var element = sender as UIElement;
-            if (element == null || ShortsSettingsSheetTransform == null)
-            {
-                return;
-            }
-
-            if (element.CapturePointer(e.Pointer))
-            {
-                _shortsSettingsInitialY = e.GetCurrentPoint(element).Position.Y;
-                _shortsSettingsInitialTransformY = ShortsSettingsSheetTransform.Y;
-                _shortsSettingsIsDragging = true;
-                e.Handled = true;
-            }
-        }
-
-        private void ShortsSettingsDragArea_PointerMoved(object sender, PointerRoutedEventArgs e)
-        {
-            if (!_shortsSettingsIsDragging || ShortsSettingsSheetTransform == null)
-            {
-                return;
-            }
-
-            var element = sender as UIElement;
-            if (element == null)
-            {
-                return;
-            }
-
-            var dragOffset = e.GetCurrentPoint(element).Position.Y - _shortsSettingsInitialY;
-            var newY = _shortsSettingsInitialTransformY + dragOffset;
-
-            // Drag only downward, exactly like the Video settings sheet.
-            if (newY < 0)
-            {
-                newY = 0;
-            }
-            else if (newY > ShortsSettingsSheet.DismissDistance)
-            {
-                newY = ShortsSettingsSheet.DismissDistance;
-            }
-
-            ShortsSettingsSheetTransform.Y = newY;
-            e.Handled = true;
-        }
-
-        private void ShortsSettingsDragArea_PointerReleased(object sender, PointerRoutedEventArgs e)
-        {
-            if (!_shortsSettingsIsDragging)
-            {
-                return;
-            }
-
-            _shortsSettingsIsDragging = false;
-
-            var element = sender as UIElement;
-            if (element != null)
-            {
-                try
-                {
-                    element.ReleasePointerCapture(e.Pointer);
-                }
-                catch
-                {
-                }
-            }
-
-            if (ShortsSettingsSheetTransform != null && ShortsSettingsSheetTransform.Y > ShortsSettingsSheet.DragDismissThreshold)
-            {
-                AnimateShortsSettingsSheet(false);
-            }
-            else
-            {
-                AnimateShortsSettingsSheet(true);
-            }
-
-            e.Handled = true;
-        }
-
-        // Fills the right-edge current-value labels on the main rows.
-        private void UpdateShortsSettingsRowValues()
-        {
-            if (ShortsQualityValueText != null)
-            {
-                ShortsQualityValueText.Text = _shortsQualityOverride == 0
-                    ? "Auto"
-                    : _shortsQualityOverride + "p";
-            }
-
-            if (ShortsSpeedValueText != null)
-            {
-                ShortsSpeedValueText.Text = _shortsSpeed.ToString("0.##",
-                    System.Globalization.CultureInfo.InvariantCulture) + "x";
-            }
-
-            // Language choice only exists when the short actually carries several audio tracks.
-            var hasAudioChoice = _currentShortAudioTracks != null && _currentShortAudioTracks.Count > 1;
-            if (ShortsAudioTrackButton != null)
-            {
-                ShortsAudioTrackButton.Visibility = hasAudioChoice ? Visibility.Visible : Visibility.Collapsed;
-            }
-            if (ShortsAudioValueText != null && hasAudioChoice)
-            {
-                ShortsAudioValueText.Text = CurrentAudioTrackName();
-            }
-
-        }
-
-        private string CurrentAudioTrackName()
-        {
-            if (_currentShortAudioTracks == null)
-            {
-                return string.Empty;
-            }
-            foreach (var t in _currentShortAudioTracks)
-            {
-                var isCurrent = string.IsNullOrEmpty(_shortsAudioTrackId)
-                    ? t.IsDefault || Config.AudioTrackMatchesLocale(t.Id)
-                    : string.Equals(_shortsAudioTrackId, t.Id, StringComparison.Ordinal);
-                if (isCurrent)
-                {
-                    return t.Name;
-                }
-            }
-            return string.Empty;
-        }
-
-        // Switches the sheet from the main list to an options list, like the video page does.
-        private void ShowShortsOptions(string title)
-        {
-            ShortsSubSettingsHeader.Text = title;
-            ShortsSubOptionsPanel.Children.Clear();
-            ShortsMainSettingsPanel.Visibility = Visibility.Collapsed;
-            ShortsSubSettingsPanel.Visibility = Visibility.Visible;
-        }
-
-        private void ShortsQualityButton_Click(object sender, RoutedEventArgs e)
-        {
-            ShowShortsOptions(Localization.GetString("Quality"));
-
-            ShortsSubOptionsPanel.Children.Add(MakeShortsOptionButton(Localization.GetString("Auto"), _shortsQualityOverride == 0, () =>
-            {
-                _shortsQualityOverride = 0;
-                CloseShortsSettingsSheet();
-                ReloadCurrentShort();
-            }));
-
-            for (int i = _shortHeightsCache.Count - 1; i >= 0; i--)
-            {
-                var h = _shortHeightsCache[i];
-                ShortsSubOptionsPanel.Children.Add(MakeShortsOptionButton(h + "p", _shortsQualityOverride == h, () =>
-                {
-                    _shortsQualityOverride = h;
-                    CloseShortsSettingsSheet();
-                    ReloadCurrentShort();
-                }));
-            }
-        }
-
-        private void ShortsSpeedButton_Click(object sender, RoutedEventArgs e)
-        {
-            ShowShortsOptions(Localization.GetString("PlaybackSpeed"));
-
-            foreach (var s in new[] { 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0 })
-            {
-                var speed = s;
-                var label = s.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "x";
-                ShortsSubOptionsPanel.Children.Add(MakeShortsOptionButton(
-                    label, Math.Abs(_shortsSpeed - s) < 0.001, () =>
-                    {
-                        _shortsSpeed = speed;
-                        ShortsPlayer.SetPlaybackRate(speed);
-                        CloseShortsSettingsSheet();
-                    }));
-            }
-        }
-
-        private void ShortsAudioTrackButton_Click(object sender, RoutedEventArgs e)
-        {
-            ShowShortsOptions(Localization.GetString("AudioTrack"));
-
-            foreach (var track in _currentShortAudioTracks)
-            {
-                var chosen = track;
-                var isCurrent = string.IsNullOrEmpty(_shortsAudioTrackId)
-                    ? chosen.IsDefault || Config.AudioTrackMatchesLocale(chosen.Id)
-                    : string.Equals(_shortsAudioTrackId, chosen.Id, StringComparison.Ordinal);
-
-                ShortsSubOptionsPanel.Children.Add(MakeShortsOptionButton(chosen.Name, isCurrent, () =>
-                {
-                    _shortsAudioTrackId = chosen.Id;
-                    CloseShortsSettingsSheet();
-                    ReloadCurrentShort();
-                }));
-            }
-        }
-
-        private void ShortsSubtitlesButton_Click(object sender, RoutedEventArgs e)
-        {
-            ShowShortsOptions(Localization.GetString("Subtitles"));
-            var videoId = CurrentShort != null ? CurrentShort.VideoId : null;
-
-            ShortsSubOptionsPanel.Children.Add(MakeShortsOptionButton(Localization.GetString("Off"), _shortsSubtitleTrack == null, () =>
-            {
-                _shortsSubtitleTrack = null;
-                ShortsPlayer.SetSubtitleCues(null);
-                CloseShortsSettingsSheet();
-            }));
-
-            if (_shortSubtitlesCache != null)
-            {
-                foreach (var track in _shortSubtitlesCache.Tracks)
-                {
-                    var chosen = track;
-                    var isCurrent = _shortsSubtitleTrack != null
-                        && string.Equals(_shortsSubtitleTrack.BaseUrl, chosen.BaseUrl, StringComparison.Ordinal)
-                        && string.IsNullOrEmpty(_shortsSubtitleTrack.TranslationLanguageCode);
-
-                    ShortsSubOptionsPanel.Children.Add(MakeShortsOptionButton(chosen.DisplayName, isCurrent, () =>
-                    {
-                        _shortsSubtitleTrack = chosen;
-                        ApplyShortsSubtitleSelection(videoId, _showGeneration);
-                        CloseShortsSettingsSheet();
-                    }));
-                }
-            }
-        }
-
-        // Same option row as the video page pickers: leading check column, then the label.
-        private Button MakeShortsOptionButton(string label, bool isCurrent, Action onClick)
-        {
-            var button = new Button
-            {
-                Background = new SolidColorBrush(Colors.Transparent),
-                Foreground = new SolidColorBrush(Colors.White),
-                FontWeight = isCurrent ? Windows.UI.Text.FontWeights.SemiBold : Windows.UI.Text.FontWeights.Normal,
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                HorizontalContentAlignment = HorizontalAlignment.Stretch,
-                Padding = new Thickness(16, 12, 16, 12),
-                Margin = new Thickness(0, 0, 0, 4),
-                FontSize = 14,
-            };
-
-            var grid = new Grid();
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(28) });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-
-            var check = new FontIcon
-            {
-                Glyph = "",
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = 16,
-                Foreground = new SolidColorBrush(Colors.White),
-                Visibility = isCurrent ? Visibility.Visible : Visibility.Collapsed,
-                HorizontalAlignment = HorizontalAlignment.Left,
-                VerticalAlignment = VerticalAlignment.Center
-            };
-            Grid.SetColumn(check, 0);
-            grid.Children.Add(check);
-
-            var text = new TextBlock
-            {
-                Text = label,
-                Foreground = new SolidColorBrush(Colors.White),
-                FontWeight = isCurrent ? Windows.UI.Text.FontWeights.SemiBold : Windows.UI.Text.FontWeights.Normal,
-                VerticalAlignment = VerticalAlignment.Center
-            };
-            Grid.SetColumn(text, 1);
-            grid.Children.Add(text);
-
-            button.Content = grid;
-            button.Click += (s, e) => onClick();
-            return button;
-        }
-
-
-        private async void ReloadCurrentShort()
-        {
-            if (_currentIndex >= 0)
-            {
-                await ShowShortAsync(_currentIndex, 0);
-            }
-        }
-
         // Downloads and shows the selected caption track on the current short. No-op when the
         // selection is off or the short changed underneath it.
         private async void ApplyShortsSubtitleSelection(string videoId, int generation)
@@ -2263,39 +1768,6 @@ namespace YouTube
                     UpdateRatingVisualState(item);
                     System.Diagnostics.Debug.WriteLine("[Shorts] Current user rating from authenticated /next: " + rating);
                 }
-
-                // The TV feed omits like counts, so fill them in from the same response. Guarded
-                // by the checks above: this only ever writes to the short still on screen. This
-                // overwrites a feed-provided count on purpose — only the first short of a session
-                // gets one, and letting it keep a different format made the counter visibly change
-                // shape between shorts.
-                // The feed rarely carries an avatar, so fill it from the same response.
-                if (!string.IsNullOrWhiteSpace(_lastNextChannelAvatar)
-                    && string.IsNullOrWhiteSpace(item.ChannelThumbnailUrl))
-                {
-                    item.ChannelThumbnailUrl = _lastNextChannelAvatar;
-
-                    Uri avatarUri;
-                    if (ChannelAvatarBrush != null
-                        && Uri.TryCreate(item.ChannelThumbnailUrl, UriKind.Absolute, out avatarUri))
-                    {
-                        try
-                        {
-                            ChannelAvatarBrush.ImageSource = new BitmapImage(avatarUri);
-                        }
-                        catch (Exception ex)
-                        {
-                            System.Diagnostics.Debug.WriteLine("[Shorts] Avatar from /next failed: " + ex.Message);
-                        }
-                    }
-                }
-
-                if (!string.IsNullOrWhiteSpace(_lastNextLikeCount))
-                {
-                    item.LikeCount = _lastNextLikeCount;
-                    LikeCountText.Text = item.LikeCount;
-                    System.Diagnostics.Debug.WriteLine("[Shorts] Like count from /next: " + item.LikeCount);
-                }
             }
             catch (Exception ex)
             {
@@ -2303,10 +1775,6 @@ namespace YouTube
             }
         }
 
-        // Like count picked up as a side effect of the rating request; consumed by the caller
-        // right after, while it still knows which short the request was for.
-        private string _lastNextLikeCount = string.Empty;
-        private string _lastNextChannelAvatar = string.Empty;
 
         // Confirm real watched intervals with the same session reporter as regular videos.
         private string _historyReportedVideoId;
@@ -2317,9 +1785,6 @@ namespace YouTube
             if (string.IsNullOrWhiteSpace(videoId) || (_shortWatchHistoryReporter != null && _historyReportedVideoId == videoId))
                 return Task.FromResult(false);
             StopShortWatchHistoryReporting();
-            Config.LoadUserToken();
-            if (string.IsNullOrWhiteSpace(Config.UserToken) && !YouTube.Innertube.WebAccountSession.IsSignedIn)
-                return Task.FromResult(false);
             _historyReportedVideoId = videoId;
             _shortWatchHistoryReporter = new YouTube.Innertube.WatchHistoryReporter(videoId, () =>
             {
@@ -2344,9 +1809,6 @@ namespace YouTube
             {
                 return string.Empty;
             }
-
-            _lastNextLikeCount = string.Empty;
-            _lastNextChannelAvatar = string.Empty;
 
             // TV first: our bearer is minted for the TV client and only that client is allowed to
             // use it — MWEB answers 400. MWEB stays purely as a fallback for the case where the
@@ -2404,11 +1866,7 @@ namespace YouTube
                         return null;
                     }
 
-                    // Same response also carries the like count and channel avatar the TV feed omits.
-                    _lastNextLikeCount = Config.FormatCompactCount(Config.ExtractLikeCountFromNextJson(json));
-                    _lastNextChannelAvatar = Config.ExtractChannelAvatarFromNextJson(json);
-
-                    return ExtractRatingFromNextJson(json) ?? string.Empty;
+                    return await Task.Run(() => ExtractRatingFromNextJson(json) ?? string.Empty);
                 }
             }
             catch (Exception ex)
@@ -2453,7 +1911,7 @@ namespace YouTube
 
                 if (!string.IsNullOrWhiteSpace(playerJson))
                 {
-                    var root = JsonObject.Parse(playerJson);
+                    var root = await Task.Run(() => JsonObject.Parse(playerJson));
                     if (root.ContainsKey("videoDetails"))
                     {
                         var details = root.GetNamedObject("videoDetails");
@@ -2482,7 +1940,7 @@ namespace YouTube
             // exact-video /next request only for the avatar, never for title/author.
             try
             {
-                var details = await Config.GetVideoDetailsAsync(videoId);
+                var details = await Task.Run(() => Config.GetVideoDetailsAsync(videoId));
                 if (details != null && !string.IsNullOrWhiteSpace(details.ChannelThumbnail))
                 {
                     metadata.ChannelThumbnailUrl = details.ChannelThumbnail.Trim();
@@ -2626,7 +2084,7 @@ namespace YouTube
                         return string.Empty;
                     }
 
-                    return ExtractChannelIdFromPlayerJson(json);
+                    return await Task.Run(() => ExtractChannelIdFromPlayerJson(json));
                 }
             }
             catch (Exception ex)
@@ -2683,7 +2141,7 @@ namespace YouTube
             {
                 if (showErrors)
                 {
-                    await ShowStaticShortsMessageAsync(Localization.GetString("SignInRequired"), Localization.GetString("TvTokenMissing"));
+                    await SignInPrompt.ShowAsync();
                 }
                 return string.Empty;
             }
@@ -2693,7 +2151,7 @@ namespace YouTube
             {
                 if (showErrors)
                 {
-                    await ShowStaticShortsMessageAsync(Localization.GetString("SignInRequired"), Localization.GetString("RefreshTokenExchangeFailed"));
+                    await ShowStaticShortsMessageAsync(Localization.GetString("SignInRequired"), Localization.GetString("SessionEnded"));
                 }
                 return string.Empty;
             }
@@ -3460,9 +2918,17 @@ namespace YouTube
                 return;
             }
 
-            SetCommentTextWithLinks(
-                richTextBlock,
-                richTextBlock.Tag as string ?? string.Empty);
+            if (richTextBlock.Blocks.Count == 0)
+                SetCommentTextWithLinks(
+                    richTextBlock,
+                    richTextBlock.Tag as string ?? string.Empty);
+        }
+
+        // The list gives the place of a comment which was scrolled away to the next one.
+        private void CommentTextRichTextBlock_DataContextChanged(FrameworkElement sender, DataContextChangedEventArgs args)
+        {
+            var comment = args.NewValue as CommentItem;
+            SetCommentTextWithLinks(sender as RichTextBlock, comment == null ? string.Empty : comment.Text);
         }
 
         private void SetCommentTextWithLinks(RichTextBlock richTextBlock, string text)
@@ -3595,26 +3061,7 @@ namespace YouTube
 
         private void SeekToCommentTimestamp(TimeSpan timestamp)
         {
-            try
-            {
-                var player = FindShortsMediaPlayerElement();
-                if (player == null || player.MediaPlayer == null)
-                {
-                    return;
-                }
-
-                var duration = player.MediaPlayer.PlaybackSession.NaturalDuration;
-                if (duration > TimeSpan.Zero && timestamp > duration)
-                {
-                    timestamp = duration;
-                }
-                player.MediaPlayer.PlaybackSession.Position = timestamp;
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine(
-                    "[Shorts] Failed to seek to comment timestamp: " + ex.Message);
-            }
+            ShortsPlayer.Seek(timestamp);
         }
 
         private async void CommentHyperlink_Click(
@@ -3668,23 +3115,26 @@ namespace YouTube
                 CommentsBottomSheetPanel.Visibility = Visibility.Visible;
             }
 
+            PrepareTallSheet(CommentsBottomSheetPanel);
+            CommentsSheetCount.Text = item.CommentCount ?? string.Empty;
             AnimateCommentsBottomSheet(true);
 
             if (CommentsItemsControl != null)
             {
                 CommentsItemsControl.ItemsSource = null;
+                CommentsMoreRing.DataContext = null;
             }
 
             SetCommentsLoading(true);
             SetCommentsEmpty(false, string.Empty);
 
-            List<CommentItem> comments;
-            if (_commentsCache.TryGetValue(item.VideoId, out comments))
+            CommentFeed cachedComments;
+            if (_commentsCache.TryGetValue(item.VideoId, out cachedComments))
             {
                 _commentsLoadGeneration++;
                 _commentsIsLoading = false;
                 _commentsLoadingVideoId = string.Empty;
-                BindComments(item.VideoId, comments);
+                BindComments(item.VideoId, cachedComments);
                 return;
             }
 
@@ -3702,7 +3152,7 @@ namespace YouTube
             {
                 System.Diagnostics.Debug.WriteLine("[Shorts] Loading WEB comments for: " + requestedVideoId);
                 var authenticatedMwebContext = false;
-                comments = await Config.GetCommentsForClientContextAsync(
+                List<CommentItem> comments = await Config.GetCommentsForClientContextAsync(
                     requestedVideoId,
                     null,
                     false);
@@ -3726,16 +3176,13 @@ namespace YouTube
                     }
                 }
 
-                if (comments == null)
-                {
-                    comments = new List<CommentItem>();
-                }
+                var feed = new CommentFeed(requestedVideoId, comments);
 
                 // Do not persist an empty result: it can mean a temporary token/endpoint failure.
                 // A later tap should be able to retry instead of showing a permanent empty sheet.
-                if (comments.Count > 0)
+                if (feed.Count > 0)
                 {
-                    _commentsCache[requestedVideoId] = comments;
+                    _commentsCache[requestedVideoId] = feed;
                     _commentsAuthenticatedMwebContext[requestedVideoId] = authenticatedMwebContext;
                 }
 
@@ -3743,9 +3190,9 @@ namespace YouTube
                     && CurrentShort != null
                     && string.Equals(CurrentShort.VideoId, requestedVideoId, StringComparison.OrdinalIgnoreCase))
                 {
-                    BindComments(requestedVideoId, comments);
+                    BindComments(requestedVideoId, feed);
                 }
-                System.Diagnostics.Debug.WriteLine("[Shorts] Loaded " + comments.Count + " comments for: " + requestedVideoId
+                System.Diagnostics.Debug.WriteLine("[Shorts] Loaded " + feed.Count + " comments for: " + requestedVideoId
                     + ", context=" + (authenticatedMwebContext ? "MWEB" : "WEB"));
             }
             catch (Exception ex)
@@ -3767,17 +3214,16 @@ namespace YouTube
         private void ShortCommentComposer_CommentPosted(object sender, CommentPostedEventArgs e)
         {
             if (e == null || e.Comment == null) return;
-            List<CommentItem> cached;
-            if (!_commentsCache.TryGetValue(e.VideoId, out cached)) cached = new List<CommentItem>();
-            var comments = new List<CommentItem>(cached);
+            CommentFeed comments;
+            if (!_commentsCache.TryGetValue(e.VideoId, out comments))
+                _commentsCache[e.VideoId] = comments = new CommentFeed(e.VideoId, null);
             comments.Insert(0, e.Comment);
-            _commentsCache[e.VideoId] = comments;
             var current = CurrentShort;
             if (current != null && string.Equals(current.VideoId, e.VideoId, StringComparison.Ordinal)
                 && string.Equals(_commentsLoadedVideoId, e.VideoId, StringComparison.Ordinal)) BindComments(e.VideoId, comments);
         }
 
-        private void BindComments(string videoId, List<CommentItem> comments)
+        private void BindComments(string videoId, CommentFeed comments)
         {
             _commentsLoadedVideoId = videoId ?? string.Empty;
             SetCommentsLoading(false);
@@ -3785,10 +3231,13 @@ namespace YouTube
 
             if (CommentsItemsControl != null)
             {
+                comments.AllowRetry();
                 CommentsItemsControl.ItemsSource = comments;
+                CommentsMoreRing.DataContext = comments;
+                if (comments.Count > 0) CommentsItemsControl.ScrollIntoView(comments[0]);
             }
 
-            if (comments == null || comments.Count == 0)
+            if (comments.Count == 0)
             {
                 SetCommentsEmpty(true, Localization.GetString("NoCommentsFound"));
             }
@@ -3852,9 +3301,9 @@ namespace YouTube
                 CommentsLoadingRing.IsActive = isLoading;
             }
 
-            if (CommentsScrollViewer != null)
+            if (CommentsItemsControl != null)
             {
-                CommentsScrollViewer.Visibility = isLoading ? Visibility.Collapsed : Visibility.Visible;
+                CommentsItemsControl.Visibility = isLoading ? Visibility.Collapsed : Visibility.Visible;
             }
         }
 
@@ -3869,6 +3318,7 @@ namespace YouTube
 
         private void AnimateCommentsBottomSheet(bool show)
         {
+            if (!show) RestoreVideo();
             if (CommentsBottomSheetTransform == null)
             {
                 return;
@@ -3963,6 +3413,7 @@ namespace YouTube
 
         private void ShowShareBottomSheet()
         {
+            ShortsOverlayGrid.Background = new SolidColorBrush(Color.FromArgb(0x99, 0, 0, 0));
             var item = CurrentShort;
             if (item == null || string.IsNullOrWhiteSpace(item.VideoId))
             {
@@ -4038,59 +3489,7 @@ namespace YouTube
 
         private int GetCurrentShortPositionSeconds()
         {
-            try
-            {
-                var mediaPlayerElement = FindShortsMediaPlayerElement();
-                if (mediaPlayerElement == null || mediaPlayerElement.MediaPlayer == null)
-                {
-                    return 0;
-                }
-
-                var seconds = (int)Math.Floor(mediaPlayerElement.MediaPlayer.PlaybackSession.Position.TotalSeconds);
-                return seconds < 0 ? 0 : seconds;
-            }
-            catch
-            {
-                return 0;
-            }
-        }
-
-        private MediaPlayerElement FindShortsMediaPlayerElement()
-        {
-            if (_cachedShortsMediaPlayerElement != null)
-            {
-                return _cachedShortsMediaPlayerElement;
-            }
-
-            _cachedShortsMediaPlayerElement = FindDescendant<MediaPlayerElement>(ShortsPlayer);
-            return _cachedShortsMediaPlayerElement;
-        }
-
-        private static T FindDescendant<T>(DependencyObject root) where T : DependencyObject
-        {
-            if (root == null)
-            {
-                return null;
-            }
-
-            var count = VisualTreeHelper.GetChildrenCount(root);
-            for (var i = 0; i < count; i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                var typed = child as T;
-                if (typed != null)
-                {
-                    return typed;
-                }
-
-                var nested = FindDescendant<T>(child);
-                if (nested != null)
-                {
-                    return nested;
-                }
-            }
-
-            return null;
+            return (int)ShortsPlayer.Position.TotalSeconds;
         }
 
         private void ShareTimeToggleButton_Click(object sender, RoutedEventArgs e)
@@ -4305,11 +3704,6 @@ namespace YouTube
                 DescriptionTitleText.Text = string.IsNullOrWhiteSpace(item.Title) ? Localization.GetString("YouTubeShorts") : item.Title;
             }
 
-            if (DescriptionChannelText != null)
-            {
-                DescriptionChannelText.Text = string.IsNullOrWhiteSpace(item.ChannelName) ? "YouTube" : item.ChannelName;
-            }
-
             if (DescriptionBodyText != null)
             {
                 DescriptionBodyText.Text = Localization.GetString("LoadingDescription");
@@ -4325,7 +3719,18 @@ namespace YouTube
                 DescriptionBottomSheetPanel.Visibility = Visibility.Visible;
             }
 
+            PrepareTallSheet(DescriptionBottomSheetPanel);
+            var details = CurrentDetails;
+            DescriptionLikes.Text = details == null ? string.Empty : details.Likes ?? string.Empty;
+            DescriptionViews.Text = details == null ? string.Empty : details.Views ?? string.Empty;
+            ShowDate(DescriptionDay, DescriptionYear, details == null ? null : details.Date);
             AnimateDescriptionBottomSheet(true);
+            if (details != null)
+            {
+                DescriptionBodyText.Text = string.IsNullOrWhiteSpace(details.Description)
+                    ? Localization.GetString("NoDescription") : details.Description;
+                return;
+            }
 
             var targetVideoId = item.VideoId;
             var description = await LoadShortDescriptionFromNextAsync(targetVideoId);
@@ -4703,6 +4108,7 @@ namespace YouTube
 
         private void AnimateDescriptionBottomSheet(bool show)
         {
+            if (!show) RestoreVideo();
             if (DescriptionBottomSheetTransform == null)
             {
                 return;
@@ -4963,14 +4369,7 @@ namespace YouTube
 
         private void ShortsOverlayGrid_Tapped(object sender, TappedRoutedEventArgs e)
         {
-            if (ShareResultPopupPanel != null && ShareResultPopupPanel.Visibility == Visibility.Visible)
-            {
-                HideShareResultPopup();
-            }
-
-            AnimateCommentsBottomSheet(false);
-            AnimateShareBottomSheet(false);
-            AnimateDescriptionBottomSheet(false);
+            CloseSheets();
             e.Handled = true;
         }
 
@@ -5036,11 +4435,14 @@ namespace YouTube
 
         private void Shorts_Loaded(object sender, RoutedEventArgs e)
         {
+            AttachSwipeToButtons();
             _shortDislikeCountPageLoaded = true;
             DislikeCountService.EnabledChanged -= ShortDislikeCountSetting_Changed;
             DislikeCountService.EnabledChanged += ShortDislikeCountSetting_Changed;
             RefreshShortDislikeCount();
             AttachKeyboardShortcuts();
+            SystemNavigationManager.GetForCurrentView().BackRequested -= Shorts_BackRequested;
+            SystemNavigationManager.GetForCurrentView().BackRequested += Shorts_BackRequested;
         }
 
         private void AttachKeyboardShortcuts()
@@ -5260,6 +4662,7 @@ namespace YouTube
             _playbackActive = false;
             _showGeneration++;
             DetachKeyboardShortcuts();
+            SystemNavigationManager.GetForCurrentView().BackRequested -= Shorts_BackRequested;
 
             if (ShortsPlayer != null)
             {

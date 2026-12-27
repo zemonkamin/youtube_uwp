@@ -41,6 +41,20 @@ namespace YouTube
             }
         }
 
+        // Whether this source stopped because a part of the video could not be downloaded.
+        internal static bool HasFailed(MediaStreamSource source)
+        {
+            DashMediaSource owner;
+            return source != null && Owners.TryGetValue(source, out owner) && owner.HasFailed;
+        }
+
+        // For a source that was created ahead of time and never reached a player.
+        internal static void Discard(MediaStreamSource source)
+        {
+            DashMediaSource owner;
+            if (source != null && Owners.TryGetValue(source, out owner)) owner.Abandon();
+        }
+
         internal static async Task<MediaStreamSource> CreateAsync(
             HttpClient http,
             PlayerFormatModel video,
@@ -53,7 +67,8 @@ namespace YouTube
             HttpClient http,
             PlayerFormatModel video,
             PlayerFormatModel audio,
-            string mediaUserAgent)
+            string mediaUserAgent,
+            bool fetchFirstSeconds = false)
         {
             try
             {
@@ -72,6 +87,12 @@ namespace YouTube
                 {
                     System.Diagnostics.Debug.WriteLine("[Dash] Track init failed (video=" + (videoTrack != null) + ", audio=" + (audioTrack != null) + ")");
                     return null;
+                }
+
+                if (fetchFirstSeconds)
+                {
+                    videoTrack.StartPrefetch();
+                    audioTrack.StartPrefetch();
                 }
 
                 var videoProps = VideoEncodingProperties.CreateH264();
@@ -141,6 +162,7 @@ namespace YouTube
         private volatile bool _closed;
 
         public MediaStreamSource MediaStreamSource { get; }
+        internal bool HasFailed { get { return _video.HasFailed || _audio.HasFailed; } }
 
         public DashMediaSource(DashTrack video, DashTrack audio, IMediaStreamDescriptor videoDescriptor, IMediaStreamDescriptor audioDescriptor)
         {
@@ -225,9 +247,8 @@ namespace YouTube
                 }
                 else if (!_closed)
                 {
-                    // Leaving Sample null is the only way to signal end-of-stream, so the player
-                    // shows the replay button (and a playlist advances) either way. Say whether
-                    // this was the real end of the media or a failure that looked like one.
+                    // A null Sample always means end-of-stream to the player, also after a failed
+                    // download. HasFailed tells it which of the two this was.
                     System.Diagnostics.Debug.WriteLine("[Dash] EOS on "
                         + (track == _video ? "video" : "audio")
                         + " track: " + track.EndOfStreamReason);
@@ -244,12 +265,17 @@ namespace YouTube
             }
         }
 
-        private void OnClosed(MediaStreamSource sender, MediaStreamSourceClosedEventArgs args)
+        internal void Abandon()
         {
             _closed = true;
             // Stop any fetch retries still running for these tracks.
             try { if (_video != null) _video.Abandon(); } catch { }
             try { if (_audio != null) _audio.Abandon(); } catch { }
+        }
+
+        private void OnClosed(MediaStreamSource sender, MediaStreamSourceClosedEventArgs args)
+        {
+            Abandon();
             try
             {
                 sender.Starting -= OnStarting;
@@ -332,6 +358,12 @@ namespace YouTube
             _abandoned = true;
         }
 
+        // The last sample request ended in a failed download instead of the end of the media. Only a
+        // sample or the real end clears it: a seek does not, because the player may start a source
+        // twice and report the end of the first start during the second.
+        private volatile bool _failed;
+        internal bool HasFailed { get { return _failed && !_abandoned; } }
+
         public DashTrackInit Init { get; }
         public TimeSpan TotalDuration { get; }
 
@@ -396,9 +428,6 @@ namespace YouTube
                 _fragmentBytes = null;
                 _fragmentSamples = null;
                 _sampleIndex = 0;
-                // Any in-flight prefetch belongs to the old position — drop it (the task itself
-                // is exception-safe and its result is simply discarded).
-                _prefetch.Clear();
                 long ticks = position.Ticks;
                 int idx = 0;
                 for (int i = 0; i < _fragments.Count; i++)
@@ -413,6 +442,9 @@ namespace YouTube
                     }
                 }
 
+                // Any other in-flight prefetch belongs to the old position — drop it (the task itself
+                // is exception-safe and its result is simply discarded).
+                _prefetch.RemoveAll(entry => entry.Key != idx);
                 _fragmentIndex = idx;
                 return TimeSpan.FromTicks(_fragments[idx].StartTicks);
             }
@@ -438,6 +470,7 @@ namespace YouTube
                         if (_fragmentIndex >= _fragments.Count)
                         {
                             EndOfStreamReason = "completed";
+                            _failed = false;
                             return null; // genuine end of stream
                         }
 
@@ -456,17 +489,18 @@ namespace YouTube
                             bytes = await SafeFetchAsync(fragment).ConfigureAwait(false);
                         }
 
-                        // Only consume the fragment once its bytes are in hand — advancing before
-                        // the check skipped the fragment that failed and made retrying pointless.
-                        _fragmentIndex++;
-
                         if (bytes == null || bytes.Length == 0)
                         {
                             EndOfStreamReason = "fragment fetch failed at offset " + fragment.Offset
-                                + " (" + (_fragmentIndex - 1) + " of " + _fragments.Count + ")";
+                                + " (" + _fragmentIndex + " of " + _fragments.Count + ")";
                             System.Diagnostics.Debug.WriteLine("[Dash] " + EndOfStreamReason);
+                            _failed = true;
                             return null;
                         }
+
+                        // Only consume the fragment once its bytes are in hand — advancing before
+                        // the check skipped the fragment that failed and made retrying pointless.
+                        _fragmentIndex++;
 
                         // Release the previous fragment before taking the new one.
                         _fragmentBytes = null;
@@ -483,6 +517,7 @@ namespace YouTube
                     var sample = BuildSample(_fragmentSamples[_sampleIndex++]);
                     if (sample != null)
                     {
+                        _failed = false;
                         return sample;
                     }
                 }
@@ -528,7 +563,7 @@ namespace YouTube
             return sample;
         }
 
-        private void StartPrefetch()
+        internal void StartPrefetch()
         {
             // Drop entries the playhead has already passed.
             for (int i = _prefetch.Count - 1; i >= 0; i--)
@@ -583,7 +618,10 @@ namespace YouTube
         // "end of stream" — so a dropped connection ended playback (replay button, and the next
         // playlist item started) instead of stalling and recovering. Transient failures are
         // retried here so a blip costs a moment of buffering rather than the rest of the video.
-        private const int FragmentFetchAttempts = 3;
+        private const int FragmentFetchAttempts = 4;
+
+        // The server answered and will answer the same again: an expired or limited link.
+        private sealed class RefusedException : Exception { }
 
         private async Task<byte[]> SafeFetchAsync(DashFragment frag)
         {
@@ -603,6 +641,10 @@ namespace YouTube
                         return bytes;
                     }
                 }
+                catch (RefusedException)
+                {
+                    return null;
+                }
                 catch (Exception ex)
                 {
                     System.Diagnostics.Debug.WriteLine("[Dash] fragment fetch error at " + frag.Offset
@@ -616,7 +658,7 @@ namespace YouTube
 
                 if (attempt < FragmentFetchAttempts)
                 {
-                    await Task.Delay(200 * attempt).ConfigureAwait(false);
+                    await Task.Delay(300 * attempt).ConfigureAwait(false);
                 }
             }
 
@@ -645,6 +687,8 @@ namespace YouTube
                     if (!resp.IsSuccessStatusCode)
                     {
                         System.Diagnostics.Debug.WriteLine("[Dash] range " + start + "-" + end + " => " + (int)resp.StatusCode);
+                        if (resp.StatusCode == System.Net.HttpStatusCode.Forbidden
+                            || resp.StatusCode == System.Net.HttpStatusCode.Gone) throw new RefusedException();
                         return null;
                     }
 

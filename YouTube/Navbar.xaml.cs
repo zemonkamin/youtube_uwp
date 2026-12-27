@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Foundation;
 using Windows.Storage;
 using Windows.UI.Core;
@@ -50,6 +50,9 @@ namespace YouTube
                     UIElement.PointerPressedEvent,
                     new PointerEventHandler(SearchInputHorizontal_PointerPressed),
                     true);
+                // When a focused button goes away, Windows moves on to the next control. On a
+                // phone that would open the keyboard, so only a touch makes the field reachable.
+                SearchInputHorizontal.IsTabStop = !ResponsiveLayout.IsPhoneDevice;
             }
             UpdateAccountButtonsVisibility();
             UpdateLayoutForCurrentWindow();
@@ -91,6 +94,9 @@ namespace YouTube
             Window.Current.CoreWindow.PointerPressed += CoreWindow_PointerPressed;
 
             UpdateAccountButtonsVisibility();
+            AccountNews.Changed -= AccountNews_Changed;
+            AccountNews.Changed += AccountNews_Changed;
+            ShowUnseenNotifications();
             RestoreSearchText();
             UpdateLayoutForCurrentWindow();
             UpdatePageSpecificButtonsVisibility();
@@ -118,6 +124,7 @@ namespace YouTube
             FluentGlassEffectHelper.EnabledChanged -= GlassEffect_EnabledChanged;
             VideoAmbientEffectController.EnabledChanged -= GlassEffect_EnabledChanged;
             App.ThemeChanged -= GlassEffect_EnabledChanged;
+            AccountNews.Changed -= AccountNews_Changed;
             if (NavbarGlassHost != null)
                 NavbarGlassHost.SizeChanged -= NavbarGlassHost_SizeChanged;
 
@@ -245,6 +252,21 @@ namespace YouTube
                 NotificationsButtonVertical.Visibility = visibility;
             if (NotificationsButtonHorizontal != null)
                 NotificationsButtonHorizontal.Visibility = visibility;
+        }
+
+        private void AccountNews_Changed(object sender, EventArgs e)
+        {
+            ShowUnseenNotifications();
+        }
+
+        private void ShowUnseenNotifications()
+        {
+            var count = AccountNews.UnseenNotifications;
+            foreach (var badge in new[] { BellBadgeVertical, BellBadgeHorizontal })
+            {
+                badge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+                ((TextBlock)badge.Child).Text = count > 9 ? "9+" : count.ToString();
+            }
         }
 
         private void UpdatePageSpecificButtonsVisibility()
@@ -395,6 +417,7 @@ namespace YouTube
             PointerRoutedEventArgs e)
         {
             _searchInputSessionActive = true;
+            SearchInputHorizontal.IsTabStop = true;
             SearchInputHorizontal.Focus(FocusState.Pointer);
 
             // When the TextBox was already focused by the platform, GotFocus will not fire
@@ -431,6 +454,7 @@ namespace YouTube
                     return;
 
                 _searchInputSessionActive = false;
+                SearchInputHorizontal.IsTabStop = !ResponsiveLayout.IsPhoneDevice;
                 CloseSearchPopup();
             });
         }
@@ -444,9 +468,21 @@ namespace YouTube
                     || SearchInputHorizontal.FocusState == FocusState.Unfocused)
                     return;
 
-                if (SearchFocusSink != null)
-                    SearchFocusSink.Focus(FocusState.Programmatic);
+                TakeFocusFromSearch();
             });
+        }
+
+        // A control which is no tab stop refuses the focus, so the sink is one only while it has it.
+        private void TakeFocusFromSearch()
+        {
+            if (SearchFocusSink == null) return;
+            SearchFocusSink.IsTabStop = true;
+            SearchFocusSink.Focus(FocusState.Programmatic);
+        }
+
+        private void SearchFocusSink_LostFocus(object sender, RoutedEventArgs e)
+        {
+            SearchFocusSink.IsTabStop = false;
         }
 
         private void CoreWindow_PointerPressed(
@@ -472,10 +508,9 @@ namespace YouTube
                 // A clicked control owns its new focus. Use the sink only when the click was
                 // on empty/non-focusable content and the caret otherwise remained in TextBox.
                 if (SearchInputHorizontal != null
-                    && SearchInputHorizontal.FocusState != FocusState.Unfocused
-                    && SearchFocusSink != null)
+                    && SearchInputHorizontal.FocusState != FocusState.Unfocused)
                 {
-                    SearchFocusSink.Focus(FocusState.Programmatic);
+                    TakeFocusFromSearch();
                 }
             });
         }
@@ -539,6 +574,7 @@ namespace YouTube
                 return;
 
             SearchInputHorizontal.Text = string.Empty;
+            SearchInputHorizontal.IsTabStop = true;
             SearchInputHorizontal.Focus(FocusState.Programmatic);
             ShowSearchHistory();
         }

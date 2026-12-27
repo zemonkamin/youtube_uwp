@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -45,44 +45,9 @@ namespace YouTube
 
         private void ShowSettingsBottomSheet()
         {
-            // Reset to the Video page's single settings UI. The same live controls are moved
-            // into a top-level popup when the player is fullscreen; CustomVideoPlayer no longer
-            // owns a second settings implementation.
-            if (MainSettingsPanel != null)
-                MainSettingsPanel.Visibility = Visibility.Visible;
-            if (QualitySettingsPanel != null)
-                QualitySettingsPanel.Visibility = Visibility.Collapsed;
-            if (SpeedSettingsPanel != null)
-                SpeedSettingsPanel.Visibility = Visibility.Collapsed;
-            if (SubtitlesSettingsPanel != null)
-                SubtitlesSettingsPanel.Visibility = Visibility.Collapsed;
-            if (AudioTrackSettingsPanel != null)
-                AudioTrackSettingsPanel.Visibility = Visibility.Collapsed;
-            if (DownloadSettingsPanel != null)
-                DownloadSettingsPanel.Visibility = Visibility.Collapsed;
-
-            UpdateSettingsRowValues();
-
-            if (SubtitlesButton != null)
-                SubtitlesButton.Visibility = (_subtitleTracks != null && _subtitleTracks.HasAny)
-                    ? Visibility.Visible
-                    : Visibility.Collapsed;
-
-            if (_offlineMode)
-            {
-                if (QualityButton != null) QualityButton.Visibility = Visibility.Collapsed;
-                if (AudioTrackButton != null) AudioTrackButton.Visibility = Visibility.Collapsed;
-                if (SubtitlesButton != null) SubtitlesButton.Visibility = Visibility.Collapsed;
-            }
-
-            if (AudioTrackButton != null)
-                AudioTrackButton.Visibility = (!_offlineMode
-                    && _availableAudioTracks != null && _availableAudioTracks.Count > 1)
-                    ? Visibility.Visible
-                    : Visibility.Collapsed;
+            // The same live controls are moved into a top-level popup when the player is fullscreen.
+            DownloadSettingsPanel.Visibility = Visibility.Collapsed;
             UpdateSettingsBottomSheetHeight();
-            if (!_offlineMode)
-                UpdateAudioTrackButtonVisibilityAsync();
 
             if (CustomVideoPlayer != null && CustomVideoPlayer.IsFullscreen)
             {
@@ -263,29 +228,13 @@ namespace YouTube
             }
 
             FrameworkElement content = null;
-            if (MainSettingsPanel != null && MainSettingsPanel.Visibility == Visibility.Visible)
-            {
-                content = MainSettingsPanel;
-            }
-            else if (QualitySettingsPanel != null && QualitySettingsPanel.Visibility == Visibility.Visible)
-            {
-                content = QualitySettingsPanel.Content as FrameworkElement;
-            }
-            else if (SpeedSettingsPanel != null && SpeedSettingsPanel.Visibility == Visibility.Visible)
-            {
-                content = SpeedSettingsPanel.Content as FrameworkElement;
-            }
-            else if (AudioTrackSettingsPanel != null && AudioTrackSettingsPanel.Visibility == Visibility.Visible)
-            {
-                content = AudioTrackSettingsPanel.Content as FrameworkElement;
-            }
-            else if (SubtitlesSettingsPanel != null && SubtitlesSettingsPanel.Visibility == Visibility.Visible)
-            {
-                content = SubtitlesSettingsPanel.Content as FrameworkElement;
-            }
-            else if (DownloadSettingsPanel != null && DownloadSettingsPanel.Visibility == Visibility.Visible)
+            if (DownloadSettingsPanel != null && DownloadSettingsPanel.Visibility == Visibility.Visible)
             {
                 content = DownloadSettingsPanel.Content as FrameworkElement;
+            }
+            else if (ExtraSettingsPanel != null && ExtraSettingsPanel.Visibility == Visibility.Visible)
+            {
+                content = ExtraSettingsPanel;
             }
 
             if (content == null)
@@ -294,7 +243,9 @@ namespace YouTube
             }
 
             var bounds = Window.Current.Bounds;
-            var innerWidth = Math.Max(0, bounds.Width - 60);
+            // On a wide window the sheet is narrower than the window, so its text wraps sooner.
+            var innerWidth = Math.Max(0, (SettingsBottomSheetPanel.ActualWidth > 40
+                ? Math.Min(SettingsBottomSheetPanel.ActualWidth + 20, bounds.Width) : bounds.Width) - 60);
             content.Measure(new Windows.Foundation.Size(innerWidth, double.PositiveInfinity));
 
             // The shared BottomSheet template has a 24px handle row. Keep this in sync
@@ -420,49 +371,6 @@ namespace YouTube
             e.Handled = true;
         }
 
-        private async void QualityButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (QualityOptionsPanel == null)
-            {
-                return;
-            }
-
-            QualityOptionsPanel.Children.Clear();
-
-            // Show the quality panel immediately; it is populated below.
-            if (MainSettingsPanel != null)
-                MainSettingsPanel.Visibility = Visibility.Collapsed;
-            if (QualitySettingsPanel != null)
-                QualitySettingsPanel.Visibility = Visibility.Visible;
-            if (SpeedSettingsPanel != null)
-                SpeedSettingsPanel.Visibility = Visibility.Collapsed;
-
-            // Highlight what is actually playing, not the raw per-video override. With a preferred
-            // quality set in Settings the override is empty yet the video plays at that quality —
-            // checkmarking "Auto" then was misleading. The effective tag reflects the real pick.
-            var effective = GetEffectiveVideoQualityTag();
-
-            // Auto is always offered (defaults to the reliable muxed/HLS pick).
-            AddQualityOptionButton("Auto", string.IsNullOrWhiteSpace(effective));
-
-            // Offer every height this video actually provides in H.264: muxed progressive
-            // (itag 18 = 360p, itag 22 = 720p) AND adaptive video-only avc1 (up to 1080p),
-            // which the on-the-fly DASH demuxer plays by pairing it with the AAC audio track.
-            try
-            {
-                var heights = await GetAvailableQualityTagsAsync(currentVideoId);
-                foreach (var height in heights)
-                {
-                    AddQualityOptionButton(height + "p", string.Equals(effective, height, StringComparison.Ordinal));
-                }
-                UpdateSettingsBottomSheetHeight();
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine("[Video] Failed to populate quality menu: " + ex.Message);
-            }
-        }
-
         // A settings-menu row with a leading checkmark column (like the Settings quality
         // picker): the check shows on the current item, the label sits to its right. Shared by the
         // quality and speed pickers so they look identical.
@@ -508,6 +416,7 @@ namespace YouTube
             grid.Children.Add(labelText);
 
             button.Content = grid;
+            Windows.UI.Xaml.Automation.AutomationProperties.SetName(button, label);
             if (onClick != null)
             {
                 button.Click += (s, args) => onClick();
@@ -582,69 +491,6 @@ namespace YouTube
             return row;
         }
 
-        private void AddQualityOptionButton(string quality, bool isCurrent)
-        {
-            if (QualityOptionsPanel == null)
-            {
-                return;
-            }
-
-            // A leading check column (like the Settings quality picker) marks the current pick;
-            // the label sits to its right.
-            var button = new Button
-            {
-                Background = new SolidColorBrush(Windows.UI.Colors.Transparent),
-                Foreground = (App.GetThemeBrush("AppPrimaryTextBrush") ?? new SolidColorBrush(Windows.UI.Colors.White)),
-                FontWeight = isCurrent ? Windows.UI.Text.FontWeights.SemiBold : Windows.UI.Text.FontWeights.Normal,
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                HorizontalContentAlignment = HorizontalAlignment.Stretch,
-                Padding = new Thickness(16, 12, 16, 12),
-                Margin = new Thickness(0, 0, 0, 4),
-                FontSize = 14,
-            };
-
-            var grid = new Grid();
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(28) });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-
-            var check = new FontIcon
-            {
-                Glyph = "",
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = 16,
-                Foreground = (App.GetThemeBrush("AppPrimaryTextBrush") ?? new SolidColorBrush(Windows.UI.Colors.White)),
-                Visibility = isCurrent ? Visibility.Visible : Visibility.Collapsed,
-                HorizontalAlignment = HorizontalAlignment.Left,
-                VerticalAlignment = VerticalAlignment.Center
-            };
-            Grid.SetColumn(check, 0);
-            grid.Children.Add(check);
-
-            var label = new TextBlock
-            {
-                Text = string.Equals(quality, "Auto", StringComparison.OrdinalIgnoreCase) ? Localization.GetString("Auto") : quality,
-                Foreground = (App.GetThemeBrush("AppPrimaryTextBrush") ?? new SolidColorBrush(Windows.UI.Colors.White)),
-                FontWeight = isCurrent ? Windows.UI.Text.FontWeights.SemiBold : Windows.UI.Text.FontWeights.Normal,
-                VerticalAlignment = VerticalAlignment.Center
-            };
-            Grid.SetColumn(label, 1);
-            grid.Children.Add(label);
-
-            button.Content = grid;
-
-            string selectedQuality = quality;
-            button.Click += (s, args) =>
-            {
-                ChangeQuality(selectedQuality);
-
-                AnimateSettingsBottomSheet(false);
-                if (OverlayGrid != null)
-                    OverlayGrid.Visibility = Visibility.Collapsed;
-            };
-
-            QualityOptionsPanel.Children.Add(button);
-        }
-
         // Distinct H.264 heights this video offers (from the ANDROID_VR response), ascending:
         // muxed progressive (itag 18/22) plus adaptive video-only avc1 (up to 1080p). The
         // adaptive heights are playable because the DASH demuxer muxes them with AAC audio.
@@ -713,54 +559,7 @@ namespace YouTube
             return result;
         }
 
-        private void SpeedButton_Click(object sender, RoutedEventArgs e)
-        {
-            // Show speed options
-            if (SpeedOptionsPanel != null)
-            {
-                SpeedOptionsPanel.Children.Clear();
-
-                // Add speed options with a leading checkmark on the current one, matching the
-                // quality picker.
-                var speeds = new[]
-                {
-                    0.25, 0.5, 0.75, 1.0
-                    // Windows 10 Mobile ignores PlaybackRate > 1 for a MediaStreamSource.
-                    // youtube-ios can offer these because AVPlayer changes its media clock:
-                    // , 1.25, 1.5, 1.75, 2.0
-                };
-                foreach (var speed in speeds)
-                {
-                    var label = speed.ToString("0.##",
-                        System.Globalization.CultureInfo.InvariantCulture) + "x";
-                    var isCurrent = Math.Abs(speed - currentSpeed) < 0.001;
-
-                    double selectedSpeed = speed;
-                    var button = MakeCheckableOptionButton(label, isCurrent, () =>
-                    {
-                        ChangeSpeed(selectedSpeed);
-                        AnimateSettingsBottomSheet(false);
-                        if (OverlayGrid != null)
-                            OverlayGrid.Visibility = Visibility.Collapsed;
-                    });
-
-                    SpeedOptionsPanel.Children.Add(button);
-                }
-
-                // Show speed panel, hide main panel
-                if (MainSettingsPanel != null)
-                    MainSettingsPanel.Visibility = Visibility.Collapsed;
-                if (QualitySettingsPanel != null)
-                    QualitySettingsPanel.Visibility = Visibility.Collapsed;
-                if (SpeedSettingsPanel != null)
-                    SpeedSettingsPanel.Visibility = Visibility.Visible;
-                UpdateSettingsBottomSheetHeight();
-            }
-        }
-
         // --- Subtitles ------------------------------------------------------------------------
-
-        private bool _showingSubtitleTranslations;
 
         // The player holds the list and the selection; the sheet only renders them.
         private Subtitles.TrackList _subtitleTracks

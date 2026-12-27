@@ -24,8 +24,10 @@ namespace YouTube
     internal static class VideoThumbnailController
     {
         public const string SettingKey = "VideoThumbnailQuality";
-        public const string MobileDefaultQuality = "medium";
-        public const string DefaultQuality = "high";
+        public const string DefaultQuality = "maxres";
+        // With this choice a phone also replaces the larger pictures that other parts of the
+        // app ask for, see NormalizeBoundVideoThumbnailUrl.
+        public const string LightQuality = "medium";
         private static string _cachedSelectedQuality;
 
         private static readonly VideoThumbnailQualityOption[] _options =
@@ -64,16 +66,13 @@ namespace YouTube
             {
             }
 
-            _cachedSelectedQuality = ResponsiveLayout.IsPhoneDevice
-                ? MobileDefaultQuality
-                : DefaultQuality;
+            _cachedSelectedQuality = DefaultQuality;
             return _cachedSelectedQuality;
         }
 
         public static void SetSelectedQuality(string quality)
         {
-            var option = FindOption(quality) ?? FindOption(
-                ResponsiveLayout.IsPhoneDevice ? MobileDefaultQuality : DefaultQuality);
+            var option = FindOption(quality) ?? FindOption(DefaultQuality);
             _cachedSelectedQuality = option.Key;
             try
             {
@@ -86,14 +85,13 @@ namespace YouTube
 
         public static VideoThumbnailQualityOption GetSelectedOption()
         {
-            return FindOption(GetSelectedQuality()) ?? FindOption(
-                ResponsiveLayout.IsPhoneDevice ? MobileDefaultQuality : DefaultQuality);
+            return FindOption(GetSelectedQuality()) ?? FindOption(DefaultQuality);
         }
 
         internal static string NormalizeBoundVideoThumbnailUrl(string url)
         {
             if (!ResponsiveLayout.IsPhoneDevice
-                || !string.Equals(GetSelectedQuality(), MobileDefaultQuality, StringComparison.OrdinalIgnoreCase)
+                || !string.Equals(GetSelectedQuality(), LightQuality, StringComparison.OrdinalIgnoreCase)
                 || string.IsNullOrWhiteSpace(url))
                 return url ?? string.Empty;
 
@@ -190,6 +188,15 @@ namespace YouTube
 
             AddCandidate(result, fallbackUrl);
             return result;
+        }
+
+        // A playlist shows the frame of one of its videos, which exists in the chosen quality too.
+        // Any other picture is only available as it is.
+        public static IList<string> GetCoverCandidateUrls(string url)
+        {
+            var frame = System.Text.RegularExpressions.Regex.Match(url ?? string.Empty,
+                @"^https?://(?:i\d?\.ytimg\.com|img\.youtube\.com)/vi(?:_webp)?/([\w-]{11})/[a-z0-9]+\.(?:jpg|webp)");
+            return frame.Success ? GetCandidateUrls(frame.Groups[1].Value, url) : new List<string> { url };
         }
 
         public static void Assign(Image image, string videoId, string fallbackUrl, int decodeWidth)

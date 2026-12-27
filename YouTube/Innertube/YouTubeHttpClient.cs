@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Linq;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Security.Cryptography;
 using Windows.Web.Http.Filters;
 
@@ -74,6 +74,15 @@ namespace YouTube.Innertube
                 && request.RequestUri.AbsolutePath.StartsWith("/youtubei/", StringComparison.Ordinal);
             IEnumerable<string> values;
             var authorization = request.Headers.TryGetValues("Authorization", out values) ? values.FirstOrDefault() : string.Empty;
+            if (authorization == "Bearer " + Config.BrowserAccountToken)
+            {
+                request.Headers.Remove("Authorization");
+                await WebAccountSession.InitializeAsync().ConfigureAwait(false);
+                // Other services know nothing about the browser account.
+                if (!innertube || !WebAccountSession.ApplyHeaders(request))
+                    return new HttpResponseMessage(HttpStatusCode.Unauthorized) { RequestMessage = request, Content = new StringContent(string.Empty) };
+                authorization = request.Headers.GetValues("Authorization").First();
+            }
             var bearer = innertube && !string.IsNullOrEmpty(authorization)
                 && authorization.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase);
             var browser = innertube && !string.IsNullOrEmpty(authorization)
@@ -88,6 +97,7 @@ namespace YouTube.Innertube
             var response = browser
                 ? await SendBrowserRequestAsync(request, cancellationToken).ConfigureAwait(false)
                 : await Client.SendAsync(request, completionOption, cancellationToken).ConfigureAwait(false);
+            if (bearer && response.IsSuccessStatusCode) AccountSessionState.ReportTv(false);
             if (response.StatusCode != HttpStatusCode.Unauthorized
                 || (!browser && string.IsNullOrEmpty(refreshToken))) return response;
 
@@ -122,6 +132,7 @@ namespace YouTube.Innertube
                         : await Client.SendAsync(retry, completionOption, cancellationToken).ConfigureAwait(false);
                     // The retry request is temporary; expose the caller's request on the response.
                     retriedResponse.RequestMessage = request;
+                    if (bearer && retriedResponse.StatusCode == HttpStatusCode.Unauthorized) AccountSessionState.ReportTv(true);
                     response.Dispose();
                     return retriedResponse;
                 }
@@ -152,7 +163,7 @@ namespace YouTube.Innertube
             if (request.Content == null) return;
             JsonObject body;
             if (!JsonObject.TryParse(await request.Content.ReadAsStringAsync().ConfigureAwait(false), out body)) return;
-            Windows.Data.Json.IJsonValue value;
+            YouTube.Json.IJsonValue value;
             if (!body.TryGetValue("context", out value) || value.ValueType != JsonValueType.Object) return;
             var context = value.GetObject();
             WebAccountSession.ApplyClientContext(context);

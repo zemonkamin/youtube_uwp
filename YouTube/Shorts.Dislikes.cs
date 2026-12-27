@@ -17,7 +17,7 @@ namespace YouTube
             var generation = ++_shortDislikeCountGeneration;
             if (DislikeCountText == null) return;
             DislikeCountText.Text = string.Empty;
-            DislikeCountText.Visibility = Visibility.Collapsed;
+            DislikeCell.Visibility = DislikeCountService.IsEnabled() ? Visibility.Visible : Visibility.Collapsed;
             var item = CurrentShort;
             if (!_shortDislikeCountPageLoaded || item == null || !DislikeCountService.IsEnabled()
                 || string.IsNullOrWhiteSpace(item.VideoId)) return;
@@ -30,7 +30,6 @@ namespace YouTube
                     || !_shortDislikeCountPageLoaded || !ReferenceEquals(item, CurrentShort)
                     || !DislikeCountService.IsEnabled() || !count.HasValue) return;
                 DislikeCountText.Text = Config.FormatCompactCount(count.Value.ToString(CultureInfo.InvariantCulture));
-                DislikeCountText.Visibility = Visibility.Visible;
             }
             catch (Exception ex) { System.Diagnostics.Debug.WriteLine("[Dislikes] Shorts count failed: " + ex.GetType().Name); }
         }

@@ -49,7 +49,7 @@
     <value>መለያዎች</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>መለያዎችን መጫን አልተቻለም</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>መልክ</value>
@@ -76,7 +76,7 @@
     <value>አኒሜ/አኒሜሽን</value>
   </data>
   <data name="CategoryAutosVehicles" xml:space="preserve">
-    <value>መኪናዎች &amp; ተሽከርካሪዎች</value>
+    <value>መኪናዎች እና ተሽከርካሪዎች</value>
   </data>
   <data name="CategoryClassics" xml:space="preserve">
     <value>ክላሲክ</value>
@@ -100,7 +100,7 @@
     <value>ቤተሰብ</value>
   </data>
   <data name="CategoryFilmAnimation" xml:space="preserve">
-    <value>ፊልም &amp; አኒሜሽን</value>
+    <value>ፊልም እና አኒሜሽን</value>
   </data>
   <data name="CategoryForeign" xml:space="preserve">
     <value>የውጭ</value>
@@ -112,7 +112,7 @@
     <value>ሆረር</value>
   </data>
   <data name="CategoryHowtoStyle" xml:space="preserve">
-    <value>እንዴት &amp; ስታይል</value>
+    <value>እንዴት እንደሚሠራ እና ስታይል</value>
   </data>
   <data name="CategoryLearning" xml:space="preserve">
     <value>መማር</value>
@@ -130,22 +130,22 @@
     <value>ዜና</value>
   </data>
   <data name="CategoryNewsPolitics" xml:space="preserve">
-    <value>ዜና &amp; ፖለቲካ</value>
+    <value>ዜና እና ፖለቲካ</value>
   </data>
   <data name="CategoryNonprofitsActivism" xml:space="preserve">
-    <value>ትርፍ ያልሆነ &amp; እንቅስቃሴ</value>
+    <value>ለትርፍ ያልተቋቋሙ እና አክቲቪዝም</value>
   </data>
   <data name="CategoryPeopleBlogs" xml:space="preserve">
-    <value>ሰዎች &amp; ብሎጎች</value>
+    <value>ሰዎች እና ብሎጎች</value>
   </data>
   <data name="CategoryPetsAnimals" xml:space="preserve">
-    <value>የቤት እንስሳት &amp; እንስሳት</value>
+    <value>የቤት እንስሳት እና እንስሳት</value>
   </data>
   <data name="CategoryPodcasts" xml:space="preserve">
     <value>ፖድካስቶች</value>
   </data>
   <data name="CategoryScienceTechnology" xml:space="preserve">
-    <value>ሳይንስ &amp; ቴክኖሎጂ</value>
+    <value>ሳይንስ እና ቴክኖሎጂ</value>
   </data>
   <data name="CategorySciFiFantasy" xml:space="preserve">
     <value>ሳይ-ፋይ/ፋንታሲ</value>
@@ -166,10 +166,10 @@
     <value>ትሪለር</value>
   </data>
   <data name="CategoryTrailers" xml:space="preserve">
-    <value>ማስታወቂያዎች</value>
+    <value>ትሬይለሮች</value>
   </data>
   <data name="CategoryTravelEvents" xml:space="preserve">
-    <value>ጉዞ &amp; ዝግጅቶች</value>
+    <value>ጉዞ እና ዝግጅቶች</value>
   </data>
   <data name="CategoryVideoblogging" xml:space="preserve">
     <value>ቪዲዮ ብሎግ</value>
@@ -178,7 +178,7 @@
     <value>የቪዲዮ ጨዋታዎች</value>
   </data>
   <data name="Channel" xml:space="preserve">
-    <value>ቻናል</value>
+    <value>ሰርጥ</value>
   </data>
   <data name="ChannelIcons" xml:space="preserve">
     <value>የሰርጥ አዶዎች</value>
@@ -187,10 +187,10 @@
     <value>በቪዲዮ ካርዶች ላይ የሰርጥ አዶዎችን አሳይ</value>
   </data>
   <data name="ChannelLoadingError" xml:space="preserve">
-    <value>ቻናል ማስጫን ስህተት</value>
+    <value>ሰርጥ የመጫን ስህተት</value>
   </data>
   <data name="ChannelWasNotProvided" xml:space="preserve">
-    <value>ቻናል አልተሰጠም</value>
+    <value>ሰርጥ አልተሰጠም</value>
   </data>
   <data name="Comments" xml:space="preserve">
     <value>አስተያየቶች</value>
@@ -202,7 +202,7 @@
     <value>መውጣትን አረጋግጥ</value>
   </data>
   <data name="CouldNotLoadChannel" xml:space="preserve">
-    <value>ቻናሉን መጫን አልተቻለም</value>
+    <value>ሰርጡን መጫን አልተቻለም</value>
   </data>
   <data name="CouldNotLoadNotifications" xml:space="preserve">
     <value>ማሳወቂያዎችን መጫን አልተቻለም</value>
@@ -286,7 +286,7 @@
     <value>ቪዲዮ ማጫወት አልተሳካም፦ {0}</value>
   </data>
   <data name="FromSubscriptions" xml:space="preserve">
-    <value>ከምዝገባዎች</value>
+    <value>ከደንበኝነት ምዝገባዎች</value>
   </data>
   <data name="GlassEffect" xml:space="preserve">
     <value>የመስታወት ውጤት</value>
@@ -298,7 +298,7 @@
     <value>ታሪክ መጫን አልተሳካም</value>
   </data>
   <data name="HistorySignIn" xml:space="preserve">
-    <value>የእይታ ታሪክዎን ለማየት ይግቡ</value>
+    <value>የዕይታ ታሪክዎን ለማየት ይግቡ</value>
   </data>
   <data name="HomeAll" xml:space="preserve">
     <value>ሁሉም</value>
@@ -361,13 +361,13 @@
     <value>በአግድም ሁነታ ራስ-ሰር ሙሉ ማያ</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>ከYouTube ማሳወቂያዎች የጀርባ ማሳወቂያዎች</value>
+    <value>የYouTube የዳራ ማሳወቂያዎች</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
-    <value>ቻናል</value>
+    <value>ሰርጥ</value>
   </data>
   <data name="Loc_Channels_Text.Text" xml:space="preserve">
-    <value>ቻናሎች</value>
+    <value>ሰርጦች</value>
   </data>
   <data name="Loc_CheckYourConnectionAndTryAgain_Text.Text" xml:space="preserve">
     <value>ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ</value>
@@ -382,7 +382,7 @@
     <value>አገናኝ ቅዳ</value>
   </data>
   <data name="Loc_CouldNotLoadChannel_Text.Text" xml:space="preserve">
-    <value>ቻናሉን መጫን አልተቻለም</value>
+    <value>ሰርጡን መጫን አልተቻለም</value>
   </data>
   <data name="Loc_CouldNotLoadPlaylist_Text.Text" xml:space="preserve">
     <value>የማጫወቻ ዝርዝሩን መጫን አልተቻለም</value>
@@ -421,7 +421,7 @@
     <value>በመጫን ላይ...</value>
   </data>
   <data name="Loc_LoadingChannel_Text.Text" xml:space="preserve">
-    <value>ቻናል በመጫን ላይ...</value>
+    <value>ሰርጥ በመጫን ላይ...</value>
   </data>
   <data name="Loc_LoadingComments_Text.Text" xml:space="preserve">
     <value>አስተያየቶች በመጫን ላይ...</value>
@@ -451,7 +451,7 @@
     <value>...ተጨማሪ</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>ከምዝገባዎችዎ አዲስ ዝማኔዎች እዚህ ይታያሉ።</value>
+    <value>ከደንበኝነት ምዝገባዎችዎ አዲስ ዝማኔዎች እዚህ ይታያሉ።</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
     <value>ምንም አስተያየት አልተገኘም።</value>
@@ -484,7 +484,7 @@
     <value>ለግል የተበጀ</value>
   </data>
   <data name="Loc_PlaybackSpeed_Text.Text" xml:space="preserve">
-    <value>የማጫወቻ ፍጥነት</value>
+    <value>የመልሶ ማጫወቻ ፍጥነት</value>
   </data>
   <data name="Loc_Playlist_Text.Text" xml:space="preserve">
     <value>የማጫወቻ ዝርዝር</value>
@@ -535,7 +535,7 @@
     <value>YouTubeን ፈልግ</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>የመፈለጊያ ቅድመ እይታ</value>
+    <value>በማሸብለል ጊዜ ቅድመ ዕይታ</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>ማሳወቂያዎችን ላክ</value>
@@ -559,16 +559,16 @@
     <value>QR ኮድ አሳይ</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>ሲፈልጉ የቪዲዮ ድንክዬ አሳይ</value>
+    <value>ቪዲዮውን ሲያሸብልሉ ድንክዬ አሳይ</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
-    <value>ተመዝገብ</value>
+    <value>ለደንበኝነት ይመዝገቡ</value>
   </data>
   <data name="Loc_Subscriptions_Text.Text" xml:space="preserve">
-    <value>ምዝገባዎች</value>
+    <value>የደንበኝነት ምዝገባዎች</value>
   </data>
   <data name="Loc_Subtitles_Text.Text" xml:space="preserve">
-    <value>ንዑስ ርዕሶች</value>
+    <value>የግርጌ ጽሁፎች</value>
   </data>
   <data name="Loc_TrendingSearches_Text.Text" xml:space="preserve">
     <value>ታዋቂ ፍለጋዎች</value>
@@ -577,10 +577,10 @@
     <value>እንደገና ሞክር</value>
   </data>
   <data name="Loc_Type_Text.Text" xml:space="preserve">
-    <value>አይነት</value>
+    <value>ዓይነት</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>ምዝገባ ሰርዝ</value>
+    <value>ከደንበኝነት ምዝገባ ውጣ</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>የማረጋገጫ ኮድ</value>
@@ -592,10 +592,10 @@
     <value>ቪዲዮዎች</value>
   </data>
   <data name="Loc_ViewChannel_Text.Text" xml:space="preserve">
-    <value>ቻናል እይ</value>
+    <value>ሰርጥ እይ</value>
   </data>
   <data name="Loc_Views_Text.Text" xml:space="preserve">
-    <value>እይታዎች</value>
+    <value>ዕይታዎች</value>
   </data>
   <data name="Loc_You_Text.Text" xml:space="preserve">
     <value>እርስዎ</value>
@@ -655,7 +655,7 @@
     <value>ማሳወቂያዎች አልተሳኩም</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>ከምዝገባዎችዎ አዲስ ዝማኔዎች እዚህ ይታያሉ።</value>
+    <value>ከደንበኝነት ምዝገባዎችዎ አዲስ ዝማኔዎች እዚህ ይታያሉ።</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
     <value>የYouTube ማሳወቂያዎችዎን ለማየት ይግቡ።</value>
@@ -685,7 +685,7 @@
     <value>ማጫወት አልተሳካም</value>
   </data>
   <data name="PlaybackSpeed" xml:space="preserve">
-    <value>የማጫወቻ ፍጥነት</value>
+    <value>የመልሶ ማጫወቻ ፍጥነት</value>
   </data>
   <data name="PlayerNotInitialized" xml:space="preserve">
     <value>ቪዲዮውን ማጫወት አልተቻለም። ማጫወቻው አልተጀመረም።</value>
@@ -694,7 +694,7 @@
     <value>የማጫወቻ ዝርዝር</value>
   </data>
   <data name="PlaylistIdEmpty" xml:space="preserve">
-    <value>የplaylist id ባዶ ነው</value>
+    <value>የማጫወቻ ዝርዝር መታወቂያው ባዶ ነው</value>
   </data>
   <data name="PlaylistUpdateFailed" xml:space="preserve">
     <value>የማጫወቻ ዝርዝሩን ማዘመን አልተቻለም</value>
@@ -712,13 +712,13 @@
     <value>ደረጃ መስጠት አልተሳካም</value>
   </data>
   <data name="RatingRejectedDetailed" xml:space="preserve">
-    <value>YouTube የደረጃ አሰጣጥ ጥያቄውን ውድቅ አደረገ። TV token ትክክለኛ እና YouTube rating scope ያለው መሆኑን ያረጋግጡ።</value>
+    <value>YouTube የደረጃ አሰጣጥ ጥያቄውን ውድቅ አደረገ። የቲቪ ቶከኑ ትክክለኛ እና የYouTube ደረጃ አሰጣጥ ፈቃድ ያለው መሆኑን ያረጋግጡ።</value>
   </data>
   <data name="RecommendedVideo" xml:space="preserve">
     <value>የተመከረ ቪዲዮ</value>
   </data>
   <data name="RefreshTokenExchangeFailed" xml:space="preserve">
-    <value>refresh tokenን ወደ access token መቀየር አልተቻለም።</value>
+    <value>የማደሻ ቶከኑን ወደ መዳረሻ ቶከን መቀየር አልተቻለም።</value>
   </data>
   <data name="Replies" xml:space="preserve">
     <value>ምላሾች</value>
@@ -784,7 +784,7 @@
     <value>ተጨማሪ</value>
   </data>
   <data name="SignInAgain" xml:space="preserve">
-    <value>የTV refresh tokenን ወደ access token መቀየር አልተቻለም። እንደገና ይግቡና refresh token አሁንም ትክክለኛ መሆኑን ያረጋግጡ።</value>
+    <value>የቲቪ ማደሻ ቶከኑን ወደ መዳረሻ ቶከን መቀየር አልተቻለም። እንደገና ይግቡና የማደሻ ቶከኑ አሁንም ትክክለኛ መሆኑን ያረጋግጡ።</value>
   </data>
   <data name="SignInRequired" xml:space="preserve">
     <value>መግባት ያስፈልጋል</value>
@@ -796,10 +796,10 @@
     <value>በማሸብለያ አሞሌው ላይ የማስታወቂያ ክፍሎች</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
-    <value>ባለቀለም የSponsorBlock ክልሎችን አሳይ</value>
+    <value>ባለቀለም የSponsorBlock ክፍሎችን አሳይ</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
-    <value>ተመዝገብ</value>
+    <value>ለደንበኝነት ይመዝገቡ</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
     <value>ተመዝጋቢዎች</value>
@@ -820,7 +820,7 @@
     <value>YouTube የምዝገባ ጥያቄውን ውድቅ አደረገ።</value>
   </data>
   <data name="SubscriptionRejectedDetailed" xml:space="preserve">
-    <value>YouTube የምዝገባ ጥያቄውን ውድቅ አደረገ። TV token ትክክለኛ እና channel id የተገኘ መሆኑን ያረጋግጡ።</value>
+    <value>YouTube የምዝገባ ጥያቄውን ውድቅ አደረገ። የቲቪ ቶከኑ ትክክለኛ መሆኑን እና የሰርጡ መታወቂያ መገኘቱን ያረጋግጡ።</value>
   </data>
   <data name="SubtitleEarlier" xml:space="preserve">
     <value>   ቀደም (+0.25ሰ)</value>
@@ -829,10 +829,10 @@
     <value>   ዘግይቶ (-0.25ሰ)</value>
   </data>
   <data name="SubtitleReset" xml:space="preserve">
-    <value>መደበኛውን ማካካሻ መልስ (0.00 ሰ)</value>
+    <value>ወደ መደበኛ መልስ (0.00 ሰ)</value>
   </data>
   <data name="Subtitles" xml:space="preserve">
-    <value>ንዑስ ርዕሶች</value>
+    <value>የግርጌ ጽሁፎች</value>
   </data>
   <data name="SyncFormat" xml:space="preserve">
     <value>አስማማ፦ {0}</value>
@@ -850,7 +850,7 @@
     <value>በዚህ ሳምንት</value>
   </data>
   <data name="ThumbnailQuality" xml:space="preserve">
-    <value>የትንሽ ምስል ጥራት</value>
+    <value>የድንክዬ ጥራት</value>
   </data>
   <data name="Today" xml:space="preserve">
     <value>ዛሬ</value>
@@ -868,7 +868,7 @@
     <value>የጨዋታ ድምቀቶች</value>
   </data>
   <data name="TrendingMovieTrailers" xml:space="preserve">
-    <value>የፊልም ማስታወቂያዎች</value>
+    <value>የፊልም ትሬይለሮች</value>
   </data>
   <data name="TrendingMusicVideos" xml:space="preserve">
     <value>የሙዚቃ ቪዲዮዎች</value>
@@ -880,16 +880,16 @@
     <value>የቴክኖሎጂ ግምገማዎች</value>
   </data>
   <data name="TvTokenExchangeFailed" xml:space="preserve">
-    <value>የTV refresh tokenን ወደ access token መቀየር አልተቻለም።</value>
+    <value>የቲቪ ማደሻ ቶከኑን ወደ መዳረሻ ቶከን መቀየር አልተቻለም።</value>
   </data>
   <data name="TvTokenExchangeFailedDetailed" xml:space="preserve">
-    <value>የTV refresh tokenን ወደ access token መቀየር አልተቻለም። እንደገና ይግቡና refresh token አሁንም ትክክለኛ መሆኑን ያረጋግጡ።</value>
+    <value>የቲቪ ማደሻ ቶከኑን ወደ መዳረሻ ቶከን መቀየር አልተቻለም። እንደገና ይግቡና የማደሻ ቶከኑ አሁንም ትክክለኛ መሆኑን ያረጋግጡ።</value>
   </data>
   <data name="TvTokenMissing" xml:space="preserve">
-    <value>የTV refresh token አልተገኘም። እንደገና ይግቡና ይሞክሩ።</value>
+    <value>የቲቪ ማደሻ ቶከን አልተገኘም። እንደገና ይግቡና ይሞክሩ።</value>
   </data>
   <data name="TvTokenMissingDetailed" xml:space="preserve">
-    <value>የTV refresh token አልተገኘም። yt_refresh_token እንዲቀመጥ እንደገና ይግቡ፣ ከዚያ ይሞክሩ።</value>
+    <value>የቲቪ ማደሻ ቶከን አልተገኘም። yt_refresh_token እንዲቀመጥ እንደገና ይግቡ፣ ከዚያ ይሞክሩ።</value>
   </data>
   <data name="UnableLoadComments" xml:space="preserve">
     <value>አስተያየቶችን መጫን አልተቻለም።</value>
@@ -970,28 +970,28 @@
     <value>YouTube ቪዲዮ</value>
   </data>
   <data name="ClearDownloadedVideos" xml:space="preserve">
-    <value>የወረዱ ቪዲዮዎችን ያጽዱ</value>
+    <value>የወረዱ ቪዲዮዎችን አጽዳ</value>
   </data>
   <data name="ClearDownloadedVideosDescription" xml:space="preserve">
-    <value>ሁሉንም የወረዱ ቪዲዮዎችን እና የታሸጉ ጣቶች ይሰርዙ</value>
+    <value>ሁሉንም የወረዱ ቪዲዮዎች እና የተሸጎጡ ድንክዬዎች ሰርዝ</value>
   </data>
   <data name="ClearDownloadedVideosConfirmation" xml:space="preserve">
-    <value>ሁሉም የወረዱ ቪዲዮዎች እና ጣቶቻቸው በቋሚነት ይሰረዛሉ ።</value>
+    <value>ሁሉም የወረዱ ቪዲዮዎች እና ድንክዬዎቻቸው በቋሚነት ይሰረዛሉ።</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
-    <value>አጥፋ</value>
+    <value>አጽዳ</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>አጥፋ</value>
-  </data>
-  <data name="Cancel" xml:space="preserve">
     <value>ሰርዝ</value>
   </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>ይቅር</value>
+  </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>ድባባዊ ሁነታ</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>በአጫዋቹ ዙሪያ የቪዲዮውን ቀለሞች አደብዝዞ አሳይ</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1006,7 +1006,7 @@
     <value>መነሻ</value>
   </data>
   <data name="DiscordStatusSubscriptions" xml:space="preserve">
-    <value>ምዝገባዎች</value>
+    <value>የደንበኝነት ምዝገባዎች</value>
   </data>
   <data name="DiscordStatusSearch" xml:space="preserve">
     <value>በመፈለግ ላይ...</value>
@@ -1033,7 +1033,7 @@
     <value>በመፈለግ ላይ: {0}</value>
   </data>
   <data name="DiscordStatusChannelFormat" xml:space="preserve">
-    <value>ቻናል: {0}</value>
+    <value>ሰርጥ: {0}</value>
   </data>
   <data name="DiscordStatusPlaylistFormat" xml:space="preserve">
     <value>የማጫወቻ ዝርዝር: {0}</value>
@@ -1051,37 +1051,37 @@
     <value>የፍለጋ አሞሌውን መሃል ላይ አሳይ</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
-    <value>Mini player always on top</value>
+    <value>ትንሽ አጫዋች ሁልጊዜ ከላይ</value>
   </data>
   <data name="DesktopMiniPlayerWindowDescription" xml:space="preserve">
-    <value>Open the mini player in a separate always-on-top window</value>
+    <value>ትንሹን አጫዋች ሁልጊዜ ከላይ በሚሆን የተለየ መስኮት ክፈት</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableMobile" xml:space="preserve">
-    <value>Unavailable on Windows 10 Mobile</value>
+    <value>በWindows 10 Mobile ላይ አይገኝም</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableVS2015" xml:space="preserve">
-    <value>Available only in Visual Studio 2017 builds (SDK 15063+)</value>
+    <value>በVisual Studio 2017 ስሪቶች ላይ ብቻ ይገኛል (SDK 15063+)</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableOldWindows" xml:space="preserve">
-    <value>Requires Windows 10 version 1703 or newer</value>
+    <value>Windows 10 ስሪት 1703 ወይም ከዚያ በላይ ያስፈልጋል</value>
   </data>
   <data name="WebAccountSignIn" xml:space="preserve">
     <value>በአሳሽ ውስጥ መግባት</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>ይህን መለያ ለማጫወት ተጠቀም</value>
+    <value>ይህን መለያ ለማጫወት እና ለመነሻ ምክሮች ይጠቀሙ</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>ገብተዋል · ውጣ</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>በGoogle ገጽ ላይ ግባ፣ ወደ YouTube ተመለስ እና እሺን ተጫን።</value>
+    <value>በGoogle ገጽ ላይ ይግቡ፣ ወደ YouTube ይመለሱ እና እሺን ይጫኑ።</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
-    <value>መጀመሪያ ወደ Google መግባትን ጨርስ።</value>
+    <value>መጀመሪያ ወደ Google መግባትን ያጠናቅቁ።</value>
   </data>
   <data name="WebAccountSignInFailed" xml:space="preserve">
-    <value>መግባትን ማጠናቀቅ አልተቻለም። እንደገና ሞክር።</value>
+    <value>መግባትን ማጠናቀቅ አልተቻለም። እንደገና ይሞክሩ።</value>
   </data>
   <data name="CommentPlaceholder" xml:space="preserve">
     <value>አስተያየት ያክሉ...</value>
@@ -1126,7 +1126,7 @@
     <value>ወደ ቀጥታ ስርጭት ሂድ</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
-    <value>የአልወደድኩም ብዛት አሳይ</value>
+    <value>የአለመውደዶችን ብዛት አሳይ</value>
   </data>
   <data name="ShowDislikeCountDescription" xml:space="preserve">
     <value>ከReturn YouTube Dislike የተገኘ ግምት</value>
@@ -1136,5 +1136,659 @@
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>በWindows ኮምፒውተር እና Continuum በአግድም ሁኔታ</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>የእንቅልፍ ጊዜ ቆጣሪ</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>የቪድዮ ማብቂያ</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>የተረጋጋ የድምፅ መጠን</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>በርቷል</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>ምዕራፎች</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>የንግግር ጽሁፍ</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>በብዛት በድጋሚ የተጫወተ</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>የቅርጸ-ቁምፊ መጠን</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>የቅርጸ-ቁምፊ ቀለም</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>የዳራ ቀለም</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>የዳራ ብርሃን-ከልነት</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>ዳግም አስጀምር</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>የተለመደ</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>ነጭ</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>ቢጫ</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>አረንጓዴ</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>ሳያን</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>ሰማያዊ</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>ማጀንታ</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>ቀይ</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>ጥቁር</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>ምዕራፎች</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>የጽሁፍ ግልባጭ አሳይ</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>ተጨማሪ እርምጃዎች</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>ቀልብስ</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>ላፍታ አቁም</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>አጫውት</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>ወደ በኋላ ይመልከቱ ያስቀምጡ</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>ወደ አጫዋች ዝርዝር ያስቀምጡ</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>በኋላ ይመልከቱ</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>ዛሬ</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>ሁሉም</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>ቪዲዮዎች</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>ልጥፎች</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>ተመለስ</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>ይፈልጉ</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>አጋራ</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>ተጨማሪ</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>ከላይ</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>በጣም አዲስ</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>ተጨማሪ ቪዲዮዎች</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>ራስ-አጫውት</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>በራስሰር ማጫወት በርቷል</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>በራስሰር ማጫወት ጠፍቷል</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>በራስሰር ትርጉም</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>ቀዳሚ ቪድዮ</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>ቀጣይ ቪድዮ</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>ሙሉ ማያ</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>ተጨማሪ</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>መደበኛ</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>ተጨማሪ ያንብቡ</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>በዚህ ቪድዮ ውስጥ</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>ደንበኛ ለመሆን ተመዝግበዋል</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>ከደንበኝነት ምዝገባ ውጣ</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>አለመውደድ</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>አለመውደድን አስወግድ</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>መግለጫ</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>አስቀምጥ</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>የማጫወቻ ዝርዝሮች</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>ቪዲዮዎች</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>ታሪክ</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>ዕይታዎች</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>የፍለጋ ማጣሪያዎች</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>ዓይነት</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>የጊዜ መጠን</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>በተሰቀለበት ቀን</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>ቅድሚያ ስጥ</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>ባህሪዎች</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>ሁሉም</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>ቪዲዮዎች</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>ሰርጦች</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>የማጫወቻ ዝርዝሮች</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>ከ3 ደቂቃዎች በታች</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3 - 20 ደቂቃዎች</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>ከ20 ደቂቃዎች በላይ</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>ዛሬ</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>በዚህ ሳምንት</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>በዚህ ወር</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>በዚህ ዓመት</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>ጠቀሜታ</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>ታዋቂነት</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>የግርጌ ጽሁፎች</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>አካባቢ</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>ተገዝቷል</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>ጠቅላላ</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>መልሶ ማጫወት</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>የእርስዎ ውሂብ በYouTube ላይ</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>እገዛ</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>ሁሉም</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>በቅርብ ጊዜ የተሰቀሉ</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>ቪድዮ የለም</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>ይግቡ</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>በሚወዷቸው ቪዲዮዎች ይደሰቱ</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>ቀደም ሲል ወደ ወደዷቸው ወይም ወደ አስቀመጧቸው ቪድዮዎች ለመድረስ ይግቡ</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>ይግቡ</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>አዳዲስ ቪድዮዎች አያምልጥዎት</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>ከሚወዷቸው የYouTube ሰርጦች ዝማኔዎችን ለማየት ይግቡ</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>በአሳሽ መለያዎ በመግባት ከyoutube.com ጋር ተመሳሳይ የሆኑ ምክሮችን ይመልከቱ።</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>የእንቅልፍ ጊዜ ቆጣሪው አብቅቷል። ማየት ለመቀጠል መታ ያድርጉ።</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} ደቂቃ</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>ቪዲዮውን ደጋግም</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>የንግግር ጽሁፉን መጫን አልተቻለም።</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>ወደ ቲቪ ውሰድ</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>በቲቪው ላይ YouTubeን ይክፈቱና ወደ ቅንብሮች &gt; በቲቪ ኮድ ያገናኙ ይሂዱ። እዚያ የሚታየውን ኮድ እዚህ ያስገቡ።</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>የቲቪ ኮድ (12 አሃዞች)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>አገናኝ</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>የቲቪ ኮዱ ትክክል አይደለም። 12ቱን አሃዞች ይፈትሹና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>ከቲቪው ጋር መገናኘት አልተቻለም። እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>በ{0} ላይ እየተጫወተ ነው</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>ለመጀመር በቲቪው ላይ YouTubeን ይክፈቱ።</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>ግንኙነት አቋርጥ</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>ይህን ቲቪ እርሳ</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>የመግለጫ ጽሑፍ ቅጥ</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>ቅርጸ-ቁምፊ</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>ሳንስ ሰሪፍ</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>ሰሪፍ</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>እኩል ስፋት</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>ፍላጎት የለኝም</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>ሰርጡን አትምከር</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>ቪዲዮ ተወግዷል</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>ከዚህ ሰርጥ ቪዲዮዎችን ዳግም አንመክርዎትም</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube ጥያቄውን አልተቀበለም። እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>በወረፋው ላይ ቀጥሎ አጫውት</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>ቪዲዮ ወደ ወረፋ ታክሏል</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>ቪዲዮ አስቀምጥ ወደ…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>ቀጥታ</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>ሁሉም የደንበኝነት ምዝገባዎች</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>ሀ-ፐ</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>አዲስ እንቅስቃሴ</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>በጣም ተዛማጅ</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>ፍላጎት የለኝም</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>ሰርጥ አሳይ</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} መውደዶች</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} አለመውደዶች</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>ምላሾች</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>ለመክፈት መታ ያድርጉ</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>አሁን አጫውት</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>መግለጫ ጽሑፎች ጠፍተዋል</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>መግለጫ ጽሑፎች በርተዋል፦ {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>መግለጫ ጽሑፎችን አጥፋ</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>የመግለጫ ጽሑፍ ጊዜ</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>ቀጣዩ በ{0} ውስጥ</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>አሳንስ</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>ማያ ቆልፍ</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>ቪዲዮውን ደጋግም</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>ራስ-ሰር ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>ለአሁኑ ቪዲዮ ጥራት</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>ራስ-ሰር (የሚመከር)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>ለእርስዎ ሁኔታዎች ምርጡን ተሞክሮ ለመስጠት ይስተካከላል</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>ከፍ ያለ የስዕል ጥራት</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>ተጨማሪ ውሂብ ይጠቀማል</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>ውሂብ ቆጣቢ</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>ዝቅ ያለ የስዕል ጥራት</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>የላቀ</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>የተወሰነ የምስል ጥራት ይምረጡ</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>ይህ ምርጫ ለአሁኑ ቪዲዮ ብቻ ነው የሚሠራው። የሁሉንም ቪዲዮዎች ጥራት ለመቀየር ወደ እርስዎ &gt; ቅንብሮች ይሂዱ።</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 ሰዓት</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>በቪዲዮ ውስጥ ይፈልጉ</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>የግርጌ ጽሁፎች አይገኙም</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>የታተመው</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>መለያ ቀይር</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>የGoogle መለያ</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>ሰርጥ አሳይ</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>የእርስዎ ቪዲዮዎች</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} ታይተዋል</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>አዲስ አጫዋች ዝርዝር</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>ርዕስ ይምረጡ</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>ፍጠር</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>አጫዋች ዝርዝር ተፈጥሯል</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>አጫዋች ዝርዝሩን መፍጠር አልተቻለም</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>የግል</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>ያልተዘረዘረ</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>ይፋዊ</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>በቅርብ ጊዜ የታከሉ</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>የዕይታ ታሪክ ይፈልጉ</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>ከዕይታ ታሪክ አስወግድ</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>ከዕይታ ታሪክ ተወግዷል</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>ሁሉንም ታሪክ አስተዳድር</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>ተሰቅሏል፦ {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>ማሳወቂያዎች</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>የግል</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>ማንኛውም</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>በማንኛውም ጊዜ</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>ቀጥታ</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>ተግብር</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>ከፍለጋ ታሪክ አስወግድ</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>ውሂብ ቁጠባ</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>ዳራ እና ውርዶች</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>ግዢዎች እና አባልነቶች</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>የሂሳብ አከፋፈል እና ክፍያዎች</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>ግላዊነት</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>የቪዲዮ እና ኦዲዮ ምርጫዎች</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>እገዛ እና መመሪያ</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>የYouTube አገልግሎት ውል</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>በ{0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube በአሁኑ ጊዜ የዚህን መሣሪያ መግቢያ እየተቀበለ አይደለም። ይህ ከቀጠለ እንደገና ይግቡ።</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>ወደ Google መለያዎ እንዴት እንደሚገቡ ይምረጡ።</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>የሚመከር</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>ኢሜይል እና የይለፍ ቃል</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>ሁሉም ነገር ይሠራል፦ በYouTube ላይ ያሉት ተመሳሳይ ምክሮች እንዲሁም አስተያየቶች፣ የሕዝብ አስተያየት መስጫዎች እና ማሳወቂያዎች።</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>በኢሜይል እና በይለፍ ቃል ቀጥል</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>የይለፍ ቃልዎን የሚያስገቡት በራሱ በGoogle ገጽ ላይ ነው። መተግበሪያው ሊያገኘው አይችልም።</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>የይለፍ ቃልዎን እዚህ ሳይተይቡ ሌላ ስልክ በመጠቀም ይግቡ። ይህ የYouTube ለቲቪ መግቢያን ይጠቀማል እና ገደቦች አሉት፦</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>ምክሮቹ እና ምድቦቹ የYouTube ለቲቪ ናቸው፤ ከይፋዊው መተግበሪያ ሊለዩ ይችላሉ።</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>አስተያየቶችን መጻፍ ወይም በሕዝብ አስተያየት መስጫዎች ላይ ድምፅ መስጠት አይችሉም።</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>ማሳወቂያዎች ከደንበኝነት ምዝገባዎችዎ የመጡ አዳዲስ ቪዲዮዎችን ብቻ ያሳያሉ።</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>QR ኮዱን ተጠቀም</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>ወይም በሌላ መሣሪያ ላይ ወደ youtube.com/activate ይሂዱና ይህን ኮድ ያስገቡ፦</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>በሌላ መንገድ ይግቡ</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>ይህን ባህሪ ለመጠቀም ይግቡ።</value>
   </data>
 </root>

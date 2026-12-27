@@ -133,6 +133,9 @@
       <DependentUpon>Channel.xaml</DependentUpon>
     </Compile>
     <Compile Include="FastObservableCollection.cs" />
+    <Compile Include="UiThread.cs" />
+    <Compile Include="NetworkState.cs" />
+    <Compile Include="TabPageCache.cs" />
     <Compile Include="FluentGlassEffectHelper.cs" />
     <Compile Include="ResponsiveLayout.cs" />
     <Compile Include="Localization.cs" />
@@ -165,6 +168,7 @@
       <DependentUpon>History.xaml</DependentUpon>
     </Compile>
     <Compile Include="Innertube\FastJson.cs" />
+    <Compile Include="Innertube\Json.cs" />
     <Compile Include="Innertube\InnertubeRequestCoordinator.cs" />
     <Compile Include="Innertube\PlaybackResolver.cs" />
     <Compile Include="Innertube\PlaybackMediaStream.cs" />
@@ -181,6 +185,63 @@
     <Compile Include="Innertube\Config.GuestHome.cs" />
     <Compile Include="Innertube\Config.LiveHome.cs" />
     <Compile Include="Innertube\Config.Performance.cs" />
+    <Compile Include="Innertube\Config.PersonalHome.cs" />
+    <Compile Include="SleepTimer.cs" />
+    <Compile Include="SubtitleStyle.cs" />
+    <Compile Include="CustomVideoPlayer.Gestures.cs" />
+    <Compile Include="CustomVideoPlayer.Extras.cs" />
+    <Compile Include="CustomVideoPlayer.Cast.cs" />
+    <Compile Include="Video.PlaybackExtras.cs" />
+    <Compile Include="Video.Cast.cs" />
+    <Compile Include="Home.Feedback.cs" />
+    <Compile Include="Home.Posts.cs" />
+    <Compile Include="Subscriptions.Posts.cs" />
+    <Compile Include="PullToRefresh.cs" />
+    <Compile Include="CompactNumber.cs" />
+    <Compile Include="SignInPromo.cs" />
+    <Compile Include="Innertube\GuestSession.cs" />
+    <Compile Include="SearchFilterDialog.cs" />
+    <Compile Include="Settings.Groups.cs" />
+    <Compile Include="Channel.Home.cs" />
+    <Compile Include="Innertube\Config.AccountPlaylists.cs" />
+    <Compile Include="Innertube\Config.NewPlaylist.cs" />
+    <Compile Include="Innertube\Config.Notifications.cs" />
+    <Compile Include="PlaylistPicture.cs" />
+    <Compile Include="AllPlaylists.xaml.cs">
+      <DependentUpon>AllPlaylists.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Shorts.Layout.cs" />
+    <Compile Include="Innertube\Config.ShortDetails.cs" />
+    <Compile Include="Video.InVideo.cs" />
+    <Compile Include="Video.PlayerMenu.cs" />
+    <Compile Include="CustomVideoPlayer.Controls.cs" />
+    <Compile Include="Video.CompactLayout.cs" />
+    <Compile Include="AccountNews.cs" />
+    <Compile Include="ShortsGrid.cs" />
+    <Compile Include="PageTitleBar.cs" />
+    <Compile Include="Subscriptions.Chips.cs" />
+    <Compile Include="Innertube\Config.Subscriptions.cs" />
+    <Compile Include="AllSubscriptions.xaml.cs">
+      <DependentUpon>AllSubscriptions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ActionSheet.cs" />
+    <Compile Include="SessionEndedNotice.cs" />
+    <Compile Include="PhoneMiniPlayer.cs" />
+    <Compile Include="RoundedClip.cs" />
+    <Compile Include="Video.MinimizeDrag.cs" />
+    <Compile Include="CardMenu.cs" />
+    <Compile Include="Notice.cs" />
+    <Compile Include="HidingHeader.cs" />
+    <Compile Include="Innertube\Config.Posts.cs" />
+    <Compile Include="Post.xaml.cs">
+      <DependentUpon>Post.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PostCard.xaml.cs">
+      <DependentUpon>PostCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Innertube\Config.VideoExtras.cs" />
+    <Compile Include="Innertube\Config.Feedback.cs" />
+    <Compile Include="Innertube\LoungeSession.cs" />
     <Compile Include="Innertube\Config.Playlists.cs" />
     <Compile Include="Innertube\InnertubeEndpoints.cs" />
     <Compile Include="Innertube\OAuthClient.cs" />
@@ -239,6 +300,9 @@
     <Compile Include="Shorts.xaml.cs">
       <DependentUpon>Shorts.xaml</DependentUpon>
     </Compile>
+    <Compile Include="CommentFeed.cs" />
+    <Compile Include="CommentPicture.cs" />
+    <Compile Include="WebPAnimation.cs" />
     <Compile Include="CommentComposer.xaml.cs">
       <DependentUpon>CommentComposer.xaml</DependentUpon>
     </Compile>
@@ -403,6 +467,22 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="AllSubscriptions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="AllPlaylists.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Post.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="PostCard.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Home.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -496,7 +576,9 @@
          copies launched from this project tree, otherwise Deploy cannot replace AppX\Discord. -->
     <Exec ContinueOnError="true" Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command &quot;$root=[IO.Path]::GetFullPath('$(MSBuildProjectDirectory)'); foreach($item in (Get-Process -Name DiscordBridge -ErrorAction SilentlyContinue)){ try { if($item.Path -and $item.Path.StartsWith($root,[StringComparison]::OrdinalIgnoreCase)){ Stop-Process -Id $item.Id -Force -ErrorAction SilentlyContinue } } catch {} }; exit 0&quot;" />
   </Target>
-  <Target Name="BuildDiscordBridge" BeforeTargets="PrepareForBuild">
+  <!-- Building it needs the .NET Framework 4.5 targeting pack. With SkipDiscordBridge=true the
+       helper already in Discord\Bridge\bin is packed instead. -->
+  <Target Name="BuildDiscordBridge" BeforeTargets="PrepareForBuild" Condition="'$(SkipDiscordBridge)' != 'true'">
     <MSBuild Projects="Discord\Bridge\DiscordBridge.csproj" Targets="Build" RemoveProperties="OutputPath;BaseIntermediateOutputPath;IntermediateOutputPath;AppxPackageDir;AppxBundle" Properties="Configuration=$(Configuration);Platform=x86" />
   </Target>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

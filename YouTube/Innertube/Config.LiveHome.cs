@@ -3,29 +3,21 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 using YouTube.Innertube;
 
 public static partial class Config
 {
     // Troubadour YTApi.liveFeed: TV's live topic for signed-in accounts,
     // and the public youtube.com/live channel for guests.
-    internal static bool IsLiveHomeCategory(HomeCategoryItem category)
-    {
-        return category != null && string.Equals(category.BrowseId, "FEtopics_live", StringComparison.Ordinal);
-    }
-
-    private static async Task<List<VideoCardItem>> GetLiveHomeVideosAsync(string refreshToken)
-    {
-        var page = await GetLiveHomePageAsync(refreshToken, null).ConfigureAwait(false);
-        return page.Videos;
-    }
-
-    public static async Task<HomeRecommendationsPage> GetLiveHomePageAsync(string refreshToken, string continuationToken)
+    // The other TV topics (music, gaming, ...) share the request and only exist signed in.
+    private static async Task<HomeRecommendationsPage> GetTvTopicPageAsync(
+        string refreshToken, string browseId, string continuationToken)
     {
         await WebAccountSession.InitializeAsync().ConfigureAwait(false);
         var owner = PlaybackResolver.AccountKey;
-        var browser = WebAccountSession.IsSignedIn;
+        // These chips belong to the QR account's TV Home, so prefer its token.
+        var browser = WebAccountSession.IsSignedIn && string.IsNullOrWhiteSpace(refreshToken);
         var accessToken = browser || string.IsNullOrWhiteSpace(refreshToken)
             ? string.Empty : await RefreshAccessTokenAsync(refreshToken).ConfigureAwait(false);
         if (owner != PlaybackResolver.AccountKey) throw new OperationCanceledException();
@@ -51,7 +43,7 @@ public static partial class Config
         }
         var payload = new JsonObject { ["context"] = new JsonObject { ["client"] = client } };
         if (string.IsNullOrWhiteSpace(continuationToken))
-            payload["browseId"] = JsonValue.CreateStringValue(signedIn ? "FEtopics_live" : "UC4R8DWoMoI7CAwX8_LjQHig");
+            payload["browseId"] = JsonValue.CreateStringValue(signedIn ? browseId : "UC4R8DWoMoI7CAwX8_LjQHig");
         else payload["continuation"] = JsonValue.CreateStringValue(continuationToken);
 
         JsonObject root;
@@ -84,18 +76,25 @@ public static partial class Config
         if (signedIn && IsHistoryResponseSignedOut(root))
             throw new InvalidOperationException("Live Home account session rejected.");
 
-        var contents = LiveHomeContents(root);
-        var page = new HomeRecommendationsPage();
-        var shorts = new List<VideoCardItem>();
-        var added = 0;
+        var page = new HomeRecommendationsPage { Source = signedIn ? HomeFeedSource.Tv : HomeFeedSource.Guest };
         // Parse the complete page. A section continuation advances to other shelves;
         // truncating to Home's usual 12 cards would silently lose the rest of this page.
-        ExtractHistoryItemsFromValue(contents, new HashSet<string>(StringComparer.OrdinalIgnoreCase),
-            page.Videos, shorts, ref added, 0);
-        page.ContinuationToken = LiveHomeContinuation(contents);
-        System.Diagnostics.Debug.WriteLine("[Home][Live] Parsed " + page.Videos.Count + " videos; hasNext="
+        ReadTvHomePage(root, page, 0);
+        if (!browser && signedIn)
+            page.DeferredEnrichment = HydrateChannelThumbnailsSafeAsync(page.Videos, accessToken);
+        System.Diagnostics.Debug.WriteLine("[Home][" + browseId + "] Parsed " + page.Videos.Count + " videos; hasNext="
             + !string.IsNullOrWhiteSpace(page.ContinuationToken));
         return page;
+    }
+
+    // Every TV shelf has its own cursor; only the section list's cursor advances the page.
+    private static void ReadTvHomePage(JsonObject root, HomeRecommendationsPage page, int count)
+    {
+        var contents = LiveHomeContents(root);
+        var added = 0;
+        ExtractHistoryItemsFromValue(contents, new HashSet<string>(StringComparer.OrdinalIgnoreCase),
+            page.Videos, new List<VideoCardItem>(), ref added, count);
+        page.ContinuationToken = LiveHomeContinuation(contents);
     }
 
     private static IJsonValue LiveHomeContents(JsonObject root)

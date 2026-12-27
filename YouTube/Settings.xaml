@@ -35,35 +35,23 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="56" />
+            <RowDefinition Height="48" />
             <RowDefinition Height="*" />
             <RowDefinition Height="52" />
         </Grid.RowDefinitions>
 
-        <local:Navbar Grid.Column="0" Grid.ColumnSpan="2" x:Name="navbar" Grid.Row="0" Canvas.ZIndex="30" />
+        <local:PageTitleBar x:Name="TitleBar" Grid.Column="1" Canvas.ZIndex="30" />
 
-        <Grid Grid.Column="1" Grid.Row="0" Grid.RowSpan="3" Background="{ThemeResource AppBackgroundBrush}">
+        <Grid Grid.Column="1" Grid.Row="1" Grid.RowSpan="2" Background="{ThemeResource AppBackgroundBrush}">
             <ScrollViewer VerticalScrollBarVisibility="Auto"
                           HorizontalScrollBarVisibility="Disabled"
                           ZoomMode="Disabled">
-                <StackPanel local:SideTabbarController.BottomInset="52" Padding="0,68,0,82">
-                    <TextBlock x:Uid="Loc_Settings_Text"
-                               Foreground="{ThemeResource AppPrimaryTextBrush}"
-                               FontSize="22"
-                               FontWeight="SemiBold"
-                               VerticalAlignment="Center"
-                               Margin="18,0,18,22" />
+                <StackPanel local:SideTabbarController.BottomInset="52" Padding="0,0,0,82">
+                    <StackPanel x:Name="GroupRows" />
+                    <StackPanel x:Name="SettingsRows">
 
-                    <TextBlock x:Uid="Loc_Account_Text"
-                               Foreground="{ThemeResource AppPrimaryTextBrush}"
-                               FontSize="17"
-                               FontWeight="Bold"
-                               Margin="18,0,18,10" 
-                               TextWrapping="NoWrap"
-                               TextTrimming="CharacterEllipsis"
-                               MaxLines="1" />
 
-                    <Button Style="{StaticResource SettingsIconButtonStyle}"
+                    <Button x:Name="LogoutRow" Style="{StaticResource SettingsIconButtonStyle}"
                             Height="52"
                             HorizontalAlignment="Stretch"
                             Click="LogoutButton_Click">
@@ -78,7 +66,7 @@
                                    Height="23"
                                    Stretch="Uniform"
                                    VerticalAlignment="Center" />
-                            <TextBlock x:Uid="Loc_LogOut_Text" Grid.Column="1"
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_LogOut_Text" Grid.Column="1"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
                                        VerticalAlignment="Center"
@@ -102,27 +90,19 @@
                             <FontIcon Grid.Column="0" Glyph="&#xE774;" FontSize="23"
                                       Foreground="{ThemeResource AppPrimaryTextBrush}" VerticalAlignment="Center" />
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="18,0,12,0">
-                                <TextBlock x:Name="WebAccountLabelText" FontSize="16" TextWrapping="Wrap"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="WebAccountLabelText" FontSize="16" TextWrapping="Wrap"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}" />
-                                <TextBlock x:Name="WebAccountDescriptionText" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="WebAccountDescriptionText" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}" />
                             </StackPanel>
-                            <TextBlock x:Name="WebAccountValueText" Grid.Column="2" MaxWidth="100" FontSize="13"
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="WebAccountValueText" Grid.Column="2" MaxWidth="100" FontSize="13"
                                        TextWrapping="Wrap" VerticalAlignment="Center"
                                        Foreground="{ThemeResource AppSecondaryTextBrush}" />
                         </Grid>
                     </Button>
 
-                    <TextBlock x:Uid="SettingsLanguageSection"
-                               Foreground="{ThemeResource AppPrimaryTextBrush}"
-                               FontSize="17"
-                               FontWeight="Bold"
-                               Margin="18,22,18,10" 
-                               TextWrapping="NoWrap"
-                               TextTrimming="CharacterEllipsis"
-                               MaxLines="1" />
 
-                    <Button Style="{StaticResource SettingsIconButtonStyle}"
+                    <Button x:Name="LanguageRow" Style="{StaticResource SettingsIconButtonStyle}"
                             Height="52"
                             HorizontalAlignment="Stretch"
                             Click="LanguageButton_Click">
@@ -138,7 +118,7 @@
                                    Height="23"
                                    Stretch="Uniform"
                                    VerticalAlignment="Center" />
-                            <TextBlock x:Uid="SettingsLanguageLabel"
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="SettingsLanguageLabel"
                                        Grid.Column="1"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
@@ -152,7 +132,7 @@
                                         HorizontalAlignment="Right"
                                         VerticalAlignment="Center"
                                         Margin="8,0,0,0">
-                                <TextBlock x:Name="LanguageValueText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="LanguageValueText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="13"
                                            VerticalAlignment="Center" 
@@ -171,16 +151,8 @@
                         </Grid>
                     </Button>
 
-                    <TextBlock x:Name="AppearanceSectionText"
-                               Foreground="{ThemeResource AppPrimaryTextBrush}"
-                               FontSize="17"
-                               FontWeight="Bold"
-                               Margin="18,22,18,10" 
-                               TextWrapping="NoWrap"
-                               TextTrimming="CharacterEllipsis"
-                               MaxLines="1" />
 
-                    <Button Style="{StaticResource SettingsIconButtonStyle}"
+                    <Button x:Name="ThemeRow" Style="{StaticResource SettingsIconButtonStyle}"
                             Height="52"
                             HorizontalAlignment="Stretch"
                             Click="ThemeButton_Click">
@@ -196,7 +168,7 @@
                                    Height="23"
                                    Stretch="Uniform"
                                    VerticalAlignment="Center" />
-                            <TextBlock x:Name="ThemeLabelText"
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ThemeLabelText"
                                        Grid.Column="1"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
@@ -210,7 +182,7 @@
                                         HorizontalAlignment="Right"
                                         VerticalAlignment="Center"
                                         Margin="8,0,0,0">
-                                <TextBlock x:Name="ThemeValueText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ThemeValueText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="13"
                                            VerticalAlignment="Center" 
@@ -249,13 +221,13 @@
                             <StackPanel Grid.Column="1"
                                         VerticalAlignment="Center"
                                         Margin="18,0,12,0">
-                                <TextBlock x:Name="GlassEffectLabelText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="GlassEffectLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />
-                                <TextBlock x:Name="GlassEffectDescriptionText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="GlassEffectDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
@@ -270,7 +242,6 @@
                                 <Border x:Name="GlassEffectToggleTrack"
                                         Width="46"
                                         Height="26"
-                                        Background="Transparent"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -305,13 +276,13 @@
                             <StackPanel Grid.Column="1"
                                         VerticalAlignment="Center"
                                         Margin="18,0,12,0">
-                                <TextBlock x:Name="LandscapeNavbarSearchModeLabelText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="LandscapeNavbarSearchModeLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />
-                                <TextBlock x:Name="LandscapeNavbarSearchModeDescriptionText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="LandscapeNavbarSearchModeDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
@@ -326,7 +297,6 @@
                                 <Border x:Name="LandscapeNavbarSearchModeToggleTrack"
                                         Width="46"
                                         Height="26"
-                                        Background="Transparent"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -355,16 +325,15 @@
                                       Foreground="{ThemeResource AppPrimaryTextBrush}"
                                       VerticalAlignment="Center" />
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="18,0,12,0">
-                                <TextBlock x:Name="SideTabbarLabelText" FontSize="16"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="SideTabbarLabelText" FontSize="16"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            TextTrimming="CharacterEllipsis" MaxLines="1" />
-                                <TextBlock x:Name="SideTabbarDescriptionText" FontSize="12" Margin="0,2,0,0"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="SideTabbarDescriptionText" FontSize="12" Margin="0,2,0,0"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            TextTrimming="CharacterEllipsis" MaxLines="1" />
                             </StackPanel>
                             <Grid Grid.Column="2" Width="46" Height="26" VerticalAlignment="Center">
-                                <Border x:Name="SideTabbarToggleTrack" Width="46" Height="26"
-                                        Background="Transparent" CornerRadius="13" />
+                                <Border x:Name="SideTabbarToggleTrack" Width="46" Height="26" CornerRadius="13" />
                                 <Ellipse Width="20" Height="20" Fill="{ThemeResource ToggleKnobBrush}"
                                          HorizontalAlignment="Left" Margin="3,3,0,3">
                                     <Ellipse.RenderTransform>
@@ -395,13 +364,13 @@
                             <StackPanel Grid.Column="1"
                                         VerticalAlignment="Center"
                                         Margin="18,0,12,0">
-                                <TextBlock x:Name="VideoAmbientEffectLabelText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="VideoAmbientEffectLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />
-                                <TextBlock x:Name="VideoAmbientEffectDescriptionText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="VideoAmbientEffectDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
@@ -416,7 +385,6 @@
                                 <Border x:Name="VideoAmbientEffectToggleTrack"
                                         Width="46"
                                         Height="26"
-                                        Background="Transparent"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -451,13 +419,13 @@
                             <StackPanel Grid.Column="1"
                                         VerticalAlignment="Center"
                                         Margin="18,0,12,0">
-                                <TextBlock x:Name="ShortsFeatureLabelText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ShortsFeatureLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />
-                                <TextBlock x:Name="ShortsFeatureDescriptionText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ShortsFeatureDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
@@ -472,7 +440,6 @@
                                 <Border x:Name="ShortsFeatureToggleTrack"
                                         Width="46"
                                         Height="26"
-                                        Background="Transparent"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -500,18 +467,17 @@
                             <Image Grid.Column="0" local:ThemeAsset.Path="Assets/player/dislike.png"
                                    Width="23" Height="23" Stretch="Uniform" VerticalAlignment="Center" />
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="18,0,12,0">
-                                <TextBlock x:Name="ShowDislikesLabelText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ShowDislikesLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16" TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis" MaxLines="1" />
-                                <TextBlock x:Name="ShowDislikesDescriptionText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ShowDislikesDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12" Margin="0,2,0,0" TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis" MaxLines="1" />
                             </StackPanel>
                             <Grid Grid.Column="2" Width="46" Height="26" VerticalAlignment="Center">
-                                <Border x:Name="ShowDislikesToggleTrack" Width="46" Height="26"
-                                        Background="Transparent" CornerRadius="13" />
+                                <Border x:Name="ShowDislikesToggleTrack" Width="46" Height="26" CornerRadius="13" />
                                 <Ellipse Width="20" Height="20" Fill="{ThemeResource ToggleKnobBrush}"
                                          HorizontalAlignment="Left" Margin="3,3,0,3">
                                     <Ellipse.RenderTransform>
@@ -542,13 +508,13 @@
                             <StackPanel Grid.Column="1"
                                         VerticalAlignment="Center"
                                         Margin="18,0,12,0">
-                                <TextBlock x:Name="DiscordPresenceLabelText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DiscordPresenceLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />
-                                <TextBlock x:Name="DiscordPresenceDescriptionText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DiscordPresenceDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
@@ -563,7 +529,6 @@
                                 <Border x:Name="DiscordPresenceToggleTrack"
                                         Width="46"
                                         Height="26"
-                                        Background="Transparent"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -596,13 +561,13 @@
                             <StackPanel Grid.Column="1"
                                         VerticalAlignment="Center"
                                         Margin="18,0,12,0">
-                                <TextBlock x:Name="DesktopMiniPlayerWindowLabelText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DesktopMiniPlayerWindowLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />
-                                <TextBlock x:Name="DesktopMiniPlayerWindowDescriptionText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DesktopMiniPlayerWindowDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
@@ -617,7 +582,6 @@
                                 <Border x:Name="DesktopMiniPlayerWindowToggleTrack"
                                         Width="46"
                                         Height="26"
-                                        Background="Transparent"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -650,13 +614,13 @@
                             <StackPanel Grid.Column="1"
                                         VerticalAlignment="Center"
                                         Margin="18,0,12,0">
-                                <TextBlock x:Name="LiveTileLabelText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="LiveTileLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16" 
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />
-                                <TextBlock x:Name="LiveTileDescriptionText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="LiveTileDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                           
@@ -672,7 +636,6 @@
                                 <Border x:Name="LiveTileToggleTrack"
                                         Width="46"
                                         Height="26"
-                                        Background="Transparent"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -687,16 +650,8 @@
                         </Grid>
                     </Button>
 
-                    <TextBlock x:Uid="Loc_Video_Text"
-                               Foreground="{ThemeResource AppPrimaryTextBrush}"
-                               FontSize="17"
-                               FontWeight="Bold"
-                               Margin="18,22,18,10" 
-                               TextWrapping="NoWrap"
-                               TextTrimming="CharacterEllipsis"
-                               MaxLines="1" />
 
-                    <Button Style="{StaticResource SettingsIconButtonStyle}"
+                    <Button x:Name="PreferredQualityRow" Style="{StaticResource SettingsIconButtonStyle}"
                             Height="52"
                             HorizontalAlignment="Stretch"
                             Click="PreferredQualityButton_Click">
@@ -712,7 +667,7 @@
                                    Height="23"
                                    Stretch="Uniform"
                                    VerticalAlignment="Center" />
-                            <TextBlock x:Uid="Loc_PreferredVideoQuality_Text" Grid.Column="1"
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_PreferredVideoQuality_Text" Grid.Column="1"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
                                        VerticalAlignment="Center"
@@ -725,7 +680,7 @@
                                         HorizontalAlignment="Right"
                                         VerticalAlignment="Center"
                                         Margin="8,0,0,0">
-                                <TextBlock x:Uid="Loc_Auto_Text" x:Name="PreferredQualityValueText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Auto_Text" x:Name="PreferredQualityValueText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="13"
                                            VerticalAlignment="Center" 
@@ -744,7 +699,7 @@
                         </Grid>
                     </Button>
 
-                    <Button Style="{StaticResource SettingsIconButtonStyle}"
+                    <Button x:Name="PreferredShortsQualityRow" Style="{StaticResource SettingsIconButtonStyle}"
                             Height="52"
                             HorizontalAlignment="Stretch"
                             Click="PreferredShortsQualityButton_Click">
@@ -760,7 +715,7 @@
                                    Height="23"
                                    Stretch="Uniform"
                                    VerticalAlignment="Center" />
-                            <TextBlock x:Uid="Loc_PreferredShortsQuality_Text" Grid.Column="1"
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_PreferredShortsQuality_Text" Grid.Column="1"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
                                        VerticalAlignment="Center"
@@ -773,7 +728,7 @@
                                         HorizontalAlignment="Right"
                                         VerticalAlignment="Center"
                                         Margin="8,0,0,0">
-                                <TextBlock x:Uid="Loc_Auto_Text" x:Name="PreferredShortsQualityValueText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Auto_Text" x:Name="PreferredShortsQualityValueText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="13"
                                            VerticalAlignment="Center" 
@@ -793,7 +748,7 @@
                     </Button>
 
 
-                    <Button Style="{StaticResource SettingsIconButtonStyle}"
+                    <Button x:Name="ThumbnailQualityRow" Style="{StaticResource SettingsIconButtonStyle}"
                             Height="52"
                             HorizontalAlignment="Stretch"
                             Click="ThumbnailQualityButton_Click">
@@ -809,7 +764,7 @@
                                    Height="23"
                                    Stretch="Uniform"
                                    VerticalAlignment="Center" />
-                            <TextBlock x:Name="ThumbnailQualityLabelText"
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ThumbnailQualityLabelText"
                                        Grid.Column="1"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
@@ -823,7 +778,7 @@
                                         HorizontalAlignment="Right"
                                         VerticalAlignment="Center"
                                         Margin="8,0,0,0">
-                                <TextBlock x:Name="ThumbnailQualityValueText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ThumbnailQualityValueText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="13"
                                            VerticalAlignment="Center" 
@@ -858,18 +813,18 @@
                                    Width="23" Height="23" Stretch="Uniform" />
                             <StackPanel Grid.Column="1" Margin="18,0,12,0"
                                         VerticalAlignment="Center">
-                                <TextBlock x:Name="DownloadFolderLabelText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DownloadFolderLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16" MaxLines="1"
                                            TextTrimming="CharacterEllipsis" />
-                                <TextBlock x:Name="DownloadFolderDescriptionText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DownloadFolderDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12" Margin="0,2,0,0" MaxLines="1"
                                            TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <StackPanel Grid.Column="2" Orientation="Horizontal"
                                         VerticalAlignment="Center">
-                                <TextBlock x:Name="DownloadFolderValueText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DownloadFolderValueText"
                                            MaxWidth="120" MaxLines="1"
                                            TextTrimming="CharacterEllipsis"
                                            FontSize="13"
@@ -899,12 +854,12 @@
                             <StackPanel Grid.Column="1"
                                         Margin="18,0,0,0"
                                         VerticalAlignment="Center">
-                                <TextBlock x:Name="ClearDownloadedVideosLabelText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ClearDownloadedVideosLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
                                            MaxLines="1"
                                            TextTrimming="CharacterEllipsis" />
-                                <TextBlock x:Name="ClearDownloadedVideosDescriptionText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ClearDownloadedVideosDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
@@ -936,13 +891,13 @@
                             <StackPanel Grid.Column="1"
                                         VerticalAlignment="Center"
                                         Margin="18,0,12,0">
-                                <TextBlock x:Name="ChannelIconsLabelText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ChannelIconsLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16" 
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />
-                                <TextBlock x:Name="ChannelIconsDescriptionText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ChannelIconsDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0" 
@@ -958,7 +913,6 @@
                                 <Border x:Name="ChannelIconsToggleTrack"
                                         Width="46"
                                         Height="26"
-                                        Background="{ThemeResource AppMutedTextBrush}"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -987,13 +941,13 @@
                             <StackPanel Grid.Column="0"
                                         VerticalAlignment="Center"
                                         Margin="0,0,12,0">
-                                <TextBlock x:Uid="Loc_SeekPreview_Text"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_SeekPreview_Text"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16" 
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />
-                                <TextBlock x:Uid="Loc_ShowVideoThumbnailWhileSeeking_Text"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_ShowVideoThumbnailWhileSeeking_Text"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0" 
@@ -1009,7 +963,6 @@
                                 <Border x:Name="ScrubPreviewToggleTrack"
                                         Width="46"
                                         Height="26"
-                                        Background="{ThemeResource AppMutedTextBrush}"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -1039,13 +992,13 @@
                             <StackPanel Grid.Column="0"
                                         VerticalAlignment="Center"
                                         Margin="0,0,12,0">
-                                <TextBlock x:Name="SponsorMarkersLabelText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="SponsorMarkersLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />
-                                <TextBlock x:Name="SponsorMarkersDescriptionText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="SponsorMarkersDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
@@ -1061,7 +1014,6 @@
                                 <Border x:Name="SponsorMarkersToggleTrack"
                                         Width="46"
                                         Height="26"
-                                        Background="{ThemeResource AppMutedTextBrush}"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -1090,13 +1042,13 @@
                             <StackPanel Grid.Column="0"
                                         VerticalAlignment="Center"
                                         Margin="0,0,12,0">
-                                <TextBlock x:Uid="Loc_AutoFullscreenInLandscape_Text"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_AutoFullscreenInLandscape_Text"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16" 
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />
-                                <TextBlock x:Uid="Loc_ExpandTheVideoWhenThePhoneRotates_Text"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_ExpandTheVideoWhenThePhoneRotates_Text"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0" 
@@ -1112,7 +1064,6 @@
                                 <Border x:Name="AutoFullscreenLandscapeToggleTrack"
                                         Width="46"
                                         Height="26"
-                                        Background="{ThemeResource PrimaryActionBackgroundBrush}"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -1130,16 +1081,8 @@
 
 
 
-                    <TextBlock x:Uid="Loc_Notifications_Text"
-                               Foreground="{ThemeResource AppPrimaryTextBrush}"
-                               FontSize="17"
-                               FontWeight="Bold"
-                               Margin="18,22,18,10" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
 
-                    <Button Style="{StaticResource SettingsIconButtonStyle}"
+                    <Button x:Name="NotificationsRow" Style="{StaticResource SettingsIconButtonStyle}"
                             Height="52"
                             HorizontalAlignment="Stretch"
                             Click="NotificationsButton_Click">
@@ -1155,7 +1098,7 @@
                                    Height="23"
                                    Stretch="Uniform"
                                    VerticalAlignment="Center" />
-                            <TextBlock x:Uid="Loc_Notifications_Text" Grid.Column="1"
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Notifications_Text" Grid.Column="1"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
                                        VerticalAlignment="Center"
@@ -1168,7 +1111,7 @@
                                         HorizontalAlignment="Right"
                                         VerticalAlignment="Center"
                                         Margin="8,0,0,0">
-                                <TextBlock x:Uid="Loc_EveryHour_Text" x:Name="NotificationFrequencyValueText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_EveryHour_Text" x:Name="NotificationFrequencyValueText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="13"
                                            VerticalAlignment="Center" 
@@ -1187,16 +1130,8 @@
                         </Grid>
                     </Button>
 
-                    <TextBlock x:Uid="Loc_About_Text"
-                               Foreground="{ThemeResource AppPrimaryTextBrush}"
-                               FontSize="17"
-                               FontWeight="Bold"
-                               Margin="18,22,18,10" 
-                               TextWrapping="NoWrap"
-                               TextTrimming="CharacterEllipsis"
-                               MaxLines="1" />
 
-                    <Button Style="{StaticResource SettingsIconButtonStyle}"
+                    <Button x:Name="AboutRow" Style="{StaticResource SettingsIconButtonStyle}"
                             Height="52"
                             HorizontalAlignment="Stretch"
                             Click="AboutButton_Click">
@@ -1212,7 +1147,7 @@
                                    Height="23"
                                    Stretch="Uniform"
                                    VerticalAlignment="Center" />
-                            <TextBlock x:Uid="Loc_Information_Text" Grid.Column="1"
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Information_Text" Grid.Column="1"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
                                        VerticalAlignment="Center"
@@ -1230,6 +1165,7 @@
                                    Margin="6,0,0,0" />
                         </Grid>
                     </Button>
+                    </StackPanel>
                 </StackPanel>
             </ScrollViewer>
 
@@ -1264,7 +1200,7 @@
                         <StackPanel>
                             <TextBlock x:Name="QualitySheetTitleText"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                       FontWeight="SemiBold"
+                                       FontFamily="{StaticResource RobotoMediumFont}"
                                        FontSize="15"
                                        Margin="0,0,0,12" />
                             <StackPanel x:Name="QualityOptionsPanel" />
@@ -1295,7 +1231,7 @@
                         <TextBlock Grid.Row="0"
                                    x:Uid="SettingsLanguageSheetTitle"
                                    Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                   FontWeight="SemiBold"
+                                   FontFamily="{StaticResource RobotoMediumFont}"
                                    FontSize="15"
                                    Margin="0,0,0,12" />
                         <ScrollViewer Grid.Row="1"
@@ -1329,7 +1265,7 @@
                         <StackPanel>
                             <TextBlock x:Name="ThemeSheetTitleText"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                       FontWeight="SemiBold"
+                                       FontFamily="{StaticResource RobotoMediumFont}"
                                        FontSize="15"
                                        Margin="0,0,0,12" />
                             <StackPanel x:Name="ThemeOptionsPanel" />
@@ -1360,7 +1296,7 @@
                         <StackPanel>
                             <TextBlock x:Uid="Loc_Notifications_Text"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                       FontWeight="SemiBold"
+                                       FontFamily="{StaticResource RobotoMediumFont}"
                                        FontSize="15"
                                        Margin="0,0,0,12" 
                                            TextWrapping="NoWrap"
@@ -1373,10 +1309,10 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                    <TextBlock x:Uid="Loc_SendNotifications_Text"
+                                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_SendNotifications_Text"
                                                Foreground="{ThemeResource AppPrimaryTextBrush}"
                                                FontSize="14" />
-                                    <TextBlock x:Uid="Loc_BackgroundToastsFromYouTubeNotifications_Text"
+                                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_BackgroundToastsFromYouTubeNotifications_Text"
                                                Foreground="{ThemeResource AppSecondaryTextBrush}"
                                                FontSize="12"
                                                Margin="0,2,0,0" />
@@ -1391,7 +1327,6 @@
                                         <Border x:Name="NotificationsToggleTrack"
                                                 Width="56"
                                                 Height="32"
-                                                Background="{ThemeResource AppMutedTextBrush}"
                                                 CornerRadius="16" />
                                         <Ellipse x:Name="NotificationsToggleThumb"
                                                  Width="24"
@@ -1407,7 +1342,7 @@
                                 </Button>
                             </Grid>
 
-                            <TextBlock x:Uid="Loc_Frequency_Text"
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Frequency_Text"
                                        Foreground="{ThemeResource AppSecondaryTextBrush}"
                                        FontSize="12"
                                        Margin="0,0,0,8" />
@@ -1440,12 +1375,12 @@
                             <TextBlock x:Uid="Loc_Information_Text"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
-                                       FontWeight="SemiBold"
+                                       FontFamily="{StaticResource RobotoMediumFont}"
                                        Margin="0,0,0,12" 
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />
-                            <TextBlock x:Name="AboutText"
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="AboutText"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="13"
                                        TextWrapping="Wrap" />

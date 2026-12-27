@@ -49,7 +49,7 @@ Versija {0}</value>
     <value>Paskyros</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Nepavyko įkelti paskyrų</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Išvaizda</value>
@@ -139,7 +139,7 @@ Versija {0}</value>
     <value>Žmonės ir tinklaraščiai</value>
   </data>
   <data name="CategoryPetsAnimals" xml:space="preserve">
-    <value>Naminiai gyvūnai ir gyvūnai</value>
+    <value>Augintiniai ir gyvūnai</value>
   </data>
   <data name="CategoryPodcasts" xml:space="preserve">
     <value>Tinklalaidės</value>
@@ -151,7 +151,7 @@ Versija {0}</value>
     <value>Mokslinė fantastika/Fantazija</value>
   </data>
   <data name="CategoryShortMovies" xml:space="preserve">
-    <value>Trumpi filmai</value>
+    <value>Trumpametražiai filmai</value>
   </data>
   <data name="CategoryShorts" xml:space="preserve">
     <value>Shorts</value>
@@ -217,7 +217,7 @@ Versija {0}</value>
     <value>Nepavyko paleisti vaizdo įrašo.</value>
   </data>
   <data name="DaysAgo" xml:space="preserve">
-    <value>prieš {0} dienų</value>
+    <value>prieš {0} d.</value>
   </data>
   <data name="DescriptionNotAvailable" xml:space="preserve">
     <value>Aprašas nepasiekiamas</value>
@@ -229,7 +229,7 @@ Versija {0}</value>
     <value>Atsisiųsta</value>
   </data>
   <data name="DownloadedVideos" xml:space="preserve">
-    <value>Jūsų atsisiuntimai</value>
+    <value>Atsisiųsti vaizdo įrašai</value>
   </data>
   <data name="DownloadFolder" xml:space="preserve">
     <value>Atsisiuntimų aplankas</value>
@@ -343,7 +343,7 @@ Versija {0}</value>
     <value>0 prenumeratorių • 0 vaizdo įrašų</value>
   </data>
   <data name="Loc_About_Text.Text" xml:space="preserve">
-    <value>Apie</value>
+    <value>Apie programą</value>
   </data>
   <data name="Loc_Account_Text.Text" xml:space="preserve">
     <value>Paskyra</value>
@@ -358,7 +358,7 @@ Versija {0}</value>
     <value>Automatiškai</value>
   </data>
   <data name="Loc_AutoFullscreenInLandscape_Text.Text" xml:space="preserve">
-    <value>Automatinis visas ekranas gulsčiai</value>
+    <value>Automatinis viso ekrano režimas gulsčiai</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
     <value>„YouTube“ pranešimai fone</value>
@@ -412,7 +412,7 @@ Versija {0}</value>
     <value>Patinka</value>
   </data>
   <data name="Loc_Likes_Text.Text" xml:space="preserve">
-    <value>Patiktukai</value>
+    <value>Patinka</value>
   </data>
   <data name="Loc_LinkCopied_Text.Text" xml:space="preserve">
     <value>Nuoroda nukopijuota</value>
@@ -451,7 +451,7 @@ Versija {0}</value>
     <value>...daugiau</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>Nauji jūsų prenumeratų naujiniai bus rodomi čia.</value>
+    <value>Naujienos iš jūsų prenumeratų bus rodomos čia.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
     <value>Komentarų nerasta.</value>
@@ -484,7 +484,7 @@ Versija {0}</value>
     <value>Suasmeninti</value>
   </data>
   <data name="Loc_PlaybackSpeed_Text.Text" xml:space="preserve">
-    <value>Atkūrimo greitis</value>
+    <value>Atkūrimo sparta</value>
   </data>
   <data name="Loc_Playlist_Text.Text" xml:space="preserve">
     <value>Grojaraštis</value>
@@ -535,7 +535,7 @@ Versija {0}</value>
     <value>Ieškoti „YouTube“</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Paieškos peržiūra</value>
+    <value>Peržiūra persukant</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Siųsti pranešimus</value>
@@ -553,13 +553,13 @@ Versija {0}</value>
     <value>Shorts</value>
   </data>
   <data name="Loc_ShortsLinkHasBeenCopiedToClipboard_Text.Text" xml:space="preserve">
-    <value>„Short“ nuoroda nukopijuota į iškarpinę</value>
+    <value>„Shorts“ nuoroda nukopijuota į iškarpinę</value>
   </data>
   <data name="Loc_ShowQRCode_Text.Text" xml:space="preserve">
     <value>Rodyti QR kodą</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Rodyti vaizdo miniatiūrą ieškant</value>
+    <value>Rodyti vaizdo įrašo miniatiūrą persukant</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Prenumeruoti</value>
@@ -580,7 +580,7 @@ Versija {0}</value>
     <value>Tipas</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>Atsisakyti prenumeratos</value>
+    <value>Atšaukti prenumeratą</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>Patvirtinimo kodas</value>
@@ -592,7 +592,7 @@ Versija {0}</value>
     <value>Vaizdo įrašai</value>
   </data>
   <data name="Loc_ViewChannel_Text.Text" xml:space="preserve">
-    <value>Peržiūrėti kanalą</value>
+    <value>Žiūrėti kanalą</value>
   </data>
   <data name="Loc_Views_Text.Text" xml:space="preserve">
     <value>Peržiūros</value>
@@ -619,7 +619,7 @@ Versija {0}</value>
     <value>Mix</value>
   </data>
   <data name="MonthsAgo" xml:space="preserve">
-    <value>prieš {0} mėnesių</value>
+    <value>prieš {0} mėn.</value>
   </data>
   <data name="NetworkError" xml:space="preserve">
     <value>Tinklo klaida. Patikrinkite interneto ryšį.</value>
@@ -652,10 +652,10 @@ Versija {0}</value>
     <value>Nepavyko atnaujinti pranešimų nuostatos.</value>
   </data>
   <data name="NotificationsFailed" xml:space="preserve">
-    <value>Pranešimai nepavyko</value>
+    <value>Pranešimų klaida</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>Nauji jūsų prenumeratų naujiniai bus rodomi čia.</value>
+    <value>Naujienos iš jūsų prenumeratų bus rodomos čia.</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
     <value>Prisijunkite, kad matytumėte „YouTube“ pranešimus.</value>
@@ -685,10 +685,10 @@ Versija {0}</value>
     <value>Atkūrimas nepavyko</value>
   </data>
   <data name="PlaybackSpeed" xml:space="preserve">
-    <value>Atkūrimo greitis</value>
+    <value>Atkūrimo sparta</value>
   </data>
   <data name="PlayerNotInitialized" xml:space="preserve">
-    <value>Nepavyko paleisti vaizdo įrašo. Leistuvas neinicijuotas.</value>
+    <value>Nepavyko paleisti vaizdo įrašo. Leistuvė neinicijuota.</value>
   </data>
   <data name="Playlist" xml:space="preserve">
     <value>Grojaraštis</value>
@@ -775,7 +775,7 @@ Versija {0}</value>
     <value>Shorts</value>
   </data>
   <data name="ShortsFeatureDescription" xml:space="preserve">
-    <value>Rodyti Shorts programoje</value>
+    <value>Rodyti „Shorts“ programoje</value>
   </data>
   <data name="ShowLess" xml:space="preserve">
     <value>Rodyti mažiau</value>
@@ -793,10 +793,10 @@ Versija {0}</value>
     <value>Prisijunkite, kad žiūrėtumėte „Shorts“.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Reklamos segmentai paieškos juostoje</value>
+    <value>Reklamos segmentai eigos juostoje</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
-    <value>Rodyti spalvotus SponsorBlock intervalus</value>
+    <value>Rodyti spalvotus „SponsorBlock“ intervalus</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
     <value>Prenumeruoti</value>
@@ -805,7 +805,7 @@ Versija {0}</value>
     <value>prenumeratoriai</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>prenumeratoriai</value>
+    <value>prenumeratorių</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>prenumeratorius</value>
@@ -814,7 +814,7 @@ Versija {0}</value>
     <value>{0} prenumeratorių • {1} vaizdo įrašų</value>
   </data>
   <data name="SubscriptionFailed" xml:space="preserve">
-    <value>Prenumerata nepavyko</value>
+    <value>Nepavyko užsiprenumeruoti</value>
   </data>
   <data name="SubscriptionRejected" xml:space="preserve">
     <value>„YouTube“ atmetė prenumeratos užklausą.</value>
@@ -856,25 +856,25 @@ Versija {0}</value>
     <value>Šiandien</value>
   </data>
   <data name="TrendingComedySketches" xml:space="preserve">
-    <value>Komedijų eskizai</value>
+    <value>Humoro skečai</value>
   </data>
   <data name="TrendingCookingRecipes" xml:space="preserve">
     <value>Maisto gaminimo receptai</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
-    <value>„Pasidaryk pats“ pamokos</value>
+    <value>Pasidaryk pats</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
-    <value>Žaidimų akimirkos</value>
+    <value>Geriausi žaidimų momentai</value>
   </data>
   <data name="TrendingMovieTrailers" xml:space="preserve">
     <value>Filmų anonsai</value>
   </data>
   <data name="TrendingMusicVideos" xml:space="preserve">
-    <value>Muzikiniai vaizdo įrašai</value>
+    <value>Muzikiniai klipai</value>
   </data>
   <data name="TrendingSportsHighlights" xml:space="preserve">
-    <value>Sporto akimirkos</value>
+    <value>Geriausi sporto momentai</value>
   </data>
   <data name="TrendingTechReviews" xml:space="preserve">
     <value>Technologijų apžvalgos</value>
@@ -931,7 +931,7 @@ Versija {0}</value>
     <value>Baigėsi vaizdo įrašo įkėlimo laikas. Patikrinkite interneto ryšį.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>vaizdo įrašai</value>
+    <value>vaizdo įrašų</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
     <value>vaizdo įrašas</value>
@@ -949,10 +949,10 @@ Versija {0}</value>
     <value>{0} vaizdo įrašų</value>
   </data>
   <data name="WeeksAgo" xml:space="preserve">
-    <value>prieš {0} savaičių</value>
+    <value>prieš {0} sav.</value>
   </data>
   <data name="YearsAgo" xml:space="preserve">
-    <value>prieš {0} metų</value>
+    <value>prieš {0} m.</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Taip</value>
@@ -982,16 +982,16 @@ Versija {0}</value>
     <value>Išvalyti</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Išvalyti</value>
+    <value>Ištrinti</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Atšaukti</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Dekoratyvinio apšvietimo režimas</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Aplink leistuvę rodyti sulietas vaizdo įrašo spalvas</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1051,10 +1051,10 @@ Versija {0}</value>
     <value>Rodyti paieškos juostą centre</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
-    <value>Mini player always on top</value>
+    <value>Sumažinta leistuvė visada viršuje</value>
   </data>
   <data name="DesktopMiniPlayerWindowDescription" xml:space="preserve">
-    <value>Open the mini player in a separate always-on-top window</value>
+    <value>Atidaryti sumažintą leistuvę atskirame lange, kuris visada viršuje</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableMobile" xml:space="preserve">
     <value>Unavailable on Windows 10 Mobile</value>
@@ -1069,13 +1069,13 @@ Versija {0}</value>
     <value>Prisijungimas naršyklėje</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Naudoti šią paskyrą atkūrimui</value>
+    <value>Naudoti šią paskyrą atkūrimui ir pagrindinio puslapio rekomendacijoms</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Prisijungta · Atsijungti</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Prisijunkite „Google“ puslapyje, grįžkite į „YouTube“ ir paspauskite OK.</value>
+    <value>Prisijunkite „Google“ puslapyje, grįžkite į „YouTube“ ir paspauskite „Gerai“.</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
     <value>Pirmiausia užbaikite prisijungimą prie „Google“.</value>
@@ -1093,7 +1093,7 @@ Versija {0}</value>
     <value>Nepavyko paskelbti komentaro.</value>
   </data>
   <data name="CommentWriteUnavailable" xml:space="preserve">
-    <value>YouTube neleidžia komentuoti šio vaizdo įrašo.</value>
+    <value>„YouTube“ neleidžia komentuoti šio vaizdo įrašo.</value>
   </data>
   <data name="CommentBrowserSignInRequired" xml:space="preserve">
     <value>Norėdami skelbti komentarus, prisijunkite naršyklėje.</value>
@@ -1126,15 +1126,669 @@ Versija {0}</value>
     <value>Eiti į tiesioginę transliaciją</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
-    <value>Rodyti nepatikimų skaičių</value>
+    <value>Rodyti „Nepatinka“ skaičių</value>
   </data>
   <data name="ShowDislikeCountDescription" xml:space="preserve">
-    <value>Return YouTube Dislike įvertis</value>
+    <value>„Return YouTube Dislike“ įvertis</value>
   </data>
   <data name="LandscapeSideTabbar" xml:space="preserve">
     <value>Skirtukų juosta kairėje</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Gulsčiuoju režimu „Windows“ kompiuteryje ir „Continuum“</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Miego laikmatis</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Vaizdo įrašo pabaiga</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Stabilus garsumas</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Įj.</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Skyriai</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Transkripcija</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Daugiausia kartų leista pakartotinai</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Šrifto dydis</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Šrifto spalva</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Fono spalva</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Fono nepermatomumas</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Nustatyti iš naujo</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Paprastas</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Balta</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Geltona</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Žalia</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Žydra</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Mėlyna</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Purpurinė</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Raudona</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Juoda</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Skyriai</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Daugiau veiksmų</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Anuliuoti</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pristabdyti</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Leisti</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Išsaugoti grojaraštyje „Žiūrėti vėliau“</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Išsaugoti grojaraštyje</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Žiūrėti vėliau</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Šiandien</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Visi</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Vaizdo įrašai</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Įrašai</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Atgal</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Ieškoti</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Bendrinti</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>daugiau</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Populiariausi</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Naujausi</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Daugiau vaizdo įrašų</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Automatinis paleidimas</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Automatinis paleidimas įjungtas</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Automatinis paleidimas išjungtas</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Versti automatiškai</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Ankstesnis vaizdo įrašas</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Kitas vaizdo įrašas</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Visas ekranas</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Daugiau</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Įprastas</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Skaitykite daugiau</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Užprenumeruota</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Atšaukti prenumeratą</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Pažymėti, kad nepatinka</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Pašalinti pažymėjimą, kad nepatinka</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Aprašas</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Išsaugoti</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Grojaraščiai</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Vaizdo įrašai</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Istorija</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>peržiūrų</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Paieškos filtrai</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Tipas</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Trukmė</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Įkėlimo data</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Prioritetas</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Funkcijos</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Visi</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Vaizdo įrašai</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Kanalai</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Grojaraščiai</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Iki 3 minučių</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3–20 minučių</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Virš 20 min.</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Šiandien</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Šią savaitę</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Šį mėnesį</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Šiais metais</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Atitikimas</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Populiarumas</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Subtitrai</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Vieta</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Įsigyta</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Bendrieji</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Atkūrimas</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Jūsų duomenys sistemoje „YouTube“</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Pagalba</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Visi</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Neseniai įkelta</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Vaizdo įrašas nepasiekiamas</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Prisijungti</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Mėgaukitės mėgstamiausiais vaizdo įrašais</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Prisijunkite, kad pasiektumėte patinkančius arba išsaugotus vaizdo įrašus</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Prisijungti</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Nepraleiskite naujų vaizdo įrašų</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Prisijunkite, kad matytumėte mėgstamiausių „YouTube“ kanalų naujinius</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Prisijunkite naudodami naršyklės paskyrą, kad matytumėte tas pačias rekomendacijas kaip youtube.com.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Miego laikmačio laikas baigėsi. Palieskite, kad žiūrėtumėte toliau.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} min.</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Kartoti vaizdo įrašą</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Nepavyko įkelti transkripcijos.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Perduoti į TV</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Televizoriuje atidarykite „YouTube“ ir eikite į „Nustatymai“ &gt; „Susieti su TV kodu“. Čia įveskite rodomą kodą.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>TV kodas (12 skaitmenų)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Susieti</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>TV kodas netinkamas. Patikrinkite 12 skaitmenų ir bandykite dar kartą.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Nepavyko prisijungti prie televizoriaus. Bandykite dar kartą.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Leidžiama įrenginyje „{0}“</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Kad pradėtumėte, atidarykite „YouTube“ televizoriuje.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Atjungti</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Pamiršti šį televizorių</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Subtitrų stilius</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Šriftas</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Be užkarpų</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Su užkarpomis</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Fiksuoto pločio</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Rodyti transkripciją</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Nedomina</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Nerekomenduoti kanalo</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Vaizdo įrašas pašalintas</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Daugiau neberekomenduosime jums šio kanalo vaizdo įrašų</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>„YouTube“ nepriėmė užklausos. Bandykite dar kartą.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Leisti kitą eilėje</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Vaizdo įrašas pridėtas prie eilės</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Išsaugoti vaizdo įrašą…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Tiesiogiai</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Visos prenumeratos</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A–Ž</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Nauja veikla</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Aktualiausi</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Nedomina</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Žiūrėti kanalą</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>Patinka: {0}</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>Nepatinka: {0}</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Atsakymai</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Palieskite, kad atrakintumėte</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Leisti dabar</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Subtitrai išjungti</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Subtitrai įjungti: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Išjungti subtitrus</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Subtitrų laiko derinimas</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Kitas po {0} sek.</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Sumažinti</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Užrakinti ekraną</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Kartoti vaizdo įrašą</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Šiame vaizdo įraše</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Automatinė ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Dabartinio vaizdo įrašo kokybė</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Automatinė (rekomenduojama)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Koreguojama pagal sąlygas, kad žiūrėtumėte kuo patogiau</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Aukštesnė vaizdo kokybė</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Naudojama daugiau duomenų</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Duomenų taupymas</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Žemesnė vaizdo kokybė</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Išplėstiniai</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Pasirinkite konkrečią skyrą</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Šis pasirinkimas taikomas tik dabartiniam vaizdo įrašui. Jei norite pakeisti visų vaizdo įrašų kokybę, eikite į „Jūs“ &gt; „Nustatymai“.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 valanda</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Ieškoti vaizdo įraše</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Subtitrai nepasiekiami</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Paskelbta</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Perjungti paskyrą</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>„Google“ paskyra</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Žiūrėti kanalą</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Jūsų vaizdo įrašai</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>Peržiūrėta: {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Naujas grojaraštis</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Pasirinkite pavadinimą</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Sukurti</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Grojaraštis sukurtas</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Nepavyko sukurti grojaraščio</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Privatus</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Neįtrauktas į sąrašą</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Viešas</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Neseniai pridėta</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Ieškoti žiūrėjimo istorijoje</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Pašalinti iš žiūrėjimo istorijos</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Pašalinta iš žiūrėjimo istorijos</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Tvarkyti visą istoriją</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Įkelta: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Pranešimai</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Privatus</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Bet kokia</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Bet kada</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Tiesiogiai</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Taikyti</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Pašalinti iš paieškos istorijos</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Duomenų taupymas</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Fonas ir atsisiuntimai</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Pirkiniai ir narystės</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Atsiskaitymas ir mokėjimai</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Privatumas</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Vaizdo ir garso nuostatos</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Pagalba ir politika</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>„YouTube“ paslaugų teikimo sąlygos</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>autorius: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>„YouTube“ šiuo metu nepriima šio įrenginio prisijungimo. Jei tai kartosis, prisijunkite iš naujo.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Pasirinkite, kaip prisijungti prie „Google“ paskyros.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Rekomenduojama</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>El. paštas ir slaptažodis</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Viskas veikia: tos pačios rekomendacijos kaip „YouTube“, taip pat komentarai, apklausos ir pranešimai.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Tęsti naudojant el. paštą ir slaptažodį</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Slaptažodį įvedate „Google“ puslapyje. Programa prie jo prieigos neturi.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Prisijunkite naudodami kitą telefoną ir čia neįveskite slaptažodžio. Naudojamas televizoriams skirtas „YouTube“ prisijungimas, kuriam taikomi apribojimai:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Rekomendacijos ir kategorijos yra iš televizoriams skirtos „YouTube“ versijos ir gali skirtis nuo oficialios programos.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Negalite rašyti komentarų ir balsuoti apklausose.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Pranešimuose rodomi tik nauji prenumeruojamų kanalų vaizdo įrašai.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Naudoti QR kodą</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Arba kitame įrenginyje eikite į youtube.com/activate ir įveskite šį kodą:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Prisijungti kitu būdu</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Prisijunkite, kad galėtumėte naudoti šią funkciją.</value>
   </data>
 </root>

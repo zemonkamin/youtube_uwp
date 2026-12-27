@@ -1,6 +1,6 @@
 using System;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
@@ -18,6 +18,7 @@ namespace YouTube
         public GoogleSignIn()
         {
             InitializeComponent();
+            TabPageCache.Forget();
         }
 
         protected override async void OnNavigatedTo(NavigationEventArgs e)
@@ -92,7 +93,7 @@ namespace YouTube
                     || !WebAccountSession.IsLoggedInConfiguration(configuration)
                     || !WebAccountSession.HasSignInCookies) return;
                 await WebAccountSession.CompleteSignInAsync(configuration);
-                if (_isActive) LeavePage();
+                if (_isActive) Login.OpenHome();
             }
             catch (Exception)
             {
@@ -131,6 +132,7 @@ namespace YouTube
 
         private void BackRequested(object sender, BackRequestedEventArgs e)
         {
+            if (e.Handled) return;
             e.Handled = true;
             if (_saving) return;
             if (Browser.CanGoBack) Browser.GoBack();
@@ -140,7 +142,7 @@ namespace YouTube
         {
             if (Frame == null) return;
             if (Frame.CanGoBack) Frame.GoBack();
-            else Frame.Navigate(typeof(Settings));
+            else Frame.Navigate(typeof(Home));
         }
     }
 }

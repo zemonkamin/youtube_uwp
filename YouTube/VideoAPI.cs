@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using Windows.Data.Json;
+using YouTube.Json;
 
 namespace YouTube
 {
@@ -297,7 +297,7 @@ namespace YouTube
             return comments;
         }
 
-        private static void WalkForComments(Windows.Data.Json.IJsonValue value, List<CommentItem> comments)
+        private static void WalkForComments(YouTube.Json.IJsonValue value, List<CommentItem> comments)
         {
             if (value == null) return;
             

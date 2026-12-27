@@ -49,7 +49,7 @@ Versi {0}</value>
     <value>Akun</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Tidak dapat memuat akun</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Tampilan</value>
@@ -61,7 +61,7 @@ Versi {0}</value>
     <value>Otomatis</value>
   </data>
   <data name="AutoTranslate" xml:space="preserve">
-    <value>Terjemahan otomatis &gt;</value>
+    <value>Terjemahkan otomatis &gt;</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>&lt; Kembali</value>
@@ -112,7 +112,7 @@ Versi {0}</value>
     <value>Horor</value>
   </data>
   <data name="CategoryHowtoStyle" xml:space="preserve">
-    <value>Cara &amp; Gaya</value>
+    <value>Tutorial &amp; Gaya</value>
   </data>
   <data name="CategoryLearning" xml:space="preserve">
     <value>Pembelajaran</value>
@@ -139,7 +139,7 @@ Versi {0}</value>
     <value>Orang &amp; Blog</value>
   </data>
   <data name="CategoryPetsAnimals" xml:space="preserve">
-    <value>Hewan Peliharaan &amp; Hewan</value>
+    <value>Hewan Peliharaan &amp; Satwa</value>
   </data>
   <data name="CategoryPodcasts" xml:space="preserve">
     <value>Podcast</value>
@@ -172,7 +172,7 @@ Versi {0}</value>
     <value>Perjalanan &amp; Acara</value>
   </data>
   <data name="CategoryVideoblogging" xml:space="preserve">
-    <value>Videoblog</value>
+    <value>Vlog</value>
   </data>
   <data name="CategoryVideoGames" xml:space="preserve">
     <value>Video game</value>
@@ -361,7 +361,7 @@ Versi {0}</value>
     <value>Layar penuh otomatis dalam lanskap</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>Toast latar belakang dari notifikasi YouTube</value>
+    <value>Tampilkan notifikasi YouTube di latar belakang</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>Channel</value>
@@ -448,7 +448,7 @@ Versi {0}</value>
     <value>Sepertinya kami tidak dapat memuat video untuk Anda.</value>
   </data>
   <data name="Loc_More_Text.Text" xml:space="preserve">
-    <value>...lainnya</value>
+    <value>...selengkapnya</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
     <value>Update baru dari subscription Anda akan muncul di sini.</value>
@@ -535,7 +535,7 @@ Versi {0}</value>
     <value>Telusuri YouTube</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Pratinjau saat mencari</value>
+    <value>Pratinjau saat menggeser posisi</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Kirim notifikasi</value>
@@ -559,7 +559,7 @@ Versi {0}</value>
     <value>Tampilkan kode QR</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Tampilkan thumbnail video saat mencari</value>
+    <value>Tampilkan thumbnail video saat menggeser posisi</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Subscribe</value>
@@ -568,7 +568,7 @@ Versi {0}</value>
     <value>Subscription</value>
   </data>
   <data name="Loc_Subtitles_Text.Text" xml:space="preserve">
-    <value>Subtitle</value>
+    <value>Subtitel</value>
   </data>
   <data name="Loc_TrendingSearches_Text.Text" xml:space="preserve">
     <value>Penelusuran Populer</value>
@@ -652,7 +652,7 @@ Versi {0}</value>
     <value>Tidak dapat memperbarui preferensi notifikasi.</value>
   </data>
   <data name="NotificationsFailed" xml:space="preserve">
-    <value>Notifikasi gagal</value>
+    <value>Error setelan notifikasi</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
     <value>Update baru dari subscription Anda akan muncul di sini.</value>
@@ -721,7 +721,7 @@ Versi {0}</value>
     <value>Tidak dapat menukar token refresh dengan token akses.</value>
   </data>
   <data name="Replies" xml:space="preserve">
-    <value>balasan</value>
+    <value>Balasan</value>
   </data>
   <data name="RepliesFormat" xml:space="preserve">
     <value>{0} balasan</value>
@@ -763,7 +763,7 @@ Versi {0}</value>
     <value>Default sistem</value>
   </data>
   <data name="ShareShortDescription" xml:space="preserve">
-    <value>Bagikan YouTube Short ini</value>
+    <value>Bagikan video YouTube Shorts ini</value>
   </data>
   <data name="ShareVideoDescription" xml:space="preserve">
     <value>Bagikan video YouTube ini</value>
@@ -781,7 +781,7 @@ Versi {0}</value>
     <value>Tampilkan lebih sedikit</value>
   </data>
   <data name="ShowMore" xml:space="preserve">
-    <value>Lainnya</value>
+    <value>Selengkapnya</value>
   </data>
   <data name="SignInAgain" xml:space="preserve">
     <value>Tidak dapat menukar token refresh TV dengan token akses. Login lagi dan periksa apakah token refresh masih valid.</value>
@@ -793,7 +793,7 @@ Versi {0}</value>
     <value>Login untuk menonton Shorts.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Segmen iklan di bilah pencarian</value>
+    <value>Segmen iklan di bilah progres</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Tampilkan rentang SponsorBlock berwarna</value>
@@ -829,10 +829,10 @@ Versi {0}</value>
     <value>   Lebih lambat (-0.25s)</value>
   </data>
   <data name="SubtitleReset" xml:space="preserve">
-    <value>Pulihkan jeda normal (0,00 dtk)</value>
+    <value>Reset (0,00 dtk)</value>
   </data>
   <data name="Subtitles" xml:space="preserve">
-    <value>Subtitle</value>
+    <value>Subtitel</value>
   </data>
   <data name="SyncFormat" xml:space="preserve">
     <value>Sinkronisasi: {0}</value>
@@ -865,7 +865,7 @@ Versi {0}</value>
     <value>Tutorial DIY</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
-    <value>Sorotan game</value>
+    <value>Highlight game</value>
   </data>
   <data name="TrendingMovieTrailers" xml:space="preserve">
     <value>Trailer film</value>
@@ -874,7 +874,7 @@ Versi {0}</value>
     <value>Video musik</value>
   </data>
   <data name="TrendingSportsHighlights" xml:space="preserve">
-    <value>Sorotan olahraga</value>
+    <value>Highlight olahraga</value>
   </data>
   <data name="TrendingTechReviews" xml:space="preserve">
     <value>Ulasan teknologi</value>
@@ -898,10 +898,10 @@ Versi {0}</value>
     <value>Tidak dapat memuat Shorts.</value>
   </data>
   <data name="UnablePlayShort" xml:space="preserve">
-    <value>Tidak dapat memutar Short ini</value>
+    <value>Tidak dapat memutar video Shorts ini</value>
   </data>
   <data name="UnablePlayShortPeriod" xml:space="preserve">
-    <value>Tidak dapat memutar Short ini.</value>
+    <value>Tidak dapat memutar video Shorts ini.</value>
   </data>
   <data name="Unknown" xml:space="preserve">
     <value>Tidak diketahui</value>
@@ -988,10 +988,10 @@ Versi {0}</value>
     <value>Batal</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Mode sinematik</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Tampilkan warna video saat ini secara buram di sekitar pemutar</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1045,10 +1045,10 @@ Versi {0}</value>
     <value>Dijeda</value>
   </data>
   <data name="LandscapeNavbarSearchMode" xml:space="preserve">
-    <value>Pencarian di navigasi horizontal</value>
+    <value>Penelusuran di navigasi horizontal</value>
   </data>
   <data name="LandscapeNavbarSearchModeDescription" xml:space="preserve">
-    <value>Tampilkan bilah pencarian di tengah</value>
+    <value>Tampilkan kotak penelusuran di tengah</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
     <value>Mini player always on top</value>
@@ -1069,7 +1069,7 @@ Versi {0}</value>
     <value>Login di browser</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Gunakan akun ini untuk pemutaran</value>
+    <value>Gunakan akun ini untuk pemutaran dan rekomendasi Beranda</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Sudah login · Logout</value>
@@ -1102,7 +1102,7 @@ Versi {0}</value>
     <value>Anda</value>
   </data>
   <data name="LiveChatTitle" xml:space="preserve">
-    <value>Chat langsung</value>
+    <value>Live chat</value>
   </data>
   <data name="LiveChatTop" xml:space="preserve">
     <value>Chat teratas</value>
@@ -1136,5 +1136,659 @@ Versi {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Dalam mode lanskap di Windows desktop dan Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Timer tidur</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Akhir video</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Volume Stabil</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Segmen</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Transkrip</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Paling sering di-replay</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Ukuran font</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Warna font</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Warna latar belakang</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Opasitas latar belakang</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Kasual</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Putih</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Kuning</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Hijau</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Sian</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Biru</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Merah</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Hitam</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Segmen</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Tampilkan transkrip</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Tindakan lainnya</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Urungkan</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Jeda</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Putar</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Simpan ke Tonton Nanti</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Simpan ke playlist</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Tonton nanti</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Hari ini</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Semua</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Postingan</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Telusuri</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Bagikan</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>selengkapnya</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Teratas</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Terbaru</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Video lainnya</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Putar otomatis</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Putar otomatis aktif</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Putar otomatis nonaktif</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Terjemahkan otomatis</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Video sebelumnya</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Video berikutnya</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Layar penuh</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Lainnya</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Baca selengkapnya</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Dalam video ini</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Disubscribe</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Tidak suka</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Batal tidak suka</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Deskripsi</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Playlist</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Histori</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>x ditonton</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Filter penelusuran</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Jenis</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Durasi</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Tanggal upload</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Prioritaskan</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Fitur</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Semua</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Channel</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Playlist</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Kurang dari 3 menit</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3—20 menit</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Lebih dari 20 menit</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Hari ini</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Minggu ini</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Bulan ini</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Tahun ini</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Relevansi</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Popularitas</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Subtitel/CC</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Lokasi</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Dibeli</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Umum</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Pemutaran</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Data Anda di YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Bantuan</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Semua</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Baru diupload</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Video tidak tersedia</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Nikmati video favorit Anda</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Login untuk mengakses video yang disukai atau yang telah disimpan</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Jangan lewatkan video baru</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Login untuk melihat update dari channel YouTube favorit Anda</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Login dengan akun browser Anda untuk melihat rekomendasi yang sama seperti di youtube.com.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Timer tidur berakhir. Ketuk untuk lanjut menonton.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} menit</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Putar video berulang</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Transkrip tidak dapat dimuat.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Transmisikan ke TV</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Di TV, buka YouTube lalu buka Setelan &gt; Tautkan dengan kode TV. Ketik kode yang ditampilkan di sini.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Kode TV (12 digit)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Hubungkan</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Kode TV tidak valid. Periksa 12 digit tersebut, lalu coba lagi.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Tidak dapat terhubung ke TV. Coba lagi.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Diputar di {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Buka YouTube di TV untuk memulai.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Putuskan koneksi</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Lupakan TV ini</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Gaya teks</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Sans serif</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Serif</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Monospace</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Tidak tertarik</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Jangan rekomendasikan channel ini</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Video dihapus</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Kami tidak akan merekomendasikan video dari channel ini lagi kepada Anda</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube tidak menerima permintaan ini. Coba lagi.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Putar berikutnya</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Video ditambahkan ke antrean</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Simpan video ke…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Semua subscription</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Aktivitas baru</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Paling relevan</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Tidak tertarik</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Lihat channel</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} suka</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} tidak suka</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Balasan</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Ketuk untuk membuka kunci</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Putar sekarang</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Teks nonaktif</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Teks aktif: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Nonaktifkan teks</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Pengaturan waktu teks</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Video berikutnya dalam {0} detik</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Perkecil</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Kunci layar</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Putar video berulang</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Otomatis ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Kualitas untuk video saat ini</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Otomatis (direkomendasikan)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Menyesuaikan untuk memberikan pengalaman terbaik sesuai kondisi Anda</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Kualitas gambar lebih tinggi</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Menggunakan lebih banyak data</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Penghemat data</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Kualitas gambar lebih rendah</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Lanjutan</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Pilih resolusi tertentu</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Pilihan ini hanya berlaku untuk video saat ini. Untuk mengubah kualitas semua video, buka Anda &gt; Setelan.</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 jam</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Telusuri dalam video</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Berhenti subscribe</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Subtitel tidak tersedia</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Dipublikasikan</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Ganti akun</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Akun Google</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Lihat channel</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Video Anda</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} ditonton</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Playlist baru</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Pilih judul</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Buat</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Playlist dibuat</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Tidak dapat membuat playlist</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Pribadi</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Tidak publik</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Publik</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Baru ditambahkan</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Telusuri histori tontonan</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Hapus dari histori tontonan</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Dihapus dari histori tontonan</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Kelola semua histori</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Diupload: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Notifikasi</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Pribadi</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Semua</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Kapan saja</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Terapkan</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Hapus dari histori penelusuran</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Penghematan data</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Latar belakang &amp; download</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Pembelian dan langganan</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Penagihan &amp; pembayaran</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Privasi</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Preferensi video dan audio</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Bantuan dan kebijakan</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>Persyaratan Layanan YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>oleh {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>Saat ini YouTube tidak menerima login perangkat ini. Jika terus berlanjut, login lagi.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Pilih cara login ke Akun Google Anda.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Direkomendasikan</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Email dan sandi</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Semua fitur berfungsi: rekomendasi yang sama seperti di YouTube, ditambah komentar, polling, dan notifikasi.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Lanjutkan dengan email dan sandi</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Anda memasukkan sandi di halaman milik Google. Aplikasi ini tidak memiliki akses ke sandi tersebut.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Login tanpa mengetik sandi di sini, menggunakan ponsel lain. Cara ini memakai login YouTube untuk TV dan memiliki keterbatasan:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Rekomendasi dan kategori berasal dari YouTube untuk TV dan dapat berbeda dari aplikasi resmi.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Anda tidak dapat menulis komentar atau memberikan suara dalam polling.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Notifikasi hanya menampilkan video baru dari subscription Anda.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Gunakan kode QR</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Atau buka youtube.com/activate di perangkat lain dan masukkan kode ini:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Login dengan cara lain</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Login untuk menggunakan fitur ini.</value>
   </data>
 </root>

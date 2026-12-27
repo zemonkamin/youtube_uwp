@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using Windows.Storage;
 using Windows.UI.Popups;
@@ -12,20 +13,25 @@ using Windows.UI.Xaml.Media.Imaging;
 using Windows.UI.Xaml.Navigation;
 
 using Windows.UI.Xaml.Shapes;
+using YouTube.Innertube;
 
 namespace YouTube
 {
     public sealed partial class Me : Page
     {
-        private readonly ObservableCollection<VideoCardItem> _historyItems =
-            new ObservableCollection<VideoCardItem>();
-        private readonly ObservableCollection<PlaylistItem> _playlistItems =
-            new ObservableCollection<PlaylistItem>();
+        private readonly FastObservableCollection<VideoCardItem> _historyItems =
+            new FastObservableCollection<VideoCardItem>();
+        private readonly FastObservableCollection<PlaylistItem> _playlistItems =
+            new FastObservableCollection<PlaylistItem>();
         private readonly ObservableCollection<YouTubeAccountItem> _accountItems =
             new ObservableCollection<YouTubeAccountItem>();
+        private const int MaxHistoryCards = 12;
+        private const int ShortsTileDecodeWidth = 160;
         private Frame _frame;
         private string _channelTarget = string.Empty;
         private string _historyAccountKey = string.Empty;
+        private string _contentKey = string.Empty;
+        private int _loadGeneration;
         private bool _accountsSheetOpen;
         private bool _accountsSheetIsDragging;
         private double _accountsSheetInitialY;
@@ -34,14 +40,21 @@ namespace YouTube
         public Me()
         {
             this.InitializeComponent();
+            NavigationCacheMode = NavigationCacheMode.Enabled;
             _frame = Window.Current.Content as Frame;
 
             HistoryList.ItemsSource = _historyItems;
             PlaylistsList.ItemsSource = _playlistItems;
             AccountsList.ItemsSource = _accountItems;
-            AccountsButtonText.Text = Localization.GetString("Accounts");
+            AccountsButtonText.Text = Localization.GetString("SwitchAccount");
+            GoogleAccountButtonText.Text = Localization.GetString("GoogleAccount");
+            YourVideosText.Text = Localization.GetString("YourVideos");
+            ViewChannelText.Text = "  •  " + Localization.GetString("ViewChannelShort");
+            ShortsTilePictures.Children.Add(CreateTileCorners());
+            AccountNews.Changed += (s, e) => ShowUnseenNotifications();
             AccountsSheetTitle.Text = Localization.GetString("SelectAccount");
             DownloadsHeaderText.Text = Localization.GetString("Downloads");
+            SignedOutDownloadsText.Text = DownloadsHeaderText.Text;
         }
 
         protected override async void OnNavigatedTo(NavigationEventArgs e)
@@ -51,17 +64,39 @@ namespace YouTube
             if (tabbar != null)
                 tabbar.SetActiveTab(Tabbar.ActiveTab.Account);
 
+            ShowUnseenNotifications();
             await LoadPageAsync();
+        }
+
+        private void ShowUnseenNotifications()
+        {
+            var count = AccountNews.UnseenNotifications;
+            BellBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            BellBadgeText.Text = count > 9 ? "9+" : count.ToString();
+        }
+
+        private static Grid CreateTileCorners()
+        {
+            var corners = RoundedCorners.Create(8);
+            Grid.SetColumnSpan(corners, 3);
+            return corners;
         }
 
         private async Task LoadPageAsync()
         {
-            ShowLoading(true);
-            EmptyText.Visibility = Visibility.Collapsed;
-
+            var generation = ++_loadGeneration;
             try
             {
                 await YouTube.Innertube.WebAccountSession.InitializeAsync();
+                // The page opens as it was left and is refreshed underneath. The loading cover is
+                // only for the first visit, or after the account changed.
+                var contentKey = TabPageCache.ContentKey;
+                if (_contentKey != contentKey)
+                {
+                    _contentKey = string.Empty;
+                    ShowLoading(true);
+                    EmptyText.Visibility = Visibility.Collapsed;
+                }
                 Config.LoadUserToken();
                 var refreshToken = Config.UserToken;
                 var historyOwner = YouTube.Innertube.PlaybackResolver.AccountKey;
@@ -76,73 +111,77 @@ namespace YouTube
                     ApplySignedOutState();
                     return;
                 }
+                ShowSignedOut(false);
 
                 ApplyCachedProfileImage(refreshToken);
 
                 // Profile is deliberately refreshed here instead of using the short-lived
                 // in-memory account cache. This is where avatar changes are detected.
                 var profileTask = Config.GetAccountInfoFreshAsync(refreshToken);
-                var historyTask = Config.GetHistoryAsync(refreshToken, 12);
-                var playlistsTask = Config.GetMyPlaylistsAsync(refreshToken, 25);
+                var historyTask = Config.GetHistoryFeedPageAsync(refreshToken, null, MaxHistoryCards);
+                var playlistsTask = Config.GetAccountPlaylistsAsync();
 
-                AccountInfo profile = null;
-                List<VideoCardItem> history = null;
-                List<PlaylistItem> playlists = null;
+                // Each part appears as soon as it arrives instead of with the slowest one.
+                var profile = await ResultOrNullAsync(profileTask);
+                if (generation != _loadGeneration) return;
+                if (profile != null || _contentKey.Length == 0) ApplyProfile(profile);
 
-                try
-                {
-                    profile = await profileTask;
-                }
-                catch
-                {
-                    profile = null;
-                }
-
-                try
-                {
-                    history = await historyTask;
-                }
-                catch
-                {
-                    history = null;
-                }
-
-                try
-                {
-                    playlists = await playlistsTask;
-                }
-                catch
-                {
-                    playlists = null;
-                }
-
-                ApplyProfile(profile);
-                await UpdateCachedProfileImageAsync(refreshToken, profile);
+                var history = await ResultOrNullAsync(historyTask);
+                if (generation != _loadGeneration) return;
                 if (historyOwner == YouTube.Innertube.PlaybackResolver.AccountKey) ApplyHistory(history);
-                ApplyPlaylists(playlists);
+                ShowLoading(false);
 
-                if (_historyItems.Count == 0 && _playlistItems.Count == 0)
-                {
-                    EmptyText.Text = Localization.GetString("NoData");
-                    EmptyText.Visibility = Visibility.Visible;
-                }
+                var playlists = await ResultOrNullAsync(playlistsTask);
+                if (generation != _loadGeneration) return;
+                ApplyPlaylists(playlists == null ? null : playlists.Items);
+                if (profile != null && history != null && playlists != null) _contentKey = contentKey;
+
+                var isEmpty = _historyItems.Count == 0 && _playlistItems.Count == 0;
+                if (isEmpty) EmptyText.Text = Localization.GetString("NoData");
+                EmptyText.Visibility = isEmpty ? Visibility.Visible : Visibility.Collapsed;
+
+                await UpdateCachedProfileImageAsync(refreshToken, profile);
             }
             finally
             {
-                ShowLoading(false);
+                if (generation == _loadGeneration) ShowLoading(false);
             }
         }
 
-        private void ApplySignedOutState()
+        private static async Task<T> ResultOrNullAsync<T>(Task<T> task) where T : class
         {
-            DisplayNameText.Text = Localization.GetString("NotSignedIn");
+            try
+            {
+                return await task;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("[Me] Request failed: " + ex.Message);
+                return null;
+            }
+        }
+
+        private async void ApplySignedOutState()
+        {
             ChannelHandleText.Text = "";
-            GoToChannelButton.Visibility = Visibility.Collapsed;
+            ShowChannelLink(false);
             _channelTarget = string.Empty;
+            ShowShortsTile(null);
             _historyItems.Clear();
             _playlistItems.Clear();
-            EmptyText.Text = Localization.GetString("MeSignIn");
-            EmptyText.Visibility = Visibility.Visible;
+            ShowSignedOut(true);
+            try
+            {
+                var downloads = await DownloadManager.GetItemsAsync();
+                SignedOutDownloadsButton.Visibility = downloads.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            }
+            catch (Exception ex) { System.Diagnostics.Debug.WriteLine("[Me] Downloads: " + ex.Message); }
+        }
+
+        private void ShowSignedOut(bool show)
+        {
+            SignedOutView.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            MeScroller.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
         }
 
         private void ApplyProfile(AccountInfo profile)
@@ -151,7 +190,7 @@ namespace YouTube
             {
                 DisplayNameText.Text = Localization.GetString("LoadingFailed");
                 ChannelHandleText.Text = "";
-                GoToChannelButton.Visibility = Visibility.Collapsed;
+                ShowChannelLink(false);
                 _channelTarget = string.Empty;
                 return;
             }
@@ -166,13 +205,13 @@ namespace YouTube
                     ? profile.ChannelHandle
                     : "@" + profile.ChannelHandle;
                 _channelTarget = ChannelHandleText.Text;
-                GoToChannelButton.Visibility = Visibility.Visible;
+                ShowChannelLink(true);
             }
             else
             {
                 ChannelHandleText.Text = "";
                 _channelTarget = string.Empty;
-                GoToChannelButton.Visibility = Visibility.Collapsed;
+                ShowChannelLink(false);
             }
 
             if (!string.IsNullOrWhiteSpace(profile.ThumbnailUrl) &&
@@ -184,6 +223,14 @@ namespace YouTube
                 }
                 catch { }
             }
+        }
+
+        private void ShowChannelLink(bool show)
+        {
+            var visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            ViewChannelText.Visibility = visibility;
+            ViewChannelArrow.Visibility = visibility;
+            YourVideosButton.Visibility = visibility;
         }
 
         private void ApplyCachedProfileImage(string refreshToken)
@@ -224,32 +271,64 @@ namespace YouTube
             }
         }
 
-        private void ApplyHistory(List<VideoCardItem> history)
+        private void ApplyHistory(HistoryFeedPage history)
         {
             if (history == null)
                 return;
 
-            _historyItems.Clear();
-
-            foreach (var item in history)
+            ShowShortsTile(history.Groups.FirstOrDefault(g => g.Shorts.Count > 0));
+            var items = history.Groups.SelectMany(g => g.Videos)
+                .Where(item => item != null && !string.IsNullOrWhiteSpace(item.VideoId)).Take(MaxHistoryCards).ToList();
+            // An unchanged list keeps its cards: building them again blinks and blocks the page.
+            if (items.Select(item => item.VideoId).SequenceEqual(_historyItems.Select(item => item.VideoId)))
             {
-                if (item != null && !string.IsNullOrWhiteSpace(item.VideoId))
-                    _historyItems.Add(item);
+                for (var i = 0; i < items.Count; i++)
+                    _historyItems[i].WatchedPercent = items[i].WatchedPercent;
+                return;
+            }
+
+            _historyItems.Clear();
+            var generation = _loadGeneration;
+            var ignored = TabPageCache.AddGraduallyAsync(
+                _historyItems, items, Dispatcher, () => generation == _loadGeneration);
+        }
+
+        // The Shorts of the last day they were watched share one card.
+        private void ShowShortsTile(HistoryDateGroup group)
+        {
+            ShortsTile.Visibility = group == null ? Visibility.Collapsed : Visibility.Visible;
+            if (group == null) return;
+            ShortsTileCount.Text = Localization.Format("WatchedCountFormat", group.Shorts.Count);
+            var pictures = ShortsTilePictures.Children.OfType<Image>().ToList();
+            for (var i = 0; i < pictures.Count; i++)
+            {
+                var item = i < group.Shorts.Count ? group.Shorts[i] : null;
+                if (item == null) pictures[i].Source = null;
+                else ThumbnailImageLoader.AssignCandidates(pictures[i], ShortsGrid.GetPictures(item.VideoId, item.ThumbnailUrl),
+                    ShortsTileDecodeWidth);
             }
         }
 
         private void ApplyPlaylists(List<PlaylistItem> playlists)
         {
-            _playlistItems.Clear();
-
             if (playlists == null)
                 return;
 
-            foreach (var item in playlists)
-            {
-                if (item != null && !string.IsNullOrWhiteSpace(item.PlaylistId))
-                    _playlistItems.Add(item);
-            }
+            var items = playlists.Where(item => item != null && !string.IsNullOrWhiteSpace(item.PlaylistId)).ToList();
+            if (items.Select(PlaylistCardKey).SequenceEqual(_playlistItems.Select(PlaylistCardKey)))
+                return;
+
+            _playlistItems.Clear();
+            var generation = _loadGeneration;
+            var ignored = TabPageCache.AddGraduallyAsync(
+                _playlistItems, items, Dispatcher, () => generation == _loadGeneration);
+        }
+
+        private static string PlaylistCardKey(PlaylistItem item)
+        {
+            // Picture addresses are signed again on every request.
+            var picture = (item.ThumbnailUrl ?? string.Empty).Split('?')[0];
+            return item.PlaylistId + "|" + item.Title + "|" + picture + "|" + item.VideoCountText;
         }
 
         private void ShowLoading(bool isLoading)
@@ -434,35 +513,11 @@ namespace YouTube
             }
 
             Config.SelectYouTubeAccount(account);
+            TabPageCache.Forget();
+            _playlistItems.Clear();
             SetAccountsSheetVisibility(false);
             ProfileImageBrush.ImageSource = null;
             await LoadPageAsync();
-        }
-
-        private async void LogoutButton_Click(object sender, RoutedEventArgs e)
-        {
-            var dialog = new MessageDialog(
-                Localization.GetString("ConfirmSignOutMessage"),
-                Localization.GetString("ConfirmSignOutTitle")
-            );
-
-            dialog.Commands.Add(
-                new UICommand(
-                    Localization.GetString("Yes"),
-                    async (command) =>
-                    {
-                        ApplicationData.Current.LocalSettings.Values.Remove("yt_refresh_token");
-                        ApplicationData.Current.LocalSettings.Values.Remove("AuthToken");
-                        Config.SetUserToken("");
-
-                        _frame?.Navigate(typeof(Login));
-                    }
-                )
-            );
-
-            dialog.Commands.Add(new UICommand(Localization.GetString("No"), null));
-
-            await dialog.ShowAsync();
         }
 
         private void GoToChannelButton_Click(object sender, RoutedEventArgs e)
@@ -500,6 +555,42 @@ namespace YouTube
 
             if (item != null && !string.IsNullOrWhiteSpace(item.VideoId))
                 _frame?.Navigate(typeof(Video), item.VideoId);
+        }
+
+        private void BellButton_Click(object sender, RoutedEventArgs e)
+        {
+            _frame?.Navigate(typeof(Notifications));
+        }
+
+        private async void GoogleAccountButton_Click(object sender, RoutedEventArgs e)
+        {
+            await Windows.System.Launcher.LaunchUriAsync(new Uri("https://myaccount.google.com/"));
+        }
+
+        private void ShortsTile_Click(object sender, RoutedEventArgs e)
+        {
+            _frame?.Navigate(typeof(History), History.ShortsOnly);
+        }
+
+        private void HistoryMenuButton_Click(object sender, RoutedEventArgs e)
+        {
+            var item = (VideoCardItem)((FrameworkElement)sender).DataContext;
+            History.CreateMenu(item, () => _historyItems.Remove(item)).Show();
+        }
+
+        private void PlaylistsHeader_Click(object sender, RoutedEventArgs e)
+        {
+            _frame?.Navigate(typeof(AllPlaylists));
+        }
+
+        private async void NewPlaylistButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (await NewPlaylistDialog.ShowAsync()) await LoadPageAsync();
+        }
+
+        private void PlaylistMenuButton_Click(object sender, RoutedEventArgs e)
+        {
+            PlaylistMenu.Show((PlaylistItem)((FrameworkElement)sender).DataContext);
         }
 
         private void PlaylistCard_Click(object sender, RoutedEventArgs e)

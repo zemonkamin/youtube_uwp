@@ -9,95 +9,48 @@
     Background="{ThemeResource AppBackgroundBrush}">
 
     <Page.Resources>
-        <Style x:Key="SettingsIconButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter Content="{TemplateBinding Content}"
-                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style x:Key="ChannelActionButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="{ThemeResource PrimaryActionBackgroundBrush}" />
-            <Setter Property="Foreground" Value="{ThemeResource PrimaryActionForegroundBrush}" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
-                                CornerRadius="20"
-                                Padding="{TemplateBinding Padding}">
-                            <VisualStateManager.VisualStateGroups>
-                                <VisualStateGroup x:Name="CommonStates">
-                                    <VisualState x:Name="Normal" />
-                                    <VisualState x:Name="PointerOver" />
-                                    <VisualState x:Name="Pressed" />
-                                    <VisualState x:Name="Disabled" />
-                                </VisualStateGroup>
-                            </VisualStateManager.VisualStateGroups>
-                            <ContentPresenter
-                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                Content="{TemplateBinding Content}"
-                                ContentTemplate="{TemplateBinding ContentTemplate}" />
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- Same outlined pill foundation as the QR refresh button on Login. -->
-        <Style x:Key="AccountsPillButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="{ThemeResource AppBackgroundBrush}" />
+        <Style x:Key="AccountPillStyle" TargetType="Button">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="Background" Value="{ThemeResource AppSurfaceBrush}" />
             <Setter Property="Foreground" Value="{ThemeResource AppPrimaryTextBrush}" />
-            <Setter Property="BorderBrush" Value="{ThemeResource AppDividerBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Padding" Value="14,0" />
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-            <Setter Property="Height" Value="38" />
-            <Setter Property="UseSystemFocusVisuals" Value="False" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="RootBorder"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="20">
-                            <VisualStateManager.VisualStateGroups>
-                                <VisualStateGroup x:Name="CommonStates">
-                                    <VisualState x:Name="Normal" />
-                                    <VisualState x:Name="PointerOver" />
-                                    <VisualState x:Name="Pressed" />
-                                    <VisualState x:Name="Disabled" />
-                                </VisualStateGroup>
-                            </VisualStateManager.VisualStateGroups>
-                            <ContentPresenter Content="{TemplateBinding Content}"
-                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                              Margin="{TemplateBinding Padding}" />
+                        <Border Background="{TemplateBinding Background}" CornerRadius="16" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center" />
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+        </Style>
+        <Style x:Key="ShelfTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource RobotoBoldFont}" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{ThemeResource AppPrimaryTextBrush}" />
+        </Style>
+        <Style x:Key="ShelfArrowStyle" TargetType="FontIcon">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="Glyph" Value="&#xE76C;" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="8,2,0,0" />
+            <Setter Property="Foreground" Value="{ThemeResource AppSecondaryTextBrush}" />
+        </Style>
+        <Style x:Key="MeRowStyle" TargetType="Button" BasedOn="{StaticResource CardButtonStyle}">
+            <Setter Property="Height" Value="50" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style x:Key="MeRowTextStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource RobotoFont}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Margin" Value="72,0,16,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{ThemeResource AppPrimaryTextBrush}" />
         </Style>
     </Page.Resources>
 
@@ -112,139 +65,174 @@
         </Grid.RowDefinitions>
 
         <Grid Grid.Column="1" Grid.Row="0" Grid.RowSpan="2">
-            <ScrollViewer VerticalScrollBarVisibility="Auto"
+            <ScrollViewer x:Name="MeScroller" VerticalScrollBarVisibility="Auto"
                           HorizontalScrollBarVisibility="Disabled">
-                <StackPanel local:SideTabbarController.BottomInset="52" Padding="0,10,0,76">
-                    <!-- Top bar -->
-                    <Grid Height="44" Margin="16,0,16,4">
-                        <Button x:Name="AccountsButton"
-                                Style="{StaticResource AccountsPillButtonStyle}"
-                                HorizontalAlignment="Left"
-                                Click="AccountsButton_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock x:Name="AccountsButtonText"
-                                           VerticalAlignment="Center"
-                                           Foreground="{ThemeResource AppPrimaryTextBrush}" />
-                                <Image local:ThemeAsset.Path="Assets/down_arrow.png"
-                                       Width="12"
-                                       Height="12"
-                                       Margin="9,1,0,0"
-                                       Stretch="Uniform" />
-                            </StackPanel>
-                        </Button>
-
-                        <StackPanel Orientation="Horizontal"
-                                    HorizontalAlignment="Right"
-                                    VerticalAlignment="Center">
-                            <Button x:Name="SearchButton"
-                                    Width="38"
-                                    Height="38"
-                                    Background="Transparent"
-                                    BorderThickness="0"
-                                    Padding="8"
-                                    Click="SearchButton_Click">
-                                <Image local:ThemeAsset.Path="Assets/search.png"
-                                       Width="22"
-                                       Height="22"
-                                       Stretch="Uniform"/>
-                            </Button>
-
-                            <Button x:Name="SettingsButton"
-                                    Width="38"
-                                    Height="38"
-                                    Margin="6,0,0,0"
-                                    Background="Transparent"
-                                    BorderThickness="0"
-                                    Padding="6"
-                                    Click="SettingsButton_Click">
-                                <Image local:ThemeAsset.Path="Assets/player/settings.png"
-                                       Width="24"
-                                       Height="24"
-                                       Stretch="Uniform"/>
-                            </Button>
-                        </StackPanel>
-                    </Grid>
-
+                <StackPanel local:SideTabbarController.BottomInset="52" Padding="0,48,0,76">
                     <!-- Profile -->
-                    <Grid Margin="16,6,16,16">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Ellipse Grid.Column="0"
-                                 Width="60"
-                                 Height="60"
-                                 VerticalAlignment="Center">
-                            <Ellipse.Fill>
-                                <ImageBrush x:Name="ProfileImageBrush"
-                                            Stretch="UniformToFill"/>
-                            </Ellipse.Fill>
-                        </Ellipse>
-
-                        <StackPanel Grid.Column="1"
-                                    Margin="12,0,0,0"
-                                    VerticalAlignment="Center">
-                            <TextBlock x:Uid="Loc_Loading_Text" x:Name="DisplayNameText"
-                                       Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                       FontSize="20"
-                                       FontWeight="SemiBold"
-                                       TextWrapping="NoWrap"
-                                       TextTrimming="CharacterEllipsis"/>
-
-                            <TextBlock x:Name="ChannelHandleText"
-                                       Text=""
-                                       Margin="0,3,0,0"
-                                       Foreground="{ThemeResource AppSecondaryTextBrush}"
-                                       FontSize="12"
-                                       VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Grid>
-
-                    <Button x:Name="GoToChannelButton"
-                            Style="{StaticResource ChannelActionButtonStyle}"
-                            Height="40"
-                            Margin="16,0,16,24"
-                            FontSize="14"
-                            FontWeight="SemiBold"
-                            HorizontalAlignment="Stretch"
-                            Visibility="Collapsed"
+                    <Button x:Name="GoToChannelButton" Style="{StaticResource CardButtonStyle}" Margin="0"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                             Click="GoToChannelButton_Click">
-                        <TextBlock x:Uid="Loc_ViewChannel_Text"
-                                   Foreground="{ThemeResource PrimaryActionForegroundBrush}"
-                                   FontSize="14"
-                                   FontWeight="SemiBold"/>
+                        <Grid Background="Transparent" Padding="12,12,16,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Ellipse Width="72" Height="72" VerticalAlignment="Center">
+                                <Ellipse.Fill>
+                                    <ImageBrush x:Name="ProfileImageBrush" Stretch="UniformToFill"/>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Uid="Loc_Loading_Text" x:Name="DisplayNameText"
+                                           Foreground="{ThemeResource AppPrimaryTextBrush}"
+                                           FontSize="24" LineHeight="29" FontFamily="{StaticResource RobotoBoldFont}"
+                                           TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                    <TextBlock x:Name="ChannelHandleText" FontFamily="{StaticResource RobotoFont}" FontSize="12"
+                                               Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                                    <TextBlock x:Name="ViewChannelText" FontFamily="{StaticResource RobotoFont}" FontSize="12"
+                                               Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+                                    <FontIcon x:Name="ViewChannelArrow" Glyph="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="9" Margin="6,1,0,0"
+                                              Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
                     </Button>
+
+                    <local:SessionEndedNotice />
+                    <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                                  HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" ZoomMode="Disabled" Margin="0,0,0,12">
+                        <StackPanel Orientation="Horizontal" Margin="12,0,12,0">
+                            <Button x:Name="AccountsButton" Style="{StaticResource AccountPillStyle}" Click="AccountsButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <FontIcon Glyph="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="14" Margin="0,0,6,0"/>
+                                    <TextBlock x:Name="AccountsButtonText" VerticalAlignment="Center" FontSize="12"
+                                               FontFamily="{StaticResource RobotoMediumFont}"
+                                               Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="GoogleAccountButton" Style="{StaticResource AccountPillStyle}" Click="GoogleAccountButton_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <Viewbox Width="13" Height="13" Margin="0,0,6,0">
+                                        <Path Fill="{ThemeResource AppPrimaryTextBrush}" Data="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z"/>
+                                    </Viewbox>
+                                    <TextBlock x:Name="GoogleAccountButtonText" VerticalAlignment="Center" FontSize="12"
+                                               FontFamily="{StaticResource RobotoMediumFont}"
+                                               Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </ScrollViewer>
 
                     <!-- History -->
-                    <Button Background="Transparent"
-                            BorderThickness="0"
-                            Padding="0"
-                            HorizontalContentAlignment="Stretch"
-                            Margin="16,0,16,8"
+                    <Button Style="{StaticResource CardButtonStyle}" Height="48" Margin="0"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
                             Click="HistoryHeader_Click">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock x:Uid="Loc_History_Text"
-                                       Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                       FontSize="18"
-                                       FontWeight="SemiBold"
-                                       VerticalAlignment="Center"/>
-                            <TextBlock Text=" &#x203A;"
-                                       Foreground="{ThemeResource AppSecondaryTextBrush}"
-                                       FontSize="24"
-                                       Margin="3,-3,0,0"
-                                       VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" Background="Transparent" Padding="16,0">
+                            <TextBlock x:Uid="Loc_History_Text" Style="{StaticResource ShelfTitleStyle}"/>
+                            <FontIcon Style="{StaticResource ShelfArrowStyle}"/>
                         </StackPanel>
                     </Button>
 
-                    <ScrollViewer HorizontalScrollBarVisibility="Hidden"
-                                  VerticalScrollBarVisibility="Disabled"
-                                  HorizontalScrollMode="Enabled"
-                                  VerticalScrollMode="Disabled"
-                                  ZoomMode="Disabled"
-                                  Margin="0,0,0,20">
-                        <ItemsControl x:Name="HistoryList"
-                                      Margin="16,0,0,0">
+                    <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                                  HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" ZoomMode="Disabled"
+                                  MinHeight="167">
+                        <StackPanel Orientation="Horizontal" Margin="16,0,0,0">
+                            <Button x:Name="ShortsTile" Style="{StaticResource CardButtonStyle}" Width="144" Margin="0,0,17,0"
+                                    VerticalAlignment="Top" HorizontalContentAlignment="Stretch" Visibility="Collapsed"
+                                    Click="ShortsTile_Click">
+                                <StackPanel Background="Transparent">
+                                    <Grid x:Name="ShortsTilePictures" Height="81">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Image Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Image Grid.Column="1" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="1,0"/>
+                                        <Image Grid.Column="2" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Border Grid.ColumnSpan="3" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,6,6"
+                                                Width="22" Height="22" CornerRadius="4" Background="#B0000000">
+                                            <Image Source="Assets/Dark/tabbar/shorts-icon.png" Width="14" Height="14"/>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock Text="Shorts" FontFamily="{StaticResource RobotoFont}" FontSize="14" Margin="0,8,0,0"
+                                               Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                                    <TextBlock x:Name="ShortsTileCount" FontFamily="{StaticResource RobotoFont}" FontSize="12" Margin="0,2,0,0"
+                                               Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+                                </StackPanel>
+                            </Button>
+                            <ItemsControl x:Name="HistoryList">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Width="144" Margin="0,0,17,0">
+                                            <Button Style="{StaticResource CardButtonStyle}" Margin="0" VerticalAlignment="Top"
+                                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                                    Click="VideoCard_Click">
+                                                <StackPanel Background="Transparent">
+                                                    <Grid Height="81">
+                                                        <Border Background="{ThemeResource VideoPlaceholderBrush}"/>
+                                                        <Image DataContextChanged="HistoryThumbnail_DataContextChanged"
+                                                               Stretch="UniformToFill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                                        <ProgressBar Style="{StaticResource VideoWatchedProgressStyle}"
+                                                                     Value="{Binding WatchedPercent}"
+                                                                     Visibility="{Binding WatchedProgressVisibility}"/>
+                                                        <Image Stretch="Fill" IsHitTestVisible="False"
+                                                               local:ThemeAsset.Path="Assets/rounding_up.png"/>
+                                                        <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,6,7"
+                                                                Padding="4,1" CornerRadius="4" Background="{Binding BadgeBrush}"
+                                                                Visibility="{Binding DurationVisibility}">
+                                                            <TextBlock Text="{Binding BadgeText}" Foreground="White" FontSize="12"
+                                                                       FontFamily="{StaticResource RobotoMediumFont}"/>
+                                                        </Border>
+                                                    </Grid>
+                                                    <TextBlock Text="{Binding Title}" FontFamily="{StaticResource RobotoFont}" FontSize="14" LineHeight="17"
+                                                               Foreground="{ThemeResource AppPrimaryTextBrush}" Margin="0,8,20,0"
+                                                               TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxLines="2"/>
+                                                    <TextBlock Text="{Binding ChannelTitle}" FontFamily="{StaticResource RobotoFont}" FontSize="12"
+                                                               Foreground="{ThemeResource AppSecondaryTextBrush}" Margin="0,2,20,0"
+                                                               TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Style="{StaticResource CardMenuButtonStyle}" Margin="0,78,-12,0"
+                                                    HorizontalAlignment="Right" Click="HistoryMenuButton_Click"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Playlists -->
+                    <Grid Height="48">
+                        <Button Style="{StaticResource CardButtonStyle}" Margin="0"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                VerticalAlignment="Stretch" VerticalContentAlignment="Stretch"
+                                Click="PlaylistsHeader_Click">
+                            <StackPanel Orientation="Horizontal" Background="Transparent" Padding="16,0">
+                                <TextBlock x:Uid="Loc_Playlists_Text" Style="{StaticResource ShelfTitleStyle}"/>
+                                <FontIcon Style="{StaticResource ShelfArrowStyle}"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="NewPlaylistButton" Style="{StaticResource CardButtonStyle}" Margin="0,0,10,0" Width="48" Height="48"
+                                HorizontalAlignment="Right" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                                Click="NewPlaylistButton_Click">
+                            <Grid Background="Transparent">
+                                <FontIcon Glyph="&#xE710;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                          Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                            </Grid>
+                        </Button>
+                    </Grid>
+
+                    <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                                  HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" ZoomMode="Disabled"
+                                  MinHeight="150" Margin="0,0,0,16">
+                        <ItemsControl x:Name="PlaylistsList" Margin="16,0,0,0">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
                                     <StackPanel Orientation="Horizontal"/>
@@ -252,212 +240,46 @@
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Button Style="{StaticResource CardButtonStyle}" Width="160"
-                                            Margin="0,0,16,0"
-                                            Padding="0"
-                                            Background="Transparent"
-                                            BorderThickness="0"
-                                            HorizontalContentAlignment="Stretch"
-                                            Click="VideoCard_Click">
-                                        <StackPanel>
-                                            <Grid Width="160" Height="90">
-                                                <Border Background="{ThemeResource VideoPlaceholderBrush}"/>
-                                                <Image DataContextChanged="HistoryThumbnail_DataContextChanged"
-                                                       Stretch="UniformToFill"
-                                                       HorizontalAlignment="Stretch"
-                                                       VerticalAlignment="Stretch" />
-                                                <ProgressBar Style="{StaticResource VideoWatchedProgressStyle}"
-                                                             Value="{Binding WatchedPercent}"
-                                                             Visibility="{Binding WatchedProgressVisibility}" />
-                                                <Image Stretch="Fill"
-                                                       IsHitTestVisible="False"
-                                                       local:ThemeAsset.Path="Assets/rounding_up.png"/>
-                                                <Border HorizontalAlignment="Right"
-                                                        VerticalAlignment="Bottom"
-                                                        Margin="0,0,4,4"
-                                                        Padding="4,1"
-                                                        CornerRadius="4"
-                                                        Background="#D1000000">
-                                                    <TextBlock Text="{Binding Duration}"
-                                                               Foreground="White"
-                                                               FontSize="10"
-                                                               FontWeight="SemiBold"/>
-                                                </Border>
-                                            </Grid>
-                                            <TextBlock Text="{Binding Title}"
-                                                       Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                                       FontSize="13"
-                                                       TextWrapping="NoWrap"
-                                                       TextTrimming="CharacterEllipsis"
-                                                       MaxLines="1"
-                                                       Margin="0,6,0,0"/>
-                                            <TextBlock Text="{Binding ChannelTitle}"
-                                                       Foreground="{ThemeResource AppSecondaryTextBrush}"
-                                                       FontSize="11"
-                                                       TextWrapping="NoWrap"
-                                                       TextTrimming="CharacterEllipsis"
-                                                       Margin="0,3,0,0"/>
-                                        </StackPanel>
-                                    </Button>
+                                    <Grid Width="144" Margin="0,0,17,0">
+                                        <Button Style="{StaticResource CardButtonStyle}" Margin="0" VerticalAlignment="Top"
+                                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                                Click="PlaylistCard_Click">
+                                            <StackPanel Background="Transparent">
+                                                <local:PlaylistPicture Height="86"/>
+                                                <TextBlock Text="{Binding Title}" FontFamily="{StaticResource RobotoFont}" FontSize="14" LineHeight="17"
+                                                           Foreground="{ThemeResource AppPrimaryTextBrush}" Margin="0,8,20,0"
+                                                           TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxLines="2"/>
+                                                <TextBlock Text="{Binding CaptionText}" FontFamily="{StaticResource RobotoFont}" FontSize="12"
+                                                           Foreground="{ThemeResource AppSecondaryTextBrush}" Margin="0,2,20,0"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Style="{StaticResource CardMenuButtonStyle}" Margin="0,83,-12,0"
+                                                HorizontalAlignment="Right" Click="PlaylistMenuButton_Click"/>
+                                    </Grid>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </ScrollViewer>
 
-                    <!-- Playlists -->
-                    <Grid Margin="16,0,16,8">
-                        <StackPanel Orientation="Horizontal"
-                                    HorizontalAlignment="Left"
-                                    VerticalAlignment="Center">
-                            <TextBlock x:Uid="Loc_Playlists_Text"
-                                       Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                       FontSize="18"
-                                       FontWeight="SemiBold"
-                                       VerticalAlignment="Center"/>
-
-                        </StackPanel>
-                    </Grid>
-
-                    <ItemsControl x:Name="PlaylistsList"
-                                  HorizontalAlignment="Stretch"
-                                  HorizontalContentAlignment="Stretch">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <StackPanel Orientation="Vertical"/>
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Button Style="{StaticResource CardButtonStyle}"
-                                        Height="90"
-                                        Margin="16,0,16,12"
-                                        Padding="0"
-                                        Background="Transparent"
-                                        BorderThickness="0"
-                                        HorizontalAlignment="Stretch"
-                                        HorizontalContentAlignment="Stretch"
-                                        Click="PlaylistCard_Click">
-                                    <Grid Height="90" HorizontalAlignment="Stretch">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="144"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-
-                                        <Grid Grid.Column="0" Width="144" Height="90"
-                                              HorizontalAlignment="Left" VerticalAlignment="Center">
-                                            <Border Width="126"
-                                                    Height="70"
-                                                    Margin="0,0,0,0"
-                                                    HorizontalAlignment="Center"
-                                                    VerticalAlignment="Top"
-                                                    Background="{Binding AccentBackColor}"
-                                                    CornerRadius="8"
-                                                    Opacity="0.72"/>
-                                            <Border Width="136"
-                                                    Height="75"
-                                                    Margin="0,4,0,0"
-                                                    HorizontalAlignment="Center"
-                                                    VerticalAlignment="Top"
-                                                    Background="{Binding AccentFrontColor}"
-                                                    CornerRadius="8"
-                                                    Opacity="0.86"/>
-                                            <Border Height="81"
-                                                    VerticalAlignment="Bottom"
-                                                    Background="{ThemeResource VideoPlaceholderBrush}"
-                                                    CornerRadius="8">
-                                                <Grid>
-                                                    <Image local:ThumbnailImageLoader.SourceUrl="{Binding ThumbnailUrl}"
-                                                           local:ThumbnailImageLoader.DecodeWidth="240"
-                                                           Stretch="UniformToFill"/>
-                                                    <Image Stretch="Fill"
-                                                           IsHitTestVisible="False"
-                                                           local:ThemeAsset.Path="Assets/rounding_up.png"/>
-                                                </Grid>
-                                            </Border>
-                                            <Border Width="30"
-                                                    Height="30"
-                                                    HorizontalAlignment="Right"
-                                                    VerticalAlignment="Bottom"
-                                                    Margin="0,0,5,5"
-                                                    CornerRadius="15"
-                                                    Background="#B8000000">
-                                                <Grid>
-                                                    <Image Source="{Binding OverlayIconSource}"
-                                                           Width="18"
-                                                           Height="18"
-                                                           Stretch="Uniform"
-                                                           HorizontalAlignment="Center"
-                                                           VerticalAlignment="Center"
-                                                           Opacity="{Binding OverlayIconImageOpacity}"/>
-                                                    <FontIcon Glyph="{Binding OverlayIconGlyph}"
-                                                              FontFamily="Segoe MDL2 Assets"
-                                                              FontSize="16"
-                                                              Foreground="White"
-                                                              HorizontalAlignment="Center"
-                                                              VerticalAlignment="Center"
-                                                              Opacity="{Binding OverlayIconGlyphOpacity}"/>
-                                                </Grid>
-                                            </Border>
-                                        </Grid>
-
-                                        <StackPanel Grid.Column="1"
-                                                    Margin="14,0,8,0"
-                                                    VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding Title}"
-                                                       Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                                       FontSize="16"
-                                                       FontWeight="SemiBold"
-                                                       TextWrapping="NoWrap"
-                                                       TextTrimming="CharacterEllipsis"/>
-                                            <TextBlock Text="{Binding MetadataText}"
-                                                       Foreground="{ThemeResource AppSecondaryTextBrush}"
-                                                       FontSize="12"
-                                                       TextWrapping="NoWrap"
-                                                       TextTrimming="CharacterEllipsis"
-                                                       Margin="0,5,0,0"/>
-                                        </StackPanel>
-
-                                    </Grid>
-                                </Button>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-
-                    <Button Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="52"
-                            Margin="0,2,0,12"
-                            HorizontalAlignment="Stretch"
-                            Click="DownloadsHeader_Click">
-                        <Grid Margin="18,0,18,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <Image Grid.Column="0"
-                                   local:ThemeAsset.Path="Assets/download.png"
-                                   Width="23" Height="23"
-                                   Stretch="Uniform"
-                                   VerticalAlignment="Center" />
-                            <TextBlock x:Name="DownloadsHeaderText"
-                                       Grid.Column="1"
-                                       Margin="18,0,0,0"
-                                       Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                       FontSize="16"
-                                       VerticalAlignment="Center"
-                                       TextWrapping="NoWrap"
-                                       TextTrimming="CharacterEllipsis"
-                                       MaxLines="1" />
-                            <Image Grid.Column="2"
-                                   local:ThemeAsset.Path="Assets/player/skip.png"
-                                   Width="14" Height="14"
-                                   Opacity="0.6"
-                                   Stretch="Uniform"
-                                   VerticalAlignment="Center" />
+                    <Button x:Name="YourVideosButton" Style="{StaticResource MeRowStyle}" Click="GoToChannelButton_Click">
+                        <Grid Background="Transparent">
+                            <Border Width="21" Height="17" BorderThickness="1.6" CornerRadius="3" Margin="25,0,0,0" HorizontalAlignment="Left"
+                                    BorderBrush="{ThemeResource AppPrimaryTextBrush}">
+                                <Path Data="M 0,0 L 6,3.5 L 0,7 Z" Fill="{ThemeResource AppPrimaryTextBrush}" Margin="1,0,0,0"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock x:Name="YourVideosText" Style="{StaticResource MeRowTextStyle}"/>
+                        </Grid>
+                    </Button>
+                    <Button Style="{StaticResource MeRowStyle}" Click="DownloadsHeader_Click">
+                        <Grid Background="Transparent">
+                            <Image local:ThemeAsset.Path="Assets/download.png" Width="24" Height="24" Margin="24,0,0,0" HorizontalAlignment="Left"/>
+                            <TextBlock x:Name="DownloadsHeaderText" Style="{StaticResource MeRowTextStyle}"/>
                         </Grid>
                     </Button>
 
-                    <TextBlock x:Uid="Loc_NoData_Text" x:Name="EmptyText"
+                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_NoData_Text" x:Name="EmptyText"
                                Visibility="Collapsed"
                                Foreground="{ThemeResource AppSecondaryTextBrush}"
                                FontSize="16"
@@ -466,7 +288,24 @@
                 </StackPanel>
             </ScrollViewer>
 
-            <Grid x:Name="LoadingOverlay"
+            <Grid x:Name="SignedOutView" Visibility="Collapsed" Margin="0,48,0,0" Background="{ThemeResource AppBackgroundBrush}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <local:SignInPromo Kind="Library"/>
+                <!-- What was downloaded can be watched without an account. -->
+                <Button x:Name="SignedOutDownloadsButton" Grid.Row="1" Visibility="Collapsed" Style="{StaticResource MeRowStyle}" Margin="0,0,0,52"
+                        Click="DownloadsHeader_Click">
+                    <Grid Background="Transparent">
+                        <FontIcon Glyph="&#xE896;" FontFamily="Segoe MDL2 Assets" FontSize="20" Margin="25,0,0,0" HorizontalAlignment="Left"
+                                  Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                        <TextBlock x:Name="SignedOutDownloadsText" Style="{StaticResource MeRowTextStyle}"/>
+                    </Grid>
+                </Button>
+            </Grid>
+
+            <Grid Margin="0,48,0,0" x:Name="LoadingOverlay"
                   Background="{ThemeResource AppBackgroundBrush}"
                   Visibility="Collapsed">
                 <local:AndroidLoadingRing x:Name="LoadingRing"
@@ -475,6 +314,35 @@
                                           IsActive="False"
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"/>
+            </Grid>
+            <!-- Stays over the page while it is scrolled. -->
+            <Grid x:Name="TopBar" Height="48" VerticalAlignment="Top" Background="{ThemeResource AppBackgroundBrush}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="BellButton" Style="{StaticResource CardButtonStyle}" Width="48" Height="48" Margin="0"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Click="BellButton_Click">
+                        <Grid Background="Transparent">
+                            <Image local:ThemeAsset.Path="Assets/notifications.png" Width="24" Height="24"/>
+                            <Border x:Name="BellBadge" Visibility="Collapsed" IsHitTestVisible="False"
+                                    Background="#E1002D" CornerRadius="8" MinWidth="16" Height="16" Padding="4,0"
+                                    Margin="24,7,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                <TextBlock x:Name="BellBadgeText" Foreground="White" FontSize="10" FontFamily="{StaticResource RobotoMediumFont}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Button>
+                    <Button x:Name="SearchButton" Style="{StaticResource CardButtonStyle}" Width="48" Height="48" Margin="0"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Click="SearchButton_Click">
+                        <Grid Background="Transparent">
+                            <Image local:ThemeAsset.Path="Assets/search.png" Width="24" Height="24"/>
+                        </Grid>
+                    </Button>
+                    <Button x:Name="SettingsButton" Style="{StaticResource CardButtonStyle}" Width="48" Height="48" Margin="0"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Click="SettingsButton_Click">
+                        <Grid Background="Transparent">
+                            <Image local:ThemeAsset.Path="Assets/player/settings.png" Width="24" Height="24"/>
+                        </Grid>
+                    </Button>
+                </StackPanel>
             </Grid>
         </Grid>
 
@@ -513,7 +381,7 @@
                            Grid.Row="0"
                            Margin="20,0,20,12"
                            FontSize="20"
-                           FontWeight="SemiBold"
+                           FontFamily="{StaticResource RobotoMediumFont}"
                            Foreground="{ThemeResource AppPrimaryTextBrush}" />
 
                 <Grid Grid.Row="1" Margin="0,0,0,12">
@@ -553,11 +421,11 @@
                                                         VerticalAlignment="Center">
                                                 <TextBlock Text="{Binding DisplayName}"
                                                            FontSize="15"
-                                                           FontWeight="SemiBold"
+                                                           FontFamily="{StaticResource RobotoMediumFont}"
                                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                                            TextTrimming="CharacterEllipsis"
                                                            TextWrapping="NoWrap" />
-                                                <TextBlock Text="{Binding ChannelHandle}"
+                                                <TextBlock FontFamily="{StaticResource RobotoFont}" Text="{Binding ChannelHandle}"
                                                            Margin="0,3,0,0"
                                                            FontSize="12"
                                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
@@ -589,7 +457,7 @@
                                               IsActive="False"
                                               Visibility="Collapsed" />
 
-                    <TextBlock x:Name="AccountsEmptyText"
+                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="AccountsEmptyText"
                                Margin="20,24"
                                HorizontalAlignment="Center"
                                TextAlignment="Center"

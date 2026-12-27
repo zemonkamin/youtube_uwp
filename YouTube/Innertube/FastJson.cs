@@ -1,11 +1,10 @@
 using System;
 using System.Text;
-using Windows.Data.Json;
+using YouTube.Json;
 
 namespace YouTube.Innertube
 {
-    // Windows.Data.Json is native to UWP and avoids reflection/converter overhead.
-    // These helpers also avoid exceptions for optional fields, which are common in Innertube.
+    // These helpers avoid exceptions for optional fields, which are common in Innertube.
     internal static class FastJson
     {
         internal static bool TryParseObject(string json, out JsonObject value)

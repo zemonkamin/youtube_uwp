@@ -49,7 +49,7 @@
     <value>Облікові записи</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Не вдалося завантажити облікові записи</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Вигляд</value>
@@ -139,7 +139,7 @@
     <value>Люди й блоги</value>
   </data>
   <data name="CategoryPetsAnimals" xml:space="preserve">
-    <value>Домашні тварини й тварини</value>
+    <value>Тварини</value>
   </data>
   <data name="CategoryPodcasts" xml:space="preserve">
     <value>Подкасти</value>
@@ -217,7 +217,7 @@
     <value>Не вдалося відтворити відео.</value>
   </data>
   <data name="DaysAgo" xml:space="preserve">
-    <value>{0} днів тому</value>
+    <value>{0} дн. тому</value>
   </data>
   <data name="DescriptionNotAvailable" xml:space="preserve">
     <value>Опис недоступний</value>
@@ -304,7 +304,7 @@
     <value>Усі</value>
   </data>
   <data name="Language" xml:space="preserve">
-    <value>Мова програми</value>
+    <value>Мова додатка</value>
   </data>
   <data name="LanguageEnglish" xml:space="preserve">
     <value>Англійська</value>
@@ -319,7 +319,7 @@
     <value>Мова</value>
   </data>
   <data name="LanguageSystem" xml:space="preserve">
-    <value>Системна за замовчуванням</value>
+    <value>Як у системі</value>
   </data>
   <data name="Like" xml:space="preserve">
     <value>Подобається</value>
@@ -343,7 +343,7 @@
     <value>0 підписників • 0 відео</value>
   </data>
   <data name="Loc_About_Text.Text" xml:space="preserve">
-    <value>Про програму</value>
+    <value>Про додаток</value>
   </data>
   <data name="Loc_Account_Text.Text" xml:space="preserve">
     <value>Обліковий запис</value>
@@ -427,7 +427,7 @@
     <value>Завантаження коментарів...</value>
   </data>
   <data name="Loc_LoadingMore_Text.Text" xml:space="preserve">
-    <value>Завантаження ще...</value>
+    <value>Завантаження...</value>
   </data>
   <data name="Loc_LoadingMoreHistory_Text.Text" xml:space="preserve">
     <value>Завантаження додаткової історії...</value>
@@ -451,7 +451,7 @@
     <value>...більше</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>Нові оновлення з ваших підписок з’являться тут.</value>
+    <value>Тут з’являтимуться новини з ваших підписок.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
     <value>Коментарів не знайдено.</value>
@@ -571,7 +571,7 @@
     <value>Субтитри</value>
   </data>
   <data name="Loc_TrendingSearches_Text.Text" xml:space="preserve">
-    <value>Популярні пошуки</value>
+    <value>Популярні запити</value>
   </data>
   <data name="Loc_TryAgain_Content.Content" xml:space="preserve">
     <value>Спробувати ще раз</value>
@@ -592,7 +592,7 @@
     <value>Відео</value>
   </data>
   <data name="Loc_ViewChannel_Text.Text" xml:space="preserve">
-    <value>Переглянути канал</value>
+    <value>Перейти на канал</value>
   </data>
   <data name="Loc_Views_Text.Text" xml:space="preserve">
     <value>Перегляди</value>
@@ -619,7 +619,7 @@
     <value>Mix</value>
   </data>
   <data name="MonthsAgo" xml:space="preserve">
-    <value>{0} місяців тому</value>
+    <value>{0} міс. тому</value>
   </data>
   <data name="NetworkError" xml:space="preserve">
     <value>Помилка мережі. Перевірте підключення до Інтернету.</value>
@@ -655,7 +655,7 @@
     <value>Помилка сповіщень</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>Нові оновлення з ваших підписок з’являться тут.</value>
+    <value>Тут з’являтимуться новини з ваших підписок.</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
     <value>Увійдіть, щоб переглянути сповіщення YouTube.</value>
@@ -724,7 +724,7 @@
     <value>відповідей</value>
   </data>
   <data name="RepliesFormat" xml:space="preserve">
-    <value>{0} відповідей</value>
+    <value>Відповіді: {0}</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Зберегти</value>
@@ -748,7 +748,7 @@
     <value>За замовчуванням використовує мову Windows.</value>
   </data>
   <data name="SettingsLanguageLabel.Text" xml:space="preserve">
-    <value>Мова програми</value>
+    <value>Мова додатка</value>
   </data>
   <data name="SettingsLanguageRussian.Content" xml:space="preserve">
     <value>Російська</value>
@@ -760,10 +760,10 @@
     <value>Мова</value>
   </data>
   <data name="SettingsLanguageSystem.Content" xml:space="preserve">
-    <value>Системна за замовчуванням</value>
+    <value>Як у системі</value>
   </data>
   <data name="ShareShortDescription" xml:space="preserve">
-    <value>Поділитися цим YouTube Short</value>
+    <value>Поділитися цим відео YouTube Shorts</value>
   </data>
   <data name="ShareVideoDescription" xml:space="preserve">
     <value>Поділитися цим відео YouTube</value>
@@ -775,7 +775,7 @@
     <value>Shorts</value>
   </data>
   <data name="ShortsFeatureDescription" xml:space="preserve">
-    <value>Показувати Shorts у програмі</value>
+    <value>Показувати Shorts у додатку</value>
   </data>
   <data name="ShowLess" xml:space="preserve">
     <value>Згорнути</value>
@@ -805,7 +805,7 @@
     <value>підписники</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>підписники</value>
+    <value>підписників</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>підписник</value>
@@ -871,13 +871,13 @@
     <value>Трейлери фільмів</value>
   </data>
   <data name="TrendingMusicVideos" xml:space="preserve">
-    <value>Музичні відео</value>
+    <value>Музичні кліпи</value>
   </data>
   <data name="TrendingSportsHighlights" xml:space="preserve">
     <value>Спортивні моменти</value>
   </data>
   <data name="TrendingTechReviews" xml:space="preserve">
-    <value>Огляди технологій</value>
+    <value>Огляди техніки</value>
   </data>
   <data name="TvTokenExchangeFailed" xml:space="preserve">
     <value>Не вдалося обміняти токен оновлення TV на токен доступу.</value>
@@ -898,10 +898,10 @@
     <value>Не вдалося завантажити Shorts.</value>
   </data>
   <data name="UnablePlayShort" xml:space="preserve">
-    <value>Не вдається відтворити цей Short</value>
+    <value>Не вдалося відтворити це відео Shorts</value>
   </data>
   <data name="UnablePlayShortPeriod" xml:space="preserve">
-    <value>Не вдається відтворити цей Short.</value>
+    <value>Не вдалося відтворити це відео Shorts.</value>
   </data>
   <data name="Unknown" xml:space="preserve">
     <value>Невідомо</value>
@@ -949,10 +949,10 @@
     <value>{0} відео</value>
   </data>
   <data name="WeeksAgo" xml:space="preserve">
-    <value>{0} тижнів тому</value>
+    <value>{0} тиж. тому</value>
   </data>
   <data name="YearsAgo" xml:space="preserve">
-    <value>{0} років тому</value>
+    <value>{0} р. тому</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Так</value>
@@ -970,28 +970,28 @@
     <value>Відео YouTube</value>
   </data>
   <data name="ClearDownloadedVideos" xml:space="preserve">
-    <value>Очистити завантажені відео</value>
+    <value>Видалити завантажені відео</value>
   </data>
   <data name="ClearDownloadedVideosDescription" xml:space="preserve">
-    <value>Видалити всі завантажені відео та кешовані значки</value>
+    <value>Видалити всі завантажені відео та збережені мініатюри</value>
   </data>
   <data name="ClearDownloadedVideosConfirmation" xml:space="preserve">
-    <value>Усі завантажені відео та їхні значки буде остаточно видалено.</value>
+    <value>Усі завантажені відео та їхні мініатюри буде остаточно видалено.</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
-    <value>Очистити</value>
+    <value>Видалити</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Очистити</value>
+    <value>Видалити</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Скасувати</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Фонове підсвічування відео</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Розмиті кольори поточного кадру навколо програвача</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1069,13 +1069,13 @@
     <value>Вхід у браузері</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Використовувати цей обліковий запис для відтворення</value>
+    <value>Використовувати цей обліковий запис для відтворення та рекомендацій на головній</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Вхід виконано · Вийти</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Увійдіть на сторінці Google, поверніться на YouTube і натисніть ОК.</value>
+    <value>Увійдіть на сторінці Google, поверніться на YouTube і натисніть «Гаразд».</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
     <value>Спочатку завершіть вхід у Google.</value>
@@ -1093,7 +1093,7 @@
     <value>Не вдалося надіслати коментар.</value>
   </data>
   <data name="CommentWriteUnavailable" xml:space="preserve">
-    <value>YouTube не дозволив коментарі до цього відео.</value>
+    <value>YouTube не дозволяє коментувати це відео.</value>
   </data>
   <data name="CommentBrowserSignInRequired" xml:space="preserve">
     <value>Для надсилання коментарів увійдіть у браузері.</value>
@@ -1136,5 +1136,659 @@
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>У горизонтальному режимі на ПК з Windows і в Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Стабілізувати гучність</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Розділи</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Текст відео</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Найбільше повторних відтворень</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Розділи</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Показати текстову версію</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Інші дії</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Відмінити</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Призупинити</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Відтворити</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Зберегти в список "Переглянути пізніше"</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Зберегти в списку відтворення</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Переглянути пізніше</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Сьогодні</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Усі</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Відео</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Дописи</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Пошук</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Поділитися</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>Більше</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Найпопулярніші</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Найновіші</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Інші відео</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Автовідтворення ввімкнено</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Автовідтворення вимкнено</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Автоматичний переклад</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Попереднє відео</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Наступне відео</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Більше</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Звичайна</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Докладніше</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>У цьому відео</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Ви підписалися</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Відписатися</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Не подобається</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Прибрати позначку "не подобається"</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Опис</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Зберегти</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Списки відтворення</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Відео</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Історія</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>переглядів</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Фільтри пошуку</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Тривалість</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Дата завантаження</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Упорядкування</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Характеристики</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Усі</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Відео</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Канали</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Списки відтворення</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>До 3 хвилин</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3–20 хвилин</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Понад 20 хвилин</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Сьогодні</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Цього тижня</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Цього місяця</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Цього року</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Відповідність</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Популярність</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Субтитри</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Місцезнаходження</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Придбано</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Загальні</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Відтворення</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Ваші дані на YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Довідка</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Усі</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Недавно завантажені</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Відео недоступне</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Увійти</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Насолоджуйтесь улюбленими відео</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Увійдіть, щоб переглянути відео, які вам сподобалися чи які ви зберегли</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Увійти</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Не пропустіть нові відео</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Увійдіть, щоб переглянути оновлення з улюблених каналів YouTube</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Увійдіть в обліковий запис через браузер, щоб бачити ті самі рекомендації, що й на youtube.com.</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Таймер сну</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Час таймера сну минув. Натисніть, щоб продовжити перегляд.</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Кінець відео</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} хв</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Повторювати відео</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Увімкнено</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Не вдалося завантажити текст відео.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Дивитися на телевізорі</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>На телевізорі відкрийте YouTube і виберіть «Налаштування» &gt; «Підключити за допомогою коду телевізора». Введіть тут код, що з’явиться на екрані.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Код телевізора (12 цифр)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Підключити</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Код телевізора недійсний. Перевірте 12 цифр і повторіть спробу.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Не вдалося підключитися до телевізора. Повторіть спробу.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Відтворюється на {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Щоб почати, відкрийте YouTube на телевізорі.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Від’єднати</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Забути цей телевізор</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Стиль субтитрів</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Розмір шрифту</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Шрифт</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Колір шрифту</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Колір фону</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Непрозорість фону</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Скинути</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Без засічок</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Із засічками</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Моноширинний</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Неформальний</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Білий</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Жовтий</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Зелений</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Блакитний</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Синій</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Пурпуровий</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Червоний</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Чорний</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Не цікавить</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Не рекомендувати канал</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Відео приховано</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Ми більше не рекомендуватимемо вам відео з цього каналу</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube не прийняв запит. Повторіть спробу.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Відтворити наступним</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Відео додано в чергу</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Зберегти відео в…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Наживо</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Усі підписки</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>А–Я</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Нові дії</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Найактуальніші</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Не цікавить</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Перейти на канал</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>Подобається: {0}</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>Не подобається: {0}</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Відповіді</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Натисніть, щоб розблокувати</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Відтворити зараз</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Автовідтворення</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Субтитри вимкнено</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Субтитри ввімкнено: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Вимкнути субтитри</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Синхронізація субтитрів</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Наступне відео через {0} с</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Згорнути</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>На весь екран</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Заблокувати екран</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Повторювати відео</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Автоматично ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Якість поточного відео</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Автоматично (рекомендовано)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Оптимальна якість для ваших умов перегляду</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Вища якість зображення</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Використовується більше трафіку</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Заощадження трафіку</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Нижча якість зображення</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Додатково</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Вибрати певну роздільну здатність</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Цей вибір діє лише для поточного відео. Щоб змінити якість усіх відео, перейдіть у розділ «Ви» &gt; «Налаштування».</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 година</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Пошук у відео</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Субтитри недоступні</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Опубліковано</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Змінити обліковий запис</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Обліковий запис Google</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Перейти на канал</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Ваші відео</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>Переглянуто: {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Новий список відтворення</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Введіть назву</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Створити</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Список відтворення створено</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Не вдалося створити список відтворення</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Приватний</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Доступ за посиланням</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Загальнодоступний</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Нещодавно додані</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Пошук в історії переглядів</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Видалити з історії переглядів</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Видалено з історії переглядів</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Керувати всією історією</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Завантажено: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Сповіщення</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Приватний</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Будь-яка</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>За весь час</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Наживо</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Застосувати</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Видалити з історії пошуку</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Заощадження трафіку</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Фоновий режим і завантаження</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Покупки й платні підписки</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Рахунки та платежі</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Конфіденційність</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Налаштування відео й аудіо</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Довідка та правила</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>Умови використання YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>Автор: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>Зараз YouTube не приймає вхід із цього пристрою. Якщо проблема не зникне, увійдіть знову.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Виберіть, як увійти в обліковий запис Google.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Рекомендовано</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Електронна пошта й пароль</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Працюють усі функції: ті самі рекомендації, що й на YouTube, а також коментарі, опитування та сповіщення.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Увійти з поштою та паролем</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Ви вводите пароль на сторінці самого Google. Додаток не має до нього доступу.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Увійдіть за допомогою іншого телефона, не вводячи тут пароль. Цей спосіб використовує вхід YouTube для телевізорів і має обмеження:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Рекомендації та категорії беруться з YouTube для телевізорів і можуть відрізнятися від офіційного додатка.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Не можна писати коментарі й голосувати в опитуваннях.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>У сповіщеннях показуються лише нові відео з ваших підписок.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Увійти за QR-кодом</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Або відкрийте youtube.com/activate на іншому пристрої та введіть цей код:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Увійти іншим способом</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Увійдіть, щоб користуватися цією функцією.</value>
   </data>
 </root>

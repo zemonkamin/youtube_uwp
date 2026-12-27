@@ -49,7 +49,7 @@
     <value>គណនី</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>មិនអាចផ្ទុកគណនីបានទេ</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>រូបរាង</value>
@@ -85,7 +85,7 @@
     <value>កំប្លែង</value>
   </data>
   <data name="CategoryDocumentary" xml:space="preserve">
-    <value>ឯកសារ</value>
+    <value>ភាពយន្តឯកសារ</value>
   </data>
   <data name="CategoryDrama" xml:space="preserve">
     <value>រឿង</value>
@@ -133,7 +133,7 @@
     <value>ព័ត៌មាន &amp; នយោបាយ</value>
   </data>
   <data name="CategoryNonprofitsActivism" xml:space="preserve">
-    <value>អង្គការមិនរកប្រាក់ចំណេញ &amp; សកម្មភាព</value>
+    <value>អង្គការមិនរកប្រាក់ចំណេញ &amp; សកម្មភាពសង្គម</value>
   </data>
   <data name="CategoryPeopleBlogs" xml:space="preserve">
     <value>មនុស្ស &amp; ប្លុក</value>
@@ -178,22 +178,22 @@
     <value>ហ្គេមវីដេអូ</value>
   </data>
   <data name="Channel" xml:space="preserve">
-    <value>ឆានែល</value>
+    <value>ប៉ុស្តិ៍</value>
   </data>
   <data name="ChannelIcons" xml:space="preserve">
-    <value>រូបតំណាងឆានែល</value>
+    <value>រូបតំណាងប៉ុស្តិ៍</value>
   </data>
   <data name="ChannelIconsDescription" xml:space="preserve">
-    <value>បង្ហាញរូបតំណាងឆានែលលើកាតវីដេអូ</value>
+    <value>បង្ហាញរូបតំណាងប៉ុស្តិ៍លើកាតវីដេអូ</value>
   </data>
   <data name="ChannelLoadingError" xml:space="preserve">
-    <value>កំហុសពេលផ្ទុកឆានែល</value>
+    <value>កំហុសពេលផ្ទុកប៉ុស្តិ៍</value>
   </data>
   <data name="ChannelWasNotProvided" xml:space="preserve">
-    <value>មិនបានផ្តល់ឆានែល</value>
+    <value>មិនបានផ្តល់ប៉ុស្តិ៍</value>
   </data>
   <data name="Comments" xml:space="preserve">
-    <value>មតិយោបល់</value>
+    <value>មតិ</value>
   </data>
   <data name="ConfirmSignOutMessage" xml:space="preserve">
     <value>តើអ្នកប្រាកដថាចង់ចាកចេញមែនទេ?</value>
@@ -202,13 +202,13 @@
     <value>បញ្ជាក់ការចាកចេញ</value>
   </data>
   <data name="CouldNotLoadChannel" xml:space="preserve">
-    <value>មិនអាចផ្ទុកឆានែលបាន</value>
+    <value>មិនអាចផ្ទុកប៉ុស្តិ៍បាន</value>
   </data>
   <data name="CouldNotLoadNotifications" xml:space="preserve">
     <value>មិនអាចផ្ទុកការជូនដំណឹងបានទេ</value>
   </data>
   <data name="CouldNotLoadPlaylist" xml:space="preserve">
-    <value>មិនអាចផ្ទុកបញ្ជីចាក់បាន</value>
+    <value>មិនអាចផ្ទុកកម្រងវីដេអូបាន</value>
   </data>
   <data name="CouldNotLoadVideoTryAgain" xml:space="preserve">
     <value>មិនអាចផ្ទុកវីដេអូបានទេ។ សូមព្យាយាមម្តងទៀត។</value>
@@ -220,7 +220,7 @@
     <value>{0} ថ្ងៃមុន</value>
   </data>
   <data name="DescriptionNotAvailable" xml:space="preserve">
-    <value>មិនមានការពិពណ៌នា</value>
+    <value>មិនមានការពណ៌នា</value>
   </data>
   <data name="Download" xml:space="preserve">
     <value>ទាញយក</value>
@@ -334,7 +334,7 @@
     <value>បង្ហាញការណែនាំនៅលើអេក្រង់ចាប់ផ្ដើម</value>
   </data>
   <data name="LoadingDescription" xml:space="preserve">
-    <value>កំពុងផ្ទុកការពិពណ៌នា...</value>
+    <value>កំពុងផ្ទុកការពណ៌នា...</value>
   </data>
   <data name="LoadingFailed" xml:space="preserve">
     <value>ផ្ទុកមិនបានសម្រេច</value>
@@ -364,10 +364,10 @@
     <value>ការជូនដំណឹងផ្ទៃខាងក្រោយពី YouTube</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
-    <value>ឆានែល</value>
+    <value>ប៉ុស្តិ៍</value>
   </data>
   <data name="Loc_Channels_Text.Text" xml:space="preserve">
-    <value>ឆានែល</value>
+    <value>ប៉ុស្តិ៍</value>
   </data>
   <data name="Loc_CheckYourConnectionAndTryAgain_Text.Text" xml:space="preserve">
     <value>ពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្តងទៀត</value>
@@ -376,19 +376,19 @@
     <value>បិទ</value>
   </data>
   <data name="Loc_Comments_Text.Text" xml:space="preserve">
-    <value>មតិយោបល់</value>
+    <value>មតិ</value>
   </data>
   <data name="Loc_CopyLink_Text.Text" xml:space="preserve">
     <value>ចម្លងតំណ</value>
   </data>
   <data name="Loc_CouldNotLoadChannel_Text.Text" xml:space="preserve">
-    <value>មិនអាចផ្ទុកឆានែលបាន</value>
+    <value>មិនអាចផ្ទុកប៉ុស្តិ៍បាន</value>
   </data>
   <data name="Loc_CouldNotLoadPlaylist_Text.Text" xml:space="preserve">
-    <value>មិនអាចផ្ទុកបញ្ជីចាក់បាន</value>
+    <value>មិនអាចផ្ទុកកម្រងវីដេអូបាន</value>
   </data>
   <data name="Loc_Description_Text.Text" xml:space="preserve">
-    <value>ការពិពណ៌នា</value>
+    <value>ការពណ៌នា</value>
   </data>
   <data name="Loc_EveryHour_Text.Text" xml:space="preserve">
     <value>រៀងរាល់ម៉ោង</value>
@@ -397,7 +397,7 @@
     <value>ពង្រីកវីដេអូពេលបង្វិលទូរស័ព្ទ</value>
   </data>
   <data name="Loc_Frequency_Text.Text" xml:space="preserve">
-    <value>ប្រេកង់</value>
+    <value>ភាពញឹកញាប់</value>
   </data>
   <data name="Loc_History_Text.Text" xml:space="preserve">
     <value>ប្រវត្តិ</value>
@@ -421,10 +421,10 @@
     <value>កំពុងផ្ទុក...</value>
   </data>
   <data name="Loc_LoadingChannel_Text.Text" xml:space="preserve">
-    <value>កំពុងផ្ទុកឆានែល...</value>
+    <value>កំពុងផ្ទុកប៉ុស្តិ៍...</value>
   </data>
   <data name="Loc_LoadingComments_Text.Text" xml:space="preserve">
-    <value>កំពុងផ្ទុកមតិយោបល់...</value>
+    <value>កំពុងផ្ទុកមតិ...</value>
   </data>
   <data name="Loc_LoadingMore_Text.Text" xml:space="preserve">
     <value>កំពុងផ្ទុកបន្ថែម...</value>
@@ -439,7 +439,7 @@
     <value>កំពុងផ្ទុកវីដេអូបន្ថែម...</value>
   </data>
   <data name="Loc_LoadingPlaylist_Text.Text" xml:space="preserve">
-    <value>កំពុងផ្ទុកបញ្ជីចាក់...</value>
+    <value>កំពុងផ្ទុកកម្រងវីដេអូ...</value>
   </data>
   <data name="Loc_LogOut_Text.Text" xml:space="preserve">
     <value>ចាកចេញ</value>
@@ -454,7 +454,7 @@
     <value>បច្ចុប្បន្នភាពថ្មីពីការជាវរបស់អ្នកនឹងបង្ហាញនៅទីនេះ។</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
-    <value>រកមិនឃើញមតិយោបល់ទេ។</value>
+    <value>រកមិនឃើញមតិទេ។</value>
   </data>
   <data name="Loc_NoConnectionToTheInternet_Text.Text" xml:space="preserve">
     <value>គ្មានការតភ្ជាប់អ៊ីនធឺណិត</value>
@@ -475,7 +475,7 @@
     <value>ការជូនដំណឹង</value>
   </data>
   <data name="Loc_NoVideosInThisPlaylist_Text.Text" xml:space="preserve">
-    <value>គ្មានវីដេអូនៅក្នុងបញ្ជីចាក់នេះ</value>
+    <value>គ្មានវីដេអូនៅក្នុងកម្រងវីដេអូនេះ</value>
   </data>
   <data name="Loc_OK_Content.Content" xml:space="preserve">
     <value>យល់ព្រម</value>
@@ -484,16 +484,16 @@
     <value>កំណត់ផ្ទាល់ខ្លួន</value>
   </data>
   <data name="Loc_PlaybackSpeed_Text.Text" xml:space="preserve">
-    <value>ល្បឿនចាក់</value>
+    <value>ល្បឿនចាក់វីដេអូ</value>
   </data>
   <data name="Loc_Playlist_Text.Text" xml:space="preserve">
-    <value>បញ្ជីចាក់</value>
+    <value>កម្រងវីដេអូ</value>
   </data>
   <data name="Loc_Playlists_Text.Text" xml:space="preserve">
-    <value>បញ្ជីចាក់</value>
+    <value>កម្រងវីដេអូ</value>
   </data>
   <data name="Loc_Posts_Text.Text" xml:space="preserve">
-    <value>ការបង្ហោះ</value>
+    <value>សារបង្ហោះ</value>
   </data>
   <data name="Loc_PreferredShortsQuality_Text.Text" xml:space="preserve">
     <value>គុណភាព Shorts ដែលចូលចិត្ត</value>
@@ -511,7 +511,7 @@
     <value>គុណភាព</value>
   </data>
   <data name="Loc_RefreshQRCode_Content.Content" xml:space="preserve">
-    <value>ធ្វើឱ្យកូដ QR ស្រស់</value>
+    <value>ផ្ទុកកូដ QR ឡើងវិញ</value>
   </data>
   <data name="Loc_ReloadVideo_Text.Text" xml:space="preserve">
     <value>ផ្ទុកវីដេអូឡើងវិញ</value>
@@ -529,10 +529,10 @@
     <value>កំពុងស្វែងរក...</value>
   </data>
   <data name="Loc_SearchYouTube_PlaceholderText.PlaceholderText" xml:space="preserve">
-    <value>ស្វែងរក YouTube</value>
+    <value>ស្វែងរកក្នុង YouTube</value>
   </data>
   <data name="Loc_SearchYouTube_Text.Text" xml:space="preserve">
-    <value>ស្វែងរក YouTube</value>
+    <value>ស្វែងរកក្នុង YouTube</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
     <value>មើលជាមុនពេលរំកិល</value>
@@ -568,7 +568,7 @@
     <value>ការជាវ</value>
   </data>
   <data name="Loc_Subtitles_Text.Text" xml:space="preserve">
-    <value>ចំណងជើងរង</value>
+    <value>អក្សររត់</value>
   </data>
   <data name="Loc_TrendingSearches_Text.Text" xml:space="preserve">
     <value>ការស្វែងរកពេញនិយម</value>
@@ -592,7 +592,7 @@
     <value>វីដេអូ</value>
   </data>
   <data name="Loc_ViewChannel_Text.Text" xml:space="preserve">
-    <value>មើលឆានែល</value>
+    <value>មើលប៉ុស្តិ៍</value>
   </data>
   <data name="Loc_Views_Text.Text" xml:space="preserve">
     <value>ចំនួនមើល</value>
@@ -613,7 +613,7 @@
     <value>ចូលគណនីបានជោគជ័យ! កំពុងបញ្ជូនបន្ត...</value>
   </data>
   <data name="MeSignIn" xml:space="preserve">
-    <value>ចូលគណនីដើម្បីមើលប្រវត្តិ និងបញ្ជីចាក់របស់អ្នក</value>
+    <value>ចូលគណនីដើម្បីមើលប្រវត្តិ និងកម្រងវីដេអូរបស់អ្នក</value>
   </data>
   <data name="Mix" xml:space="preserve">
     <value>មិច</value>
@@ -628,16 +628,16 @@
     <value>ទេ</value>
   </data>
   <data name="NoCommentsFound" xml:space="preserve">
-    <value>រកមិនឃើញមតិយោបល់ទេ។</value>
+    <value>រកមិនឃើញមតិទេ។</value>
   </data>
   <data name="NoData" xml:space="preserve">
     <value>គ្មានទិន្នន័យ</value>
   </data>
   <data name="NoDescription" xml:space="preserve">
-    <value>គ្មានការពិពណ៌នា។</value>
+    <value>គ្មានការពណ៌នា។</value>
   </data>
   <data name="NoDescriptionAvailable" xml:space="preserve">
-    <value>មិនមានការពិពណ៌នា។</value>
+    <value>មិនមានការពណ៌នា។</value>
   </data>
   <data name="NoName" xml:space="preserve">
     <value>គ្មានឈ្មោះ</value>
@@ -685,19 +685,19 @@
     <value>ការចាក់បានបរាជ័យ</value>
   </data>
   <data name="PlaybackSpeed" xml:space="preserve">
-    <value>ល្បឿនចាក់</value>
+    <value>ល្បឿនចាក់វីដេអូ</value>
   </data>
   <data name="PlayerNotInitialized" xml:space="preserve">
     <value>មិនអាចចាក់វីដេអូបានទេ។ កម្មវិធីចាក់មិនទាន់បានចាប់ផ្តើម។</value>
   </data>
   <data name="Playlist" xml:space="preserve">
-    <value>បញ្ជីចាក់</value>
+    <value>កម្រងវីដេអូ</value>
   </data>
   <data name="PlaylistIdEmpty" xml:space="preserve">
     <value>playlist id ទទេ</value>
   </data>
   <data name="PlaylistUpdateFailed" xml:space="preserve">
-    <value>មិនអាចធ្វើបច្ចុប្បន្នភាពបញ្ជីចាក់បានទេ</value>
+    <value>មិនអាចធ្វើបច្ចុប្បន្នភាពកម្រងវីដេអូបានទេ</value>
   </data>
   <data name="QrCode" xml:space="preserve">
     <value>កូដ QR</value>
@@ -724,7 +724,7 @@
     <value>ការឆ្លើយតប</value>
   </data>
   <data name="RepliesFormat" xml:space="preserve">
-    <value>{0} ការឆ្លើយតប</value>
+    <value>ការឆ្លើយតប {0}</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>រក្សាទុក</value>
@@ -739,7 +739,7 @@
     <value>ជ្រើសរើសគណនី</value>
   </data>
   <data name="SelectPlaylist" xml:space="preserve">
-    <value>ជ្រើសរើសបញ្ជីចាក់</value>
+    <value>ជ្រើសរើសកម្រងវីដេអូ</value>
   </data>
   <data name="SettingsLanguageEnglish.Content" xml:space="preserve">
     <value>អង់គ្លេស</value>
@@ -793,7 +793,7 @@
     <value>ចូលគណនីដើម្បីមើល Shorts។</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>ផ្នែកពាណិជ្ជកម្មនៅលើរបារស្វែងរក</value>
+    <value>ផ្នែកពាណិជ្ជកម្មនៅលើរបារពេលវេលាវីដេអូ</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>បង្ហាញចន្លោះ SponsorBlock ជាពណ៌</value>
@@ -832,7 +832,7 @@
     <value>ស្ដារគម្លាតធម្មតា (0.00 វិ.)</value>
   </data>
   <data name="Subtitles" xml:space="preserve">
-    <value>ចំណងជើងរង</value>
+    <value>អក្សររត់</value>
   </data>
   <data name="SyncFormat" xml:space="preserve">
     <value>សមកាល៖ {0}</value>
@@ -892,7 +892,7 @@
     <value>រកមិនឃើញ TV refresh token។ ចូលគណនីម្តងទៀតដើម្បីរក្សាទុក yt_refresh_token រួចព្យាយាមឡើងវិញ។</value>
   </data>
   <data name="UnableLoadComments" xml:space="preserve">
-    <value>មិនអាចផ្ទុកមតិយោបល់បានទេ។</value>
+    <value>មិនអាចផ្ទុកមតិបានទេ។</value>
   </data>
   <data name="UnableLoadShorts" xml:space="preserve">
     <value>មិនអាចផ្ទុក Shorts បានទេ។</value>
@@ -910,10 +910,10 @@
     <value>គ្មានចំណងជើង</value>
   </data>
   <data name="UploadedVideo" xml:space="preserve">
-    <value>បានផ្ទុកវីដេអូមួយ</value>
+    <value>បានបង្ហោះវីដេអូមួយ</value>
   </data>
   <data name="UploadedVideoTitleFormat" xml:space="preserve">
-    <value>បានផ្ទុកវីដេអូ “{0}”</value>
+    <value>បានបង្ហោះវីដេអូ “{0}”</value>
   </data>
   <data name="VideoAddedToPlaylistFormat" xml:space="preserve">
     <value>វីដេអូត្រូវបានបន្ថែមទៅ “{0}”</value>
@@ -970,28 +970,28 @@
     <value>វីដេអូ YouTube</value>
   </data>
   <data name="ClearDownloadedVideos" xml:space="preserve">
-    <value>សម្អាតវីដេអូដែលបានទាញយក/ដោនឡូដ</value>
+    <value>សម្អាតវីដេអូដែលបានទាញយក</value>
   </data>
   <data name="ClearDownloadedVideosDescription" xml:space="preserve">
     <value>លុបវីដេអូដែលបានទាញយកទាំងអស់ និងរូបភាពតូចៗដែលបានរក្សាទុកក្នុងឃ្លាំង</value>
   </data>
   <data name="ClearDownloadedVideosConfirmation" xml:space="preserve">
-    <value>វីដេអូ ដែល បាន ទាញ យក ទាំង អស់ និង រូបភាព តូច របស់ វា នឹង ត្រូវ លុប ចោល ជា អចិន្ត្រៃយ៍ ។</value>
+    <value>វីដេអូដែលបានទាញយកទាំងអស់ និងរូបភាពតូចរបស់វានឹងត្រូវលុបជាអចិន្ត្រៃយ៍។</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
-    <value>ច្បាស់លាស់</value>
+    <value>សម្អាត</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>ច្បាស់លាស់</value>
+    <value>លុប</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>បោះបង់</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>មុខងារចាប់ពន្លឺជុំវិញ</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>បង្ហាញពណ៌វីដេអូព្រិលៗនៅជុំវិញកម្មវិធីចាក់</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1027,16 +1027,16 @@
     <value>គណនី</value>
   </data>
   <data name="DiscordStatusLogin" xml:space="preserve">
-    <value>ចូលគណនីដើម្បីមើលប្រវត្តិ និងបញ្ជីចាក់របស់អ្នក</value>
+    <value>ចូលគណនីដើម្បីមើលប្រវត្តិ និងកម្រងវីដេអូរបស់អ្នក</value>
   </data>
   <data name="DiscordStatusSearchFormat" xml:space="preserve">
     <value>កំពុងស្វែងរក: {0}</value>
   </data>
   <data name="DiscordStatusChannelFormat" xml:space="preserve">
-    <value>ឆានែល: {0}</value>
+    <value>ប៉ុស្តិ៍: {0}</value>
   </data>
   <data name="DiscordStatusPlaylistFormat" xml:space="preserve">
-    <value>បញ្ជីចាក់: {0}</value>
+    <value>កម្រងវីដេអូ: {0}</value>
   </data>
   <data name="DiscordStatusShortsFormat" xml:space="preserve">
     <value>Shorts: {0}</value>
@@ -1051,31 +1051,31 @@
     <value>បង្ហាញរបារស្វែងរកនៅកណ្ដាល</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
-    <value>Mini player always on top</value>
+    <value>កម្មវិធីចាក់ខ្នាតតូចនៅលើគេជានិច្ច</value>
   </data>
   <data name="DesktopMiniPlayerWindowDescription" xml:space="preserve">
-    <value>Open the mini player in a separate always-on-top window</value>
+    <value>បើកកម្មវិធីចាក់ខ្នាតតូចក្នុងផ្ទាំងដាច់ដោយឡែកដែលនៅលើគេជានិច្ច</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableMobile" xml:space="preserve">
-    <value>Unavailable on Windows 10 Mobile</value>
+    <value>មិនមាននៅលើ Windows 10 Mobile ទេ</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableVS2015" xml:space="preserve">
-    <value>Available only in Visual Studio 2017 builds (SDK 15063+)</value>
+    <value>មានតែនៅក្នុងកំណែ Visual Studio 2017 ប៉ុណ្ណោះ (SDK 15063+)</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableOldWindows" xml:space="preserve">
-    <value>Requires Windows 10 version 1703 or newer</value>
+    <value>ត្រូវការ Windows 10 កំណែ 1703 ឬថ្មីជាងនេះ</value>
   </data>
   <data name="WebAccountSignIn" xml:space="preserve">
     <value>ចូលតាមកម្មវិធីរុករក</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>ប្រើគណនីនេះសម្រាប់ការចាក់</value>
+    <value>ប្រើគណនីនេះសម្រាប់ការចាក់វីដេអូ និងការណែនាំនៅទំព័រដើម</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
-    <value>បានចូល · ចេញ</value>
+    <value>បានចូលគណនី · ចាកចេញ</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>ចូលនៅលើទំព័រ Google ត្រឡប់ទៅ YouTube ហើយចុច OK។</value>
+    <value>ចូលគណនីនៅលើទំព័រ Google រួចត្រឡប់ទៅ YouTube វិញ ហើយចុច OK។</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
     <value>សូមបញ្ចប់ការចូល Google ជាមុនសិន។</value>
@@ -1136,5 +1136,659 @@
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>ក្នុងរបៀបផ្ដេកលើ Windows កុំព្យូទ័រ និង Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>មុខងារកំណត់ពេល​ឈប់</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>ចុង​បញ្ចប់នៃវីដេអូ</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>កម្រិត​សំឡេងថេរ</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>បើក</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>ជំពូក</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>​ប្រតិចារឹក</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>បានចាក់​​ឡើងវិញច្រើនបំផុត</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>ទំហំ​ពុម្ព​អក្សរ</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>ពណ៌​ពុម្ព​អក្សរ</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>ពណ៌​ផ្ទៃ​ខាង​ក្រោយ</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>ភាព​ស្រអាប់​ផ្ទៃ​ខាង​ក្រោយ</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>កំណត់​ឡើង​វិញ​</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>ជាធម្មតា</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>ពណ៌ស</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>ពណ៌លឿង</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>បៃតង</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>ខៀវបៃតង</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>ខៀវ</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>ស្វាយក្រហម</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>ក្រហម</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>ខ្មៅ</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>ជំពូក</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>បង្ហាញប្រតិចារឹក</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>សកម្មភាព​ច្រើន​ទៀត</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>មិនធ្វើវិញ</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>ផ្អាក</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>ចាក់លេង</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>រក្សាទុកទៅក្នុង "មើលពេលក្រោយ"</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>រក្សាទុកទៅក្នុងកម្រងវីដេអូ</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>មើល​ពេល​ក្រោយ</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>ថ្ងៃនេះ</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>ទាំងអស់</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>វីដេអូ</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>សារបង្ហោះ</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>ថយក្រោយ</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>ស្វែង​រក​</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>ចែករំលែក</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>ច្រើនទៀត</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>ពេញនិយម</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>ថ្មីបំផុត</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>វីដេអូ​ច្រើន​ទៀត</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>លេង​ស្វ័យប្រវត្តិ</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>ការលេងដោយស្វ័យប្រវត្តិត្រូវបានបើក</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>ការ​លេង​ដោយ​ស្វ័យ​ប្រវត្តិត្រូវ​​បាន​បិទ</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>ប​ក​ប្រែ​ដោយ​ស្វ័យ​ប្រវត្តិ</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>វីដេអូ​ពី​មុន</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>វីដេអូបន្ទាប់</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>អេក្រង់​ពេញ</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>ច្រើនទៀត</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>ធម្មតា</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>អាន​បន្ថែម</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>នៅក្នុង​វីដេអូនេះ</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>បាន​ជាវ</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>ឈប់​ជា​វ</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>មិន​ចូលចិត្ត</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>ដកការមិនចូលចិត្តចេញ</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>ការពណ៌នា</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>រក្សាទុក</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>កម្រង​វីដេអូ</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>វីដេអូ</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>ប្រវត្តិ</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>ចំនួន​មើល</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>តម្រង​ស្វែងរក</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>ប្រភេទ</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>រយៈពេល</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>កាលបរិច្ឆេទ​បង្ហោះ</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>កំណត់អាទិភាព</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>លក្ខណៈ​ពិសេស</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>ទាំងអស់</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>វីដេអូ</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>ប៉ុស្តិ៍</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>កម្រង​វីដេអូ</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>ក្រោម 3 នាទី</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3 - 20 នាទី</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>លើស 20 នាទី</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>ថ្ងៃនេះ</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>សប្ដាហ៍នេះ</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>ខែ​នេះ</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>ឆ្នាំនេះ</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>ភាពពាក់ព័ន្ធ</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>ភាពពេញនិយម</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>អក្សររត់</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>ទីកន្លែង</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>បាន​ទិញ</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>ទូទៅ</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>ចាក់​វីដេអូ</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>ទិន្នន័យ​របស់អ្នក​នៅក្នុង YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>ជំនួយ</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>ទាំងអស់</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>ទើបតែ​បាន​បង្ហោះថ្មីៗ</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>មិន​មាន​វីដេអូ</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>ចូល</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>រីករាយជាមួយ​​វីដេអូ​ដែល​អ្នក​ចូលចិត្ត</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>ចូល​ដើម្បី​ចូល​មើល​វីដេអូ​ដែល​អ្នក​បាន​ចូលចិត្ត ឬ​រក្សាទុក</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>ចូល</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>កុំ​ឲ្យ​ខកខាន​វីដេអូ​ថ្មី</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>ចូល​ដើម្បី​មើល​បច្ចុប្បន្នភាព​ពី​បុស្តិ៍ YouTube ដែល​អ្នក​ចូលចិត្ត</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>ចូលគណនីដោយប្រើគណនីកម្មវិធីរុករករបស់អ្នក ដើម្បីមើលការណែនាំដូចនៅលើ youtube.com។</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>មុខងារកំណត់ពេលឈប់បានបញ្ចប់។ ចុចដើម្បីបន្តមើល។</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} នាទី</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>ចាក់វីដេអូឡើងវិញ</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>មិនអាចផ្ទុកប្រតិចារឹកបានទេ។</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>បញ្ជូនទៅទូរទស្សន៍</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>នៅលើទូរទស្សន៍ សូមបើក YouTube រួចចូលទៅកាន់ការកំណត់ &gt; ភ្ជាប់ដោយប្រើកូដទូរទស្សន៍។ វាយបញ្ចូលកូដដែលបង្ហាញនៅទីនោះត្រង់នេះ។</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>កូដទូរទស្សន៍ (12 ខ្ទង់)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>ភ្ជាប់</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>កូដទូរទស្សន៍មិនត្រឹមត្រូវទេ។ សូមពិនិត្យលេខទាំង 12 ខ្ទង់ រួចព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>មិនអាចភ្ជាប់ទៅទូរទស្សន៍បានទេ។ សូមព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>កំពុងចាក់នៅលើ {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>បើក YouTube នៅលើទូរទស្សន៍ ដើម្បីចាប់ផ្ដើម។</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>ផ្ដាច់</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>ដកទូរទស្សន៍នេះចេញ</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>រចនាបថអក្សររត់</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>ពុម្ពអក្សរ</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>សាន់សេរីហ្វ</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>សេរីហ្វ</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>គម្លាតស្មើ</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>មិនចាប់អារម្មណ៍</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>កុំណែនាំប៉ុស្តិ៍នេះ</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>បានដកវីដេអូចេញ</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>យើងនឹងមិនណែនាំវីដេអូពីប៉ុស្តិ៍នេះដល់អ្នកទៀតទេ</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube មិនបានទទួលយកសំណើទេ។ សូមព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>ចាក់បន្ទាប់ក្នុងជួរ</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>បានបញ្ចូលវីដេអូទៅក្នុងជួរ</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>រក្សាទុកវីដេអូទៅក្នុង…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>ផ្សាយផ្ទាល់</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>ការជាវទាំងអស់</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>សកម្មភាពថ្មី</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>ពាក់ព័ន្ធបំផុត</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>មិនចាប់អារម្មណ៍</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>មើលប៉ុស្តិ៍</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>ចូលចិត្ត {0}</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>មិនចូលចិត្ត {0}</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>ការឆ្លើយតប</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>ចុចដើម្បីដោះសោ</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>ចាក់ឥឡូវនេះ</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>អក្សររត់ត្រូវបានបិទ</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>បានបើកអក្សររត់៖ {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>បិទអក្សររត់</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>ពេលវេលាអក្សររត់</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>វីដេអូបន្ទាប់ក្នុងរយៈពេល {0} វិនាទី</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>បង្រួម</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>ចាក់សោអេក្រង់</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>ចាក់វីដេអូឡើងវិញ</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>ស្វ័យប្រវត្តិ ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>គុណភាពសម្រាប់វីដេអូបច្ចុប្បន្ន</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>ស្វ័យប្រវត្តិ (បានណែនាំ)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>កែសម្រួលដើម្បីផ្ដល់បទពិសោធន៍ល្អបំផុតតាមលក្ខខណ្ឌរបស់អ្នក</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>គុណភាពរូបភាពខ្ពស់ជាង</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>ប្រើទិន្នន័យច្រើនជាង</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>មុខងារសន្សំសំចៃទិន្នន័យ</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>គុណភាពរូបភាពទាបជាង</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>កម្រិតខ្ពស់</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>ជ្រើសរើសកម្រិតគុណភាពបង្ហាញជាក់លាក់</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>ការជ្រើសរើសនេះអនុវត្តចំពោះវីដេអូបច្ចុប្បន្នតែប៉ុណ្ណោះ។ ដើម្បីប្ដូរគុណភាពសម្រាប់វីដេអូទាំងអស់ សូមចូលទៅកាន់អ្នក &gt; ការកំណត់។</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 ម៉ោង</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>ស្វែងរកក្នុងវីដេអូ</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>មិនមានអក្សររត់</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>កាលបរិច្ឆេទផ្សព្វផ្សាយ</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>ប្ដូរគណនី</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>គណនី Google</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>មើលប៉ុស្តិ៍</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>វីដេអូរបស់អ្នក</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>បានមើល {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>កម្រងវីដេអូថ្មី</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>ជ្រើសរើសចំណងជើង</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>បង្កើត</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>បានបង្កើតកម្រងវីដេអូ</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>មិនអាចបង្កើតកម្រងវីដេអូបានទេ</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>ឯកជន</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>មិនបានចុះបញ្ជី</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>សាធារណៈ</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>ទើបបានបញ្ចូលថ្មីៗ</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>ស្វែងរកប្រវត្តិទស្សនា</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>ដកចេញពីប្រវត្តិទស្សនា</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>បានដកចេញពីប្រវត្តិទស្សនា</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>គ្រប់គ្រងប្រវត្តិទាំងអស់</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>បានបង្ហោះ៖ {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>ការជូនដំណឹង</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>ឯកជន</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>ណាមួយ</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>ពេលណាក៏បាន</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>ផ្សាយផ្ទាល់</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>អនុវត្ត</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>ដកចេញពីប្រវត្តិស្វែងរក</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>ការសន្សំសំចៃទិន្នន័យ</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>ផ្ទៃខាងក្រោយ និងការទាញយក</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>ការទិញ និងសមាជិកភាព</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>ការចេញវិក្កយបត្រ និងការបង់ប្រាក់</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>ឯកជនភាព</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>ចំណូលចិត្តវីដេអូ និងសំឡេង</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>ជំនួយ និងគោលការណ៍</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>លក្ខខណ្ឌប្រើប្រាស់ YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>ដោយ {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>បច្ចុប្បន្ន YouTube មិនទទួលយកការចូលគណនីរបស់ឧបករណ៍នេះទេ។ ប្រសិនបើបញ្ហានេះនៅតែបន្ត សូមចូលគណនីម្ដងទៀត។</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>ជ្រើសរើសរបៀបចូលគណនី Google របស់អ្នក។</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>បានណែនាំ</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>អ៊ីមែល និងពាក្យសម្ងាត់</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>អ្វីៗទាំងអស់ដំណើរការ៖ ការណែនាំដូចនៅលើ YouTube រួមទាំងមតិ ការស្ទង់មតិ និងការជូនដំណឹង។</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>បន្តដោយប្រើអ៊ីមែល និងពាក្យសម្ងាត់</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>អ្នកបញ្ចូលពាក្យសម្ងាត់នៅលើទំព័ររបស់ Google ផ្ទាល់។ កម្មវិធីនេះមិនអាចចូលប្រើពាក្យសម្ងាត់នោះបានទេ។</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>ចូលគណនីដោយប្រើទូរសព្ទផ្សេងទៀត ដោយមិនបាច់វាយពាក្យសម្ងាត់នៅទីនេះ។ វាប្រើការចូលគណនី YouTube សម្រាប់ទូរទស្សន៍ និងមានដែនកំណត់៖</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>ការណែនាំ និងប្រភេទមកពី YouTube សម្រាប់ទូរទស្សន៍ ហើយអាចខុសពីកម្មវិធីផ្លូវការ។</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>អ្នកមិនអាចសរសេរមតិ ឬបោះឆ្នោតក្នុងការស្ទង់មតិបានទេ។</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>ការជូនដំណឹងបង្ហាញតែវីដេអូថ្មីពីការជាវរបស់អ្នកប៉ុណ្ណោះ។</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>ប្រើកូដ QR</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>ឬចូលទៅកាន់ youtube.com/activate នៅលើឧបករណ៍ផ្សេងទៀត រួចបញ្ចូលកូដនេះ៖</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>ចូលគណនីតាមវិធីផ្សេង</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>ចូលគណនីដើម្បីប្រើមុខងារនេះ។</value>
   </data>
 </root>

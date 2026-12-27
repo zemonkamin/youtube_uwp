@@ -8,59 +8,18 @@
     mc:Ignorable="d"
     Background="{ThemeResource AppBackgroundBrush}">
 
-    <Page.Resources>
-        <Style x:Key="FlatButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="0"/>
-            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <ContentPresenter/>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-    </Page.Resources>
-
     <Grid Background="{ThemeResource AppBackgroundBrush}">
         <Grid.ColumnDefinitions>
             <ColumnDefinition x:Name="SideTabbarColumn" Width="0" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="64"/>
+            <RowDefinition Height="48"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="52"/>
         </Grid.RowDefinitions>
 
-        <Grid Canvas.ZIndex="30" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" Background="{ThemeResource AppBackgroundBrush}">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-
-            <TextBlock x:Uid="Loc_Notifications_Text"
-                       Foreground="{ThemeResource AppPrimaryTextBrush}"
-                       FontSize="26"
-                       FontWeight="SemiBold"
-                       VerticalAlignment="Center"
-                       Margin="24,0,12,0"/>
-
-            <Button Grid.Column="1"
-                    Style="{StaticResource FlatButtonStyle}"
-                    Width="64"
-                    Height="64"
-                    Click="SearchButton_Click">
-                <Image local:ThemeAsset.Path="Assets/search.png"
-                       Width="28"
-                       Height="28"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Center"/>
-            </Button>
-        </Grid>
+        <local:PageTitleBar x:Name="TitleBar" Grid.Column="1"/>
 
         <ScrollViewer Grid.Column="1" x:Name="MainScrollViewer"
                       Grid.Row="1"
@@ -83,15 +42,17 @@
             <TextBlock x:Uid="Loc_NoNotifications_Text" x:Name="EmptyTitleText"
                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                        FontSize="20"
-                       FontWeight="SemiBold"
+                       FontFamily="{StaticResource RobotoMediumFont}"
                        TextAlignment="Center"/>
-            <TextBlock x:Uid="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text" x:Name="EmptySubtitleText"
+            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text" x:Name="EmptySubtitleText"
                        Foreground="{ThemeResource AppSecondaryTextBrush}"
                        FontSize="14"
                        TextWrapping="Wrap"
                        TextAlignment="Center"
                        Margin="0,8,0,0"/>
         </StackPanel>
+
+        <local:SignInPromo x:Name="SignedOutView" Grid.Column="1" Grid.Row="1" Kind="Notifications" Visibility="Collapsed"/>
 
         <Grid Grid.Column="1" x:Name="LoadingGrid"
               Grid.Row="1"

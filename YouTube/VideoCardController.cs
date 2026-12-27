@@ -13,6 +13,9 @@ namespace YouTube
         public const string MetadataTag = "VideoCardMetadata";
         private const string RoundingTextureTag = "VideoCardRoundingTexture";
 
+        private static readonly DependencyProperty AppliedLayoutProperty =
+            DependencyProperty.RegisterAttached("AppliedLayout", typeof(int), typeof(VideoCardController), new PropertyMetadata(0));
+
         public static void ApplyResponsiveLayout(DependencyObject root, bool isPortrait)
         {
             ApplyResponsiveLayout(root, isPortrait, true);
@@ -24,6 +27,12 @@ namespace YouTube
             bool useRoundingTexture)
         {
             if (root == null)
+                return;
+
+            // A card keeps its look when its page comes back or its content changes.
+            var isCard = root is Button;
+            var layout = (isPortrait ? 1 : 2) + (useRoundingTexture ? 4 : 0);
+            if (isCard && (int)root.GetValue(AppliedLayoutProperty) == layout)
                 return;
 
             var element = root as FrameworkElement;
@@ -43,10 +52,10 @@ namespace YouTube
                     var thumbnailGrid = element as Grid;
                     if (thumbnailGrid != null)
                     {
-                        var texture = EnsureRoundingTexture(thumbnailGrid);
-                        texture.Visibility = isPortrait || !useRoundingTexture
-                            ? Visibility.Collapsed
-                            : Visibility.Visible;
+                        var isRounded = !isPortrait && useRoundingTexture;
+                        var texture = GetRoundingTexture(thumbnailGrid, isRounded);
+                        if (texture != null)
+                            texture.Visibility = isRounded ? Visibility.Visible : Visibility.Collapsed;
                     }
 
                 }
@@ -64,9 +73,12 @@ namespace YouTube
                     VisualTreeHelper.GetChild(root, i),
                     isPortrait,
                     useRoundingTexture);
+
+            if (isCard && childCount > 0)
+                root.SetValue(AppliedLayoutProperty, layout);
         }
 
-        private static Image EnsureRoundingTexture(Grid thumbnailGrid)
+        private static Image GetRoundingTexture(Grid thumbnailGrid, bool create)
         {
             for (var i = 0; i < thumbnailGrid.Children.Count; i++)
             {
@@ -77,6 +89,9 @@ namespace YouTube
                     return existing;
                 }
             }
+
+            if (!create)
+                return null;
 
             var texture = new Image
             {

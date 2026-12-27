@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -143,6 +143,7 @@ namespace YouTube
         private const double DefaultVideoPlayerAspectRatio = 16.0 / 9.0;
         private double _currentVideoPlayerAspectRatio = DefaultVideoPlayerAspectRatio;
         private const double MinVideoPlayerHeight = 211.0;
+        private const double MaxPinnedPlayerShare = 0.6;
         // youtube-ios uses deviceMaxHeight as the cap for Auto. Its normal-device cap is
         // 1080p; unsupported H.264 itags are excluded and retried at the next lower tier.
         private const int AutomaticVideoQualityCap = 1080;
@@ -240,8 +241,9 @@ namespace YouTube
         private double _commentsInitialY;
         private double _commentsInitialTransformY;
         private bool _commentsIsDragging;
-        private List<CommentItem> _currentComments = new List<CommentItem>();
-        private List<RelatedVideoCardItem> _currentRelatedVideos = new List<RelatedVideoCardItem>();
+        private CommentFeed _currentComments = new CommentFeed(null, null);
+        private FastObservableCollection<RelatedVideoCardItem> _currentRelatedVideos =
+            new FastObservableCollection<RelatedVideoCardItem>();
         private bool _relatedFallbackVisible;
         private bool _landscapeDescriptionExpanded;
         private bool _landscapeDescriptionNeedsToggle;
@@ -394,7 +396,7 @@ namespace YouTube
             // not cache the page — the frame decides caching using the mode set ahead of time.
             // Because the instance is now reused, leaving the page only STOPS playback; it never
             // disposes the control (see the teardown below), or reuse would get a dead player.
-            this.NavigationCacheMode = Windows.UI.Xaml.Navigation.NavigationCacheMode.Required;
+            TabPageCache.Keep(this);
 
             // Window events are attached from Loaded and removed from Unloaded. This page is
             // NavigationCacheMode.Required, so the constructor only runs once while the visual tree
@@ -402,8 +404,19 @@ namespace YouTube
         }
     }
 
-    internal sealed class RelatedVideoCardItem
+    internal sealed class RelatedVideoCardItem : System.ComponentModel.INotifyPropertyChanged, ICardMenuSource
     {
+        string ICardMenuSource.MenuVideoId { get { return video_id; } }
+        string ICardMenuSource.MenuTitle { get { return title; } }
+        bool ICardMenuSource.MenuIsShort { get { return false; } }
+
+        public Brush BadgeBrush { get { return CardBadge.GetBrush(duration); } }
+        public string BadgeText { get { return CardBadge.GetText(duration); } }
+
+        private string _channelThumbnail;
+
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+
         public string video_id { get; set; }
         public string title { get; set; }
         public string author { get; set; }
@@ -415,11 +428,30 @@ namespace YouTube
         {
             get { return global::Config.UpgradeThumbnailToMaxRes(thumbnail); }
         }
-        public string channel_thumbnail { get; set; }
+        // Can arrive after the card is on the screen; the TV answer has no channel pictures.
+        public string channel_thumbnail
+        {
+            get { return _channelThumbnail; }
+            set
+            {
+                if (string.Equals(_channelThumbnail, value, StringComparison.Ordinal)) return;
+                _channelThumbnail = value;
+                if (PropertyChanged == null) return;
+                UiThread.Run(delegate
+                {
+                    var handler = PropertyChanged;
+                    if (handler != null)
+                        handler(this, new System.ComponentModel.PropertyChangedEventArgs("channel_thumbnail"));
+                });
+            }
+        }
         public string views { get; set; }
         public string published { get; set; }
         public string duration { get; set; }
         public double WatchedPercent { get; set; }
+        public string MembersBadge { get; set; }
+        public string MembersText { get { return YouTube.CardBadge.GetMembersText(MembersBadge); } }
+        public Windows.UI.Xaml.Visibility MembersVisibility { get { return YouTube.CardBadge.GetMembersVisibility(MembersBadge); } }
 
         public Windows.UI.Xaml.Visibility WatchedProgressVisibility
         {
@@ -439,7 +471,7 @@ namespace YouTube
                 if (!string.IsNullOrWhiteSpace(author)) parts.Add(author.Trim());
                 if (!string.IsNullOrWhiteSpace(views)) parts.Add(views.Trim());
                 if (!string.IsNullOrWhiteSpace(published)) parts.Add(published.Trim());
-                return string.Join(" • ", parts);
+                return string.Join(" · ", parts);
             }
         }
 
@@ -506,5 +538,10 @@ namespace YouTube
         public string AudioTrackId { get; set; }
         public string AudioTrackName { get; set; }
         public bool AudioIsDefault { get; set; }
+
+        // YouTube's "stable volume" (dynamic range compressed) version of the same track.
+        public bool IsStableVolume { get; set; }
+        // How much louder than YouTube's reference this track is.
+        public double LoudnessDb { get; set; }
     }
 }

@@ -5,9 +5,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using Windows.Media.Core;
 using Windows.Media.Playback;
+using Windows.UI.Composition;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Hosting;
 using Windows.UI.Xaml.Input;
 using Windows.UI.Xaml.Media;
 
@@ -32,6 +34,20 @@ namespace YouTube
         private bool _reportedPlaybackStarted;
         private bool _pendingAutoPlay;
         private bool _isDisposed;
+        private readonly Windows.Media.Playback.MediaPlayer _player = new Windows.Media.Playback.MediaPlayer();
+        private MediaPlayerSurface _surface;
+        private CompositionSurfaceBrush _videoBrush;
+        private SpriteVisual _videoVisual;
+
+        // The calls that act on the player, one after the other and never on the UI thread: while
+        // it opens or closes a video on a phone, each of them can wait for half a second.
+        private readonly object _playerWorkLock = new object();
+        private Task _playerWork = Task.FromResult(false);
+        private bool _readingProgress;
+        private MediaPlayerState _state = MediaPlayerState.Closed;
+        private TimeSpan _position;
+        private TimeSpan _duration;
+        private bool _hasSource;
         private bool _isPlaying;
         private bool _isUserSeeking;
         private bool _wasPlayingBeforeSeek;
@@ -43,14 +59,13 @@ namespace YouTube
 
         internal YouTube.Innertube.WatchHistorySample GetHistorySample()
         {
-            var player = MediaPlayer != null ? MediaPlayer.MediaPlayer : null;
             return new YouTube.Innertube.WatchHistorySample
             {
-                Active = !_isDisposed && player != null && player.Source != null,
-                Playing = player != null && player.CurrentState == MediaPlayerState.Playing,
-                Position = player != null ? player.Position.TotalSeconds : 0,
-                Length = player != null ? player.NaturalDuration.TotalSeconds : 0,
-                Rate = player != null ? player.PlaybackRate : 1
+                Active = !_isDisposed && _hasSource,
+                Playing = _state == MediaPlayerState.Playing,
+                Position = _position.TotalSeconds,
+                Length = _duration.TotalSeconds,
+                Rate = _desiredRate
             };
         }
 
@@ -58,16 +73,12 @@ namespace YouTube
         {
             this.InitializeComponent();
 
-            if (MediaPlayer.MediaPlayer == null)
-            {
-                MediaPlayer.SetMediaPlayer(new Windows.Media.Playback.MediaPlayer());
-            }
-
-            MediaPlayer.MediaPlayer.AutoPlay = false;
-            MediaPlayer.MediaPlayer.MediaOpened += Player_MediaOpened;
-            MediaPlayer.MediaPlayer.MediaEnded += Player_MediaEnded;
-            MediaPlayer.MediaPlayer.MediaFailed += Player_MediaFailed;
-            MediaPlayer.MediaPlayer.CurrentStateChanged += Player_CurrentStateChanged;
+            _player.AutoPlay = false;
+            _player.MediaOpened += Player_MediaOpened;
+            _player.MediaEnded += Player_MediaEnded;
+            _player.MediaFailed += Player_MediaFailed;
+            _player.CurrentStateChanged += Player_CurrentStateChanged;
+            ShowVideoSurface();
 
             _progressTimer = new DispatcherTimer();
             _progressTimer.Interval = TimeSpan.FromMilliseconds(250);
@@ -79,6 +90,40 @@ namespace YouTube
         // The demuxer and progressive range stream preserve the issuing client's headers.
         private static readonly System.Net.Http.HttpClient _demuxHttp =
             YouTube.Innertube.YouTubeHttpClient.Shared.RawClient;
+
+        private Task<MediaStreamSource> _prepared;
+        private string _preparedKey;
+
+        public bool HasPlaybackStarted { get { return _reportedPlaybackStarted; } }
+
+        // Opens the streams of the next short and fetches their first seconds, so that a swipe
+        // finds them ready.
+        public void PrepareNext(PlayerFormatModel video, PlayerFormatModel audio)
+        {
+            if (_isDisposed || video == null || audio == null) return;
+            var key = video.Url + "|" + audio.Url;
+            if (key == _preparedKey) return;
+            DiscardPrepared();
+            _preparedKey = key;
+            _prepared = Task.Run(() => DashDemuxer.CreateAsync(_demuxHttp, video, audio, video.MediaUserAgent, true));
+        }
+
+        private Task<MediaStreamSource> TakePrepared(PlayerFormatModel video, PlayerFormatModel audio)
+        {
+            if (_prepared == null || _preparedKey != video.Url + "|" + audio.Url) return Task.FromResult<MediaStreamSource>(null);
+            var prepared = _prepared;
+            _prepared = null;
+            _preparedKey = null;
+            return prepared;
+        }
+
+        private void DiscardPrepared()
+        {
+            if (_prepared != null)
+                _prepared.ContinueWith(task => DashDemuxer.Discard(task.Result), TaskContinuationOptions.OnlyOnRanToCompletion);
+            _prepared = null;
+            _preparedKey = null;
+        }
 
         // Plays a short through the on-the-fly DASH demuxer (adaptive H.264 video-only + AAC),
         // which is the only way past the muxed-progressive ceiling to 1080p on this platform.
@@ -100,7 +145,8 @@ namespace YouTube
                 ProgressSlider.Value = 0;
                 ProgressSlider.Maximum = 100;
 
-                var mss = await DashDemuxer.CreateAsync(_demuxHttp, video, audio, video.MediaUserAgent);
+                var mss = await TakePrepared(video, audio)
+                    ?? await Task.Run(() => DashDemuxer.CreateAsync(_demuxHttp, video, audio, video.MediaUserAgent));
                 if (mss == null || _isDisposed || generation != _sourceGeneration)
                 {
                     return false;
@@ -111,18 +157,11 @@ namespace YouTube
                 _isPlaying = false;
                 _reportedPlaybackStarted = false;
 
-                if (MediaPlayer.MediaPlayer == null)
-                {
-                    MediaPlayer.SetMediaPlayer(new Windows.Media.Playback.MediaPlayer());
-                }
-
-                MediaPlayer.MediaPlayer.Pause();
                 SetSubtitleCues(null); // captions are per-short; the page re-applies if one is chosen
                 _assignedSourceGeneration = generation;
-                MediaPlayer.MediaPlayer.Source = MediaSource.CreateFromMediaStreamSource(mss);
+                await AssignSourceAsync(() => MediaSource.CreateFromMediaStreamSource(mss));
+                if (_isDisposed) return false;
                 ApplyDesiredRate();
-
-                await Task.Delay(1);
                 System.Diagnostics.Debug.WriteLine(
                     "CustomShortsPlayer: demuxed source set (" + video.Height + "p)");
                 return true;
@@ -132,6 +171,30 @@ namespace YouTube
                 System.Diagnostics.Debug.WriteLine("CustomShortsPlayer: demux error: " + ex.Message);
                 return false;
             }
+        }
+
+        private Task WithPlayer(Action<Windows.Media.Playback.MediaPlayer> action)
+        {
+            var player = _player;
+            lock (_playerWorkLock)
+            {
+                _playerWork = _playerWork.ContinueWith(previous => action(player), TaskScheduler.Default);
+                return _playerWork;
+            }
+        }
+
+        private async Task AssignSourceAsync(Func<MediaSource> create)
+        {
+            _progressTimer.Stop();
+            _state = MediaPlayerState.Closed;
+            _position = TimeSpan.Zero;
+            _duration = TimeSpan.Zero;
+            await WithPlayer(player =>
+            {
+                player.Pause();
+                player.Source = _isDisposed ? null : create();
+            });
+            _hasSource = !_isDisposed;
         }
 
         public async Task<bool> SetSourceFromUriAsync(Uri uri, bool autoPlay = true)
@@ -154,11 +217,6 @@ namespace YouTube
                 _isPlaying = false;
                 _reportedPlaybackStarted = false;
 
-                if (MediaPlayer.MediaPlayer == null)
-                {
-                    MediaPlayer.SetMediaPlayer(new Windows.Media.Playback.MediaPlayer());
-                }
-
                 // NOTE: the previous MediaSource is deliberately NOT disposed here. Clearing
                 // Source does not synchronously hand ownership back — the player still holds it
                 // briefly — and disposing it at this point crashed the app after a few swipes.
@@ -175,14 +233,12 @@ namespace YouTube
                 }
                 else source = MediaSource.CreateFromUri(uri);
                 if (_isDisposed || generation != _sourceGeneration) { source.Dispose(); return false; }
-                MediaPlayer.MediaPlayer.Pause();
                 SetSubtitleCues(null);
                 _pendingAutoPlay = autoPlay;
                 _assignedSourceGeneration = generation;
-                MediaPlayer.MediaPlayer.Source = source;
+                await AssignSourceAsync(() => source);
+                if (_isDisposed) return false;
                 ApplyDesiredRate();
-
-                await Task.Delay(1);
                 return true;
             }
             catch (Exception ex)
@@ -237,12 +293,33 @@ namespace YouTube
 
         private void UpdateStretchForSize(double width, double height)
         {
-            if (MediaPlayer == null)
-            {
-                return;
-            }
+            _videoBrush.Stretch = StretchForContainer(width, height) == Stretch.Uniform
+                ? CompositionStretch.Uniform : CompositionStretch.UniformToFill;
+        }
 
-            MediaPlayer.Stretch = StretchForContainer(width, height);
+        // Not a MediaPlayerElement: it blocks the UI thread of a phone for up to half a second
+        // whenever its player gets another video, which here is every swipe.
+        private void ShowVideoSurface()
+        {
+            var compositor = ElementCompositionPreview.GetElementVisual(VideoHost).Compositor;
+            _surface = _player.GetSurface(compositor);
+            _videoBrush = compositor.CreateSurfaceBrush(_surface.CompositionSurface);
+            _videoBrush.Stretch = CompositionStretch.UniformToFill;
+            _videoVisual = compositor.CreateSpriteVisual();
+            _videoVisual.Brush = _videoBrush;
+            var size = compositor.CreateExpressionAnimation("host.Size");
+            size.SetReferenceParameter("host", ElementCompositionPreview.GetElementVisual(VideoHost));
+            _videoVisual.StartAnimation("Size", size);
+            ElementCompositionPreview.SetElementChildVisual(VideoHost, _videoVisual);
+        }
+
+        private void ReleaseVideoSurface()
+        {
+            ElementCompositionPreview.SetElementChildVisual(VideoHost, null);
+            _videoVisual.Dispose();
+            _videoBrush.Dispose();
+            var surface = _surface;
+            var ignored = WithPlayer(player => surface.Dispose());
         }
 
         // --- Playback speed -------------------------------------------------------------------
@@ -260,9 +337,10 @@ namespace YouTube
         {
             try
             {
-                if (MediaPlayer.MediaPlayer != null && Math.Abs(_desiredRate - 1.0) > 0.001)
+                if (Math.Abs(_desiredRate - 1.0) > 0.001)
                 {
-                    MediaPlayer.MediaPlayer.PlaybackSession.PlaybackRate = _desiredRate;
+                    var rate = _desiredRate;
+                    var ignored = WithPlayer(player => player.PlaybackSession.PlaybackRate = rate);
                 }
             }
             catch (Exception ex)
@@ -316,12 +394,12 @@ namespace YouTube
         {
             try
             {
-                if (SubtitleOverlay == null || SubtitleText == null || MediaPlayer.MediaPlayer == null)
+                if (SubtitleOverlay == null || SubtitleText == null)
                 {
                     return;
                 }
 
-                var position = MediaPlayer.MediaPlayer.PlaybackSession.Position + SubtitleLead;
+                var position = _player.PlaybackSession.Position + SubtitleLead;
                 string text = null;
                 foreach (var cue in _subtitleCues)
                 {
@@ -342,14 +420,14 @@ namespace YouTube
 
         public void Play()
         {
-            if (_isDisposed || MediaPlayer.MediaPlayer == null)
+            if (_isDisposed)
             {
                 return;
             }
 
             try
             {
-                MediaPlayer.MediaPlayer.Play();
+                var ignored = WithPlayer(player => player.Play());
                 _isPlaying = true;
                 _progressTimer.Start();
             }
@@ -361,17 +439,16 @@ namespace YouTube
 
         public void Pause()
         {
-            if (_isDisposed || MediaPlayer.MediaPlayer == null)
+            if (_isDisposed)
             {
                 return;
             }
 
             try
             {
-                MediaPlayer.MediaPlayer.Pause();
+                var ignored = WithPlayer(player => player.Pause());
                 _isPlaying = false;
                 _progressTimer.Stop();
-                UpdateProgress();
             }
             catch (Exception ex)
             {
@@ -394,7 +471,7 @@ namespace YouTube
         public void Stop()
         {
             CancelPendingSourceSetup();
-            if (_isDisposed || MediaPlayer.MediaPlayer == null)
+            if (_isDisposed)
             {
                 return;
             }
@@ -405,8 +482,7 @@ namespace YouTube
                 _progressTimer.Stop();
                 _isUserSeeking = false;
                 _isPlaying = false;
-                MediaPlayer.MediaPlayer.Pause();
-                MediaPlayer.MediaPlayer.Source = null;
+                var ignored = AssignSourceAsync(() => null);
                 ProgressSlider.Value = 0;
             }
             catch (Exception ex)
@@ -418,6 +494,10 @@ namespace YouTube
         private async void Player_MediaOpened(Windows.Media.Playback.MediaPlayer sender, object args)
         {
             var generation = _assignedSourceGeneration;
+            var session = sender.PlaybackSession;
+            var duration = session.NaturalDuration;
+            if (session.NaturalVideoWidth > 0 && session.NaturalVideoHeight > 0)
+                sender.SetSurfaceSize(new Windows.Foundation.Size(session.NaturalVideoWidth, session.NaturalVideoHeight));
             await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
             {
                 if (_isDisposed || generation != _sourceGeneration)
@@ -426,6 +506,7 @@ namespace YouTube
                 }
 
                 ShowLoading(false);
+                _duration = duration;
                 UpdateProgressBounds();
 
                 if (_pendingAutoPlay)
@@ -440,15 +521,18 @@ namespace YouTube
         {
             await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
             {
-                if (_isDisposed || MediaPlayer.MediaPlayer == null)
+                if (_isDisposed)
                 {
                     return;
                 }
 
                 try
                 {
-                    MediaPlayer.MediaPlayer.PlaybackSession.Position = TimeSpan.Zero;
-                    MediaPlayer.MediaPlayer.Play();
+                    var ignored = WithPlayer(player =>
+                    {
+                        player.PlaybackSession.Position = TimeSpan.Zero;
+                        player.Play();
+                    });
                     _isPlaying = true;
                     _progressTimer.Start();
                 }
@@ -480,14 +564,15 @@ namespace YouTube
         private async void Player_CurrentStateChanged(Windows.Media.Playback.MediaPlayer sender, object args)
         {
             var generation = _assignedSourceGeneration;
+            var state = sender.CurrentState;
             await Dispatcher.RunAsync(CoreDispatcherPriority.Low, () =>
             {
-                if (_isDisposed || generation != _sourceGeneration || MediaPlayer.MediaPlayer == null)
+                if (_isDisposed || generation != _sourceGeneration)
                 {
                     return;
                 }
 
-                var state = MediaPlayer.MediaPlayer.CurrentState;
+                _state = state;
                 _isPlaying = state == MediaPlayerState.Playing;
 
                 // "Playing" is the first moment a frame is actually on screen — MediaOpened fires
@@ -533,15 +618,9 @@ namespace YouTube
         {
             try
             {
-                if (MediaPlayer.MediaPlayer == null)
+                if (_duration.TotalMilliseconds > 0)
                 {
-                    return;
-                }
-
-                var duration = MediaPlayer.MediaPlayer.PlaybackSession.NaturalDuration;
-                if (duration.TotalMilliseconds > 0)
-                {
-                    ProgressSlider.Maximum = duration.TotalSeconds;
+                    ProgressSlider.Maximum = _duration.TotalSeconds;
                 }
             }
             catch
@@ -549,17 +628,26 @@ namespace YouTube
             }
         }
 
-        private void UpdateProgress()
+        private async void UpdateProgress()
         {
+            var player = _player;
+            if (_isDisposed || _isUserSeeking || _readingProgress) return;
+            var generation = _sourceGeneration;
+            _readingProgress = true;
             try
             {
-                if (MediaPlayer.MediaPlayer == null || _isUserSeeking)
+                var position = TimeSpan.Zero;
+                var duration = TimeSpan.Zero;
+                await Task.Run(delegate
                 {
-                    return;
-                }
-
+                    position = player.PlaybackSession.Position;
+                    duration = player.PlaybackSession.NaturalDuration;
+                });
+                // Another short may have taken the player, or the user the slider, in the meantime.
+                if (_isDisposed || _isUserSeeking || generation != _sourceGeneration) return;
+                _position = position;
+                _duration = duration;
                 UpdateProgressBounds();
-                var position = MediaPlayer.MediaPlayer.PlaybackSession.Position;
                 if (ProgressSlider.Maximum > 0)
                 {
                     ProgressSlider.Value = Math.Max(0, Math.Min(position.TotalSeconds, ProgressSlider.Maximum));
@@ -567,6 +655,10 @@ namespace YouTube
             }
             catch
             {
+            }
+            finally
+            {
+                _readingProgress = false;
             }
         }
 
@@ -578,7 +670,7 @@ namespace YouTube
 
         private void ProgressSlider_ManipulationStarted(object sender, ManipulationStartedRoutedEventArgs e)
         {
-            if (_isDisposed || MediaPlayer.MediaPlayer == null)
+            if (_isDisposed)
             {
                 return;
             }
@@ -590,11 +682,6 @@ namespace YouTube
 
         private void ProgressSlider_ManipulationCompleted(object sender, ManipulationCompletedRoutedEventArgs e)
         {
-            if (MediaPlayer.MediaPlayer == null)
-            {
-                return;
-            }
-
             try
             {
                 SeekToSliderValue();
@@ -619,7 +706,7 @@ namespace YouTube
 
         private void ProgressSliderTrack_Tapped(object sender, TappedRoutedEventArgs e)
         {
-            if (_isDisposed || MediaPlayer.MediaPlayer == null || ProgressSlider == null)
+            if (_isDisposed || ProgressSlider == null)
             {
                 return;
             }
@@ -655,7 +742,7 @@ namespace YouTube
 
         private void ProgressSlider_PointerPressed(object sender, PointerRoutedEventArgs e)
         {
-            if (_isDisposed || MediaPlayer.MediaPlayer == null)
+            if (_isDisposed)
             {
                 return;
             }
@@ -684,7 +771,7 @@ namespace YouTube
 
         private void ProgressSlider_PointerMoved(object sender, PointerRoutedEventArgs e)
         {
-            if (!_isUserSeeking || _isDisposed || MediaPlayer.MediaPlayer == null)
+            if (!_isUserSeeking || _isDisposed)
             {
                 return;
             }
@@ -785,25 +872,21 @@ namespace YouTube
             }
         }
 
+        public TimeSpan Position { get { return _position; } }
+
+        public void Seek(TimeSpan position)
+        {
+            if (_isDisposed) return;
+            if (_duration > TimeSpan.Zero && position > _duration) position = _duration;
+            _position = position;
+            var ignored = WithPlayer(player => player.PlaybackSession.Position = position);
+            ProgressSlider.Value = position.TotalSeconds;
+        }
+
         private void SeekToSliderValue()
         {
-            if (MediaPlayer.MediaPlayer == null || ProgressSlider == null)
-            {
-                return;
-            }
-
             UpdateProgressBounds();
-            var value = Math.Max(ProgressSlider.Minimum, Math.Min(ProgressSlider.Value, ProgressSlider.Maximum));
-            var targetPosition = TimeSpan.FromSeconds(value);
-            var duration = MediaPlayer.MediaPlayer.PlaybackSession.NaturalDuration;
-
-            if (duration.TotalMilliseconds > 0 && targetPosition > duration)
-            {
-                targetPosition = duration;
-            }
-
-            MediaPlayer.MediaPlayer.PlaybackSession.Position = targetPosition;
-            ProgressSlider.Value = targetPosition.TotalSeconds;
+            Seek(TimeSpan.FromSeconds(Math.Max(ProgressSlider.Minimum, Math.Min(ProgressSlider.Value, ProgressSlider.Maximum))));
         }
 
         private void ShowLoading(bool show)
@@ -834,16 +917,14 @@ namespace YouTube
             CancelPendingSourceSetup();
             _isUserSeeking = false;
             _progressTimer.Stop();
+            DiscardPrepared();
 
-            if (MediaPlayer.MediaPlayer != null)
-            {
-                MediaPlayer.MediaPlayer.MediaOpened -= Player_MediaOpened;
-                MediaPlayer.MediaPlayer.MediaEnded -= Player_MediaEnded;
-                MediaPlayer.MediaPlayer.MediaFailed -= Player_MediaFailed;
-                MediaPlayer.MediaPlayer.CurrentStateChanged -= Player_CurrentStateChanged;
-                MediaPlayer.MediaPlayer.Pause();
-                MediaPlayer.MediaPlayer.Source = null;
-            }
+            _player.MediaOpened -= Player_MediaOpened;
+            _player.MediaEnded -= Player_MediaEnded;
+            _player.MediaFailed -= Player_MediaFailed;
+            _player.CurrentStateChanged -= Player_CurrentStateChanged;
+            var ignored = AssignSourceAsync(() => null);
+            ReleaseVideoSurface();
         }
     }
 }

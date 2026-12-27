@@ -49,7 +49,21 @@ namespace YouTube
             public string Title { get; set; }
             public string Author { get; set; }
             public string Duration { get; set; }
-            public BitmapImage ThumbnailSource { get; set; }
+            public string ThumbnailUrl { get; set; }
+
+            // Made when the list is shown, which most videos never do: twenty pictures at once
+            // hold a phone up for 0.15 s.
+            private BitmapImage _thumbnailSource;
+            public BitmapImage ThumbnailSource
+            {
+                get
+                {
+                    Uri uri;
+                    if (_thumbnailSource == null && Uri.TryCreate(ThumbnailUrl, UriKind.Absolute, out uri))
+                        _thumbnailSource = new BitmapImage { DecodePixelWidth = 320, UriSource = uri };
+                    return _thumbnailSource;
+                }
+            }
         }
 
 
@@ -119,11 +133,11 @@ namespace YouTube
         private string _systemMediaThumbnailUrl = string.Empty;
         private bool _systemMediaMetadataDirty = true;
         private readonly List<VideoChapterMarker> _chapterMarkers = new List<VideoChapterMarker>();
-        private const double TimelineGapWidth = 4.0;
-        private const double TimelineBarHeight = 4.0;
+        private const double TimelineGapWidth = 2.0;
+        private const double TimelineBarHeight = 3.0;
         private const double TimelineMinSegmentSeconds = 0.15;
         private readonly List<TimelineSegmentVisual> _timelineSegmentVisuals = new List<TimelineSegmentVisual>();
-        private readonly SolidColorBrush _timelineBackgroundBrush = new SolidColorBrush(Color.FromArgb(255, 102, 102, 102));
+        private readonly SolidColorBrush _timelineBackgroundBrush = new SolidColorBrush(Color.FromArgb(77, 255, 255, 255));
         private readonly SolidColorBrush _timelineForegroundBrush = new SolidColorBrush(Color.FromArgb(255, 255, 0, 51));
         private bool _isRebuildingTimelineVisual = false;
         private double _lastRenderedTimelineMaximum = -1;
@@ -175,6 +189,8 @@ namespace YouTube
         private static readonly TimeSpan SeparateAudioDefaultStartupGuardDuration = TimeSpan.FromSeconds(4);
         private static readonly TimeSpan SeparateAudioMobileStartupGuardDuration = TimeSpan.FromSeconds(6);
         private DateTime _separateAudioStartupGuardUntilUtc = DateTime.MinValue;
+        private const int SurfaceFitMs = 60;
+        private bool _fittingSurface;
         private bool _visibleVideoMediaOpened = false;
         private bool _separateAudioMediaOpened = false;
         private bool _suppressAutoPlayUntilSeparateAudioReady = false;
@@ -433,7 +449,7 @@ namespace YouTube
             if (PlayPauseButton != null)
             {
                 PlayPauseButton.IsEnabled = true;
-                PlayPauseButton.Opacity = 0.8;
+                PlayPauseButton.Opacity = 1;
             }
 
             if (ProgressSlider != null)
@@ -458,6 +474,8 @@ namespace YouTube
         public CustomVideoPlayer()
         {
             this.InitializeComponent();
+            PlayerGrid.AddHandler(PointerPressedEvent, new PointerEventHandler(PlayerGrid_ButtonPressed), true);
+            InitializeControls();
             UpdateDesktopMiniPlayerButton();
             FullscreenRelatedItems.ItemsSource = _fullscreenRelatedVideos;
             InitializePlayer();
@@ -532,8 +550,7 @@ namespace YouTube
             _skipOverlayTimer = new DispatcherTimer();
             _skipOverlayTimer.Interval = TimeSpan.FromSeconds(1);
             _skipOverlayTimer.Tick += SkipOverlayTimer_Tick;
-            PlayPauseButton.Opacity = 0.8;
-            SettingsButton.Opacity = 0.8;
+            PlayPauseButton.Opacity = 1;
             this.Loaded += CustomVideoPlayer_Loaded;
             this.Unloaded += CustomVideoPlayer_Unloaded;
         }
@@ -576,8 +593,9 @@ namespace YouTube
             // Mobile-specific optimizations
             OptimizeForMobile();
             
-            // Show controls initially but don't start auto-hide timer until video is loaded
-            FadeInControls();
+            // Show controls initially but don't start auto-hide timer until video is loaded. A video
+            // which comes back playing from the mini-player needs none.
+            if (!(PhoneMiniPlayer.IsUsed && _isPlaying && _visibleVideoMediaOpened)) FadeInControls();
         }
         
         private void CustomVideoPlayer_Unloaded(object sender, RoutedEventArgs e)
@@ -613,6 +631,8 @@ namespace YouTube
 
         private async void PlayerGrid_SizeChanged(object sender, SizeChangedEventArgs e)
         {
+            ResetVideoZoom();
+            UpdateEndScreen(true);
             UpdateAmbientBarLayout();
             if (!VideoAmbientEffectController.IsEnabled())
             {
@@ -905,10 +925,7 @@ namespace YouTube
 
             var inFullscreen = _isFullscreen && !string.IsNullOrWhiteSpace(_videoTitle);
             FullscreenTitlePanel.Visibility = inFullscreen ? Visibility.Visible : Visibility.Collapsed;
-            if (inFullscreen)
-            {
-                FullscreenTitlePanel.Opacity = _controlsVisible ? 1.0 : 0.0;
-            }
+            UpdateControlsPlacement();
 
             UpdateMinimizeButtonVisibility();
             UpdateSubtitleOverlayMetrics();
@@ -924,8 +941,7 @@ namespace YouTube
         private bool _minimizeSwipeTracking;
         private Point _minimizeSwipeStart;
 
-        // In fullscreen the top-left belongs to the title overlay, and in mini mode there is
-        // nothing to minimize into.
+        // In mini mode there is nothing to minimize into.
         private void UpdateMinimizeButtonVisibility()
         {
             UpdateDesktopMiniPlayerButton();
@@ -934,23 +950,15 @@ namespace YouTube
                 return;
             }
 
-            var visible = !_isFullscreen && !_isMiniMode;
-            MinimizeButton.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
-
-            // It fades with the rest of the controls, so when it (re)appears it must match their
-            // current state instead of snapping to full opacity while they are hidden.
-            if (visible)
-            {
-                MinimizeButton.Opacity = _controlsVisible ? 0.8 : 0.0;
-                MinimizeButton.IsHitTestVisible = _controlsVisible;
-            }
+            MinimizeButton.Visibility = _isMiniMode ? Visibility.Collapsed : Visibility.Visible;
         }
 
         private void MinimizeButton_Click(object sender, RoutedEventArgs e)
         {
             ResetAutoHideTimer();
             FadeInControls();
-            RaiseMinimizeRequested();
+            if (_isFullscreen) ToggleFullscreen();
+            else RaiseMinimizeRequested();
         }
 
         private void ControlButton_PointerPressed(object sender, PointerRoutedEventArgs e)
@@ -984,6 +992,11 @@ namespace YouTube
         private void PlayerGrid_PointerPressed(object sender, PointerRoutedEventArgs e)
         {
             _minimizeSwipeTracking = false;
+
+            if (BeginPlayerGesture(e))
+            {
+                return;
+            }
 
             if (TryBeginSubtitleDrag(e))
             {
@@ -1022,6 +1035,11 @@ namespace YouTube
 
         private void PlayerGrid_PointerMoved(object sender, PointerRoutedEventArgs e)
         {
+            if (ContinuePlayerGesture(e))
+            {
+                return;
+            }
+
             if (_subtitleDragTracking && PlayerGrid != null)
             {
                 var subtitlePoint = e.GetCurrentPoint(PlayerGrid).Position;
@@ -1085,6 +1103,8 @@ namespace YouTube
 
         private void PlayerGrid_PointerReleased(object sender, PointerRoutedEventArgs e)
         {
+            EndPlayerGesture(e);
+
             if (_subtitleDragTracking)
             {
                 _subtitleDragTracking = false;
@@ -1294,22 +1314,6 @@ namespace YouTube
                     if (source == null || string.IsNullOrWhiteSpace(source.video_id))
                         continue;
 
-                    BitmapImage thumbnail = null;
-                    var url = !string.IsNullOrWhiteSpace(source.large_thumbnail)
-                        ? source.large_thumbnail : source.thumbnail;
-                    try
-                    {
-                        Uri uri;
-                        if (!string.IsNullOrWhiteSpace(url)
-                            && Uri.TryCreate(url, UriKind.Absolute, out uri))
-                        {
-                            thumbnail = new BitmapImage();
-                            thumbnail.DecodePixelWidth = 320;
-                            thumbnail.UriSource = uri;
-                        }
-                    }
-                    catch { }
-
                     _fullscreenRelatedVideos.Add(new FullscreenRelatedVideoItem
                     {
                         VideoId = source.video_id,
@@ -1317,7 +1321,8 @@ namespace YouTube
                         Title = source.title ?? string.Empty,
                         Author = source.author ?? string.Empty,
                         Duration = source.duration ?? string.Empty,
-                        ThumbnailSource = thumbnail
+                        ThumbnailUrl = !string.IsNullOrWhiteSpace(source.large_thumbnail)
+                            ? source.large_thumbnail : source.thumbnail
                     });
                 }
             }
@@ -1336,33 +1341,22 @@ namespace YouTube
             System.Diagnostics.Debug.WriteLine($"[Fade Counter: {_fadeCounter}] Fading IN controls");
             // Make sure controls overlay and individual controls are hit-testable before fading in
             ControlsOverlay.IsHitTestVisible = true;
-            BottomControlsPanel.IsHitTestVisible = true;
+            ControlsLayer.IsHitTestVisible = true;
             PlayPauseButton.IsHitTestVisible = true;
-            SettingsButton.IsHitTestVisible = true;
             ReplayButton.IsHitTestVisible = true;
             
             // Fade in all controls with smooth animation
-            AnimateOpacity(BottomControlsPanel, BottomControlsPanel.Opacity, 1.0, 0.5); // Slower fade in
+            FadeControlsLayer(true);
             // Only fade in play/pause or replay button, not both
             if (PlayPauseButton.Visibility == Visibility.Visible)
             {
-                AnimateOpacity(PlayPauseButton, PlayPauseButton.Opacity, 0.8, 0.5);
+                AnimateOpacity(PlayPauseButton, PlayPauseButton.Opacity, 1.0, ControlsFadeSeconds);
             }
             if (ReplayButton.Visibility == Visibility.Visible)
             {
-                AnimateOpacity(ReplayButton, ReplayButton.Opacity, 0.8, 0.5);
-            }
-            AnimateOpacity(SettingsButton, SettingsButton.Opacity, 0.8, 0.5);
-            if (MinimizeButton != null && MinimizeButton.Visibility == Visibility.Visible)
-            {
-                MinimizeButton.IsHitTestVisible = true;
-                AnimateOpacity(MinimizeButton, MinimizeButton.Opacity, 0.8, 0.5);
+                AnimateOpacity(ReplayButton, ReplayButton.Opacity, 1.0, ControlsFadeSeconds);
             }
             UpdateFullscreenTitleVisibility();
-            if (_isFullscreen && FullscreenTitlePanel != null && FullscreenTitlePanel.Visibility == Visibility.Visible)
-            {
-                AnimateOpacity(FullscreenTitlePanel, FullscreenTitlePanel.Opacity, 1.0, 0.5);
-            }
 
             // Restart the auto-hide timer when showing controls (unless video ended)
             if (_videoLoaded
@@ -1391,26 +1385,17 @@ namespace YouTube
             SetFullscreenCursorVisible(false);
             System.Diagnostics.Debug.WriteLine($"[Fade Counter: {_fadeCounter}] Fading OUT controls");
             // Fade out all controls with smooth animation
-            AnimateOpacity(BottomControlsPanel, BottomControlsPanel.Opacity, 0.0, 0.5); // Slower fade out
-            AnimateOpacity(PlayPauseButton, PlayPauseButton.Opacity, 0.0, 0.5);
-            AnimateOpacity(SettingsButton, SettingsButton.Opacity, 0.0, 0.5);
-            if (MinimizeButton != null && MinimizeButton.Visibility == Visibility.Visible)
-            {
-                AnimateOpacity(MinimizeButton, MinimizeButton.Opacity, 0.0, 0.5);
-            }
-            if (FullscreenTitlePanel != null && FullscreenTitlePanel.Visibility == Visibility.Visible)
-            {
-                AnimateOpacity(FullscreenTitlePanel, FullscreenTitlePanel.Opacity, 0.0, 0.5);
-            }
+            FadeControlsLayer(false);
+            AnimateOpacity(PlayPauseButton, PlayPauseButton.Opacity, 0.0, ControlsFadeSeconds);
             // Only fade out replay button if it's visible
             if (ReplayButton.Visibility == Visibility.Visible)
             {
-                AnimateOpacity(ReplayButton, ReplayButton.Opacity, 0.0, 0.5);
+                AnimateOpacity(ReplayButton, ReplayButton.Opacity, 0.0, ControlsFadeSeconds);
             }
             
             // Make controls non-hit-testable after fade out animation completes
             DispatcherTimer hideTimer = new DispatcherTimer();
-            hideTimer.Interval = TimeSpan.FromMilliseconds(500); // Match animation duration
+            hideTimer.Interval = TimeSpan.FromSeconds(ControlsFadeSeconds); // Match animation duration
             hideTimer.Tick += (s, e) => 
             {
                 hideTimer.Stop();
@@ -1418,11 +1403,9 @@ namespace YouTube
                     && visibilityGeneration == _controlsVisibilityGeneration)
                 {
                     ControlsOverlay.IsHitTestVisible = false;
-                    BottomControlsPanel.IsHitTestVisible = false;
+                    ControlsLayer.IsHitTestVisible = false;
                     PlayPauseButton.IsHitTestVisible = false;
-                    SettingsButton.IsHitTestVisible = false;
                     ReplayButton.IsHitTestVisible = false;
-                    if (MinimizeButton != null) MinimizeButton.IsHitTestVisible = false;
                 }
             };
             hideTimer.Start();
@@ -1671,6 +1654,7 @@ namespace YouTube
 
         public void SetSystemMediaNavigationEnabled(bool previousEnabled, bool nextEnabled)
         {
+            ShowNavigation(previousEnabled, nextEnabled);
             try
             {
                 if (_systemMediaControls == null)
@@ -1937,6 +1921,8 @@ namespace YouTube
                 FadeInControls();
             }
             
+            if (RetryBrokenEnd()) return;
+
             if (_isPlaying)
             {
                 Pause();
@@ -1981,6 +1967,7 @@ namespace YouTube
         {
             _userPauseRequested = false;
             System.Diagnostics.Debug.WriteLine("[ReplayButton] Click event fired");
+            HideUpNext();
             
             // Reset the auto-hide timer
             ResetAutoHideTimer();
@@ -2015,7 +2002,7 @@ namespace YouTube
                 ReplayButton.Opacity = 0;
                 ReplayButton.IsHitTestVisible = false;
                 PlayPauseButton.Visibility = Visibility.Visible;
-                PlayPauseButton.Opacity = 0.8;
+                PlayPauseButton.Opacity = 1;
                 PlayPauseButton.IsHitTestVisible = true;
                 
                 // Start auto-hide timer
@@ -2362,9 +2349,8 @@ namespace YouTube
                     // Restore controls overlay visibility
                     ControlsOverlay.Visibility = _originalControlsVisibility;
                     // Ensure all controls are visible
-                    BottomControlsPanel.Opacity = 1;
-                    PlayPauseButton.Opacity = 0.8;
-                    SettingsButton.Opacity = 0.8;
+                    ControlsLayer.Opacity = 1;
+                    PlayPauseButton.Opacity = 1;
                     _controlsVisible = true;
 
                     // Add back to original parent ONLY if it still exists
@@ -2798,6 +2784,7 @@ namespace YouTube
             }
             _lastAppliedSeekPosition = newPosition;
             _lastAppliedSeekTicks = nowTicks;
+            _knownPosition = newPosition;
 
             var wasPlaying = _isPlaying;
             System.Diagnostics.Debug.WriteLine("[Seek] Applying to " + newPosition
@@ -2833,6 +2820,7 @@ namespace YouTube
             }
 
             var newPosition = ClampPositionToDuration(targetPosition);
+            _knownPosition = newPosition;
 
             if (_usingSeparateAudio)
             {
@@ -2915,7 +2903,10 @@ namespace YouTube
 
         private void MediaPlayer_PointerMoved(object sender, PointerRoutedEventArgs e)
         {
-            // Show controls when mouse moves over player
+            // Show controls when mouse moves over player. A finger shows them with a tap, not with
+            // the first steps of a swipe.
+            if (e != null && e.Pointer != null
+                && e.Pointer.PointerDeviceType == Windows.Devices.Input.PointerDeviceType.Touch) return;
             if (!_controlsVisible)
             {
                 FadeInControls();
@@ -3096,6 +3087,7 @@ namespace YouTube
             UpdateTimeDisplay();
             UpdateSegmentedProgressValue();
             ShowScrubPreview(ProgressSlider.Value, point.X);
+            ShowHeatMap();
         }
 
         // Storyboard scrub preview -------------------------------------------------------------
@@ -3241,7 +3233,8 @@ namespace YouTube
 
                 if (ScrubPreviewTime != null)
                 {
-                    ScrubPreviewTime.Text = FormatTimeSpan(TimeSpan.FromSeconds(seconds));
+                    ScrubPreviewTime.Text = FormatTimeSpan(TimeSpan.FromSeconds(seconds))
+                        + (IsMostReplayed(seconds) ? " · " + Localization.GetString("MostReplayed") : string.Empty);
                 }
 
                 // Centre the preview over the actual seek point. Do not assume a fixed 16 px
@@ -3270,6 +3263,8 @@ namespace YouTube
                 ScrubPreviewTransform.X = left;
 
                 ScrubPreviewPanel.Visibility = Visibility.Visible;
+                // The preview has its own time, drawn over the same corner.
+                TimeDisplayBorder.Opacity = 0;
             }
             catch (Exception ex)
             {
@@ -3280,9 +3275,11 @@ namespace YouTube
 
         private void HideScrubPreview()
         {
+            HideHeatMap();
             if (ScrubPreviewPanel != null)
             {
                 ScrubPreviewPanel.Visibility = Visibility.Collapsed;
+                TimeDisplayBorder.Opacity = 1;
             }
         }
 
@@ -3394,6 +3391,17 @@ namespace YouTube
                 }
                 
                 var position = MediaPlayer.MediaPlayer.PlaybackSession.Position;
+                // Fresh links before the pictures run out. Once is enough: what is loaded can still
+                // be watched, and the end of it comes by here again.
+                if (_brokenEnds == 0 && _isPlaying && !_videoEndHandled
+                    && DashDemuxer.HasFailed(_demuxedSource) && GuardBrokenEnd()) return;
+                // Just after a seek the session still reports the place it came from, and at a
+                // broken end the last second of the video.
+                if (Math.Abs((position - _knownPosition).TotalSeconds) < 5
+                    || (!_brokenEndWaiting && !DashDemuxer.HasFailed(_demuxedSource)
+                        && DateTime.UtcNow.Ticks - _lastAppliedSeekTicks > TimeSpan.FromSeconds(3).Ticks)) _knownPosition = position;
+                if (_brokenEndWaiting) position = _knownPosition;
+                UpdateTimedOverlays(position);
                 // Separate audio sync is handled by _audioSyncTimer. Calling it here too
                 // causes extra seeks on Windows 10 Mobile and can make the audio stutter.
                 System.Diagnostics.Debug.WriteLine($"[UpdateTimer] Position: {position.TotalSeconds:F2}s");
@@ -3550,6 +3558,8 @@ namespace YouTube
             {
                 return;
             }
+            if (GuardBrokenEnd()) return;
+            if (TryRepeatAtEnd()) return;
 
             System.Diagnostics.Debug.WriteLine("[HandleVideoEnd] Method called");
             
@@ -3576,7 +3586,7 @@ namespace YouTube
                 PlayPauseButton.IsHitTestVisible = false;
                 ReplayButton.Visibility = Visibility.Visible;
                 ReplayButton.IsHitTestVisible = true;
-                AnimateOpacity(ReplayButton, 0, 0.8, 0.5);
+                AnimateOpacity(ReplayButton, 0, 1.0, ControlsFadeSeconds);
                 
                 // Stop auto-hide timer since video ended
                 if (_autoHideTimer != null)
@@ -3595,6 +3605,13 @@ namespace YouTube
                 _controlsVisible = true;
                 
                 System.Diagnostics.Debug.WriteLine("[HandleVideoEnd] Method completed");
+                UpdateTimedOverlays(GetEffectiveDuration());
+                if (SleepTimer.ConsumeEndOfVideo())
+                {
+                    // The sleep timer said "until the end of this video": no auto-advance.
+                    NotifySleepPaused();
+                    return;
+                }
 
                 // Let the page auto-advance to the next item of a playlist / mix, if any.
                 try
@@ -3616,6 +3633,74 @@ namespace YouTube
             }
         }
 
+        // --- An end that is none --------------------------------------------------------------
+        //
+        // When a part of the video cannot be downloaded, MediaPlayer reports the same MediaEnded as
+        // at the real end. Taking it for one made a playlist jump to its next video when the finger
+        // let go of the progress bar. The page is asked for fresh links instead, and playback goes
+        // on where the finger was.
+        private const int BrokenEndAttempts = 2;
+        // Where the playback is or was sent to. At a broken end the session reports the last second
+        // of the video instead.
+        private TimeSpan _knownPosition = TimeSpan.Zero;
+        private TimeSpan _brokenEndPosition = TimeSpan.Zero;
+        private int _brokenEnds;
+        private bool _brokenEndWaiting;
+
+        private bool GuardBrokenEnd()
+        {
+            if (_sourceLoading || _brokenEndWaiting) return true;
+            var session = MediaPlayer == null || MediaPlayer.MediaPlayer == null ? null : MediaPlayer.MediaPlayer.PlaybackSession;
+            if (session == null) return false;
+            var position = session.Position;
+            if (_demuxedSource != null)
+            {
+                if (!DashDemuxer.HasFailed(_demuxedSource)) return false;
+            }
+            else if (position <= TimeSpan.Zero || position >= session.NaturalDuration - TimeSpan.FromSeconds(5)) return false;
+
+            position = _knownPosition;
+            if (Math.Abs((position - _brokenEndPosition).TotalSeconds) > 10) _brokenEnds = 0;
+            _brokenEndPosition = position;
+            System.Diagnostics.Debug.WriteLine("[Player] Playback broke off at " + position + ", attempt " + (_brokenEnds + 1));
+            if (++_brokenEnds > BrokenEndAttempts) ShowBrokenEnd();
+            else RequestRecoveryAt(position);
+            return true;
+        }
+
+        private void RequestRecoveryAt(TimeSpan position)
+        {
+            var handler = PlaybackRecoveryRequested;
+            if (handler != null) handler(this, position);
+        }
+
+        // Stops where the video broke off. The play button tries again.
+        public void ShowBrokenEnd()
+        {
+            EndSourceLoading();
+            _brokenEndWaiting = true;
+            _brokenEnds = 0;
+            Pause();
+            if (ErrorMessageText != null)
+            {
+                ErrorMessageText.Text = Localization.GetString("PlaybackFailed");
+                ErrorMessageText.Visibility = Visibility.Visible;
+            }
+            if (ProgressSlider != null) ProgressSlider.Value = _knownPosition.TotalSeconds;
+            UpdateTimeDisplay();
+            FadeInControls();
+            if (_autoHideTimer != null) _autoHideTimer.Stop();
+        }
+
+        private bool RetryBrokenEnd()
+        {
+            if (!_brokenEndWaiting) return false;
+            _brokenEndWaiting = false;
+            if (ErrorMessageText != null) ErrorMessageText.Visibility = Visibility.Collapsed;
+            RequestRecoveryAt(_knownPosition);
+            return true;
+        }
+
         // Update the time display text
         // While a seek is pending the pipeline is still at the old position, so the label has to
         // be told which position to show instead of reading it back.
@@ -3635,7 +3720,7 @@ namespace YouTube
                         ? MediaPlayer.MediaPlayer.PlaybackSession.NaturalDuration
                         : TimeSpan.Zero);
 
-                TimeDisplayText.Text = BuildTimeDisplayText(position, duration);
+                ShowTime(position, duration);
             }
             catch (Exception ex)
             {
@@ -3653,7 +3738,7 @@ namespace YouTube
                     return;
                 }
 
-                var position = MediaPlayer.MediaPlayer.PlaybackSession.Position;
+                var position = _brokenEndWaiting ? _knownPosition : MediaPlayer.MediaPlayer.PlaybackSession.Position;
                 TimeSpan duration;
                 
                 // Use parsed duration from API if available, otherwise use MediaPlayer's NaturalDuration
@@ -3668,7 +3753,7 @@ namespace YouTube
                     System.Diagnostics.Debug.WriteLine($"Using MediaPlayer duration: {duration.TotalSeconds} seconds");
                 }
                 
-                TimeDisplayText.Text = BuildTimeDisplayText(position, duration);
+                ShowTime(position, duration);
             }
             catch (Exception ex)
             {
@@ -3685,7 +3770,7 @@ namespace YouTube
             }
             else
             {
-                return $"{timeSpan.Minutes:D2}:{timeSpan.Seconds:D2}";
+                return $"{timeSpan.Minutes}:{timeSpan.Seconds:D2}";
             }
         }
 
@@ -3717,20 +3802,6 @@ namespace YouTube
             }
 
             return title;
-        }
-
-        // "12:34 / 45:67 · Chapter title" — the segment name is appended only when there is one.
-        private string BuildTimeDisplayText(TimeSpan position, TimeSpan duration)
-        {
-            var text = FormatTimeSpan(position) + " / " + FormatTimeSpan(duration);
-            var chapter = GetChapterTitleAt(position);
-
-            if (!string.IsNullOrWhiteSpace(chapter))
-            {
-                text += " · " + chapter.Trim();
-            }
-
-            return text;
         }
 
         // --- Subtitles ------------------------------------------------------------------------
@@ -3896,6 +3967,7 @@ namespace YouTube
         {
             _subtitleTracks = tracks ?? new Subtitles.TrackList();
             _activeSubtitleTrack = null;
+            UpdateCaptionsButton();
             SetSubtitleCues(null);
         }
 
@@ -3903,6 +3975,7 @@ namespace YouTube
         public async void SelectSubtitleTrack(Subtitles.SubtitleTrack track)
         {
             _activeSubtitleTrack = track;
+            UpdateCaptionsButton();
 
             if (track == null)
             {
@@ -4089,7 +4162,7 @@ namespace YouTube
                 return;
             }
 
-            SubtitleText.FontSize = _isFullscreen ? 18 : 15;
+            SubtitleStyle.Apply(SubtitleOverlay, SubtitleText, _isFullscreen ? 18 : 15);
             SubtitleOverlay.MaxWidth = Math.Max(24, boxWidth - 24);
             SubtitleOverlay.UpdateLayout();
 
@@ -4102,6 +4175,11 @@ namespace YouTube
             top = Math.Max(side, Math.Min(top, boxHeight - side - height));
             SubtitleOverlayTransform.X = left;
             SubtitleOverlayTransform.Y = top;
+        }
+
+        public void RefreshSubtitleStyle()
+        {
+            UpdateSubtitleOverlayMetrics();
         }
 
         private bool TryBeginSubtitleDrag(PointerRoutedEventArgs e)
@@ -5145,7 +5223,7 @@ namespace YouTube
                 ConfigureMediaPlayerForBackground(_separateAudioPlayer);
                 _separateAudioPlayer.AutoPlay = false;
                 _separateAudioPlayer.IsMuted = false;
-                _separateAudioPlayer.Volume = 1.0;
+                _separateAudioPlayer.Volume = _outputGain;
                 _separateAudioPlayer.IsLoopingEnabled = false;
                 _separateAudioPlayer.MediaOpened -= AudioPlayer_MediaOpened;
                 _separateAudioPlayer.MediaOpened += AudioPlayer_MediaOpened;
@@ -5183,7 +5261,7 @@ namespace YouTube
                     separatePlayer.AutoPlay = false;
                     separatePlayer.Pause();
                     separatePlayer.IsMuted = false;
-                    separatePlayer.Volume = 1.0;
+                    separatePlayer.Volume = _outputGain;
                     separatePlayer.IsLoopingEnabled = false;
                     separatePlayer.MediaOpened -= AudioPlayer_MediaOpened;
                     separatePlayer.MediaOpened += AudioPlayer_MediaOpened;
@@ -6442,7 +6520,7 @@ namespace YouTube
                 {
                     separatePlayer.AutoPlay = false;
                     separatePlayer.IsMuted = false;
-                    separatePlayer.Volume = 1.0;
+                    separatePlayer.Volume = _outputGain;
                     separatePlayer.IsLoopingEnabled = false;
                     separatePlayer.MediaOpened -= AudioPlayer_MediaOpened;
                     separatePlayer.MediaOpened += AudioPlayer_MediaOpened;
@@ -7205,6 +7283,7 @@ namespace YouTube
                     {
                         position = TimeSpan.Zero;
                     }
+                    _knownPosition = position;
 
                     MediaPlayer.MediaPlayer.PlaybackSession.Position = position;
                 }
@@ -7267,6 +7346,9 @@ namespace YouTube
                 }
 
                 _videoEndHandled = false;
+                _brokenEndWaiting = false;
+                if (!_resumePlaybackAfterQualityChange) _brokenEnds = 0;
+                _knownPosition = _resumePlaybackAfterQualityChange ? _resumePositionAfterQualityChange : TimeSpan.Zero;
                 _videoLoaded = false;
                 ProgressSlider.Value = 0;
                 ProgressSlider.Maximum = 100;
@@ -7285,7 +7367,7 @@ namespace YouTube
                     {
                         App.SetThemeImageSource(_playPauseIcon, "Assets/Dark/player/play.png");
                     }
-                    PlayPauseButton.Opacity = 0.8;
+                    PlayPauseButton.Opacity = 1;
                     PlayPauseButton.IsHitTestVisible = true;
                 }
 
@@ -7393,7 +7475,7 @@ namespace YouTube
                     {
                         App.SetThemeImageSource(_playPauseIcon, "Assets/Dark/player/play.png");
                     }
-                    PlayPauseButton.Opacity = 0.8;
+                    PlayPauseButton.Opacity = 1;
                     PlayPauseButton.IsHitTestVisible = true;
                 }
                 if (ReplayButton != null)
@@ -7414,6 +7496,11 @@ namespace YouTube
         // this the reused page would silently refuse to play anything.
         public void ResetForReuse()
         {
+            IsRepeating = false;
+            HideUpNext();
+            CancelPlayerGestures();
+            ResetVideoZoom();
+            SetVideoExtras(null);
             _playbackReleased = false;
             SetDesktopMiniPlayerMode(false);
         }
@@ -7433,12 +7520,20 @@ namespace YouTube
             try
             {
                 _isMiniMode = on;
-
+                if (on) HideUpNext();
+                CancelPlayerGestures();
+                ResetVideoZoom();
+                HidePlayerMessage();
+                // The floating window drags with system manipulations; the page must not scroll
+                // under a gesture on the full player.
+                if (PlayerGrid != null)
+                    PlayerGrid.ManipulationMode = on ? ManipulationModes.System : ManipulationModes.None;
                 if (MediaPlayer != null)
                 {
                     // MiniPlayer sizes its host to the source aspect ratio. Fill the remaining
                     // sub-pixel edge instead of producing a thin black letterbox line.
-                    MediaPlayer.Stretch = on ? Stretch.UniformToFill : Stretch.Uniform;
+                    // The phone cuts the bars away instead and leaves the surface as it is.
+                    MediaPlayer.Stretch = on && !PhoneMiniPlayer.IsUsed ? Stretch.UniformToFill : Stretch.Uniform;
                 }
 
                 if (ControlsOverlay != null)
@@ -7446,6 +7541,8 @@ namespace YouTube
                     ControlsOverlay.Visibility = on ? Visibility.Collapsed : Visibility.Visible;
                     ControlsOverlay.IsHitTestVisible = !on;
                 }
+                // They would still be there when the page comes back.
+                if (on && PhoneMiniPlayer.IsUsed) FadeOutControls();
                 if (on && FullscreenTitlePanel != null)
                 {
                     FullscreenTitlePanel.Visibility = Visibility.Collapsed;
@@ -7690,11 +7787,29 @@ namespace YouTube
             }
         }
 
+        // A source that replaces another gets a small surface, which the element only fits to itself
+        // when its own size changes.
+        private async void FitVideoSurface()
+        {
+            if (_fittingSurface) return;
+            _fittingSurface = true;
+            var margin = MediaPlayer.Margin;
+            MediaPlayer.Margin = new Thickness(margin.Left, margin.Top, margin.Right + 1, margin.Bottom + 1);
+            await Dispatcher.RunAsync(CoreDispatcherPriority.Low, () => { });
+            await System.Threading.Tasks.Task.Delay(SurfaceFitMs);
+            MediaPlayer.Margin = margin;
+            _fittingSurface = false;
+        }
+
         private void ApplyVisibleMediaOpened(MediaPlayer sender, int generation)
         {
             if (_playbackReleased || generation != _visibleSourceGeneration || MediaPlayer == null
                 || !ReferenceEquals(MediaPlayer.MediaPlayer, sender)) return;
             _visibleVideoMediaOpened = true;
+            FitVideoSurface();
+            SleepTimer.Attach(this);
+            ApplyOutputGain();
+            UpdateEndScreen(true);
             if (DesktopMiniPlayerWindow.IsPageWindowFor(this))
                 DesktopMiniPlayerWindow.UpdateAspectRatio(GetDesktopMiniPlayerAspectRatio());
             System.Diagnostics.Debug.WriteLine("CustomVideoPlayer: Media opened successfully");
@@ -7767,7 +7882,7 @@ namespace YouTube
             if (PlayPauseButton != null)
             {
                 PlayPauseButton.Visibility = Visibility.Visible;
-                PlayPauseButton.Opacity = 0.8;
+                PlayPauseButton.Opacity = 1;
                 PlayPauseButton.IsHitTestVisible = true;
             }
             
@@ -7889,7 +8004,7 @@ namespace YouTube
                 {
                     App.SetThemeImageSource(_playPauseIcon, "Assets/Dark/player/play.png");
                 }
-                PlayPauseButton.Opacity = 0.8;
+                PlayPauseButton.Opacity = 1;
                 PlayPauseButton.IsHitTestVisible = true;
             }
             
@@ -7942,7 +8057,7 @@ namespace YouTube
                     {
                         App.SetThemeImageSource(_playPauseIcon, "Assets/Dark/player/play.png");
                     }
-                    PlayPauseButton.Opacity = 0.8;
+                    PlayPauseButton.Opacity = 1;
                     PlayPauseButton.IsHitTestVisible = true;
                 }
                 
@@ -8102,6 +8217,22 @@ namespace YouTube
                 && ReferenceEquals(MediaPlayer.MediaPlayer, closingPlayer)) ReleaseMediaPlayersCore();
         }
 
+        // Closing the decoder takes a phone a quarter of a second, in which the page below the
+        // video could not be shown.
+        private static void CloseInBackground(MediaPlayer player)
+        {
+            var ignored = Task.Run(delegate
+            {
+                try { player.Pause(); } catch { }
+                // Disposing the source closes our MediaStreamSource, which stops the
+                // demuxer's background prefetching (see DashMediaSource.OnClosed).
+                var source = player.Source as IDisposable;
+                try { player.Source = null; } catch { }
+                if (source != null) { try { source.Dispose(); } catch { } }
+                try { player.Dispose(); } catch { }
+            });
+        }
+
         private void ReleaseMediaPlayersCore()
         {
             _ambientRenderer.ClearVisuals();
@@ -8110,20 +8241,13 @@ namespace YouTube
                 var player = MediaPlayer == null ? null : MediaPlayer.MediaPlayer;
                 if (player != null)
                 {
-                    try { player.Pause(); } catch { }
                     try { player.MediaOpened -= MediaPlayer_MediaOpened; } catch { }
                     try { player.MediaFailed -= MediaPlayer_MediaFailed; } catch { }
                     try { player.MediaEnded -= VisibleVideoPlayer_MediaEnded; } catch { }
                     try { player.PlaybackSession.PlaybackStateChanged -= VisibleVideoPlaybackStateChanged; } catch { }
 
-                    // Disposing the source closes our MediaStreamSource, which stops the
-                    // demuxer's background prefetching (see DashMediaSource.OnClosed).
-                    var source = player.Source as IDisposable;
-                    try { player.Source = null; } catch { }
-                    if (source != null) { try { source.Dispose(); } catch { } }
-
                     try { MediaPlayer.SetMediaPlayer(null); } catch { }
-                    try { player.Dispose(); } catch { }
+                    CloseInBackground(player);
                 }
             }
             catch (Exception ex)
@@ -8136,11 +8260,7 @@ namespace YouTube
                 var audioPlayer = _separateAudioPlayer;
                 if (audioPlayer != null)
                 {
-                    try { audioPlayer.Pause(); } catch { }
-                    var audioSource = audioPlayer.Source as IDisposable;
-                    try { audioPlayer.Source = null; } catch { }
-                    if (audioSource != null) { try { audioSource.Dispose(); } catch { } }
-                    try { audioPlayer.Dispose(); } catch { }
+                    CloseInBackground(audioPlayer);
                     _separateAudioPlayer = null;
                 }
             }

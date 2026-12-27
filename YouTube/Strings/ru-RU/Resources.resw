@@ -229,7 +229,7 @@
     <value>Скачано</value>
   </data>
   <data name="DownloadedVideos" xml:space="preserve">
-    <value>Загруженные видео</value>
+    <value>Скачанные видео</value>
   </data>
   <data name="DownloadFolder" xml:space="preserve">
     <value>Папка загрузок</value>
@@ -295,10 +295,10 @@
     <value>Размывать панели навигации</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Фоновая подсветка видео</value>
+    <value>Фоновая подсветка</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Размывать цвета текущего кадра вокруг плеера</value>
+    <value>Размытые цвета текущего кадра вокруг проигрывателя</value>
   </data>
   <data name="HistoryLoadFailed" xml:space="preserve">
     <value>Не удалось загрузить историю</value>
@@ -457,7 +457,7 @@
     <value>...ещё</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>Здесь будут появляться новые обновления ваших подписок.</value>
+    <value>Здесь будут появляться новости ваших подписок.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
     <value>Комментарии не найдены.</value>
@@ -499,7 +499,7 @@
     <value>Плейлисты</value>
   </data>
   <data name="Loc_Posts_Text.Text" xml:space="preserve">
-    <value>Публикации</value>
+    <value>Записи</value>
   </data>
   <data name="Loc_PreferredShortsQuality_Text.Text" xml:space="preserve">
     <value>Предпочитаемое качество Shorts</value>
@@ -586,7 +586,7 @@
     <value>Тип</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>Отписаться</value>
+    <value>Отменить подписку</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>Код подтверждения</value>
@@ -661,7 +661,7 @@
     <value>Ошибка уведомлений</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>Здесь будут появляться новые обновления ваших подписок.</value>
+    <value>Здесь будут появляться новости ваших подписок.</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
     <value>Войдите, чтобы увидеть уведомления YouTube.</value>
@@ -730,7 +730,7 @@
     <value>ответов</value>
   </data>
   <data name="RepliesFormat" xml:space="preserve">
-    <value>{0} ответов</value>
+    <value>Ответы: {0}</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Сохранить</value>
@@ -769,7 +769,7 @@
     <value>Системный</value>
   </data>
   <data name="ShareShortDescription" xml:space="preserve">
-    <value>Поделиться этим YouTube Short</value>
+    <value>Поделиться этим видео YouTube Shorts</value>
   </data>
   <data name="ShareVideoDescription" xml:space="preserve">
     <value>Поделиться этим видео YouTube</value>
@@ -799,7 +799,7 @@
     <value>Войдите, чтобы смотреть Shorts.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Рекламные блоки на перемотке</value>
+    <value>Рекламные вставки на шкале воспроизведения</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Показывать цветные отрезки SponsorBlock</value>
@@ -877,25 +877,25 @@
     <value>Трейлеры фильмов</value>
   </data>
   <data name="TrendingMusicVideos" xml:space="preserve">
-    <value>Музыкальные видео</value>
+    <value>Музыкальные клипы</value>
   </data>
   <data name="TrendingSportsHighlights" xml:space="preserve">
     <value>Спортивные моменты</value>
   </data>
   <data name="TrendingTechReviews" xml:space="preserve">
-    <value>Обзоры технологий</value>
+    <value>Обзоры техники</value>
   </data>
   <data name="TvTokenExchangeFailed" xml:space="preserve">
     <value>Не удалось обменять токен обновления TV на токен доступа.</value>
   </data>
   <data name="TvTokenExchangeFailedDetailed" xml:space="preserve">
-    <value>Не удалось обменять TV refresh-токен на access-токен. Войдите снова и проверьте, что refresh-токен всё ещё действителен.</value>
+    <value>Не удалось обменять токен обновления TV на токен доступа. Войдите снова и проверьте, что токен обновления ещё действителен.</value>
   </data>
   <data name="TvTokenMissing" xml:space="preserve">
     <value>Токен обновления TV не найден. Войдите снова и повторите попытку.</value>
   </data>
   <data name="TvTokenMissingDetailed" xml:space="preserve">
-    <value>TV refresh-токен не найден. Войдите снова, чтобы сохранить yt_refresh_token, затем повторите попытку.</value>
+    <value>Токен обновления TV не найден. Войдите снова, чтобы сохранить yt_refresh_token, затем повторите попытку.</value>
   </data>
   <data name="UnableLoadComments" xml:space="preserve">
     <value>Не удалось загрузить комментарии.</value>
@@ -904,10 +904,10 @@
     <value>Не удалось загрузить Shorts.</value>
   </data>
   <data name="UnablePlayShort" xml:space="preserve">
-    <value>Не удалось воспроизвести этот Short</value>
+    <value>Не удалось воспроизвести это видео Shorts</value>
   </data>
   <data name="UnablePlayShortPeriod" xml:space="preserve">
-    <value>Не удалось воспроизвести этот Short.</value>
+    <value>Не удалось воспроизвести это видео Shorts.</value>
   </data>
   <data name="Unknown" xml:space="preserve">
     <value>Неизвестно</value>
@@ -976,16 +976,16 @@
     <value>Видео YouTube</value>
   </data>
   <data name="ClearDownloadedVideos" xml:space="preserve">
-    <value>Очистить загруженные видео</value>
+    <value>Удалить скачанные видео</value>
   </data>
   <data name="ClearDownloadedVideosDescription" xml:space="preserve">
-    <value>Удалить все загруженные видео и кэшированные значки</value>
+    <value>Удалить все скачанные видео и сохраненные превью</value>
   </data>
   <data name="ClearDownloadedVideosConfirmation" xml:space="preserve">
-    <value>Все загруженные видео и их значки будут удалены без возможности восстановления.</value>
+    <value>Все скачанные видео и их превью будут удалены без возможности восстановления.</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
-    <value>Очистить</value>
+    <value>Удалить</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
     <value>Удалить</value>
@@ -1051,10 +1051,10 @@
     <value>Показывать строку поиска по центру</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
-    <value>Мини-плеер поверх других окон</value>
+    <value>Мини-проигрыватель поверх других окон</value>
   </data>
   <data name="DesktopMiniPlayerWindowDescription" xml:space="preserve">
-    <value>Открывать мини-плеер в отдельном окне поверх всех окон</value>
+    <value>Открывать мини-проигрыватель в отдельном окне поверх всех окон</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableMobile" xml:space="preserve">
     <value>Недоступно в Windows 10 Mobile</value>
@@ -1069,7 +1069,7 @@
     <value>Вход в браузере</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Использовать этот аккаунт для воспроизведения</value>
+    <value>Использовать этот аккаунт для воспроизведения и рекомендаций на главной</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Вход выполнен · Выйти</value>
@@ -1093,7 +1093,7 @@
     <value>Не удалось отправить комментарий.</value>
   </data>
   <data name="CommentWriteUnavailable" xml:space="preserve">
-    <value>YouTube не разрешил запись комментариев к этому видео.</value>
+    <value>YouTube не разрешает комментировать это видео.</value>
   </data>
   <data name="CommentBrowserSignInRequired" xml:space="preserve">
     <value>Для отправки комментариев выполните вход в браузере.</value>
@@ -1132,9 +1132,663 @@
     <value>Оценка от Return YouTube Dislike</value>
   </data>
   <data name="LandscapeSideTabbar" xml:space="preserve">
-    <value>Таббар слева</value>
+    <value>Панель вкладок слева</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>В горизонтальном режиме на ПК с Windows и в Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Автовыключение</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>По окончании видео</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Постоянный уровень громкости</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>ВКЛ</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Эпизоды</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Расшифровка видео</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Пересматривают чаще всего</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Размер шрифта</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Цвет шрифта</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Цвет фона</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Прозрачность фона</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Сбросить</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Обычный</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Белый</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Желтый</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Зеленый</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Голубой</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Синий</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Пурпурный</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Красный</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Черный</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Эпизоды</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Показать текст видео</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Ещё</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Пауза</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Воспроизвести</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Смотреть позже</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Добавить в плейлист</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Смотреть позже</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Видео</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Записи</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Поделиться</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>Ещё</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Сначала популярные</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Новые</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Показать другие видео</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Автовоспроизведение</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Автовоспроизведение включено</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Автовоспроизведение выключено</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Перевести</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Перейти к предыдущему видео</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Перейти к следующему видео</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Во весь экран</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Ещё</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Обычная</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Подробнее…</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>В этом видео</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Вы подписаны</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Отменить подписку</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Не нравится</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Снять отметку "Не нравится"</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Плейлисты</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Видео</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>История</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>просмотров</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Фильтры поиска</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Длительность</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Дата загрузки</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Сортировка</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Особенности</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Видео</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Каналы</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Плейлисты</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Менее 3 минут</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3–20 минут</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Более 20 минут</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>За эту неделю</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>За этот месяц</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>За этот год</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>По релевантности</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>По популярности</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Субтитры</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Место съемки</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Приобретено</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Общие</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Воспроизведение</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Ваши данные на YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Справка</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Недавно загружено</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Видео недоступно</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Войдите в аккаунт</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Здесь вы увидите сохраненные видео и те, которые вам понравились.</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Войдите в аккаунт</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Тогда в этом разделе появятся новые видео с каналов, на которые вы подписаны.</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Войдите в аккаунт через браузер, чтобы видеть те же рекомендации, что и на youtube.com.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Сработало автовыключение. Нажмите, чтобы продолжить просмотр.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Повтор видео</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Не удалось загрузить расшифровку видео.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Смотреть на телевизоре</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>На телевизоре откройте YouTube и выберите «Настройки» &gt; «Подключить с помощью кода». Введите здесь код, который появится на экране.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Код с телевизора (12 цифр)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Подключить</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Неверный код. Проверьте 12 цифр и повторите попытку.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Не удалось подключиться к телевизору. Повторите попытку.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Воспроизводится на {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Чтобы начать, откройте YouTube на телевизоре.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Отключить</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Забыть этот телевизор</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Стиль субтитров</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Шрифт</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Без засечек</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>С засечками</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Моноширинный</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Не интересует</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Не рекомендовать видео с этого канала</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Видео скрыто</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Мы больше не будем рекомендовать вам видео с этого канала</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube не принял запрос. Повторите попытку.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Воспроизвести следующим</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Видео добавлено в очередь</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Добавить видео в…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Трансляции</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Все подписки</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>А–Я</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Новые действия</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Самые актуальные</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Не интересует</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Перейти на канал</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>Нравится: {0}</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>Не нравится: {0}</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Ответы</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Нажмите, чтобы разблокировать</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Смотреть сейчас</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Субтитры выключены</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Субтитры включены: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Выключить субтитры</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Синхронизация субтитров</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Следующее видео через {0} с</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Свернуть</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Заблокировать экран</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Повтор видео</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Автонастройка ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Качество текущего видео</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Автонастройка (рекомендуется)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Оптимальное качество для ваших условий просмотра</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Высокое качество</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Расходуется больше трафика</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Экономия трафика</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Более низкое качество</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Дополнительно</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Выбрать определенное разрешение</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Этот параметр действует только для текущего видео. Чтобы изменить качество всех видео, откройте «Вы» &gt; «Настройки».</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 час</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Поиск в видео</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Субтитры недоступны</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Дата публикации</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Сменить аккаунт</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Аккаунт Google</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Перейти на канал</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Ваши видео</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>Просмотрено: {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Новый плейлист</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Введите название</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Создать</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Плейлист создан</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Не удалось создать плейлист</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Ограниченный доступ</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Доступ по ссылке</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Открытый доступ</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Недавно добавленные</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Поиск в истории просмотра</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Удалить из истории просмотра</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Удалено из истории просмотра</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Управление историей</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Загружено: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Уведомления</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Ограниченный доступ</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Любая</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>За все время</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Трансляции</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Удалить из истории поиска</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Экономия трафика</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Фоновый режим и скачивание</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Покупки и платные подписки</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Расчеты и платежи</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Конфиденциальность</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Настройки видео и аудио</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Справка и правила</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>Условия использования YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>Автор: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>Сейчас YouTube не принимает вход с этого устройства. Если проблема не исчезнет, войдите в аккаунт снова.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Выберите, как войти в аккаунт Google.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Рекомендуется</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Электронная почта и пароль</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Доступны все функции: те же рекомендации, что и на YouTube, а также комментарии, опросы и уведомления.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Войти по почте и паролю</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Вы вводите пароль на странице самого Google. У приложения нет к нему доступа.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Войдите с помощью другого телефона, не вводя здесь пароль. Этот способ использует вход YouTube для телевизоров и имеет ограничения:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Рекомендации и категории берутся из YouTube для телевизоров и могут отличаться от официального приложения.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Нельзя писать комментарии и голосовать в опросах.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>В уведомлениях показываются только новые видео из ваших подписок.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Войти по QR-коду</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Или откройте youtube.com/activate на другом устройстве и введите этот код:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Войти другим способом</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Войдите в аккаунт, чтобы использовать эту функцию.</value>
   </data>
 </root>

@@ -28,7 +28,7 @@ namespace YouTube
             if (live) _parsedDuration = TimeSpan.Zero;
             if (LiveEdgeButton != null)
             {
-                LiveEdgeButton.Content = Localization.GetString("CategoryLive");
+                LiveEdgeText.Text = Localization.GetString("CategoryLive");
                 LiveEdgeButton.Visibility = live ? Visibility.Visible : Visibility.Collapsed;
                 Windows.UI.Xaml.Controls.ToolTipService.SetToolTip(LiveEdgeButton, Localization.GetString("LiveGoToEdge"));
             }
@@ -37,7 +37,8 @@ namespace YouTube
             if (TimeDisplayText != null)
             {
                 TimeDisplayText.Visibility = live ? Visibility.Collapsed : Visibility.Visible;
-                if (live) TimeDisplayText.Text = string.Empty;
+                if (live) TimeDisplayText.Text = TotalTimeText.Text = string.Empty;
+                if (live) ChapterButton.Visibility = Visibility.Collapsed;
             }
             if (!live) UpdateTimeDisplay();
         }
@@ -59,6 +60,7 @@ namespace YouTube
                 SegmentedProgressBar.Visibility = _isLivePlayback ? Visibility.Collapsed : Visibility.Visible;
             if (SponsorOverlay != null)
                 SponsorOverlay.Visibility = _isLivePlayback ? Visibility.Collapsed : Visibility.Visible;
+            LiveTrack.Visibility = _isLivePlayback ? Visibility.Visible : Visibility.Collapsed;
             if (_isLivePlayback) HideScrubPreview();
         }
 

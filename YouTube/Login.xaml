@@ -18,7 +18,7 @@
             <Setter Property="BorderThickness" Value="2"/>
             <Setter Property="Padding" Value="18.67,0"/>
             <Setter Property="FontSize" Value="13.33"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontFamily" Value="{StaticResource RobotoMediumFont}"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="MinWidth" Value="173.33"/>
@@ -81,14 +81,55 @@
         <!-- Navbar at the top -->
         <local:Navbar Grid.Column="0" Grid.ColumnSpan="2" x:Name="navbar" Grid.Row="0" Canvas.ZIndex="30"/>
 
-        <!-- QR Code section in the middle -->
-        <StackPanel Grid.Column="1" x:Name="qrContainer"
-                    Grid.Row="1"
+        <!-- The ways to sign in -->
+        <ScrollViewer Grid.Column="1" Grid.Row="1" x:Name="ChoiceView" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="ChoicePanel" MaxWidth="520" Margin="16,8,16,24">
+                <TextBlock x:Name="ChoiceTitle" FontFamily="{StaticResource RobotoBoldFont}" FontSize="24" TextWrapping="Wrap"
+                           Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                <TextBlock x:Name="ChoiceSubtitle" FontFamily="{StaticResource RobotoFont}" FontSize="14" TextWrapping="Wrap" Margin="0,6,0,0"
+                           Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+
+                <Border x:Name="EmailCard" CornerRadius="12" Padding="16" Margin="0,20,0,0" BorderThickness="2"
+                        Background="{ThemeResource AppSurfaceBrush}">
+                    <StackPanel>
+                        <Border x:Name="RecommendedBadge" HorizontalAlignment="Left" CornerRadius="4" Padding="8,3" Margin="0,0,0,10">
+                            <TextBlock x:Name="RecommendedText" FontFamily="{StaticResource RobotoMediumFont}" FontSize="12" TextWrapping="Wrap"/>
+                        </Border>
+                        <TextBlock x:Name="EmailTitle" FontFamily="{StaticResource RobotoMediumFont}" FontSize="18" TextWrapping="Wrap"
+                                   Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                        <TextBlock x:Name="EmailText" FontFamily="{StaticResource RobotoFont}" FontSize="14" LineHeight="20" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+                        <Button x:Name="EmailButton" Style="{StaticResource PillButtonStyle}" Click="EmailButton_Click"
+                                HorizontalAlignment="Stretch" MinHeight="40" Margin="0,16,0,0"/>
+                        <TextBlock x:Name="EmailNote" FontFamily="{StaticResource RobotoFont}" FontSize="12" TextWrapping="Wrap" Margin="0,10,0,0"
+                                   Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="QrCard" CornerRadius="12" Padding="16" Margin="0,12,0,0" Background="{ThemeResource AppSurfaceBrush}">
+                    <StackPanel>
+                        <TextBlock x:Name="QrTitle" FontFamily="{StaticResource RobotoMediumFont}" FontSize="18" TextWrapping="Wrap"
+                                   Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                        <TextBlock x:Name="QrText" FontFamily="{StaticResource RobotoFont}" FontSize="14" LineHeight="20" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+                        <StackPanel x:Name="QrLimits" Margin="0,8,0,0"/>
+                        <Button x:Name="QrButton" Style="{StaticResource PillButtonStyle}" Click="QrButton_Click"
+                                HorizontalAlignment="Stretch" MinHeight="40" Margin="0,16,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- The code -->
+        <ScrollViewer Grid.Column="1" Grid.Row="1" x:Name="QrView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto"
+                      VerticalContentAlignment="Center">
+        <StackPanel x:Name="qrContainer"
                     HorizontalAlignment="Center" 
                     VerticalAlignment="Center"
-                    Margin="20,0,20,0">
+                    MaxWidth="480"
+                    Margin="20,12,20,12">
 
-            <TextBlock x:Uid="Loc_ScanTheQRCodeToSignIn_Text" x:Name="StatusText"
+            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_ScanTheQRCodeToSignIn_Text" x:Name="StatusText"
                        FontSize="18"
                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                        HorizontalAlignment="Center"
@@ -107,17 +148,20 @@
                        VerticalAlignment="Center"/>
             </Border>
 
+            <TextBlock x:Name="ActivateText" FontFamily="{StaticResource RobotoFont}" FontSize="14" TextWrapping="Wrap" TextAlignment="Center"
+                       Foreground="{ThemeResource AppSecondaryTextBrush}" Margin="0,20,0,0"/>
+
             <TextBlock x:Name="UserCodeText"
                        Text=""
                        FontSize="24"
-                       FontWeight="Bold"
+                       FontFamily="{StaticResource RobotoBoldFont}"
                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                        HorizontalAlignment="Center"
                        TextAlignment="Center"
-                       Margin="0,20,0,0"
+                       Margin="0,8,0,0"
                        CharacterSpacing="200"/>
 
-            <TextBlock x:Uid="Loc_VerificationCode_Text"
+            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_VerificationCode_Text"
                        FontSize="14"
                        Foreground="{ThemeResource AppMutedTextBrush}"
                        HorizontalAlignment="Center"
@@ -129,7 +173,10 @@
                     Click="RefreshButton_OnClick"
                     HorizontalAlignment="Center"
                     Margin="0,20,0,0"/>
+            <Button x:Name="OtherWayButton" Style="{StaticResource PillButtonStyle}" Background="Transparent"
+                    HorizontalAlignment="Center" Margin="0,8,0,0" Click="OtherWayButton_Click"/>
         </StackPanel>
+        </ScrollViewer>
 
         <!-- Tabbar at the bottom -->
         <local:Tabbar Grid.Column="0" Grid.ColumnSpan="2" x:Name="tabbar" Grid.Row="2" Canvas.ZIndex="20"/>

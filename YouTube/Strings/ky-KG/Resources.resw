@@ -49,7 +49,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Аккаунттар</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Аккаунттарды жүктөө мүмкүн болгон жок</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Көрүнүш</value>
@@ -193,7 +193,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Канал берилген жок</value>
   </data>
   <data name="Comments" xml:space="preserve">
-    <value>Комментарийлер</value>
+    <value>Пикирлер</value>
   </data>
   <data name="ConfirmSignOutMessage" xml:space="preserve">
     <value>Чыгууну каалаганыңызга ишенесизби?</value>
@@ -208,7 +208,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Эскертмелерди жүктөө мүмкүн болгон жок</value>
   </data>
   <data name="CouldNotLoadPlaylist" xml:space="preserve">
-    <value>Плейлистти жүктөө мүмкүн болгон жок</value>
+    <value>Ойнотмо тизмени жүктөө мүмкүн болгон жок</value>
   </data>
   <data name="CouldNotLoadVideoTryAgain" xml:space="preserve">
     <value>Видеону жүктөө мүмкүн болгон жок. Кайра аракет кылыңыз.</value>
@@ -220,7 +220,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>{0} күн мурун</value>
   </data>
   <data name="DescriptionNotAvailable" xml:space="preserve">
-    <value>Сүрөттөмө жеткиликсиз</value>
+    <value>Учкай маалымат жок</value>
   </data>
   <data name="Download" xml:space="preserve">
     <value>Жүктөп алуу</value>
@@ -295,10 +295,10 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Багыттоо тилкелерин бүдөмүктөтүү</value>
   </data>
   <data name="HistoryLoadFailed" xml:space="preserve">
-    <value>Тарыхты жүктөө ишке ашкан жок</value>
+    <value>Көрүлгөндөрдү жүктөө мүмкүн болгон жок</value>
   </data>
   <data name="HistorySignIn" xml:space="preserve">
-    <value>Көрүү тарыхыңызды көрүү үчүн кириңиз</value>
+    <value>Көрүлгөн видеолоруңузду көрүү үчүн кириңиз</value>
   </data>
   <data name="HomeAll" xml:space="preserve">
     <value>Баары</value>
@@ -334,7 +334,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Сунуштарды Баштоо экранында көрсөтүү</value>
   </data>
   <data name="LoadingDescription" xml:space="preserve">
-    <value>Сүрөттөмө жүктөлүүдө...</value>
+    <value>Учкай маалымат жүктөлүүдө...</value>
   </data>
   <data name="LoadingFailed" xml:space="preserve">
     <value>Жүктөө ишке ашкан жок</value>
@@ -346,7 +346,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Жөнүндө</value>
   </data>
   <data name="Loc_Account_Text.Text" xml:space="preserve">
-    <value>Каттоо эсеби</value>
+    <value>Аккаунт</value>
   </data>
   <data name="Loc_All_Text.Text" xml:space="preserve">
     <value>Баары</value>
@@ -361,7 +361,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Көлдөңкү режимде автоматтык толук экран</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>YouTube эскертмелеринен фондук билдирүүлөр</value>
+    <value>YouTube'дун фондук эскертмелери</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>Канал</value>
@@ -376,7 +376,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Жабуу</value>
   </data>
   <data name="Loc_Comments_Text.Text" xml:space="preserve">
-    <value>Комментарийлер</value>
+    <value>Пикирлер</value>
   </data>
   <data name="Loc_CopyLink_Text.Text" xml:space="preserve">
     <value>Шилтемени көчүрүү</value>
@@ -385,10 +385,10 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Каналды жүктөө мүмкүн болгон жок</value>
   </data>
   <data name="Loc_CouldNotLoadPlaylist_Text.Text" xml:space="preserve">
-    <value>Плейлистти жүктөө мүмкүн болгон жок</value>
+    <value>Ойнотмо тизмени жүктөө мүмкүн болгон жок</value>
   </data>
   <data name="Loc_Description_Text.Text" xml:space="preserve">
-    <value>Сүрөттөмө</value>
+    <value>Учкай маалымат</value>
   </data>
   <data name="Loc_EveryHour_Text.Text" xml:space="preserve">
     <value>Ар саатта</value>
@@ -400,7 +400,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Жыштык</value>
   </data>
   <data name="Loc_History_Text.Text" xml:space="preserve">
-    <value>Тарых</value>
+    <value>Көрүлгөндөр</value>
   </data>
   <data name="Loc_Home_Text.Text" xml:space="preserve">
     <value>Башкы бет</value>
@@ -424,13 +424,13 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Канал жүктөлүүдө...</value>
   </data>
   <data name="Loc_LoadingComments_Text.Text" xml:space="preserve">
-    <value>Комментарийлер жүктөлүүдө...</value>
+    <value>Пикирлер жүктөлүүдө...</value>
   </data>
   <data name="Loc_LoadingMore_Text.Text" xml:space="preserve">
     <value>Дагы жүктөлүүдө...</value>
   </data>
   <data name="Loc_LoadingMoreHistory_Text.Text" xml:space="preserve">
-    <value>Көбүрөөк тарых жүктөлүүдө...</value>
+    <value>Дагы көрүлгөндөр жүктөлүүдө...</value>
   </data>
   <data name="Loc_LoadingMoreResults_Text.Text" xml:space="preserve">
     <value>Көбүрөөк натыйжа жүктөлүүдө...</value>
@@ -439,7 +439,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Көбүрөөк видео жүктөлүүдө...</value>
   </data>
   <data name="Loc_LoadingPlaylist_Text.Text" xml:space="preserve">
-    <value>Плейлист жүктөлүүдө...</value>
+    <value>Ойнотмо тизме жүктөлүүдө...</value>
   </data>
   <data name="Loc_LogOut_Text.Text" xml:space="preserve">
     <value>Чыгуу</value>
@@ -454,7 +454,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Жазылууларыңыздагы жаңы жаңыртуулар бул жерде көрүнөт.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
-    <value>Комментарий табылган жок.</value>
+    <value>Пикир табылган жок.</value>
   </data>
   <data name="Loc_NoConnectionToTheInternet_Text.Text" xml:space="preserve">
     <value>Интернет байланышы жок</value>
@@ -463,7 +463,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Маалымат жок</value>
   </data>
   <data name="Loc_NoHistoryYet_Text.Text" xml:space="preserve">
-    <value>Азырынча тарых жок</value>
+    <value>Азырынча көрүлгөн видео жок</value>
   </data>
   <data name="Loc_None_Text.Text" xml:space="preserve">
     <value>Жок</value>
@@ -475,7 +475,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Эскертмелер</value>
   </data>
   <data name="Loc_NoVideosInThisPlaylist_Text.Text" xml:space="preserve">
-    <value>Бул плейлистте видео жок</value>
+    <value>Бул ойнотмо тизмеде видео жок</value>
   </data>
   <data name="Loc_OK_Content.Content" xml:space="preserve">
     <value>OK</value>
@@ -487,10 +487,10 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Ойнотуу ылдамдыгы</value>
   </data>
   <data name="Loc_Playlist_Text.Text" xml:space="preserve">
-    <value>Плейлист</value>
+    <value>Ойнотмо тизме</value>
   </data>
   <data name="Loc_Playlists_Text.Text" xml:space="preserve">
-    <value>Плейлисттер</value>
+    <value>Ойнотмо тизмелер</value>
   </data>
   <data name="Loc_Posts_Text.Text" xml:space="preserve">
     <value>Посттор</value>
@@ -535,13 +535,13 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>YouTube'дан издөө</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Издөө алдын ала көрүү</value>
+    <value>Жылдырганда алдын ала көрүү</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Эскертме жөнөтүү</value>
   </data>
   <data name="Loc_Settings_Text.Text" xml:space="preserve">
-    <value>Жөндөөлөр</value>
+    <value>Параметрлер</value>
   </data>
   <data name="Loc_Share_Text.Text" xml:space="preserve">
     <value>Бөлүшүү</value>
@@ -559,7 +559,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>QR кодду көрсөтүү</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Издөөдө видео эскизин көрсөтүү</value>
+    <value>Видеону жылдырганда эскизин көрсөтүү</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Жазылуу</value>
@@ -568,7 +568,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Жазылуулар</value>
   </data>
   <data name="Loc_Subtitles_Text.Text" xml:space="preserve">
-    <value>Субтитрлер</value>
+    <value>Коштомо жазуулар</value>
   </data>
   <data name="Loc_TrendingSearches_Text.Text" xml:space="preserve">
     <value>Популярдуу издөөлөр</value>
@@ -595,7 +595,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Каналды көрүү</value>
   </data>
   <data name="Loc_Views_Text.Text" xml:space="preserve">
-    <value>Көрүүлөр</value>
+    <value>Канча жолу көрүлдү</value>
   </data>
   <data name="Loc_You_Text.Text" xml:space="preserve">
     <value>Сиз</value>
@@ -613,7 +613,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Кирүү ийгиликтүү! Багытталууда...</value>
   </data>
   <data name="MeSignIn" xml:space="preserve">
-    <value>Тарых жана плейлисттерди көрүү үчүн кириңиз</value>
+    <value>Көрүлгөндөрдү жана ойнотмо тизмелерди көрүү үчүн кириңиз</value>
   </data>
   <data name="Mix" xml:space="preserve">
     <value>Mix</value>
@@ -628,16 +628,16 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Жок</value>
   </data>
   <data name="NoCommentsFound" xml:space="preserve">
-    <value>Комментарий табылган жок.</value>
+    <value>Пикир табылган жок.</value>
   </data>
   <data name="NoData" xml:space="preserve">
     <value>Маалымат жок</value>
   </data>
   <data name="NoDescription" xml:space="preserve">
-    <value>Сүрөттөмө жок.</value>
+    <value>Учкай маалымат жок.</value>
   </data>
   <data name="NoDescriptionAvailable" xml:space="preserve">
-    <value>Сүрөттөмө жеткиликсиз.</value>
+    <value>Учкай маалымат жок.</value>
   </data>
   <data name="NoName" xml:space="preserve">
     <value>Аты жок</value>
@@ -688,16 +688,16 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Ойнотуу ылдамдыгы</value>
   </data>
   <data name="PlayerNotInitialized" xml:space="preserve">
-    <value>Видеону ойнотуу мүмкүн болгон жок. Ойноткуч инициализацияланган эмес.</value>
+    <value>Видеону ойнотуу мүмкүн болгон жок. Ойноткуч даяр эмес.</value>
   </data>
   <data name="Playlist" xml:space="preserve">
-    <value>Плейлист</value>
+    <value>Ойнотмо тизме</value>
   </data>
   <data name="PlaylistIdEmpty" xml:space="preserve">
-    <value>Плейлист ID-си бош</value>
+    <value>Ойнотмо тизменин ID-си бош</value>
   </data>
   <data name="PlaylistUpdateFailed" xml:space="preserve">
-    <value>Ойнотмо тизмесин жаңыртуу мүмкүн болгон жок</value>
+    <value>Ойнотмо тизмени жаңыртуу мүмкүн болгон жок</value>
   </data>
   <data name="QrCode" xml:space="preserve">
     <value>QR код</value>
@@ -739,7 +739,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Аккаунт тандаңыз</value>
   </data>
   <data name="SelectPlaylist" xml:space="preserve">
-    <value>Ойнотмо тизмесин тандаңыз</value>
+    <value>Ойнотмо тизмени тандаңыз</value>
   </data>
   <data name="SettingsLanguageEnglish.Content" xml:space="preserve">
     <value>Англисче</value>
@@ -793,19 +793,19 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Shorts көрүү үчүн кириңиз.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Издөө тилкесиндеги жарнама сегменттери</value>
+    <value>Ойнотуу тилкесиндеги жарнама бөлүктөрү</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
-    <value>SponsorBlock түстүү аралыктарын көрсөтүү</value>
+    <value>SponsorBlock бөлүктөрүн түс менен көрсөтүү</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
     <value>Жазылуу</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
-    <value>жазылуучулар</value>
+    <value>жазылуучу</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>жазылуучулар</value>
+    <value>жазылуучу</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>жазылуучу</value>
@@ -829,10 +829,10 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>   Кийинчерээк (-0.25s)</value>
   </data>
   <data name="SubtitleReset" xml:space="preserve">
-    <value>Кадимки жылышты калыбына келтирүү (0,00 с)</value>
+    <value>Кадимки абалга кайтаруу (0,00 с)</value>
   </data>
   <data name="Subtitles" xml:space="preserve">
-    <value>Субтитрлер</value>
+    <value>Коштомо жазуулар</value>
   </data>
   <data name="SyncFormat" xml:space="preserve">
     <value>Шайкештештирүү: {0}</value>
@@ -847,7 +847,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Жарык</value>
   </data>
   <data name="ThisWeek" xml:space="preserve">
-    <value>Бул аптада</value>
+    <value>Ушул аптада</value>
   </data>
   <data name="ThumbnailQuality" xml:space="preserve">
     <value>Эскиздин сапаты</value>
@@ -892,7 +892,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>TV жаңыртуу токени табылган жок. yt_refresh_token сакталсын үчүн кайра кирип, аракет кылыңыз.</value>
   </data>
   <data name="UnableLoadComments" xml:space="preserve">
-    <value>Комментарийлерди жүктөө мүмкүн болгон жок.</value>
+    <value>Пикирлерди жүктөө мүмкүн болгон жок.</value>
   </data>
   <data name="UnableLoadShorts" xml:space="preserve">
     <value>Shorts жүктөлгөн жок.</value>
@@ -910,16 +910,16 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Аталышсыз</value>
   </data>
   <data name="UploadedVideo" xml:space="preserve">
-    <value>Видео жүктөдү</value>
+    <value>Видео жүктөп берди</value>
   </data>
   <data name="UploadedVideoTitleFormat" xml:space="preserve">
-    <value>“{0}” видеосун жүктөдү</value>
+    <value>“{0}” видеосун жүктөп берди</value>
   </data>
   <data name="VideoAddedToPlaylistFormat" xml:space="preserve">
     <value>Видео «{0}» тизмесине кошулду</value>
   </data>
   <data name="VideoFew" xml:space="preserve">
-    <value>видеолор</value>
+    <value>видео</value>
   </data>
   <data name="VideoLinkCopied" xml:space="preserve">
     <value>Видео шилтемеси алмашуу буферине көчүрүлдү.</value>
@@ -931,7 +931,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Видеону жүктөө убактысы бүттү. Интернет байланышын текшериңиз.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>видеолор</value>
+    <value>видео</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
     <value>видео</value>
@@ -979,19 +979,19 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Бардык жүктөлгөн видеолор жана алардын эскиздери биротоло жок кылынат.</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
-    <value>Clear</value>
+    <value>Тазалоо</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Clear</value>
+    <value>Өчүрүү</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Жокко чыгаруу</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Курчап турган үн режими</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Ойноткучтун айланасында видеонун бүдөмүк түстөрүн көрсөтүү</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1015,19 +1015,19 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Жүктөлгөндөр</value>
   </data>
   <data name="DiscordStatusHistory" xml:space="preserve">
-    <value>Тарых</value>
+    <value>Көрүлгөндөр</value>
   </data>
   <data name="DiscordStatusNotifications" xml:space="preserve">
     <value>Эскертмелер</value>
   </data>
   <data name="DiscordStatusSettings" xml:space="preserve">
-    <value>Жөндөөлөр</value>
+    <value>Параметрлер</value>
   </data>
   <data name="DiscordStatusProfile" xml:space="preserve">
-    <value>Каттоо эсеби</value>
+    <value>Аккаунт</value>
   </data>
   <data name="DiscordStatusLogin" xml:space="preserve">
-    <value>Тарых жана плейлисттерди көрүү үчүн кириңиз</value>
+    <value>Көрүлгөндөрдү жана ойнотмо тизмелерди көрүү үчүн кириңиз</value>
   </data>
   <data name="DiscordStatusSearchFormat" xml:space="preserve">
     <value>Изделүүдө: {0}</value>
@@ -1036,7 +1036,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Канал: {0}</value>
   </data>
   <data name="DiscordStatusPlaylistFormat" xml:space="preserve">
-    <value>Плейлист: {0}</value>
+    <value>Ойнотмо тизме: {0}</value>
   </data>
   <data name="DiscordStatusShortsFormat" xml:space="preserve">
     <value>Shorts: {0}</value>
@@ -1051,25 +1051,25 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Издөө тилкесин ортодо көрсөтүү</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
-    <value>Mini player always on top</value>
+    <value>Мини ойноткуч ар дайым үстүндө</value>
   </data>
   <data name="DesktopMiniPlayerWindowDescription" xml:space="preserve">
-    <value>Open the mini player in a separate always-on-top window</value>
+    <value>Мини ойноткучту ар дайым үстүндө турган өзүнчө терезеде ачуу</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableMobile" xml:space="preserve">
-    <value>Unavailable on Windows 10 Mobile</value>
+    <value>Windows 10 Mobile'да жеткиликсиз</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableVS2015" xml:space="preserve">
-    <value>Available only in Visual Studio 2017 builds (SDK 15063+)</value>
+    <value>Visual Studio 2017 жыйнактарында гана жеткиликтүү (SDK 15063+)</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableOldWindows" xml:space="preserve">
-    <value>Requires Windows 10 version 1703 or newer</value>
+    <value>Windows 10 1703 же андан жаңыраак версиясы керек</value>
   </data>
   <data name="WebAccountSignIn" xml:space="preserve">
     <value>Браузерде кирүү</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Ойнотуу үчүн бул аккаунтту колдонуу</value>
+    <value>Бул аккаунтту ойнотуу жана башкы беттеги сунуштар үчүн колдонуу</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Кирдиңиз · Чыгуу</value>
@@ -1126,7 +1126,7 @@ YouTube API Legacy тарабынан колдоого алынат.
     <value>Түз эфирге өтүү</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
-    <value>Дизлайктардын санын көрсөтүү</value>
+    <value>«Жаккан жок» белгилеринин санын көрсөтүү</value>
   </data>
   <data name="ShowDislikeCountDescription" xml:space="preserve">
     <value>Return YouTube Dislike берген болжолдуу сан</value>
@@ -1136,5 +1136,659 @@ YouTube API Legacy тарабынан колдоого алынат.
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Windows компьютеринде жана Continuum режиминде туурасынан</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Көшүү таймери</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Видеонун аягы</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Үн бийиктигин турукташтыруу</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Күйүк</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Бөлүмдөр</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Транскрипт</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Эң көп көрүлгөн</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Арип өлчөмү</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Арип түсү</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Фон өңү</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Фон тунуксуздугу</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Баштапкы абалга келтирүү</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Жөнөкөй</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Ак</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Сары</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Жашыл</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Көгүлтүр</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Көк</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Кызгылт</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Кызыл</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Кара</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Бөлүмдөр</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Транскрипцияны көрсөтүү</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Дагы аракеттер</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Артка кайтаруу</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Тыным</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Ойнотуу</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Кийинчерээк көрүлө тургандарга сактоо</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Ойнотмо тизмеге сактоо</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Кийинчерээк көрүү</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Бүгүн</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Баары</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Видеолор</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Посттор</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Артка</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Издөө</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Бөлүшүү</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>Дагы</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Мыкты</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Эң жаңы</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Кошумча видеолор</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Автокөрсөтүү</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Авто ойнотуу күйүк</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Авто ойнотуу өчүк</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Авто которуу</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Мурунку видео</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Кийинки видео</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Толук экран</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Дагы</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Кадимки</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Көбүрөөк маалымат</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Бул видеодо</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Жазылдыңыз</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Жазылууну токтотуу</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Жаккан жок</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>"Жаккан жок" белгисин алып салуу</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Учкай маалымат</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Сактоо</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Ойноо тизмелери</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Видеолор</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Көрүлгөндөр</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>жолу көрүлдү</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Издөө чыпкалары</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Түр</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Узактыгы</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Жүктөлүп берилген күнү</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Артыкчылык берүү</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Мүмкүнчүлүктөрү</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Баары</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Видеолор</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Каналдар</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Ойноо тизмелери</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>3 мүнөткө жетпеген</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3 - 20 мүнөт</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>20 мүнөттөн ашуун</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Бүгүн</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Ушул аптада</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Бул айда</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Бул жыл</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Ылайыктуулугу боюнча</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Таанымал</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Коштомо жазуулар</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Тартылган жери</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Сатылып алынган</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Жалпы</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Ойнотуу</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>YouTube'дагы нерселериңиз</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Жардам</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Баары</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Жакында жүктөлүп берилген видеолор</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Видео жеткиликтүү эмес</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Кирүү</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Сүйүктүү видеолоруңуздан рахат алыңыз</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Сизге жаккан же сактап койгон видеолорду көрүү үчүн кириңиз</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Кирүү</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Жаңы видеолорду өткөрүп жибербеңиз</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Сүйүктүү YouTube каналдардан жаңыртууларды көрүү үчүн кириңиз</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Браузердеги аккаунтуңуз менен кирип, youtube.com сайтындагыдай сунуштарды көрүңүз.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Көшүү таймеринин убактысы бүттү. Көрүүнү улантуу үчүн таптаңыз.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} мүн</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Видеону кайталоо</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Транскрипт жүктөлгөн жок.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Сыналгыга чыгаруу</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Сыналгыда YouTube'ду ачып, Параметрлер &gt; Сыналгы коду менен туташтыруу бөлүмүнө өтүңүз. Көрсөтүлгөн кодду бул жерге киргизиңиз.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Сыналгы коду (12 сан)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Туташуу</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Сыналгы коду жараксыз. 12 санды текшерип, кайталап көрүңүз.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Сыналгыга туташкан жок. Кайталап көрүңүз.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>{0} түзмөгүндө ойнотулууда</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Баштоо үчүн сыналгыда YouTube'ду ачыңыз.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Ажыратуу</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Бул сыналгыны унутуу</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Коштомо жазуулардын стили</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Арип</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Кертиксиз</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Кертиктүү</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Туурасы бирдей</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Кызыксыз</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Каналды сунуштабоо</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Видео өчүрүлдү</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Бул каналдын видеолору сизге мындан ары сунушталбайт</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube сурамды кабыл алган жок. Кайталап көрүңүз.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Кезекте кийинки кылып ойнотуу</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Видео кезекке кошулду</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Видеону каякка сактайсыз…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Түз эфир</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Бардык жазылуулар</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>А-Я</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Жаңы аракеттер</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Эң ылайыктуу</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Кызыксыз</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Каналды көрүү</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} кишиге жакты</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} кишиге жаккан жок</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Жооптор</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Кулпусун ачуу үчүн таптаңыз</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Азыр ойнотуу</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Коштомо жазуулар өчүк</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Коштомо жазуулар күйүк: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Коштомо жазууларды өчүрүү</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Коштомо жазуулардын убактысы</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Кийинки видеого {0} сек. калды</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Кичирейтүү</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Экранды кулпулоо</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Видеону кайталоо</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Авто ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Учурдагы видеонун сапаты</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Авто (сунушталат)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Шартыңызга жараша эң жакшы сапатка ыңгайлашат</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Сүрөттүн сапаты жогору</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Трафик көбүрөөк сарпталат</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Трафикти үнөмдөө</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Сүрөттүн сапаты төмөн</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Өркүндөтүлгөн</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Белгилүү бир дааналыкты тандоо</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Бул тандоо учурдагы видеого гана колдонулат. Бардык видеолордун сапатын өзгөртүү үчүн Сиз &gt; Параметрлер бөлүмүнө өтүңүз.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 саат</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Видеодон издөө</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Коштомо жазуулар жок</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Жарыяланган күнү</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Аккаунтту которуштуруу</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google аккаунту</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Каналды көрүү</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Видеолоруңуз</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>Көрүлгөнү: {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Жаңы ойнотмо тизме</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Аталышын тандаңыз</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Түзүү</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Ойнотмо тизме түзүлдү</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Ойнотмо тизме түзүлгөн жок</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Жеке</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Шилтеме боюнча</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Жалпыга ачык</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Жакында кошулгандар</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Көрүлгөндөрдөн издөө</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Көрүлгөндөрдөн өчүрүү</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Көрүлгөндөрдөн өчүрүлдү</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Бүт таржымалды башкаруу</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Жүктөлүп берилди: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Эскертмелер</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Жеке</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Каалаган</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Каалаган убакта</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Түз эфир</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Колдонуу</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Издөө таржымалынан өчүрүү</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Трафикти үнөмдөө</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Фондук режим жана жүктөлгөндөр</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Сатып алуулар жана мүчөлүктөр</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Эсеп жана төлөмдөр</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Купуялык</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Видео жана аудио параметрлери</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Жардам жана эрежелер</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube'дун Тейлөө шарттары</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>Автору: {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube азыр бул түзмөктөн кирүүнү кабыл албай жатат. Бул улана берсе, аккаунтка кайра кириңиз.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Google аккаунтуңузга кантип кирүүнү тандаңыз.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Сунушталат</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Электрондук почта жана сырсөз</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Баары иштейт: YouTube'дагыдай эле сунуштар, ошондой эле пикирлер, сурамжылоолор жана эскертмелер.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Почта жана сырсөз менен улантуу</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Сырсөздү Google'дун өз барагында киргизесиз. Колдонмо аны көрө албайт.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Сырсөздү бул жерге жазбай, башка телефон аркылуу кириңиз. Бул ыкма сыналгылар үчүн YouTube'га кирүүнү колдонот жана чектөөлөрү бар:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Сунуштар жана категориялар сыналгылар үчүн YouTube'дан алынат жана расмий колдонмодон айырмаланышы мүмкүн.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Пикир жаза албайсыз жана сурамжылоолордо добуш бере албайсыз.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Эскертмелерде жазылган каналдарыңыздын жаңы видеолору гана көрүнөт.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>QR кодду колдонуу</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Же башка түзмөктө youtube.com/activate барагына өтүп, бул кодду киргизиңиз:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Башка жол менен кирүү</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Бул функцияны колдонуу үчүн аккаунтка кириңиз.</value>
   </data>
 </root>

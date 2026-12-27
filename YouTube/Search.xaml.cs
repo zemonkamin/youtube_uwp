@@ -5,7 +5,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
@@ -35,7 +35,7 @@ namespace YouTube
         private string currentContinuation = "";
         // "All" is intentionally not the default on constrained devices: the filtered video
         // endpoint returns a much smaller response and avoids building channel/playlist/Shorts UI.
-        private SearchContentType currentSearchType = SearchContentType.Videos;
+        private SearchContentType currentSearchType = SearchContentType.All;
 
         private const double DefaultCardWidth = 360.0;
         private const double VideoThumbnailAspectRatio = 16.0 / 9.0;
@@ -47,10 +47,7 @@ namespace YouTube
         private static readonly Thickness LandscapeCardMargin = new Thickness(8, 0, 8, 16);
         private const double PlaceholderFallbackAspect = 0.82;
 
-        private bool _isTypeBottomSheetOpen;
-        private bool _isTypeDragActive;
-        private double _typeDragStartY;
-        private double _typeInitialTransformY;
+        private SearchFilters _filters = new SearchFilters();
         private bool _suppressSearchBoxNavigation;
         private bool _isNavigatingToSearching;
         private DispatcherTimer _searchBoxNavigationSuppressTimer;
@@ -68,10 +65,12 @@ namespace YouTube
             AllPriorityResultsList.ItemsSource = allPriorityResults;
             AllPriorityResultsList.ItemTemplate = SearchResultsList.ItemTemplate;
             AllShortsList.ItemsSource = allShortsResults;
+            ShortsTiles.ShowsViews = true;
+            ShortsTiles.ItemClick += item => Frame.Navigate(typeof(Shorts), item.VideoId);
+            if (ResponsiveLayout.IsPhoneDevice) BuildResultChips();
             UpdateSearchResultsPanel();
             if (!ResponsiveLayout.IsPhoneDevice)
                 InitializePlaceholderCards();
-            UpdateTypeCheckMarks();
             this.Loaded += Page_Loaded;
             this.Unloaded += Page_Unloaded;
             Window.Current.SizeChanged += Window_SizeChanged;
@@ -124,6 +123,7 @@ namespace YouTube
 
         private void OnBackRequested(object sender, BackRequestedEventArgs e)
         {
+            if (e.Handled) return;
             if (Frame != null && Frame.CanGoBack)
             {
                 e.Handled = true;
@@ -185,11 +185,7 @@ namespace YouTube
 
         private bool ShouldIgnoreSearchBoxNavigation()
         {
-            return _suppressSearchBoxNavigation
-                || _isTypeBottomSheetOpen
-                || _isTypeDragActive
-                || (TypeOverlayGrid != null && TypeOverlayGrid.Visibility == Visibility.Visible)
-                || (TypeBottomSheetPanel != null && TypeBottomSheetPanel.Visibility == Visibility.Visible);
+            return _suppressSearchBoxNavigation;
         }
 
         private void SuppressSearchBoxNavigationTemporarily()
@@ -268,6 +264,9 @@ namespace YouTube
                 BeginSearchContinuationResolution(page, query, currentSearchType);
 
                 UpdateResponsiveCardLayouts();
+                if (ResponsiveLayout.IsPhoneDevice && currentSearchType == SearchContentType.All
+                    && _filters.Encode(0).Length == 0 && page.Shorts.Count == 0 && ShortsFeatureController.IsEnabled())
+                    LoadShortsTiles(page, query);
             }
             catch (Exception ex)
             {
@@ -275,7 +274,8 @@ namespace YouTube
                 allPriorityResults.Clear();
                 allShortsResults.Clear();
                 UpdateAllShortsSectionVisibility();
-                ErrorText.Text = Localization.Format("SearchErrorFormat", ex.Message);
+                System.Diagnostics.Debug.WriteLine("[Search] Failed: " + ex.Message);
+                ErrorText.Text = Localization.GetString("NetworkError");
                 ErrorText.Visibility = Visibility.Visible;
             }
             finally
@@ -323,6 +323,7 @@ namespace YouTube
             if (showShortsShelf)
             {
                 allShortsResults.AddRange(page.Shorts);
+                if (ResponsiveLayout.IsPhoneDevice) ShortsTiles.SetItems(ToTiles(page.Shorts));
             }
 
             // YouTube keeps channel matches as full-width rows. Keeping them in a
@@ -338,7 +339,21 @@ namespace YouTube
                     regularItems.Add(items[i]);
             }
 
+            if (showShortsShelf && ResponsiveLayout.IsPhoneDevice)
+            {
+                // The Shorts come after the first videos.
+                var first = regularItems.Take(VideosBeforeShorts).ToList();
+                priorityItems.AddRange(first);
+                regularItems.RemoveRange(0, first.Count);
+            }
             allPriorityResults.AddRange(priorityItems);
+            if (ShowsOnlyTiles)
+            {
+                ShortsTiles.SetItems(ToTiles(regularItems));
+                allShortsResults.AddRange(regularItems);
+                UpdateAllShortsSectionVisibility();
+                return;
+            }
             searchResults.AddRange(regularItems);
 
             UpdateAllShortsSectionVisibility();
@@ -380,7 +395,7 @@ namespace YouTube
                     {
                         // Add new items to the ObservableCollection (avoid duplicates)
                         var existingIds = new HashSet<string>(
-                            allPriorityResults.Concat(searchResults).Select(v => v.ItemKey),
+                            allPriorityResults.Concat(searchResults).Concat(allShortsResults).Select(v => v.ItemKey),
                             StringComparer.OrdinalIgnoreCase);
                         var newPriorityItems = new List<SearchVideoItem>();
                         var newRegularItems = new List<SearchVideoItem>();
@@ -388,7 +403,8 @@ namespace YouTube
                         {
                             if (!existingIds.Contains(item.ItemKey))
                             {
-                                if (currentSearchType == SearchContentType.All && item.IsChannel)
+                                // Nothing may enter above what is being read.
+                                if (currentSearchType == SearchContentType.All && item.IsChannel && !ResponsiveLayout.IsPhoneDevice)
                                     newPriorityItems.Add(item);
                                 else
                                     newRegularItems.Add(item);
@@ -397,7 +413,12 @@ namespace YouTube
                         }
 
                         allPriorityResults.AddRange(newPriorityItems);
-                        searchResults.AddRange(newRegularItems);
+                        if (ShowsOnlyTiles)
+                        {
+                            ShortsTiles.AddItems(ToTiles(newRegularItems));
+                            allShortsResults.AddRange(newRegularItems);
+                        }
+                        else searchResults.AddRange(newRegularItems);
                     }
 
                     if (page.Shorts != null && page.Shorts.Count > 0)
@@ -430,6 +451,8 @@ namespace YouTube
             }
         }
 
+        private bool _accountSearchRefused;
+
         private async Task<SearchPageResult> SearchInnertubeAsync(string query, int count, SearchContentType type, string continuation)
         {
             var isPhone = ResponsiveLayout.IsPhoneDevice;
@@ -442,7 +465,7 @@ namespace YouTube
             // retained for All, Videos and Playlists.
             var forceWebClient = type == SearchContentType.Shorts
                 || type == SearchContentType.Channels;
-            var accessToken = forceWebClient || string.IsNullOrWhiteSpace(Config.UserToken)
+            var accessToken = forceWebClient || _accountSearchRefused || string.IsNullOrWhiteSpace(Config.UserToken)
                 ? string.Empty
                 : await Config.RefreshAccessTokenAsync(Config.UserToken);
             var useTvClient = !string.IsNullOrWhiteSpace(accessToken);
@@ -461,6 +484,7 @@ namespace YouTube
                 + JsonEscape(Config.Gl)
                 + "\"" + platform + "}}";
             string payload;
+            var searchParams = string.IsNullOrWhiteSpace(continuation) ? GetSearchParams(type) : string.Empty;
 
             if (!string.IsNullOrWhiteSpace(continuation))
             {
@@ -468,7 +492,6 @@ namespace YouTube
             }
             else
             {
-                var searchParams = GetSearchParams(type);
                 payload = string.IsNullOrWhiteSpace(searchParams)
                     ? "{\"context\":" + context + ",\"query\":\"" + JsonEscape(query) + "\"}"
                     : "{\"context\":" + context + ",\"query\":\"" + JsonEscape(query) + "\",\"params\":\"" + searchParams + "\"}";
@@ -479,12 +502,16 @@ namespace YouTube
                 query,
                 continuation,
                 type,
+                searchParams,
                 useTvClient,
                 Config.SelectedYouTubeAccountBrandId);
             var maxAge = string.IsNullOrWhiteSpace(continuation)
                 ? TimeSpan.FromMinutes(2)
                 : TimeSpan.FromSeconds(30);
-            var coordinatedResponse = await InnertubeRequestCoordinator.GetJsonAsync(
+            InnertubeRequestCoordinator.JsonResponse coordinatedResponse;
+            try
+            {
+            coordinatedResponse = await InnertubeRequestCoordinator.GetJsonAsync(
                 requestKey,
                 delegate
                 {
@@ -495,6 +522,14 @@ namespace YouTube
                         clientVersion);
                 },
                 maxAge);
+            }
+            catch (HttpRequestException)
+            {
+                if (!useTvClient || !string.IsNullOrWhiteSpace(continuation)) throw;
+                // YouTube refused the account: the same search still works without it.
+                _accountSearchRefused = true;
+                return await SearchInnertubeAsync(query, count, type, continuation);
+            }
 
             var json = coordinatedResponse.Text;
             var shortsEnabled = type == SearchContentType.All
@@ -573,6 +608,8 @@ namespace YouTube
                     request,
                     HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false))
                 {
+                    if (!response.IsSuccessStatusCode)
+                        System.Diagnostics.Debug.WriteLine("[Search] HTTP " + (int)response.StatusCode + (useTvClient ? " with the account" : string.Empty));
                     response.EnsureSuccessStatusCode();
                     return await response.Content.ReadAsStringAsync().ConfigureAwait(false);
                 }
@@ -583,6 +620,7 @@ namespace YouTube
             string query,
             string continuation,
             SearchContentType type,
+            string searchParams,
             bool authenticated,
             string brandId)
         {
@@ -593,6 +631,7 @@ namespace YouTube
                 + (authenticated ? "auth:" : "guest:")
                 + Config.Hl + ":" + Config.Gl + ":"
                 + type + ":"
+                + searchParams + ":"
                 + brandId.Length + ":" + brandId + ":"
                 + query.Length + ":" + query + ":"
                 + continuation.Length + ":" + continuation;
@@ -817,32 +856,14 @@ namespace YouTube
             }
         }
 
-        private static string GetSearchParams(SearchContentType type)
+        private string GetSearchParams(SearchContentType type)
         {
-            if (type == SearchContentType.All)
-            {
-                return string.Empty;
-            }
-
-            if (type == SearchContentType.Playlists)
-            {
-                return "EgIQAw==";
-            }
-
-            if (type == SearchContentType.Channels)
-            {
-                return "EgIQAg==";
-            }
-
-            // YouTube now exposes Shorts as a dedicated result type. Using no type token lets
-            // the search response include the Shorts shelf / shortsLockupViewModel entries;
-            // ParseShortResults below then keeps only genuine Shorts renderers.
-            if (type == SearchContentType.Shorts)
-            {
-                return string.Empty;
-            }
-
-            return "EgIQAQ==";
+            // Without a type the answer includes the Shorts shelf, and ParseShortResults keeps
+            // only genuine Shorts.
+            var typeCode = type == SearchContentType.Videos ? 1
+                : type == SearchContentType.Channels ? 2
+                : type == SearchContentType.Playlists ? 3 : 0;
+            return _filters.Encode(typeCode);
         }
 
         private static SearchPageResult ParseSearchPage(
@@ -882,7 +903,7 @@ namespace YouTube
                     {
                         page.Shorts = ParseShortResults(
                             index,
-                            ResponsiveLayout.IsPhoneDevice ? Math.Min(3, maxCount) : maxCount);
+                            ResponsiveLayout.IsPhoneDevice ? ShortsTilesCount : maxCount);
                         page.Items = ParseAllResults(root, index, maxCount, out shortsInsertIndex);
                         page.ShortsInsertIndex = shortsInsertIndex;
                     }
@@ -1128,6 +1149,12 @@ namespace YouTube
             }
         }
 
+        private static string JoinStats(string views, string published)
+        {
+            return string.IsNullOrWhiteSpace(views) || string.IsNullOrWhiteSpace(published)
+                ? views + published : views + " · " + published;
+        }
+
         private static List<SearchVideoItem> ParseVideoResults(SearchRendererIndex index, int maxCount)
         {
             var result = new List<SearchVideoItem>();
@@ -1154,14 +1181,16 @@ namespace YouTube
                     VideoId = videoId,
                     Title = SimplifyText(renderer, "title", Localization.GetString("Untitled")),
                     Author = FirstNonEmpty(Config.ExtractVideoCardAuthor(renderer), Localization.GetString("Unknown")),
-                    Views = FirstNonEmpty(
+                    Views = JoinStats(FirstNonEmpty(
                         SimplifyText(renderer, "viewCountText", string.Empty),
                         SimplifyText(renderer, "shortViewCountText", string.Empty)),
+                        SimplifyText(renderer, "publishedTimeText", string.Empty)),
                     Duration = SimplifyText(renderer, "lengthText", string.Empty),
                     Thumbnail = "https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg",
                     ChannelId = Config.ExtractVideoCardChannelId(renderer),
                     ChannelThumbnailUrl = Config.ExtractVideoCardChannelThumbnail(renderer),
-                    WatchedPercent = Config.ExtractWatchedPercent(renderer)
+                    WatchedPercent = Config.ExtractWatchedPercent(renderer),
+                    MembersBadge = Config.ReadMembersBadge(renderer)
                 });
             }
 
@@ -1183,6 +1212,10 @@ namespace YouTube
                     continue;
                 }
 
+                var content = new JsonObject();
+                content["lockupViewModel"] = renderer;
+                var video = Config.ParseWebHomeCard(content);
+
                 seen.Add(contentId);
                 result.Add(new SearchVideoItem
                 {
@@ -1194,6 +1227,7 @@ namespace YouTube
                         ExtractLockupSubtitle(renderer),
                         Localization.GetString("Unknown")),
                     Views = FirstNonEmpty(
+                        video == null ? string.Empty : video.StatsLine,
                         FindRenderedTextByKey(renderer, "shortViewCountText"),
                         FindRenderedTextByKey(renderer, "viewCountText"),
                         ExtractLockupMetadata(renderer)),
@@ -1205,7 +1239,8 @@ namespace YouTube
                         "https://i.ytimg.com/vi/" + contentId + "/hqdefault.jpg"),
                     ChannelId = Config.ExtractVideoCardChannelId(renderer),
                     ChannelThumbnailUrl = Config.ExtractVideoCardChannelThumbnail(renderer),
-                    WatchedPercent = Config.ExtractWatchedPercent(renderer)
+                    WatchedPercent = Config.ExtractWatchedPercent(renderer),
+                    MembersBadge = Config.ReadMembersBadge(renderer)
                 });
             }
 
@@ -1224,13 +1259,14 @@ namespace YouTube
                     PlaylistId = card.PlaylistId,
                     Title = FirstNonEmpty(card.Title, Localization.GetString("Untitled")),
                     Author = FirstNonEmpty(card.ChannelTitle, Localization.GetString("Unknown")),
-                    Views = card.ViewCount,
+                    Views = card.StatsLine,
                     Duration = card.Duration,
                     Thumbnail = FirstNonEmpty(card.ThumbnailUrl,
                         "https://i.ytimg.com/vi/" + card.VideoId + "/hqdefault.jpg"),
                     ChannelId = card.ChannelId,
                     ChannelThumbnailUrl = card.ChannelThumbnailUrl,
-                    WatchedPercent = card.WatchedPercent
+                    WatchedPercent = card.WatchedPercent,
+                    MembersBadge = card.MembersBadge
                 });
             }
 
@@ -2323,7 +2359,6 @@ namespace YouTube
             UpdateSearchNavigationChrome();
             UpdateResponsiveCardLayouts();
             UpdateShortsFeatureVisibility();
-            UpdateTypeCheckMarks();
         }
 
         private void Page_Unloaded(object sender, RoutedEventArgs e)
@@ -2346,7 +2381,6 @@ namespace YouTube
             var wasShowingAll = currentSearchType == SearchContentType.All;
             UpdateShortsFeatureVisibility();
             UpdateAllShortsSectionVisibility();
-            UpdateTypeCheckMarks();
 
             if ((wasShowingAll || (wasShowingShorts && !ShortsFeatureController.IsEnabled()))
                 && !string.IsNullOrWhiteSpace(currentQuery))
@@ -2355,11 +2389,7 @@ namespace YouTube
 
         private void UpdateShortsFeatureVisibility()
         {
-            var enabled = ShortsFeatureController.IsEnabled();
-            if (ShortsTypeButton != null)
-                ShortsTypeButton.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
-
-            if (!enabled && currentSearchType == SearchContentType.Shorts)
+            if (!ShortsFeatureController.IsEnabled() && currentSearchType == SearchContentType.Shorts)
                 currentSearchType = SearchContentType.Videos;
         }
 
@@ -2378,7 +2408,9 @@ namespace YouTube
 
             if (AllShortsSection == null) return;
 
-            AllShortsSection.Visibility = isAll
+            ShortsTiles.Visibility = ShowsOnlyTiles || (isAll && ResponsiveLayout.IsPhoneDevice && allShortsResults.Count > 0)
+                ? Visibility.Visible : Visibility.Collapsed;
+            AllShortsSection.Visibility = isAll && !ResponsiveLayout.IsPhoneDevice
                 && ShortsFeatureController.IsEnabled()
                 && allShortsResults != null
                 && allShortsResults.Count > 0
@@ -2414,6 +2446,7 @@ namespace YouTube
 
         private void CardsItemsControl_SizeChanged(object sender, SizeChangedEventArgs e)
         {
+            if (!ResponsiveLayout.WidthChanged(e)) return;
             UpdateResponsiveCardLayouts();
         }
 
@@ -2517,6 +2550,7 @@ namespace YouTube
 
         private void ResponsiveCard_SizeChanged(object sender, SizeChangedEventArgs e)
         {
+            if (!ResponsiveLayout.WidthChanged(e)) return;
             ApplyResponsiveCardMargin(sender as FrameworkElement);
         }
 
@@ -2555,6 +2589,7 @@ namespace YouTube
             if (element != null && IsResponsiveCardElement(element))
             {
                 ApplyResponsiveCardMargin(element);
+                return;
             }
 
             int childCount = VisualTreeHelper.GetChildrenCount(root);
@@ -2825,179 +2860,111 @@ namespace YouTube
 
         public void OpenSearchFilters()
         {
-            AnimateTypeBottomSheet(true);
-        }
-
-        private async void AllTypeButton_Click(object sender, RoutedEventArgs e)
-        {
-            await SetSearchContentTypeAsync(SearchContentType.All);
-        }
-
-        private async void VideosTypeButton_Click(object sender, RoutedEventArgs e)
-        {
-            await SetSearchContentTypeAsync(SearchContentType.Videos);
-        }
-
-        private async void ShortsTypeButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (!ShortsFeatureController.IsEnabled())
-                return;
-
-            await SetSearchContentTypeAsync(SearchContentType.Shorts);
-        }
-
-        private async void PlaylistsTypeButton_Click(object sender, RoutedEventArgs e)
-        {
-            await SetSearchContentTypeAsync(SearchContentType.Playlists);
-        }
-
-        private async void ChannelsTypeButton_Click(object sender, RoutedEventArgs e)
-        {
-            await SetSearchContentTypeAsync(SearchContentType.Channels);
-        }
-
-        private async Task SetSearchContentTypeAsync(SearchContentType type)
-        {
             SuppressSearchBoxNavigationTemporarily();
+            _filters.Type = (int)currentSearchType;
+            SearchFilterDialog.Show(_filters, ApplyFilters);
+        }
 
-            if (currentSearchType == type)
+        // With the Shorts filter the whole page is tiles.
+        private bool ShowsOnlyTiles
+        {
+            get { return currentSearchType == SearchContentType.Shorts && ResponsiveLayout.IsPhoneDevice; }
+        }
+
+        private static IEnumerable<ShortsVideoItem> ToTiles(IEnumerable<SearchVideoItem> items)
+        {
+            return items.Select(x => new ShortsVideoItem
             {
-                AnimateTypeBottomSheet(false);
-                return;
-            }
+                VideoId = x.VideoId,
+                Title = x.Title,
+                ChannelName = x.Author,
+                ThumbnailUrl = x.Thumbnail,
+                ViewCount = x.Views
+            }).ToList();
+        }
 
-            currentSearchType = type;
+        // The answer for a signed-in account has no Shorts of its own.
+        private async void LoadShortsTiles(SearchPageResult page, string query)
+        {
+            try
+            {
+                var found = await SearchInnertubeAsync(query, 30, SearchContentType.Shorts, null);
+                System.Diagnostics.Debug.WriteLine("[Search] Shorts found: " + found.Items.Count + " same page " + (_visibleSearchPage == page) + " offset " + ResultsScroller.VerticalOffset);
+                // Nothing may enter above what is being read.
+                if (_visibleSearchPage != page || found.Items.Count == 0 || ResultsScroller.VerticalOffset > 1) return;
+                var tiles = found.Items.Take(ShortsTilesCount).ToList();
+                var ids = new HashSet<string>(found.Items.Select(x => x.VideoId));
+                var first = searchResults.Where(x => !ids.Contains(x.VideoId)).Take(VideosBeforeShorts).ToList();
+                foreach (var item in first.Concat(searchResults.Where(x => ids.Contains(x.VideoId))).ToList())
+                    searchResults.Remove(item);
+                allPriorityResults.AddRange(first);
+                allShortsResults.AddRange(tiles);
+                ShortsTiles.SetItems(ToTiles(tiles));
+                UpdateAllShortsSectionVisibility();
+                System.Diagnostics.Debug.WriteLine("[Search] Shorts shown: " + ShortsTiles.Visibility + " first " + first.Count + " all " + allPriorityResults.Count);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("[Search] Shorts unavailable: " + ex.Message);
+            }
+        }
+
+        private void BuildResultChips()
+        {
+            AddResultChip("SfChipAll", new SearchFilters());
+            if (ShortsFeatureController.IsEnabled())
+                AddResultChip("Shorts", new SearchFilters { Type = (int)SearchContentType.Shorts });
+            AddResultChip("SfVideos", new SearchFilters { Type = (int)SearchContentType.Videos });
+            var recent = new SearchFilters { Type = (int)SearchContentType.Videos, Date = SearchFilters.ThisWeek };
+            AddResultChip("SfRecent", recent);
+            var live = new SearchFilters { Type = (int)SearchContentType.Videos };
+            live.Features.Add(SearchFilters.Live);
+            AddResultChip("SfLive", live);
+            PageChips.Select(ResultChips, 0);
+            ChipsRow.Visibility = Visibility.Visible;
+        }
+
+        private void AddResultChip(string key, SearchFilters filters)
+        {
+            var index = ResultChips.Children.Count;
+            var chip = PageChips.Create(Localization.GetString(key));
+            chip.Click += (s, e) =>
+            {
+                ApplyFilters(filters.Clone());
+                PageChips.Select(ResultChips, index);
+            };
+            ResultChips.Children.Add(chip);
+        }
+
+        private async void ApplyFilters(SearchFilters filters)
+        {
+            if (filters.IsSameAs(_filters)) return;
+            _filters = filters;
+            PageChips.Select(ResultChips, -1);
+            currentSearchType = (SearchContentType)filters.Type;
             UpdateSearchResultsPanel();
-            UpdateTypeCheckMarks();
             UpdateAllShortsSectionVisibility();
-            AnimateTypeBottomSheet(false);
-
             if (!string.IsNullOrWhiteSpace(currentQuery))
-            {
                 await PerformSearchAsync(currentQuery);
-            }
         }
 
-        private void UpdateTypeCheckMarks()
+        private void ClearButton_Click(object sender, RoutedEventArgs e)
         {
-            if (AllTypeCheck != null)
-            {
-                AllTypeCheck.Visibility = currentSearchType == SearchContentType.All ? Visibility.Visible : Visibility.Collapsed;
-            }
-
-            if (VideosTypeCheck != null)
-            {
-                VideosTypeCheck.Visibility = currentSearchType == SearchContentType.Videos ? Visibility.Visible : Visibility.Collapsed;
-            }
-
-            if (ShortsTypeCheck != null)
-            {
-                ShortsTypeCheck.Visibility = currentSearchType == SearchContentType.Shorts ? Visibility.Visible : Visibility.Collapsed;
-            }
-
-            if (PlaylistsTypeCheck != null)
-            {
-                PlaylistsTypeCheck.Visibility = currentSearchType == SearchContentType.Playlists ? Visibility.Visible : Visibility.Collapsed;
-            }
-
-            if (ChannelsTypeCheck != null)
-            {
-                ChannelsTypeCheck.Visibility = currentSearchType == SearchContentType.Channels ? Visibility.Visible : Visibility.Collapsed;
-            }
+            SearchQueryStateController.SetCurrentQuery(string.Empty);
+            currentQuery = string.Empty;
+            NavigateToSearchingFromSearchBox();
         }
 
-        private void AnimateTypeBottomSheet(bool show)
-        {
-            _isTypeBottomSheetOpen = show;
-            TypeOverlayGrid.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-            TypeBottomSheetPanel.Visibility = Visibility.Visible;
-
-            var animation = new DoubleAnimation
-            {
-                From = TypeBottomSheetTransform.Y,
-                To = show ? 0 : TypeBottomSheetPanel.DismissDistance,
-                Duration = new Duration(TimeSpan.FromMilliseconds(220)),
-                EnableDependentAnimation = true
-            };
-
-            var easing = new CubicEase();
-            easing.EasingMode = show ? EasingMode.EaseOut : EasingMode.EaseIn;
-            animation.EasingFunction = easing;
-
-            var storyboard = new Storyboard();
-            storyboard.Children.Add(animation);
-            Storyboard.SetTarget(animation, TypeBottomSheetTransform);
-            Storyboard.SetTargetProperty(animation, "Y");
-            storyboard.Completed += delegate
-            {
-                if (!show)
-                {
-                    TypeBottomSheetPanel.Visibility = Visibility.Collapsed;
-                    TypeOverlayGrid.Visibility = Visibility.Collapsed;
-                }
-            };
-            storyboard.Begin();
-        }
-
-        private void TypeOverlayGrid_Tapped(object sender, TappedRoutedEventArgs e)
-        {
-            SuppressSearchBoxNavigationTemporarily();
-            AnimateTypeBottomSheet(false);
-            e.Handled = true;
-        }
-
-        private void TypeDragArea_Tapped(object sender, TappedRoutedEventArgs e)
-        {
-            SuppressSearchBoxNavigationTemporarily();
-            AnimateTypeBottomSheet(false);
-            e.Handled = true;
-        }
-
-        private void TypeDragArea_PointerPressed(object sender, PointerRoutedEventArgs e)
-        {
-            if (!_isTypeBottomSheetOpen) return;
-
-            _isTypeDragActive = true;
-            _typeDragStartY = e.GetCurrentPoint(TypeBottomSheetPanel).Position.Y;
-            _typeInitialTransformY = TypeBottomSheetTransform.Y;
-            TypeBottomSheetPanel.CapturePointer(e.Pointer);
-        }
-
-        private void TypeDragArea_PointerMoved(object sender, PointerRoutedEventArgs e)
-        {
-            if (!_isTypeDragActive) return;
-
-            var currentY = e.GetCurrentPoint(TypeBottomSheetPanel).Position.Y;
-            var delta = currentY - _typeDragStartY;
-            var newY = Math.Max(0, _typeInitialTransformY + delta);
-            TypeBottomSheetTransform.Y = TypeBottomSheetPanel.ClampDragOffset(newY);
-        }
-
-        private void TypeDragArea_PointerReleased(object sender, PointerRoutedEventArgs e)
-        {
-            if (!_isTypeDragActive) return;
-
-            _isTypeDragActive = false;
-            TypeBottomSheetPanel.ReleasePointerCapture(e.Pointer);
-
-            if (TypeBottomSheetTransform.Y > TypeBottomSheetPanel.DragDismissThreshold)
-            {
-                SuppressSearchBoxNavigationTemporarily();
-                AnimateTypeBottomSheet(false);
-            }
-            else
-            {
-                AnimateTypeBottomSheet(true);
-            }
-        }
+        private const int ShortsTilesCount = 4;
+        private const int VideosBeforeShorts = 2;
 
         private enum SearchContentType
         {
             All,
             Videos,
             Shorts,
-            Playlists,
-            Channels
+            Channels,
+            Playlists
         }
 
         private sealed class SearchPageResult
@@ -3011,8 +2978,15 @@ namespace YouTube
         }
     }
 
-    public sealed class SearchVideoItem : System.ComponentModel.INotifyPropertyChanged
+    public sealed class SearchVideoItem : System.ComponentModel.INotifyPropertyChanged, ICardMenuSource
     {
+        string ICardMenuSource.MenuVideoId { get { return VideoId; } }
+        string ICardMenuSource.MenuTitle { get { return Title; } }
+        bool ICardMenuSource.MenuIsShort { get { return IsShort; } }
+
+        public Windows.UI.Xaml.Media.Brush BadgeBrush { get { return CardBadge.GetBrush(Duration); } }
+        public string BadgeText { get { return CardBadge.GetText(MediaBadgeText); } }
+
         private string _channelThumbnailUrl;
         private double _watchedPercent;
 
@@ -3027,6 +3001,9 @@ namespace YouTube
         public string Views { get; set; }
         public string Duration { get; set; }
         public string Thumbnail { get; set; }
+        public string MembersBadge { get; set; }
+        public string MembersText { get { return YouTube.CardBadge.GetMembersText(MembersBadge); } }
+        public Windows.UI.Xaml.Visibility MembersVisibility { get { return YouTube.CardBadge.GetMembersVisibility(MembersBadge); } }
         public string ChannelThumbnailUrl
         {
             get { return _channelThumbnailUrl; }
@@ -3053,9 +3030,14 @@ namespace YouTube
 
         private void RaisePropertyChanged(string propertyName)
         {
-            var handler = PropertyChanged;
-            if (handler != null)
-                handler(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            if (PropertyChanged == null)
+                return;
+            UiThread.Run(delegate
+            {
+                var handler = PropertyChanged;
+                if (handler != null)
+                    handler(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            });
         }
 
         public Visibility WatchedProgressVisibility
@@ -3178,7 +3160,7 @@ namespace YouTube
                     return author;
                 }
 
-                return author + " • " + views;
+                return author + " · " + views;
             }
         }
 

@@ -5,7 +5,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Storage;
 using YouTube; // PlayerFormatModel lives in the YouTube namespace; Config is global.
 using YouTube.Innertube;
@@ -73,10 +73,11 @@ public static partial class Config
     private static readonly Dictionary<string, string> _channelAvatarByTitle = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
     private static readonly Dictionary<string, Task<string>> _channelAvatarLookupTasks = new Dictionary<string, Task<string>>(StringComparer.OrdinalIgnoreCase);
     private const string ChannelAvatarCacheSettingPrefix = "channel_avatar_";
-    // Four compact MWEB metadata requests let visible cards fill progressively without the old
-    // eight-wave wait on a 16-card phone feed. Actual avatar files use a different CDN host.
-    private static readonly SemaphoreSlim _channelAvatarNetworkGate = new SemaphoreSlim(
-        global::YouTube.ResponsiveLayout.IsPhoneDevice ? 4 : 6);
+    // Each lookup returns well under 1 KB (see ChannelAvatarFields), so one visible phone feed
+    // resolves in a couple of waves. Actual avatar files use a different CDN host.
+    private const int ChannelAvatarLookupConcurrency = 8;
+    private static readonly SemaphoreSlim _channelAvatarNetworkGate =
+        new SemaphoreSlim(ChannelAvatarLookupConcurrency);
     private static bool _channelDataApiUnavailable;
     private static SubscriptionsCacheEntry _subscriptionsCache;
     private static AccountCacheEntry _accountCache;
@@ -115,9 +116,40 @@ public static partial class Config
     private const string HomeWebClientVersion = "2.20260430.08.00";
     private const string ShortsVisitorId = "CgtjTS00dGRYTXhBOCif8OnOBjIoCgJQTBIiEh4SHAsMDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicgSA%3D%3D";
 
+    // An account signed in on Google's page has no token of its own. This stands for it wherever one
+    // is asked for, and the transport signs the request with the browser account instead.
+    internal const string BrowserAccountToken = "browser-account";
+
     public static string UserToken
     {
-        get { return _usertoken; }
+        get { return string.IsNullOrEmpty(_usertoken) && WebAccountSession.IsEnabled ? BrowserAccountToken : _usertoken; }
+    }
+
+    // The QR sign-in alone, which is the only one with a token.
+    internal static bool HasTvToken { get { return !string.IsNullOrEmpty(_usertoken); } }
+
+    // With only a browser account the channel chosen in the account list is the one to act for.
+    internal static bool ChoosesBrowserChannel
+    {
+        get
+        {
+            return !HasTvToken && ApplicationData.Current.LocalSettings.Values.ContainsKey(SelectedYouTubeAccountInitializedSetting);
+        }
+    }
+
+    // A picture and a channel kept for the account which was signed in before.
+    internal static void ForgetBrowserAccount()
+    {
+        if (HasTvToken) return;
+        var values = ApplicationData.Current.LocalSettings.Values;
+        foreach (var name in new[] { AccountAvatarReadySetting, AccountAvatarTokenKeySetting, SelectedYouTubeAccountBrandIdSetting,
+            SelectedYouTubeAccountKeySetting, SelectedYouTubeAccountInitializedSetting }) values.Remove(name);
+        lock (_cacheGate)
+        {
+            _videoListCache.Clear();
+            _subscriptionsCache = null;
+            _accountCache = null;
+        }
     }
 
     public static void SetUserToken(string token)
@@ -425,6 +457,7 @@ public static partial class Config
         {
             return string.Empty;
         }
+        if (refreshToken == BrowserAccountToken) return BrowserAccountToken;
 
         if (IsAccessTokenCacheValid(refreshToken))
         {
@@ -444,6 +477,7 @@ public static partial class Config
             var token = await OAuthClient.RefreshAccessTokenAsync(refreshToken).ConfigureAwait(false);
             if (token == null || string.IsNullOrWhiteSpace(token.AccessToken))
             {
+                if (token != null && token.Error == "invalid_grant") AccountSessionState.ReportTv(true);
                 System.Diagnostics.Debug.WriteLine("[OAuth] Failed to refresh access token: "
                     + (token != null ? token.Error : "empty_response"));
                 return string.Empty;
@@ -673,29 +707,32 @@ public static partial class Config
         public List<VideoCardItem> Videos { get; set; }
         public string ContinuationToken { get; set; }
         public Task DeferredEnrichment { get; set; }
+        public HomeFeedSource Source { get; set; }
+        // Only a first WEB page brings its own chips; empty otherwise.
+        public List<HomeCategoryItem> Categories { get; private set; }
+        public List<ShortsVideoItem> Shorts { get; private set; }
 
         public HomeRecommendationsPage()
         {
+            Shorts = new List<ShortsVideoItem>();
             Videos = new List<VideoCardItem>();
+            Categories = new List<HomeCategoryItem>();
             ContinuationToken = string.Empty;
         }
     }
 
+    // The TV client's Home for a QR sign-in. count <= 0 returns the whole server page: its
+    // continuation starts after the last card, so cards cut here can never be loaded later.
     public static async Task<HomeRecommendationsPage> GetRecommendationsPageAsync(
         string refreshToken,
         string continuationToken,
         int count)
     {
-        var page = new HomeRecommendationsPage();
+        var page = new HomeRecommendationsPage { Source = HomeFeedSource.Tv };
 
         if (string.IsNullOrWhiteSpace(refreshToken))
         {
             return page;
-        }
-
-        if (count <= 0)
-        {
-            count = 24;
         }
 
         var accessToken = await RefreshAccessTokenAsync(refreshToken).ConfigureAwait(false);
@@ -731,18 +768,8 @@ public static partial class Config
 
         // The request coordinator already parsed this large response. Reusing its tree avoids
         // two extra full JSON parses on every Home page (cards and continuation).
-        page.Videos = ParseVideoCards(response.Root, count);
+        ReadTvHomePage(response.Root, page, count);
         page.DeferredEnrichment = HydrateChannelThumbnailsSafeAsync(page.Videos, accessToken);
-
-        try
-        {
-            page.ContinuationToken = ExtractHomeContinuationToken(response.Root);
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine(
-                "[Home] Continuation parse failed: " + ex.Message);
-        }
 
         System.Diagnostics.Debug.WriteLine(
             "[Home] Page parsed: videos=" + page.Videos.Count
@@ -810,9 +837,13 @@ public static partial class Config
         public List<VideoCardItem> Videos { get; set; }
         public string ContinuationToken { get; set; }
         public Task DeferredEnrichment { get; set; }
+        public HomeFeedSource Source { get; set; }
+
+        public List<ShortsVideoItem> Shorts { get; set; }
 
         public SubscriptionsFeedPage()
         {
+            Shorts = new List<ShortsVideoItem>();
             Videos = new List<VideoCardItem>();
             ContinuationToken = string.Empty;
         }
@@ -821,18 +852,37 @@ public static partial class Config
     public static async Task<SubscriptionsFeedPage> GetSubscriptionsFeedPageAsync(
         string refreshToken,
         string continuationToken,
-        int count)
+        HomeFeedSource source)
     {
-        var page = new SubscriptionsFeedPage();
+        var page = new SubscriptionsFeedPage { Source = HomeFeedSource.Tv };
+        var isFirstPage = string.IsNullOrWhiteSpace(continuationToken);
+
+        // The browser session gets the list of youtube.com: every upload, the newest first.
+        if (isFirstPage ? WebAccountSession.IsSignedIn : source == HomeFeedSource.Web)
+        {
+            try
+            {
+                var web = await Task.Run(async () => ParseWebFeedPage(
+                    await GetWebFeedAsync("FEsubscriptions", continuationToken).ConfigureAwait(false), 0)).ConfigureAwait(false);
+                if (web.Videos.Count > 0 || !isFirstPage)
+                    return new SubscriptionsFeedPage
+                    {
+                        Videos = web.Videos,
+                        Shorts = web.Shorts,
+                        ContinuationToken = web.ContinuationToken,
+                        Source = HomeFeedSource.Web
+                    };
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("[Subscriptions][Web] Feed unavailable: " + ex.Message);
+                if (!isFirstPage) throw;
+            }
+        }
 
         if (string.IsNullOrWhiteSpace(refreshToken))
         {
             return page;
-        }
-
-        if (count <= 0)
-        {
-            count = 50;
         }
 
         var accessToken = await RefreshAccessTokenAsync(refreshToken).ConfigureAwait(false);
@@ -850,18 +900,15 @@ public static partial class Config
             return page;
         }
 
-        page.Videos = ParseVideoCards(response.Root, count);
+        // Take the whole page: the next one starts after it, so cutting it would lose videos.
+        await Task.Run(delegate
+        {
+            var feed = new HomeRecommendationsPage();
+            ReadTvHomePage(response.Root, feed, 0);
+            page.Videos = feed.Videos;
+            page.ContinuationToken = feed.ContinuationToken ?? string.Empty;
+        }).ConfigureAwait(false);
         page.DeferredEnrichment = HydrateChannelThumbnailsSafeAsync(page.Videos, accessToken);
-
-        try
-        {
-            page.ContinuationToken = ExtractHomeContinuationToken(response.Root);
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine(
-                "[Subscriptions] Continuation parse failed: " + ex.Message);
-        }
 
         System.Diagnostics.Debug.WriteLine(
             "[Subscriptions] Page parsed: videos=" + page.Videos.Count
@@ -870,87 +917,15 @@ public static partial class Config
         return page;
     }
 
-    public static async Task<List<VideoCardItem>> GetSubscriptionsFeedVideosAsync(string refreshToken, int count)
-    {
-        var page = await GetSubscriptionsFeedPageAsync(refreshToken, null, count).ConfigureAwait(false);
-        return page != null && page.Videos != null
-            ? page.Videos
-            : new List<VideoCardItem>();
-    }
-
     public static Task<List<HomeCategoryItem>> GetHomeCategoriesAsync(string refreshToken)
     {
-        // Home chips are fixed locally. Do not request categories/chips from Innertube.
-        var result = new List<HomeCategoryItem>();
-        result.Add(new HomeCategoryItem
+        // The searches below know nothing about the account; a signed-in user gets real feeds.
+        if (!string.IsNullOrWhiteSpace(refreshToken))
         {
-            Title = Localization.GetString("CategoryAll"),
-            IsAll = true,
-            CategoryId = "all",
-            UseWebClient = true,
-            ClientName = "ALL"
-        });
-
-        result.Add(new HomeCategoryItem
-        {
-            Title = Localization.GetString("CategoryLive"),
-            CategoryId = "live",
-            BrowseId = "FEtopics_live",
-            ClientName = "LIVE"
-        });
-
-        AddFixedHomeCategory(result, "1", Localization.GetString("CategoryFilmAnimation"), "Film & Animation");
-        AddFixedHomeCategory(result, "2", Localization.GetString("CategoryAutosVehicles"), "Autos & Vehicles");
-        AddFixedHomeCategory(result, "10", Localization.GetString("CategoryMusic"), "Music");
-        AddFixedHomeCategory(result, "15", Localization.GetString("CategoryPetsAnimals"), "Pets & Animals");
-        AddFixedHomeCategory(result, "17", Localization.GetString("CategorySports"), "Sports");
-        AddFixedHomeCategory(result, "18", Localization.GetString("CategoryShortMovies"), "Short Movies");
-        AddFixedHomeCategory(result, "19", Localization.GetString("CategoryTravelEvents"), "Travel & Events");
-        AddFixedHomeCategory(result, "20", Localization.GetString("CategoryGaming"), "Gaming");
-        AddFixedHomeCategory(result, "21", Localization.GetString("CategoryVideoblogging"), "Videoblogging");
-        AddFixedHomeCategory(result, "22", Localization.GetString("CategoryPeopleBlogs"), "People & Blogs");
-        AddFixedHomeCategory(result, "23", Localization.GetString("CategoryComedy"), "Comedy videos");
-        AddFixedHomeCategory(result, "24", Localization.GetString("CategoryEntertainment"), "Entertainment");
-        AddFixedHomeCategory(result, "25", Localization.GetString("CategoryNewsPolitics"), "News & Politics");
-        AddFixedHomeCategory(result, "26", Localization.GetString("CategoryHowtoStyle"), "Howto & Style");
-        AddFixedHomeCategory(result, "27", Localization.GetString("CategoryEducation"), "Education");
-        AddFixedHomeCategory(result, "28", Localization.GetString("CategoryScienceTechnology"), "Science & Technology");
-        AddFixedHomeCategory(result, "29", Localization.GetString("CategoryNonprofitsActivism"), "Nonprofits & Activism");
-        AddFixedHomeCategory(result, "30", Localization.GetString("CategoryMovies"), "Movies");
-        AddFixedHomeCategory(result, "31", Localization.GetString("CategoryAnimeAnimation"), "Anime Animation");
-        AddFixedHomeCategory(result, "32", Localization.GetString("CategoryActionAdventure"), "Action Adventure movies");
-        AddFixedHomeCategory(result, "33", Localization.GetString("CategoryClassics"), "Classic movies");
-        AddFixedHomeCategory(result, "34", Localization.GetString("CategoryComedy"), "Comedy movies");
-        AddFixedHomeCategory(result, "35", Localization.GetString("CategoryDocumentary"), "Documentary movies");
-        AddFixedHomeCategory(result, "36", Localization.GetString("CategoryDrama"), "Drama movies");
-        AddFixedHomeCategory(result, "37", Localization.GetString("CategoryFamily"), "Family movies");
-        AddFixedHomeCategory(result, "38", Localization.GetString("CategoryForeign"), "Foreign movies");
-        AddFixedHomeCategory(result, "39", Localization.GetString("CategoryHorror"), "Horror movies");
-        AddFixedHomeCategory(result, "40", Localization.GetString("CategorySciFiFantasy"), "Sci-Fi Fantasy movies");
-        AddFixedHomeCategory(result, "41", Localization.GetString("CategoryThriller"), "Thriller movies");
-        AddFixedHomeCategory(result, "42", Localization.GetString("CategoryShorts"), "YouTube Shorts");
-        AddFixedHomeCategory(result, "43", Localization.GetString("CategoryShows"), "Shows");
-        AddFixedHomeCategory(result, "44", Localization.GetString("CategoryTrailers"), "Trailers");
-
-        System.Diagnostics.Debug.WriteLine("[HomeCategories] Using fixed local category list: " + result.Count);
-        return Task.FromResult(result);
-    }
-
-    private static void AddFixedHomeCategory(List<HomeCategoryItem> result, string id, string title, string query)
-    {
-        if (result == null || string.IsNullOrWhiteSpace(title))
-        {
-            return;
+            return Task.FromResult(GetTvHomeCategories());
         }
 
-        result.Add(new HomeCategoryItem
-        {
-            CategoryId = id,
-            Title = title,
-            SearchQuery = string.IsNullOrWhiteSpace(query) ? title : query,
-            ClientName = "FIXED",
-            UseWebClient = true
-        });
+        return Task.FromResult(GetGuestHomeCategories());
     }
 
     public static Task<List<VideoCardItem>> GetHomeCategoryVideosAsync(string refreshToken, HomeCategoryItem category, int count)
@@ -959,8 +934,6 @@ public static partial class Config
         {
             return GetRecommendationsAsync(refreshToken, count);
         }
-
-        if (IsLiveHomeCategory(category)) return GetLiveHomeVideosAsync(refreshToken);
 
         if (!string.IsNullOrWhiteSpace(category.SearchQuery))
         {
@@ -1059,7 +1032,8 @@ public static partial class Config
         return result;
     }
 
-    public static async Task<HistoryFeedPage> GetHistoryFeedPageAsync(string refreshToken, string continuationToken, int count)
+    public static async Task<HistoryFeedPage> GetHistoryFeedPageAsync(string refreshToken, string continuationToken, int count,
+        string filter = null, string query = null)
     {
         await WebAccountSession.InitializeAsync().ConfigureAwait(false);
         var useWebAccount = WebAccountSession.IsSignedIn;
@@ -1073,7 +1047,7 @@ public static partial class Config
         if (owner != PlaybackResolver.AccountKey)
             throw new OperationCanceledException("History account changed.");
 
-        var json = await PostHistoryBrowseAsync(accessToken, continuationToken, useWebAccount).ConfigureAwait(false);
+        var json = await PostHistoryBrowseAsync(accessToken, continuationToken, useWebAccount, filter, query).ConfigureAwait(false);
         if (owner != PlaybackResolver.AccountKey)
             throw new OperationCanceledException("History account changed.");
         if (string.IsNullOrWhiteSpace(json))
@@ -1085,7 +1059,8 @@ public static partial class Config
         return ParseHistoryFeedPage(json, 0);
     }
 
-    private static async Task<string> PostHistoryBrowseAsync(string accessToken, string continuationToken, bool useWebAccount = false)
+    private static async Task<string> PostHistoryBrowseAsync(string accessToken, string continuationToken, bool useWebAccount = false,
+        string filter = null, string query = null)
     {
         var clientVersion = useWebAccount ? HomeWebClientVersion : TvPlayerClientVersion;
         var clientJson = useWebAccount
@@ -1093,7 +1068,9 @@ public static partial class Config
             : "\"client\":{\"clientName\":\"TVHTML5\",\"clientVersion\":\"" + clientVersion + "\",\"hl\":\"" + Hl + "\",\"gl\":\"" + Gl + "\",\"platform\":\"TV\",\"deviceMake\":\"Samsung\",\"deviceModel\":\"SmartTV\",\"osName\":\"Tizen\",\"osVersion\":\"5.0\"}";
 
         var payload = string.IsNullOrWhiteSpace(continuationToken)
-            ? "{\"context\":{" + clientJson + "},\"browseId\":\"FEhistory\"}"
+            ? "{\"context\":{" + clientJson + "},\"browseId\":\"FEhistory\""
+                + (string.IsNullOrEmpty(filter) ? string.Empty : ",\"params\":\"" + JsonEscape(filter) + "\"")
+                + (string.IsNullOrEmpty(query) ? string.Empty : ",\"query\":\"" + JsonEscape(query) + "\"") + "}"
             : "{\"context\":{" + clientJson + "},\"continuation\":\"" + JsonEscape(continuationToken) + "\"}";
 
         var url = "https://www.youtube.com/youtubei/v1/browse?key=" + InnertubeApiKey + "&prettyPrint=false";
@@ -4360,7 +4337,7 @@ public static partial class Config
 
             if (metadataParts.Count == 0 && result.Videos != null && result.Videos.Count > 0)
             {
-                metadataParts.Add(result.Videos.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) + " videos");
+                metadataParts.Add(Localization.Format("VideosSuffixFormat", result.Videos.Count));
             }
 
             result.MetadataText = JoinDistinctMetadata(metadataParts);
@@ -4894,7 +4871,7 @@ public static partial class Config
         }
     }
 
-    public static Task<List<CommentItem>> GetCommentsAsync(
+    public static Task<CommentPage> GetCommentsAsync(
         string videoId,
         string continuationToken = null)
     {
@@ -4904,13 +4881,13 @@ public static partial class Config
     // A reply continuation is tied to the client context that produced the parent thread.
     // The Video page currently obtains comment threads from WEB, so it must be able to submit
     // that exact token without GetCommentsAsync silently switching it to MWEB authentication.
-    public static Task<List<CommentItem>> GetCommentRepliesAsync(
+    public static Task<CommentPage> GetCommentRepliesAsync(
         string videoId,
         string continuationToken,
         bool authenticatedMwebContext)
     {
         if (string.IsNullOrWhiteSpace(continuationToken))
-            return Task.FromResult(new List<CommentItem>());
+            return Task.FromResult(new CommentPage());
 
         return GetCommentsCoreAsync(
             videoId, continuationToken, authenticatedMwebContext, false);
@@ -4919,7 +4896,7 @@ public static partial class Config
     // Shorts can be returned by a different Innertube client than the watch page. Let that page
     // explicitly keep the initial comment continuation and all reply continuations in one client
     // context; mixing WEB tokens with authenticated MWEB requests produces an empty response.
-    public static Task<List<CommentItem>> GetCommentsForClientContextAsync(
+    public static Task<CommentPage> GetCommentsForClientContextAsync(
         string videoId,
         string continuationToken,
         bool authenticatedMwebContext,
@@ -4929,7 +4906,7 @@ public static partial class Config
             videoId, continuationToken, authenticatedMwebContext, captureComposer);
     }
 
-    private static async Task<List<CommentItem>> GetCommentsCoreAsync(
+    private static async Task<CommentPage> GetCommentsCoreAsync(
         string videoId,
         string continuationToken,
         bool preferAuthenticatedMweb,
@@ -4937,7 +4914,7 @@ public static partial class Config
     {
         if (string.IsNullOrWhiteSpace(videoId))
         {
-            return new List<CommentItem>();
+            return new CommentPage();
         }
 
         try
@@ -5000,7 +4977,7 @@ public static partial class Config
                         ApplySelectedAccountHeader(nextRequest, true);
                     }
                     else if (useWebAccount && !WebAccountSession.ApplyHeaders(nextRequest))
-                        return new List<CommentItem>();
+                        return new CommentPage { Failed = true };
                     nextRequest.Content = new StringContent(nextPayload, Encoding.UTF8, "application/json");
 
                     var nextResponse = await httpClient.SendAsync(nextRequest, HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false);
@@ -5008,7 +4985,7 @@ public static partial class Config
                     if (!nextResponse.IsSuccessStatusCode)
                     {
                         System.Diagnostics.Debug.WriteLine($"[Comments] Error fetching /next: {nextResponse.StatusCode}");
-                        return new List<CommentItem>();
+                        return new CommentPage { Failed = true };
                     }
 
                     var nextJson = await nextResponse.Content.ReadAsStringAsync();
@@ -5019,7 +4996,7 @@ public static partial class Config
                     if (string.IsNullOrEmpty(continuationToken))
                     {
                         System.Diagnostics.Debug.WriteLine("[Comments] No continuation token found");
-                        return new List<CommentItem>();
+                        return new CommentPage();
                     }
                     
                     System.Diagnostics.Debug.WriteLine($"[Comments] Got continuation token: {continuationToken.Substring(0, Math.Min(50, continuationToken.Length))}...");
@@ -5051,7 +5028,7 @@ public static partial class Config
                     ApplySelectedAccountHeader(request, true);
                 }
                 else if (useWebAccount && !WebAccountSession.ApplyHeaders(request))
-                    return new List<CommentItem>();
+                    return new CommentPage { Failed = true };
                 request.Content = new StringContent(payload, Encoding.UTF8, "application/json");
 
                 var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false);
@@ -5060,7 +5037,7 @@ public static partial class Config
                 {
                     var errorContent = await response.Content.ReadAsStringAsync();
                     System.Diagnostics.Debug.WriteLine($"[Comments] Error: {response.StatusCode} - {errorContent}");
-                    return new List<CommentItem>();
+                    return new CommentPage { Failed = true };
                 }
 
                 var json = await response.Content.ReadAsStringAsync();
@@ -5068,26 +5045,46 @@ public static partial class Config
                 if (captureComposer)
                     RememberCommentComposer(videoId, json, continuationToken, commentsSessionKey, commentsClientName);
                 
-                return VideoParser.ParseComments(json);
+                var page = VideoParser.ParseComments(json);
+                page.MobileContext = preferAuthenticatedMweb;
+                return page;
             }
         }
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"[Comments] Exception: {ex.Message}");
-            return new List<CommentItem>();
+            return new CommentPage { Failed = true };
         }
+    }
+
+    // A token only works for the kind of client which received it.
+    internal static Task<CommentPage> GetNextCommentsAsync(string videoId, CommentPage page)
+    {
+        return GetCommentsCoreAsync(videoId, page.Continuation, page.MobileContext, false);
+    }
+
+    // The token of the first page of comments holds nothing but the video id.
+    internal static Task<CommentPage> GetCommentsByVideoIdAsync(string videoId, bool newestFirst = false)
+    {
+        if (videoId == null || videoId.Length != 11)
+            return Task.FromResult(new CommentPage());
+
+        var token = "\x12\r\x12\x0b" + videoId + "\x18\x06" + "2'\"\x11\"\x0b" + videoId
+            + (newestFirst ? "0\x01x\x02" : "0\0x\x02") + "0\0" + "B\x10" + "comments-section";
+        return GetCommentsCoreAsync(
+            videoId, Convert.ToBase64String(Encoding.UTF8.GetBytes(token)), false, !newestFirst);
     }
 
     // The Video page already owns the initial /next response. Reuse its parsed root to obtain
     // the comment continuation instead of downloading and parsing the same large response again.
-    public static Task<List<CommentItem>> GetCommentsFromNextAsync(
+    public static Task<CommentPage> GetCommentsFromNextAsync(
         string videoId,
         JsonObject alreadyLoadedNextRoot)
     {
         return GetCommentsFromNextAsync(videoId, alreadyLoadedNextRoot, true);
     }
 
-    public static Task<List<CommentItem>> GetCommentsFromNextAsync(
+    public static Task<CommentPage> GetCommentsFromNextAsync(
         string videoId,
         JsonObject alreadyLoadedNextRoot,
         bool authenticatedMwebContext)
@@ -5289,13 +5286,8 @@ public static partial class Config
         var useWebAccount = WebAccountSession.IsSignedIn;
         LoadUserToken();
         var accessToken = string.Empty;
-        if (!useWebAccount)
+        if (!useWebAccount && !string.IsNullOrWhiteSpace(UserToken))
         {
-            if (string.IsNullOrWhiteSpace(UserToken))
-            {
-                System.Diagnostics.Debug.WriteLine("[Shorts] No refresh token available");
-                return result;
-            }
             accessToken = await RefreshAccessTokenAsync(UserToken);
             if (string.IsNullOrWhiteSpace(accessToken))
             {
@@ -5333,7 +5325,8 @@ public static partial class Config
             // Without one, keep the original TV OAuth client order and fallback.
             string json = null;
             var authorizedClient = string.Empty;
-            var clients = useWebAccount ? new[] { "WEB", "MWEB" } : ShortsAuthClients;
+            var clients = useWebAccount ? new[] { "WEB", "MWEB" }
+                : accessToken.Length == 0 ? new string[0] : ShortsAuthClients;
 
             for (var c = 0; c < clients.Length; c++)
             {
@@ -6047,37 +6040,7 @@ public static partial class Config
             return value;
         }
 
-        // Suffixes follow the device language, so the counter reads the same way as everywhere
-        // else on the phone. Only the languages the UI actually ships are special-cased; anything
-        // else falls back to the international K/M/B rather than showing a wrong word.
-        var russian = !string.IsNullOrWhiteSpace(Hl)
-            && Hl.StartsWith("ru", StringComparison.OrdinalIgnoreCase);
-
-        if (number >= 1000000000UL)
-        {
-            return FormatCountUnit(number / 1000000000.0) + (russian ? " млрд" : "B");
-        }
-        if (number >= 1000000UL)
-        {
-            return FormatCountUnit(number / 1000000.0) + (russian ? " млн" : "M");
-        }
-        if (number >= 1000UL)
-        {
-            return FormatCountUnit(number / 1000.0) + (russian ? " тыс." : "K");
-        }
-
-        return number.ToString(System.Globalization.CultureInfo.InvariantCulture);
-    }
-
-    private static string FormatCountUnit(double value)
-    {
-        var rounded = Math.Round(value, 1);
-        if (Math.Abs(rounded - Math.Round(rounded)) < 0.05)
-        {
-            return Math.Round(rounded).ToString(System.Globalization.CultureInfo.InvariantCulture);
-        }
-
-        return rounded.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+        return CompactNumber.Format(number);
     }
 
     // The channel avatar is missing from the TV Shorts feed for the same reason the like count
@@ -8410,6 +8373,7 @@ public static partial class Config
         try
         {
             var root = GetHistoryFeedContents(JsonValue.Parse(json));
+            ReadHistoryFilters(root, page.Filters);
             page.ContinuationToken = ExtractHistoryPageContinuation(root);
 
             var seen = new HashSet<string>(StringComparer.Ordinal);
@@ -8571,7 +8535,7 @@ public static partial class Config
 
         foreach (var obj in EnumerateObjects(renderer, 250))
         {
-            foreach (var key in new[] { "shelfHeaderRenderer", "richShelfHeaderRenderer", "feedFilterChipBarRenderer" })
+            foreach (var key in new[] { "itemSectionHeaderRenderer", "shelfHeaderRenderer", "richShelfHeaderRenderer", "feedFilterChipBarRenderer" })
             {
                 var header = GetObjectFromJsonObject(obj, key);
                 if (header == null)
@@ -8714,6 +8678,11 @@ public static partial class Config
                     var renderer = rendererValue.GetObject();
                     isShort = IsShortsLikeRenderer(renderer);
                     item = ParseLockupViewModel(renderer);
+                    if (item != null)
+                    {
+                        item.Feedback = ReadCardFeedback(renderer);
+                        item.ViewCount = FormatHistoryViews(FirstNonEmpty(ExtractLockupMetadataPart(renderer, 0, 1), item.ViewCount));
+                    }
                 }
                 else if (obj.TryGetValue("reelItemRenderer", out rendererValue) && rendererValue.ValueType == JsonValueType.Object)
                 {
@@ -8724,6 +8693,12 @@ public static partial class Config
                 {
                     isShort = true;
                     item = ParseShortsLockupViewModel(rendererValue.GetObject());
+                    if (item != null)
+                    {
+                        item.Feedback = ReadCardFeedback(rendererValue.GetObject());
+                        if (string.IsNullOrEmpty(item.ViewCount))
+                            item.ViewCount = ReadShortViews(GetJsonString(rendererValue.GetObject(), "accessibilityText"));
+                    }
                 }
                 else if (obj.TryGetValue("shortsLockupView", out rendererValue) && rendererValue.ValueType == JsonValueType.Object)
                 {
@@ -9230,8 +9205,26 @@ public static partial class Config
                 string.Empty),
             PublishedText = ExtractTextFromField(renderer, "publishedTimeText", string.Empty),
             PlaylistId = ExtractPlaylistIdFromWatchEndpoints(renderer),
-            WatchedPercent = ExtractWatchedPercent(renderer)
+            WatchedPercent = ExtractWatchedPercent(renderer),
+            MembersBadge = ReadMembersBadge(renderer)
         };
+    }
+
+    // The "Members only" mark of a video, in YouTube's own words and therefore already in the
+    // selected language. Empty for every other video. Only the places that can hold it are read.
+    internal static string ReadMembersBadge(JsonObject renderer)
+    {
+        if (renderer == null) return string.Empty;
+        var metadata = GetObjectFromJsonObject(renderer, "metadata");
+        IJsonValue place = GetObjectFromJsonObject(GetObjectFromJsonObject(metadata, "lockupMetadataViewModel"), "metadata")
+            ?? GetObjectFromJsonObject(metadata, "tileMetadataRenderer");
+        if (place == null && !renderer.TryGetValue("badges", out place)) return string.Empty;
+        foreach (var obj in EnumerateObjects(place, 200))
+        {
+            if (GetJsonString(obj, "badgeStyle") == "BADGE_MEMBERS_ONLY") return GetJsonString(obj, "badgeText");
+            if (GetJsonString(obj, "style") == "BADGE_STYLE_TYPE_MEMBERS_ONLY") return GetJsonString(obj, "label");
+        }
+        return string.Empty;
     }
 
     // Personalized TVHTML5 browse/search responses expose resume progress either in the
@@ -9396,7 +9389,7 @@ public static partial class Config
                 ExtractTextFromField(renderer, "shortBylineText", string.Empty),
                 ExtractTextFromField(renderer, "longBylineText", string.Empty),
                 ExtractTextFromField(renderer, "ownerText", string.Empty),
-                "Unknown"),
+                Localization.GetString("Unknown")),
             ChannelId = ExtractVideoCardChannelId(renderer),
             ChannelThumbnailUrl = ExtractVideoCardChannelThumbnail(renderer),
             Duration = FirstNonEmpty(
@@ -9411,7 +9404,8 @@ public static partial class Config
                 ExtractTextFromField(renderer, "viewCountText", string.Empty),
                 ExtractTextFromField(renderer, "shortViewCountText", string.Empty),
                 string.Empty),
-            WatchedPercent = ExtractWatchedPercent(renderer)
+            WatchedPercent = ExtractWatchedPercent(renderer),
+            MembersBadge = ReadMembersBadge(renderer)
         };
     }
 
@@ -9452,7 +9446,7 @@ public static partial class Config
             ChannelTitle = FirstNonEmpty(
                 ExtractLockupMetadataPart(renderer, 0, 0),
                 ExtractLockupChannelTitle(renderer),
-                "Unknown"),
+                Localization.GetString("Unknown")),
             ChannelId = ExtractVideoCardChannelId(renderer),
             ChannelThumbnailUrl = ExtractVideoCardChannelThumbnail(renderer),
             Duration = FirstNonEmpty(ExtractDurationFromAnyValue(renderer), string.Empty),
@@ -9464,7 +9458,8 @@ public static partial class Config
             ViewCount = ExtractLockupMetadataPart(renderer, 1, 0),
             PublishedText = ExtractLockupMetadataPart(renderer, 1, 1),
             PlaylistId = ExtractPlaylistIdFromWatchEndpoints(renderer),
-            WatchedPercent = ExtractWatchedPercent(renderer)
+            WatchedPercent = ExtractWatchedPercent(renderer),
+            MembersBadge = ReadMembersBadge(renderer)
         };
     }
 
@@ -9565,7 +9560,7 @@ public static partial class Config
     }
 
     // metadataRows[row].metadataParts[part].text.content inside a lockupViewModel.
-    private static string ExtractLockupMetadataPart(JsonObject renderer, int rowIndex, int partIndex)
+    internal static string ExtractLockupMetadataPart(JsonObject renderer, int rowIndex, int partIndex)
     {
         if (renderer == null)
         {
@@ -9638,7 +9633,7 @@ public static partial class Config
             ChannelTitle = FirstNonEmpty(
                 ExtractTextFromField(renderer, "shortBylineText", string.Empty),
                 ExtractLockupChannelTitle(renderer),
-                "Unknown"),
+                Localization.GetString("Unknown")),
             ChannelId = ExtractVideoCardChannelId(renderer),
             ChannelThumbnailUrl = ExtractVideoCardChannelThumbnail(renderer),
             Duration = string.Empty,
@@ -9683,7 +9678,7 @@ public static partial class Config
             ChannelTitle = FirstNonEmpty(
                 ExtractShortsLockupText(renderer, "secondaryText"),
                 ExtractLockupChannelTitle(renderer),
-                "Unknown"),
+                Localization.GetString("Unknown")),
             ChannelId = ExtractVideoCardChannelId(renderer),
             ChannelThumbnailUrl = ExtractVideoCardChannelThumbnail(renderer),
             Duration = string.Empty,
@@ -10037,7 +10032,7 @@ public static partial class Config
             ExtractTextFromField(renderer, "shortBylineText", string.Empty),
             ExtractTextFromField(renderer, "longBylineText", string.Empty),
             ExtractTextFromField(renderer, "ownerText", string.Empty),
-            "Unknown");
+            Localization.GetString("Unknown"));
 
         return new VideoCardItem
         {
@@ -10054,7 +10049,8 @@ public static partial class Config
             ThumbnailUrl = FirstNonEmpty(
                 ExtractBestThumbnailUrl(renderer, "thumbnail"),
                 BuildMqThumbnailUrl(videoId)),
-            WatchedPercent = ExtractWatchedPercent(renderer)
+            WatchedPercent = ExtractWatchedPercent(renderer),
+            MembersBadge = ReadMembersBadge(renderer)
         };
     }
 
@@ -10097,7 +10093,7 @@ public static partial class Config
         if (string.IsNullOrWhiteSpace(videoId)) return null;
 
         var title = "Untitled";
-        var channelTitle = "Unknown";
+        var channelTitle = Localization.GetString("Unknown");
         
         if (tileRenderer.ContainsKey("metadata"))
         {
@@ -10131,7 +10127,7 @@ public static partial class Config
                                     if (item.ContainsKey("lineItemRenderer"))
                                     {
                                         var lineItemRenderer = item.GetNamedObject("lineItemRenderer");
-                                        channelTitle = ExtractTextFromField(lineItemRenderer, "text", "Unknown");
+                                        channelTitle = ExtractTextFromField(lineItemRenderer, "text", channelTitle);
                                     }
                                 }
                             }
@@ -10185,7 +10181,9 @@ public static partial class Config
             ViewCount = viewCount,
             PublishedText = publishedText,
             PlaylistId = playlistId,
-            WatchedPercent = ExtractWatchedPercent(tileRenderer)
+            WatchedPercent = ExtractWatchedPercent(tileRenderer),
+            MembersBadge = ReadMembersBadge(tileRenderer),
+            Feedback = ReadCardFeedback(GetObjectFromJsonObject(tileRenderer, "onLongPressCommand"))
         };
     }
 
@@ -10507,7 +10505,7 @@ public static partial class Config
         }
     }
 
-    private static void RememberChannelAvatar(string channelId, string channelTitle, string thumbnailUrl)
+    internal static void RememberChannelAvatar(string channelId, string channelTitle, string thumbnailUrl)
     {
         if (string.IsNullOrWhiteSpace(thumbnailUrl))
             return;
@@ -10543,6 +10541,65 @@ public static partial class Config
             catch
             {
             }
+        }
+        else if (string.IsNullOrWhiteSpace(normalizedChannelId) && !string.IsNullOrWhiteSpace(channelTitle))
+        {
+            StoreChannelAvatarByTitle(channelTitle.Trim(), cleanUrl);
+        }
+    }
+
+    // The TV feed of a QR sign-in names the channel but gives neither its id nor its picture, so
+    // those are kept by name. A name is not unique and can change hands: entries expire.
+    private const string ChannelAvatarTitleContainer = "channel_avatar_titles";
+    private const int ChannelAvatarTitleLimit = 400;
+    private const int ChannelAvatarTitleDays = 14;
+
+    private static long CurrentUnixDay()
+    {
+        return DateTimeOffset.UtcNow.ToUnixTimeSeconds() / 86400;
+    }
+
+    private static void StoreChannelAvatarByTitle(string title, string url)
+    {
+        // A setting name holds at most 255 characters.
+        if (title.Length > 200)
+            return;
+        try
+        {
+            var values = ApplicationData.Current.LocalSettings.CreateContainer(
+                ChannelAvatarTitleContainer, ApplicationDataCreateDisposition.Always).Values;
+            if (values.Count >= ChannelAvatarTitleLimit && !values.ContainsKey(title))
+                values.Clear();
+            values[title] = CurrentUnixDay().ToString(System.Globalization.CultureInfo.InvariantCulture)
+                + "|" + url;
+        }
+        catch
+        {
+        }
+    }
+
+    private static string LoadChannelAvatarByTitle(string title)
+    {
+        try
+        {
+            ApplicationDataContainer container;
+            object stored;
+            if (!ApplicationData.Current.LocalSettings.Containers.TryGetValue(
+                    ChannelAvatarTitleContainer, out container)
+                || !container.Values.TryGetValue(title, out stored))
+                return string.Empty;
+
+            var text = stored as string ?? string.Empty;
+            var split = text.IndexOf('|');
+            long day;
+            if (split <= 0 || !long.TryParse(text.Substring(0, split), out day)
+                || CurrentUnixDay() - day > ChannelAvatarTitleDays)
+                return string.Empty;
+            return text.Substring(split + 1);
+        }
+        catch
+        {
+            return string.Empty;
         }
     }
 
@@ -10611,6 +10668,17 @@ public static partial class Config
             {
             }
         }
+        else if (!string.IsNullOrWhiteSpace(item.ChannelTitle))
+        {
+            var title = item.ChannelTitle.Trim();
+            var storedUrl = LoadChannelAvatarByTitle(title);
+            if (!string.IsNullOrWhiteSpace(storedUrl))
+            {
+                lock (_cacheGate)
+                    _channelAvatarByTitle[title] = storedUrl;
+                return storedUrl;
+            }
+        }
 
         return string.Empty;
     }
@@ -10619,6 +10687,14 @@ public static partial class Config
     {
         if (videos == null || videos.Count == 0 || !ChannelIconController.IsEnabled())
             return;
+
+        // These callers wait for this method before they return their cards, so on a phone the
+        // lookups go on by themselves and fill the cards which are already on the screen.
+        if (global::YouTube.ResponsiveLayout.IsPhoneDevice)
+        {
+            var ignored = HydrateChannelThumbnailsSafeAsync(videos, string.Empty);
+            return;
+        }
 
         // First use direct renderer URLs and the in-memory cache. Only ask the Data API when
         // the renderer omitted an avatar but did provide a real UC channel id.
@@ -10671,17 +10747,11 @@ public static partial class Config
                 item.ChannelThumbnailUrl = remembered;
         }
 
-        // On phones network hydration is started by ChannelIconController only after a card Image
-        // has been loaded. Starting it here makes parsing compete with the first layout pass and
-        // also wastes requests on cards which have not been realized yet.
-        if (global::YouTube.ResponsiveLayout.IsPhoneDevice)
-            return;
-
         await HydrateMissingChannelThumbnailsNetworkAsync(videos, accessToken).ConfigureAwait(false);
     }
 
-    // Called for one realized mobile card after its first layout pass. Keeping this entry point
-    // separate prevents the normal feed parser from starting avatar traffic prematurely.
+    // Called for one realized mobile card after its first layout pass, for the lists which start no
+    // lookups themselves. It joins the lookup of the same channel or video when one is running.
     internal static async Task HydrateVisibleChannelThumbnailAsync(VideoCardItem video)
     {
         if (video == null || !ChannelIconController.IsEnabled())
@@ -10750,6 +10820,7 @@ public static partial class Config
             if (item != null
                 && string.IsNullOrWhiteSpace(item.ChannelThumbnailUrl)
                 && !IsYouTubeChannelId(item.ChannelId)
+                && !IsMixPlaylistId(item.PlaylistId)
                 && !string.IsNullOrWhiteSpace(item.VideoId)
                 && missingVideoIds.Add(item.VideoId))
             {
@@ -10937,6 +11008,15 @@ public static partial class Config
         }
     }
 
+    internal static Task<string> GetChannelAvatarAsync(string channelId, string channelTitle)
+    {
+        var known = GetRememberedChannelAvatar(
+            new VideoCardItem { ChannelId = channelId, ChannelTitle = channelTitle });
+        return !string.IsNullOrWhiteSpace(known)
+            ? Task.FromResult(known)
+            : GetChannelAvatarViaInnertubeAsync(channelId);
+    }
+
     private static Task<string> GetChannelAvatarViaInnertubeAsync(string channelId)
     {
         if (!IsYouTubeChannelId(channelId))
@@ -10959,6 +11039,55 @@ public static partial class Config
         }
     }
 
+    // A whole channel page is about 190 KB of JSON and a watch page about 215 KB. Downloading and
+    // parsing one per card is what kept phone feeds without avatars for so long. The partial
+    // response holds only the picture. Avatars are public, so no account context is sent.
+    private const string ChannelAvatarFields = "metadata/channelMetadataRenderer(title,avatar)";
+    private const string VideoOwnerAvatarFields =
+        "contents/singleColumnWatchNextResults/results/results/contents/slimVideoMetadataSectionRenderer/contents("
+        + "slimOwnerRenderer/thumbnail,"
+        + "compactifyVideoActionBarViewModel/channelBar/compactChannelBarViewModel/channelBarHeader/"
+        + "channelBarHeaderViewModel/avatar)";
+
+    // The shared client opens very few connections per server, so these lookups used to wait in
+    // line behind the feed and each other. They get their own pool instead.
+    private static readonly Lazy<Windows.Web.Http.HttpClient> ChannelAvatarHttpClient =
+        new Lazy<Windows.Web.Http.HttpClient>(() =>
+        {
+            var filter = new Windows.Web.Http.Filters.HttpBaseProtocolFilter
+            {
+                MaxConnectionsPerServer = ChannelAvatarLookupConcurrency
+            };
+            if (Windows.Foundation.Metadata.ApiInformation.IsPropertyPresent(
+                "Windows.Web.Http.Filters.HttpBaseProtocolFilter", "CookieUsageBehavior"))
+                filter.CookieUsageBehavior = Windows.Web.Http.Filters.HttpCookieUsageBehavior.NoCookies;
+            return new Windows.Web.Http.HttpClient(filter);
+        });
+
+    private static async Task<string> PostChannelAvatarRequestAsync(string endpoint, string payload, string fields)
+    {
+        var url = InnertubeEndpoints.Build(endpoint, true) + "&fields=" + Uri.EscapeDataString(fields);
+        using (var request = new Windows.Web.Http.HttpRequestMessage(Windows.Web.Http.HttpMethod.Post, new Uri(url)))
+        using (var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
+        {
+            request.Content = new Windows.Web.Http.HttpStringContent(
+                payload, Windows.Storage.Streams.UnicodeEncoding.Utf8, "application/json");
+            request.Headers.TryAppendWithoutValidation("X-YouTube-Client-Name", "2");
+            request.Headers.TryAppendWithoutValidation("X-YouTube-Client-Version", ShortsMwebClientVersion);
+            using (var response = await ChannelAvatarHttpClient.Value.SendRequestAsync(request)
+                .AsTask(timeout.Token).ConfigureAwait(false))
+            {
+                if (!response.IsSuccessStatusCode)
+                {
+                    System.Diagnostics.Debug.WriteLine(
+                        "[ChannelIcons] " + endpoint + " lookup failed: " + (int)response.StatusCode);
+                    return string.Empty;
+                }
+                return await response.Content.ReadAsStringAsync().AsTask(timeout.Token).ConfigureAwait(false);
+            }
+        }
+    }
+
     private static async Task<string> ResolveChannelAvatarViaInnertubeCoreAsync(string channelId)
     {
         // Force an asynchronous boundary before this method can re-enter _cacheGate in finally.
@@ -10972,13 +11101,8 @@ public static partial class Config
             var payload = "{\"context\":{\"client\":{\"clientName\":\"MWEB\",\"clientVersion\":\""
                 + ShortsMwebClientVersion + "\",\"hl\":\"" + Hl + "\",\"gl\":\"" + Gl
                 + "\",\"platform\":\"MOBILE\"}},\"browseId\":\"" + JsonEscape(channelId) + "\"}";
-            var json = await PostInnertubeJsonAsync(
-                "browse",
-                payload,
-                string.Empty,
-                "MWEB",
-                ShortsMwebClientVersion,
-                true).ConfigureAwait(false);
+            var json = await PostChannelAvatarRequestAsync("browse", payload, ChannelAvatarFields)
+                .ConfigureAwait(false);
             if (string.IsNullOrWhiteSpace(json))
                 return string.Empty;
 
@@ -11039,24 +11163,37 @@ public static partial class Config
         }
     }
 
-    private static async Task<string> ResolveChannelAvatarViaVideoAsync(string videoId)
+    private static Task<string> ResolveChannelAvatarViaVideoAsync(string videoId)
     {
         if (string.IsNullOrWhiteSpace(videoId))
-            return string.Empty;
+            return Task.FromResult(string.Empty);
 
+        // The feed and its visible cards ask for the same video: share one request.
+        var key = "video:" + videoId;
+        lock (_cacheGate)
+        {
+            Task<string> pending;
+            if (_channelAvatarLookupTasks.TryGetValue(key, out pending))
+                return pending;
+
+            pending = ResolveChannelAvatarViaVideoCoreAsync(videoId, key);
+            _channelAvatarLookupTasks[key] = pending;
+            return pending;
+        }
+    }
+
+    private static async Task<string> ResolveChannelAvatarViaVideoCoreAsync(string videoId, string lookupKey)
+    {
+        // As in ResolveChannelAvatarViaInnertubeCoreAsync: leave the caller's lock first.
+        await Task.Yield();
         await _channelAvatarNetworkGate.WaitAsync().ConfigureAwait(false);
         try
         {
             var payload = "{\"context\":{\"client\":{\"clientName\":\"MWEB\",\"clientVersion\":\""
                 + ShortsMwebClientVersion + "\",\"hl\":\"" + Hl + "\",\"gl\":\"" + Gl
                 + "\",\"platform\":\"MOBILE\"}},\"videoId\":\"" + JsonEscape(videoId) + "\"}";
-            var json = await PostInnertubeJsonAsync(
-                "next",
-                payload,
-                string.Empty,
-                "MWEB",
-                ShortsMwebClientVersion,
-                true).ConfigureAwait(false);
+            var json = await PostChannelAvatarRequestAsync("next", payload, VideoOwnerAvatarFields)
+                .ConfigureAwait(false);
             if (string.IsNullOrWhiteSpace(json))
                 return string.Empty;
 
@@ -11105,6 +11242,8 @@ public static partial class Config
         finally
         {
             _channelAvatarNetworkGate.Release();
+            lock (_cacheGate)
+                _channelAvatarLookupTasks.Remove(lookupKey);
         }
 
         return string.Empty;
@@ -11480,7 +11619,7 @@ public static partial class Config
             JsonObject primaryAccount = null;
             foreach (var accountToken in accounts)
             {
-                if (accountToken.ValueType == Windows.Data.Json.JsonValueType.Object)
+                if (accountToken.ValueType == YouTube.Json.JsonValueType.Object)
                 {
                     var accountObj = accountToken.GetObject();
                     if (accountObj.ContainsKey("accountItem"))
@@ -11521,7 +11660,7 @@ public static partial class Config
             if (primaryAccount.ContainsKey("hasChannel"))
             {
                 var hasChannelValue = primaryAccount.GetNamedValue("hasChannel");
-                if (hasChannelValue.ValueType == Windows.Data.Json.JsonValueType.Boolean)
+                if (hasChannelValue.ValueType == YouTube.Json.JsonValueType.Boolean)
                 {
                     hasChannel = primaryAccount.GetNamedBoolean("hasChannel");
                 }
@@ -11567,11 +11706,13 @@ public static partial class Config
 public sealed class HistoryFeedPage
 {
     public List<HistoryDateGroup> Groups { get; set; }
+    internal List<HistoryFilter> Filters { get; private set; }
     public string ContinuationToken { get; set; }
 
     public HistoryFeedPage()
     {
         Groups = new List<HistoryDateGroup>();
+        Filters = new List<HistoryFilter>();
         ContinuationToken = string.Empty;
     }
 }
@@ -11636,8 +11777,15 @@ public sealed class HomeCategoryItem
     }
 }
 
-public sealed class VideoCardItem : System.ComponentModel.INotifyPropertyChanged
+public sealed class VideoCardItem : System.ComponentModel.INotifyPropertyChanged, YouTube.ICardMenuSource
 {
+    string YouTube.ICardMenuSource.MenuVideoId { get { return VideoId; } }
+    string YouTube.ICardMenuSource.MenuTitle { get { return Title; } }
+    bool YouTube.ICardMenuSource.MenuIsShort { get { return false; } }
+
+    public Windows.UI.Xaml.Media.Brush BadgeBrush { get { return YouTube.CardBadge.GetBrush(Duration); } }
+    public string BadgeText { get { return YouTube.CardBadge.GetText(Duration); } }
+
     private string _channelThumbnailUrl;
     private double _watchedPercent;
 
@@ -11646,6 +11794,10 @@ public sealed class VideoCardItem : System.ComponentModel.INotifyPropertyChanged
     public string VideoId { get; set; }
     public string Title { get; set; }
     public string ChannelTitle { get; set; }
+    public Windows.UI.Xaml.Visibility ChannelTitleVisibility
+    {
+        get { return string.IsNullOrEmpty(ChannelTitle) ? Windows.UI.Xaml.Visibility.Collapsed : Windows.UI.Xaml.Visibility.Visible; }
+    }
     public string ChannelId { get; set; }
     public string ChannelThumbnailUrl
     {
@@ -11670,6 +11822,23 @@ public sealed class VideoCardItem : System.ComponentModel.INotifyPropertyChanged
     }
     public string ViewCount { get; set; }
     public string PublishedText { get; set; }
+    // "Members only" in YouTube's words; empty for a video that everybody can watch.
+    public string MembersBadge { get; set; }
+    public string MembersText { get { return YouTube.CardBadge.GetMembersText(MembersBadge); } }
+    public Windows.UI.Xaml.Visibility MembersVisibility { get { return YouTube.CardBadge.GetMembersVisibility(MembersBadge); } }
+    // Null when the feed offered no "not interested" for this card, as in guest feeds.
+    public CardFeedback Feedback { get; set; }
+
+    public Windows.UI.Xaml.Visibility FeedbackVisibility
+    {
+        get { return Feedback == null ? Windows.UI.Xaml.Visibility.Collapsed : Windows.UI.Xaml.Visibility.Visible; }
+    }
+
+    public string MenuLabel
+    {
+        get { return YouTube.Localization.GetString("MoreActions"); }
+    }
+
     // Set when the card's watch endpoint points at a playlist — a mix / "jam" card does. It
     // must travel to the video page, otherwise the mix plays as a single video with no queue.
     public string PlaylistId { get; set; }
@@ -11688,9 +11857,14 @@ public sealed class VideoCardItem : System.ComponentModel.INotifyPropertyChanged
 
     private void RaisePropertyChanged(string propertyName)
     {
-        var handler = PropertyChanged;
-        if (handler != null)
-            handler(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+        if (PropertyChanged == null)
+            return;
+        UiThread.Run(delegate
+        {
+            var handler = PropertyChanged;
+            if (handler != null)
+                handler(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+        });
     }
 
     public Windows.UI.Xaml.Visibility WatchedProgressVisibility
@@ -11703,7 +11877,18 @@ public sealed class VideoCardItem : System.ComponentModel.INotifyPropertyChanged
         }
     }
 
-    // "Channel • 1.2M views • 3 days ago" — the line under the thumbnail, official-app style.
+    // Album tracks in the TV music feed arrive without a length.
+    public Windows.UI.Xaml.Visibility DurationVisibility
+    {
+        get
+        {
+            return string.IsNullOrWhiteSpace(Duration)
+                ? Windows.UI.Xaml.Visibility.Collapsed
+                : Windows.UI.Xaml.Visibility.Visible;
+        }
+    }
+
+    // "Channel · 1.2M views · 3 days ago" — the line under the thumbnail, official-app style.
     // Empty pieces are dropped so a card never shows a dangling separator.
     public string MetadataLine
     {
@@ -11713,7 +11898,7 @@ public sealed class VideoCardItem : System.ComponentModel.INotifyPropertyChanged
             if (!string.IsNullOrWhiteSpace(ChannelTitle)) parts.Add(ChannelTitle.Trim());
             if (!string.IsNullOrWhiteSpace(ViewCount)) parts.Add(ViewCount.Trim());
             if (!string.IsNullOrWhiteSpace(PublishedText)) parts.Add(PublishedText.Trim());
-            return string.Join(" • ", parts);
+            return string.Join(" · ", parts);
         }
     }
 
@@ -11726,7 +11911,7 @@ public sealed class VideoCardItem : System.ComponentModel.INotifyPropertyChanged
             var parts = new List<string>();
             if (!string.IsNullOrWhiteSpace(ViewCount)) parts.Add(ViewCount.Trim());
             if (!string.IsNullOrWhiteSpace(PublishedText)) parts.Add(PublishedText.Trim());
-            return string.Join(" • ", parts);
+            return string.Join(" · ", parts);
         }
     }
 }
@@ -11740,6 +11925,7 @@ public sealed class ShortsFeedResult
 
 public sealed class ShortsVideoItem
 {
+    public CardFeedback Feedback { get; set; }
     public string VideoId { get; set; }
     public string Title { get; set; }
     public string ChannelName { get; set; }
@@ -11778,6 +11964,7 @@ public sealed class PlaylistItem
     public string ThumbnailUrl { get; set; }
     public string VideoCountText { get; set; }
     public string PrivacyText { get; set; }
+    public string KindText { get; set; }
 
     public Windows.UI.Xaml.Visibility VideoCountVisibility
     {
@@ -11830,6 +12017,26 @@ public sealed class PlaylistItem
     public Windows.UI.Xaml.Media.SolidColorBrush AccentFrontColor
     {
         get { return new Windows.UI.Xaml.Media.SolidColorBrush(AccentPalettes[GetAccentPaletteIndex()][1]); }
+    }
+
+    // "Watch later" and the like, which every account has.
+    public bool IsPersonal
+    {
+        get
+        {
+            var code = GetPersonalPlaylistCode();
+            return code == "LL" || code == "WL" || code == "HL" || code == "LM";
+        }
+    }
+
+    public string CaptionText
+    {
+        get
+        {
+            if (GetPersonalPlaylistCode().Length == 2) return YouTube.Localization.GetString("PrivatePlaylist");
+            if (string.IsNullOrWhiteSpace(PrivacyText)) return VideoCountText;
+            return string.IsNullOrWhiteSpace(KindText) ? PrivacyText : PrivacyText + " \u00B7 " + KindText;
+        }
     }
 
     public string MetadataText
@@ -11902,11 +12109,46 @@ public sealed class PlaylistDetails
     public Task DeferredEnrichment { get; set; }
 }
 
-public sealed class SubscriptionChannel
+public sealed class SubscriptionChannel : System.ComponentModel.INotifyPropertyChanged
 {
+    private bool _hasNewContent;
+    private bool _isSelected;
+
+    public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+
     public string ChannelId { get; set; }
     public string ChannelName { get; set; }
     public string ThumbnailUrl { get; set; }
+    public string Handle { get; set; }
+    public bool IsLive { get; set; }
+
+    public bool HasNewContent
+    {
+        get { return _hasNewContent; }
+        set { _hasNewContent = value; Notify("NewContentVisibility"); }
+    }
+
+    public bool IsSelected
+    {
+        get { return _isSelected; }
+        set { _isSelected = value; Notify("SelectedVisibility"); }
+    }
+
+    public string LiveText { get { return Localization.GetString("CategoryLive").ToUpper(); } }
+    public Windows.UI.Xaml.Visibility NewContentVisibility { get { return ToVisibility(HasNewContent && !IsLive); } }
+    public Windows.UI.Xaml.Visibility LiveVisibility { get { return ToVisibility(IsLive); } }
+    public Windows.UI.Xaml.Visibility SelectedVisibility { get { return ToVisibility(IsSelected); } }
+
+    private static Windows.UI.Xaml.Visibility ToVisibility(bool visible)
+    {
+        return visible ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
+    }
+
+    private void Notify(string property)
+    {
+        var handler = PropertyChanged;
+        if (handler != null) handler(this, new System.ComponentModel.PropertyChangedEventArgs(property));
+    }
 }
 
 public sealed class NotificationItem
@@ -11914,10 +12156,12 @@ public sealed class NotificationItem
     public string Title { get; set; }
     public string Message { get; set; }
     public string TimeText { get; set; }
+    public string Section { get; set; }
     public string AvatarUrl { get; set; }
     public string ThumbnailUrl { get; set; }
     public string VideoId { get; set; }
     public bool IsRead { get; set; }
+    public bool IsShort { get; set; }
     public string VideoTitle { get; set; }
     public string Author { get; set; }
 }
@@ -11964,6 +12208,14 @@ public sealed class VideoDetails
     public List<VideoCardItem> RelatedVideos { get; set; }
 }
 
+// One answer of YouTube: some comments and what to ask for to get the next ones.
+public sealed class CommentPage : List<CommentItem>
+{
+    internal string Continuation = string.Empty;
+    internal bool MobileContext;
+    internal bool Failed;
+}
+
 public sealed class CommentItem : System.ComponentModel.INotifyPropertyChanged
 {
     private string _replyContinuationToken;
@@ -11976,8 +12228,83 @@ public sealed class CommentItem : System.ComponentModel.INotifyPropertyChanged
     public string Text { get; set; }
     public string PublishedAt { get; set; }
     public string LikeCount { get; set; }
+
+    public string AuthorLine
+    {
+        get { return string.IsNullOrWhiteSpace(PublishedAt) ? Author : Author + " • " + PublishedAt; }
+    }
+
+    // A long comment shows its first lines until "read more" is tapped.
+    private const int ShortTextLines = 4;
+    private const int CharactersPerLine = 42;
+    private bool _textExpanded;
+
+    private bool IsTextShortened
+    {
+        get
+        {
+            if (_textExpanded || string.IsNullOrEmpty(Text)) return false;
+            var lines = 0;
+            foreach (var line in Text.Split('\n')) lines += 1 + line.Length / CharactersPerLine;
+            return lines > ShortTextLines;
+        }
+    }
+
+    public int TextMaxLines { get { return IsTextShortened ? ShortTextLines : 0; } }
+
+    public string ReadMoreText { get { return Localization.GetString("ReadMore"); } }
+
+    public Windows.UI.Xaml.Visibility ReadMoreVisibility
+    {
+        get { return IsTextShortened ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed; }
+    }
+
+    public void ShowWholeText()
+    {
+        _textExpanded = true;
+        OnPropertyChanged("TextMaxLines");
+        OnPropertyChanged("ReadMoreVisibility");
+    }
+
+    // Unlike the inline button, this row stays after the answers were opened once.
+    public Windows.UI.Xaml.Visibility RepliesRowVisibility
+    {
+        get
+        {
+            return string.IsNullOrWhiteSpace(_replyContinuationToken) && Replies.Count == 0
+                ? Windows.UI.Xaml.Visibility.Collapsed
+                : Windows.UI.Xaml.Visibility.Visible;
+        }
+    }
+
     public string ContinuationToken { get; set; }
     public string ToolbarStateKey { get; set; }
+    internal string CommentKey { get; set; }
+    internal int ReplyLevel { get; set; }
+
+    // A comment may hold a GIF, with or without words.
+    internal string PictureUrl { get; set; }
+    internal double PictureAspect { get; set; }
+    internal string PictureNotice { get; set; }
+
+    public Windows.UI.Xaml.Visibility TextVisibility
+    {
+        get { return string.IsNullOrEmpty(Text) ? Windows.UI.Xaml.Visibility.Collapsed : Windows.UI.Xaml.Visibility.Visible; }
+    }
+
+    internal string PreviewText
+    {
+        get { return string.IsNullOrEmpty(Text) ? PictureNotice ?? string.Empty : Text; }
+    }
+
+    internal bool IsSameComment(CommentItem other)
+    {
+        return ReferenceEquals(this, other)
+            || (!string.IsNullOrEmpty(ToolbarStateKey) && ToolbarStateKey == other.ToolbarStateKey)
+            || (string.IsNullOrEmpty(ToolbarStateKey) != string.IsNullOrEmpty(other.ToolbarStateKey)
+                && Author == other.Author && Text == other.Text);
+    }
+
     public string ReplyCount { get; set; }
     public bool IsReply { get; set; }
 
@@ -12000,7 +12327,14 @@ public sealed class CommentItem : System.ComponentModel.INotifyPropertyChanged
         {
             _repliesText = value ?? string.Empty;
             OnPropertyChanged("RepliesText");
+            OnPropertyChanged("RepliesButtonText");
         }
+    }
+
+    // Below answers which are already open, the same button brings the next ones.
+    public string RepliesButtonText
+    {
+        get { return Replies.Count > 0 ? Localization.GetString("ShowMore") : RepliesText; }
     }
 
     public Windows.UI.Xaml.Visibility RepliesButtonVisibility
@@ -12049,12 +12383,13 @@ public sealed class CommentItem : System.ComponentModel.INotifyPropertyChanged
 
     public void FinishLoadingReplies(IEnumerable<CommentItem> replies, bool succeeded)
     {
-        Replies.Clear();
+        var page = replies as CommentPage;
+        if (page != null && page.Failed) succeeded = false;
         if (succeeded && replies != null)
         {
             foreach (var reply in replies)
             {
-                if (reply == null) continue;
+                if (reply == null || Replies.Any(shown => shown.IsSameComment(reply))) continue;
                 reply.IsReply = true;
                 reply.ReplyContinuationToken = string.Empty;
                 Replies.Add(reply);
@@ -12062,13 +12397,21 @@ public sealed class CommentItem : System.ComponentModel.INotifyPropertyChanged
         }
 
         _repliesLoading = false;
-        _repliesExpanded = succeeded;
+        if (succeeded)
+        {
+            // YouTube sends about ten answers at a time.
+            var next = page == null || page.Continuation == _replyContinuationToken ? string.Empty : page.Continuation;
+            _replyContinuationToken = next;
+            _repliesExpanded = next.Length == 0;
+        }
         RaiseReplyStateChanged();
     }
 
     private void RaiseReplyStateChanged()
     {
         OnPropertyChanged("RepliesButtonVisibility");
+        OnPropertyChanged("RepliesButtonText");
+        OnPropertyChanged("RepliesRowVisibility");
         OnPropertyChanged("RepliesLoadingVisibility");
         OnPropertyChanged("RepliesLoadingActive");
     }
@@ -12077,11 +12420,14 @@ public sealed class CommentItem : System.ComponentModel.INotifyPropertyChanged
 
     private void OnPropertyChanged(string propertyName)
     {
-        var handler = PropertyChanged;
-        if (handler != null)
+        if (PropertyChanged == null)
+            return;
+        UiThread.Run(delegate
         {
-            handler(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-        }
+            var handler = PropertyChanged;
+            if (handler != null)
+                handler(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+        });
     }
 }
 
@@ -12450,9 +12796,9 @@ public static class VideoParser
         }
     }
 
-    public static List<CommentItem> ParseComments(string json)
+    public static CommentPage ParseComments(string json)
     {
-        var comments = new List<CommentItem>();
+        var comments = new CommentPage();
         try
         {
             if (string.IsNullOrWhiteSpace(json)) return comments;
@@ -12464,6 +12810,11 @@ public static class VideoParser
 
             var root = JsonValue.Parse(json);
             WalkForComments(root, comments);
+            OrderComments(root, comments);
+            AttachPictures(root, comments);
+            comments.RemoveAll(c => string.IsNullOrWhiteSpace(c.Text) && string.IsNullOrEmpty(c.PictureUrl));
+            if (root.ValueType == JsonValueType.Object)
+                comments.Continuation = Config.ReadCommentsContinuation(root.GetObject());
 
             // youtube-ios links commentThreadRenderer.replies to commentEntityPayload by
             // toolbarStateKey. The reply bodies are not part of this page; only their
@@ -12532,14 +12883,68 @@ public static class VideoParser
         return comments;
     }
 
-    private static void WalkForComments(Windows.Data.Json.IJsonValue value, List<CommentItem> comments)
+    // The texts arrive apart from the list which names them, in an order of their own and together
+    // with the answers previewed below some comments. Only the list says what is shown and where.
+    private static void OrderComments(IJsonValue root, List<CommentItem> comments)
+    {
+        if (comments.Any(c => !string.IsNullOrEmpty(c.CommentKey) && c.ReplyLevel == 0))
+            comments.RemoveAll(c => c.ReplyLevel > 0);
+
+        var places = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (var view in FindCommentObjects(root, "commentViewModel", 200000))
+        {
+            var key = view.GetNamedString("commentKey", string.Empty);
+            if (key.Length > 0 && !places.ContainsKey(key)) places[key] = places.Count;
+        }
+        if (places.Count == 0) return;
+
+        var ordered = comments.OrderBy(c =>
+        {
+            int place;
+            return c.CommentKey != null && places.TryGetValue(c.CommentKey, out place) ? place : int.MaxValue;
+        }).ToList();
+        comments.Clear();
+        comments.AddRange(ordered);
+    }
+
+    // The GIF of a comment travels beside it, in the entity which describes how it is drawn.
+    private static void AttachPictures(IJsonValue root, List<CommentItem> comments)
+    {
+        var surfaces = new Dictionary<string, JsonObject>(StringComparer.Ordinal);
+        foreach (var surface in FindCommentObjects(root, "commentSurfaceEntityPayload", 200000))
+            if (surface.ContainsKey("imageAttachmentViewModel"))
+                surfaces[surface.GetNamedString("key", string.Empty)] = surface;
+        if (surfaces.Count == 0) return;
+
+        foreach (var view in FindCommentObjects(root, "commentViewModel", 200000))
+        {
+            JsonObject surface;
+            if (!surfaces.TryGetValue(view.GetNamedString("commentSurfaceKey", string.Empty), out surface)) continue;
+            var key = view.GetNamedString("commentKey", string.Empty);
+            var comment = comments.FirstOrDefault(c => c.CommentKey == key);
+            if (comment == null) continue;
+            foreach (var picture in FindCommentObjects(surface, "commentImageAttachmentViewModel", 2000))
+            {
+                foreach (var image in FindCommentObjects(picture, "image", 200))
+                {
+                    if (!image.ContainsKey("sources")) continue;
+                    var sources = image.GetNamedArray("sources");
+                    if (sources.Count > 0) comment.PictureUrl = sources[0].GetObject().GetNamedString("url", string.Empty);
+                }
+                comment.PictureAspect = picture.GetNamedNumber("aspectRatio", 1);
+                comment.PictureNotice = picture.GetNamedString("unsupportedText", "GIF");
+            }
+        }
+    }
+
+    private static void WalkForComments(YouTube.Json.IJsonValue value, List<CommentItem> comments)
     {
         if (value == null || comments == null)
         {
             return;
         }
 
-        var stack = new Stack<Windows.Data.Json.IJsonValue>();
+        var stack = new Stack<YouTube.Json.IJsonValue>();
         stack.Push(value);
         var visitedObjects = 0;
 
@@ -12554,22 +12959,22 @@ public static class VideoParser
             }
 
             var currentType = current.ValueType;
-            if (currentType == Windows.Data.Json.JsonValueType.Object)
+            if (currentType == YouTube.Json.JsonValueType.Object)
             {
                 visitedObjects++;
                 var obj = current.GetObject();
-                Windows.Data.Json.IJsonValue rendererValue;
+                YouTube.Json.IJsonValue rendererValue;
                 CommentItem comment = null;
 
                 if (obj.TryGetValue("commentEntityPayload", out rendererValue) &&
                     rendererValue != null &&
-                    rendererValue.ValueType == Windows.Data.Json.JsonValueType.Object)
+                    rendererValue.ValueType == YouTube.Json.JsonValueType.Object)
                 {
                     comment = ParseCommentEntityPayload(rendererValue.GetObject());
                 }
                 else if (obj.TryGetValue("commentRenderer", out rendererValue) &&
                     rendererValue != null &&
-                    rendererValue.ValueType == Windows.Data.Json.JsonValueType.Object)
+                    rendererValue.ValueType == YouTube.Json.JsonValueType.Object)
                 {
                     comment = ParseCommentRenderer(rendererValue.GetObject());
                 }
@@ -12589,13 +12994,13 @@ public static class VideoParser
                     }
 
                     var childType = child.ValueType;
-                    if (childType == Windows.Data.Json.JsonValueType.Object || childType == Windows.Data.Json.JsonValueType.Array)
+                    if (childType == YouTube.Json.JsonValueType.Object || childType == YouTube.Json.JsonValueType.Array)
                     {
                         stack.Push(child);
                     }
                 }
             }
-            else if (currentType == Windows.Data.Json.JsonValueType.Array)
+            else if (currentType == YouTube.Json.JsonValueType.Array)
             {
                 var arr = current.GetArray();
                 for (var i = arr.Count - 1; i >= 0; i--)
@@ -12607,7 +13012,7 @@ public static class VideoParser
                     }
 
                     var childType = child.ValueType;
-                    if (childType == Windows.Data.Json.JsonValueType.Object || childType == Windows.Data.Json.JsonValueType.Array)
+                    if (childType == YouTube.Json.JsonValueType.Object || childType == YouTube.Json.JsonValueType.Array)
                     {
                         stack.Push(child);
                     }
@@ -12641,12 +13046,6 @@ public static class VideoParser
                 text = ExtractFromRuns(content.GetNamedArray("runs"));
             }
             
-            if (string.IsNullOrWhiteSpace(text))
-            {
-                // Debug log disabled for speed
-                return null;
-            }
-
             // Extract published time
             var publishedTime = props.GetNamedString("publishedTime", "unknown");
             
@@ -12701,6 +13100,8 @@ public static class VideoParser
                 PublishedAt = publishedTime,
                 AuthorThumbnail = thumbnail,
                 ToolbarStateKey = props.GetNamedString("toolbarStateKey", string.Empty),
+                CommentKey = payload.GetNamedString("key", string.Empty),
+                ReplyLevel = (int)props.GetNamedNumber("replyLevel", 0),
                 LikeCount = ExtractCommentLikeCount(payload),
                 ReplyCount = ExtractCommentReplyCount(payload)
             };
@@ -12969,6 +13370,15 @@ public static class VideoParser
 
     private static string FindRepliesDisplayText(IJsonValue root)
     {
+        // YouTube words its own button, with the right plural of every language.
+        foreach (var view in FindCommentObjects(root, "viewReplies", 2400))
+            foreach (var button in FindCommentObjects(view, "buttonRenderer", 50))
+            {
+                IJsonValue label;
+                var words = button.TryGetValue("text", out label) ? ExtractTextFromJsonValue(label) : null;
+                if (!string.IsNullOrWhiteSpace(words)) return words.Trim();
+            }
+
         var preferredKeys = new[] { "moreText", "buttonText", "text", "title" };
         foreach (var obj in FindAllCommentObjects(root, 2400))
         {
@@ -13095,7 +13505,7 @@ public static class VideoParser
         return string.Empty;
     }
 
-    private static string ExtractTextFromJsonValue(Windows.Data.Json.IJsonValue value)
+    private static string ExtractTextFromJsonValue(YouTube.Json.IJsonValue value)
     {
         try
         {
@@ -13115,7 +13525,7 @@ public static class VideoParser
         return string.Empty;
     }
 
-    private static string ExtractFromRuns(Windows.Data.Json.JsonArray runs)
+    private static string ExtractFromRuns(YouTube.Json.JsonArray runs)
     {
         var sb = new StringBuilder();
         foreach (var run in runs)

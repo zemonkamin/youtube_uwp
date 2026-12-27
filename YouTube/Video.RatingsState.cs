@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -493,10 +493,7 @@ namespace YouTube
             {
                 if (showErrors)
                 {
-                    await ShowStaticRatingMessageAsync(
-                        Localization.GetString("SignInRequired"),
-                        Localization.GetString("TvTokenMissingDetailed")
-                    );
+                    await SignInPrompt.ShowAsync();
                 }
 
                 System.Diagnostics.Debug.WriteLine("[Rating] TV refresh token not found");
@@ -510,7 +507,7 @@ namespace YouTube
                 {
                     await ShowStaticRatingMessageAsync(
                         Localization.GetString("SignInRequired"),
-                        Localization.GetString("TvTokenExchangeFailedDetailed")
+                        Localization.GetString("SessionEnded")
                     );
                 }
 
@@ -606,11 +603,13 @@ namespace YouTube
         private void UpdateSubscriptionVisualState()
         {
             var isSubscribed = _currentSubscriptionState == ChannelSubscriptionState.Subscribed;
-            var ambientEnabled = VideoAmbientEffectController.IsEnabled();
+            // The plain white pill of the Android app; the ambient colours stay on the landscape page.
+            var ambientEnabled = VideoAmbientEffectController.IsEnabled() && !(_compactLayout && !isSubscribed);
+            var height = _compactLayout ? 32 : 36;
 
             if (SubscribeButtonContainer != null)
             {
-                SubscribeButtonContainer.Visibility = !_offlineMode && _hasSignedInAccount
+                SubscribeButtonContainer.Visibility = !_offlineMode
                     ? Visibility.Visible
                     : Visibility.Collapsed;
             }
@@ -620,12 +619,11 @@ namespace YouTube
                 // Keep the button enabled visually while a request is in progress. The click handler
                 // already ignores duplicate clicks through _subscriptionRequestInProgress. Disabling
                 // the Button on older UWP builds can suppress image content in the custom template.
-                SubscribeButton.IsEnabled = _hasSignedInAccount
-                    && !string.IsNullOrWhiteSpace(currentChannelId);
+                SubscribeButton.IsEnabled = !string.IsNullOrWhiteSpace(currentChannelId);
                 SubscribeButton.Background = new SolidColorBrush(Windows.UI.Colors.Transparent);
                 SubscribeButton.Opacity = 1.0;
-                SubscribeButton.Height = 36;
-                SubscribeButton.Padding = new Thickness(16, 0, 16, 0);
+                SubscribeButton.Height = height;
+                SubscribeButton.Padding = new Thickness(_compactLayout ? 12 : 16, 0, _compactLayout ? 12 : 16, 0);
                 SubscribeButton.MinWidth = 0;
             }
 
@@ -651,9 +649,9 @@ namespace YouTube
                     : containerBrush;
                 SubscribeButtonContainer.BorderThickness = new Thickness(1);
                 SubscribeButtonContainer.Opacity = 1.0;
-                SubscribeButtonContainer.Height = 36;
+                SubscribeButtonContainer.Height = height;
                 SubscribeButtonContainer.MinWidth = 0;
-                SubscribeButtonContainer.CornerRadius = new CornerRadius(18);
+                SubscribeButtonContainer.CornerRadius = new CornerRadius(height / 2.0);
             }
 
             if (SubscribeButtonText != null)
@@ -760,7 +758,7 @@ namespace YouTube
         private void RefreshVideoActionVisibility()
         {
             var live = IsLivePage;
-            var showSavedActions = _hasSignedInAccount && !_offlineMode && !live;
+            var showSavedActions = !_offlineMode && !live;
 
             if (LiveChatActionContainer != null)
                 LiveChatActionContainer.Visibility = live ? Visibility.Visible : Visibility.Collapsed;
@@ -773,7 +771,7 @@ namespace YouTube
             }
             if (DownloadActionContainer != null)
             {
-                DownloadActionContainer.Visibility = showSavedActions
+                DownloadActionContainer.Visibility = showSavedActions && !_compactLayout
                     ? Visibility.Visible
                     : Visibility.Collapsed;
             }
@@ -802,8 +800,7 @@ namespace YouTube
             if (LikeButton != null)
             {
                 LikeButton.IsEnabled = !_ratingRequestInProgress;
-                LikeButton.IsHitTestVisible = _hasSignedInAccount && !_ratingRequestInProgress;
-                LikeButton.IsTabStop = _hasSignedInAccount;
+                LikeButton.IsHitTestVisible = !_ratingRequestInProgress;
                 LikeButton.Background = new SolidColorBrush(Windows.UI.Colors.Transparent);
                 LikeButton.Opacity = 1.0;
             }
@@ -811,8 +808,7 @@ namespace YouTube
             if (DislikeButton != null)
             {
                 DislikeButton.IsEnabled = !_ratingRequestInProgress;
-                DislikeButton.IsHitTestVisible = _hasSignedInAccount && !_ratingRequestInProgress;
-                DislikeButton.IsTabStop = _hasSignedInAccount;
+                DislikeButton.IsHitTestVisible = !_ratingRequestInProgress;
                 DislikeButton.Background = new SolidColorBrush(Windows.UI.Colors.Transparent);
                 DislikeButton.Opacity = 1.0;
             }
@@ -838,6 +834,10 @@ namespace YouTube
                         : "Assets/player/dislike.png"
                 );
             }
+
+            if (CustomVideoPlayer != null)
+                CustomVideoPlayer.ShowRating(_currentUserRating == UserVideoRating.Like,
+                    _currentUserRating == UserVideoRating.Dislike);
         }
 
         private static void SetImageSource(Image image, string assetPath)

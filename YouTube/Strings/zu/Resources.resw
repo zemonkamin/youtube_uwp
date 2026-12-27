@@ -49,7 +49,7 @@ Inguqulo {0}</value>
     <value>Ama-akhawunti</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Ayikwazanga ukulayisha ama-akhawunti</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Ukubukeka</value>
@@ -67,16 +67,16 @@ Inguqulo {0}</value>
     <value>&lt; Emuva</value>
   </data>
   <data name="CategoryActionAdventure" xml:space="preserve">
-    <value>Isenzo/Ukuzijabulisa</value>
+    <value>I-Action/I-Adventure</value>
   </data>
   <data name="CategoryAll" xml:space="preserve">
     <value>Konke</value>
   </data>
   <data name="CategoryAnimeAnimation" xml:space="preserve">
-    <value>I-Anime/Ukugqwayiza</value>
+    <value>I-Anime/I-Animation</value>
   </data>
   <data name="CategoryAutosVehicles" xml:space="preserve">
-    <value>Izimoto Nezimoto</value>
+    <value>Izimoto Nezinye Izithuthi</value>
   </data>
   <data name="CategoryClassics" xml:space="preserve">
     <value>Ezindala</value>
@@ -100,7 +100,7 @@ Inguqulo {0}</value>
     <value>Umndeni</value>
   </data>
   <data name="CategoryFilmAnimation" xml:space="preserve">
-    <value>Amafilimu Nokugqwayiza</value>
+    <value>Amafilimu Nama-animation</value>
   </data>
   <data name="CategoryForeign" xml:space="preserve">
     <value>Okwangaphandle</value>
@@ -148,7 +148,7 @@ Inguqulo {0}</value>
     <value>Isayensi Nobuchwepheshe</value>
   </data>
   <data name="CategorySciFiFantasy" xml:space="preserve">
-    <value>Isayensi Eqanjiwe/Ifantasy</value>
+    <value>Isayensi Eqanjiwe/I-Fantasy</value>
   </data>
   <data name="CategoryShortMovies" xml:space="preserve">
     <value>Amafilimu Amafushane</value>
@@ -208,7 +208,7 @@ Inguqulo {0}</value>
     <value>Ayikwazanga ukulayisha izaziso</value>
   </data>
   <data name="CouldNotLoadPlaylist" xml:space="preserve">
-    <value>Ayikwazanga ukulayisha uhlu lokudlalayo</value>
+    <value>Ayikwazanga ukulayisha uhlu lwadlalwayo</value>
   </data>
   <data name="CouldNotLoadVideoTryAgain" xml:space="preserve">
     <value>Ayikwazanga ukulayisha ividiyo. Sicela uzame futhi.</value>
@@ -286,7 +286,7 @@ Inguqulo {0}</value>
     <value>Yehlulekile ukudlala ividiyo: {0}</value>
   </data>
   <data name="FromSubscriptions" xml:space="preserve">
-    <value>Okuvela kokubhaliselwe</value>
+    <value>Okuvela kokubhalisiwe</value>
   </data>
   <data name="GlassEffect" xml:space="preserve">
     <value>Umphumela wengilazi</value>
@@ -310,7 +310,7 @@ Inguqulo {0}</value>
     <value>IsiNgisi</value>
   </data>
   <data name="LanguageRestartHint" xml:space="preserve">
-    <value>Isixhumi sizobuyekezwa ngokushesha.</value>
+    <value>Isixhumi esibonakalayo sizobuyekezwa ngokushesha.</value>
   </data>
   <data name="LanguageRussian" xml:space="preserve">
     <value>IsiRashiya</value>
@@ -361,7 +361,7 @@ Inguqulo {0}</value>
     <value>Isikrini esigcwele ngokuzenzakalelayo uma sibheke eceleni</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>Izaziso zangemuva ezivela kuzaziso ze-YouTube</value>
+    <value>Izaziso ze-YouTube zangemuva</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>Isiteshi</value>
@@ -385,7 +385,7 @@ Inguqulo {0}</value>
     <value>Ayikwazanga ukulayisha isiteshi</value>
   </data>
   <data name="Loc_CouldNotLoadPlaylist_Text.Text" xml:space="preserve">
-    <value>Ayikwazanga ukulayisha uhlu lokudlalayo</value>
+    <value>Ayikwazanga ukulayisha uhlu lwadlalwayo</value>
   </data>
   <data name="Loc_Description_Text.Text" xml:space="preserve">
     <value>Incazelo</value>
@@ -403,7 +403,7 @@ Inguqulo {0}</value>
     <value>Umlando</value>
   </data>
   <data name="Loc_Home_Text.Text" xml:space="preserve">
-    <value>Ikhaya</value>
+    <value>Ekhaya</value>
   </data>
   <data name="Loc_Information_Text.Text" xml:space="preserve">
     <value>Ulwazi</value>
@@ -439,7 +439,7 @@ Inguqulo {0}</value>
     <value>Kulayishwa amavidiyo engeziwe...</value>
   </data>
   <data name="Loc_LoadingPlaylist_Text.Text" xml:space="preserve">
-    <value>Kulayishwa uhlu lokudlalayo...</value>
+    <value>Kulayishwa uhlu lwadlalwayo...</value>
   </data>
   <data name="Loc_LogOut_Text.Text" xml:space="preserve">
     <value>Phuma</value>
@@ -451,7 +451,7 @@ Inguqulo {0}</value>
     <value>...okuningi</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>Izibuyekezo ezintsha ezivela kokubhaliselwe kwakho zizovela lapha.</value>
+    <value>Izibuyekezo ezintsha ezivela kokubhalisiwe kwakho zizovela lapha.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
     <value>Awekho amazwana atholakele.</value>
@@ -475,19 +475,19 @@ Inguqulo {0}</value>
     <value>Izaziso</value>
   </data>
   <data name="Loc_NoVideosInThisPlaylist_Text.Text" xml:space="preserve">
-    <value>Awekho amavidiyo kulolu hlu lokudlalayo</value>
+    <value>Awekho amavidiyo kulolu hlu lwadlalwayo</value>
   </data>
   <data name="Loc_OK_Content.Content" xml:space="preserve">
     <value>Kulungile</value>
   </data>
   <data name="Loc_Personalized_Text.Text" xml:space="preserve">
-    <value>Okomuntu siqu</value>
+    <value>Okwenzelwe wena</value>
   </data>
   <data name="Loc_PlaybackSpeed_Text.Text" xml:space="preserve">
     <value>Isivinini sokudlala</value>
   </data>
   <data name="Loc_Playlist_Text.Text" xml:space="preserve">
-    <value>Uhlu lokudlalayo</value>
+    <value>Uhlu lwadlalwayo</value>
   </data>
   <data name="Loc_Playlists_Text.Text" xml:space="preserve">
     <value>Izinhlu zokudlalayo</value>
@@ -535,7 +535,7 @@ Inguqulo {0}</value>
     <value>Sesha ku-YouTube</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Ukubuka kuqala uma usesha</value>
+    <value>Ukubuka kuqala uma uqhubekisa ividiyo</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Thumela izaziso</value>
@@ -559,13 +559,13 @@ Inguqulo {0}</value>
     <value>Bonisa ikhodi ye-QR</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Bonisa isithonjana sevidiyo uma usesha</value>
+    <value>Bonisa isithonjana uma uqhubekisa ividiyo</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Bhalisa</value>
   </data>
   <data name="Loc_Subscriptions_Text.Text" xml:space="preserve">
-    <value>Okubhaliselwe</value>
+    <value>Okubhalisiwe</value>
   </data>
   <data name="Loc_Subtitles_Text.Text" xml:space="preserve">
     <value>Imibhalo engezansi</value>
@@ -580,7 +580,7 @@ Inguqulo {0}</value>
     <value>Uhlobo</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>Yeka ukubhalisa</value>
+    <value>Zikhiphe ohlwini</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>Ikhodi yokuqinisekisa</value>
@@ -595,7 +595,7 @@ Inguqulo {0}</value>
     <value>Buka isiteshi</value>
   </data>
   <data name="Loc_Views_Text.Text" xml:space="preserve">
-    <value>Ukubukwa</value>
+    <value>Ukubuka</value>
   </data>
   <data name="Loc_You_Text.Text" xml:space="preserve">
     <value>Wena</value>
@@ -655,7 +655,7 @@ Inguqulo {0}</value>
     <value>Izaziso zehlulekile</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>Izibuyekezo ezintsha ezivela kokubhaliselwe kwakho zizovela lapha.</value>
+    <value>Izibuyekezo ezintsha ezivela kokubhalisiwe kwakho zizovela lapha.</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
     <value>Ngena ngemvume ukuze ubone izaziso zakho ze-YouTube.</value>
@@ -670,7 +670,7 @@ Inguqulo {0}</value>
     <value>Awungenile ngemvume</value>
   </data>
   <data name="Off" xml:space="preserve">
-    <value>Cishiwe</value>
+    <value>Valiwe</value>
   </data>
   <data name="OK" xml:space="preserve">
     <value>Kulungile</value>
@@ -691,13 +691,13 @@ Inguqulo {0}</value>
     <value>Ayikwazanga ukudlala ividiyo. Isidlali asikaqaliswa.</value>
   </data>
   <data name="Playlist" xml:space="preserve">
-    <value>Uhlu lokudlalayo</value>
+    <value>Uhlu lwadlalwayo</value>
   </data>
   <data name="PlaylistIdEmpty" xml:space="preserve">
-    <value>I-ID yohlu lokudlalayo ayinalutho</value>
+    <value>I-ID yohlu lwadlalwayo ayinalutho</value>
   </data>
   <data name="PlaylistUpdateFailed" xml:space="preserve">
-    <value>Uhlu lokudlalayo alukwazanga ukubuyekezwa</value>
+    <value>Uhlu lwadlalwayo alukwazanga ukubuyekezwa</value>
   </data>
   <data name="QrCode" xml:space="preserve">
     <value>Ikhodi ye-QR</value>
@@ -724,7 +724,7 @@ Inguqulo {0}</value>
     <value>izimpendulo</value>
   </data>
   <data name="RepliesFormat" xml:space="preserve">
-    <value>{0} izimpendulo</value>
+    <value>izimpendulo ezingu-{0}</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Londoloza</value>
@@ -739,7 +739,7 @@ Inguqulo {0}</value>
     <value>Khetha i-akhawunti</value>
   </data>
   <data name="SelectPlaylist" xml:space="preserve">
-    <value>Khetha uhlu lokudlalayo</value>
+    <value>Khetha uhlu lwadlalwayo</value>
   </data>
   <data name="SettingsLanguageEnglish.Content" xml:space="preserve">
     <value>IsiNgisi</value>
@@ -778,7 +778,7 @@ Inguqulo {0}</value>
     <value>Bonisa ama-Shorts kuhlelo lokusebenza</value>
   </data>
   <data name="ShowLess" xml:space="preserve">
-    <value>Bonisa okumbalwa</value>
+    <value>Bonisa okuncane</value>
   </data>
   <data name="ShowMore" xml:space="preserve">
     <value>Okwengeziwe</value>
@@ -793,10 +793,10 @@ Inguqulo {0}</value>
     <value>Ngena ngemvume ukuze ubuke ama-Shorts.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Izingxenye zezikhangiso kubha yokufuna</value>
+    <value>Izingxenye zezikhangiso kubha yokudlala</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
-    <value>Bonisa amabanga e-SponsorBlock anemibala</value>
+    <value>Bonisa izingxenye ze-SponsorBlock ezinemibala</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
     <value>Bhalisa</value>
@@ -829,7 +829,7 @@ Inguqulo {0}</value>
     <value>   Kamuva (-0.25s)</value>
   </data>
   <data name="SubtitleReset" xml:space="preserve">
-    <value>Buyisela ukushintsha okuvamile (0.00 s)</value>
+    <value>Buyisela kokujwayelekile (0.00 s)</value>
   </data>
   <data name="Subtitles" xml:space="preserve">
     <value>Imibhalo engezansi</value>
@@ -847,13 +847,13 @@ Inguqulo {0}</value>
     <value>Okukhanyayo</value>
   </data>
   <data name="ThisWeek" xml:space="preserve">
-    <value>Kuleli sonto</value>
+    <value>Leli viki</value>
   </data>
   <data name="ThumbnailQuality" xml:space="preserve">
     <value>Ikhwalithi yesithonjana</value>
   </data>
   <data name="Today" xml:space="preserve">
-    <value>Namuhla</value>
+    <value>Namhlanje</value>
   </data>
   <data name="TrendingComedySketches" xml:space="preserve">
     <value>Ama-sketch amahlaya</value>
@@ -970,13 +970,13 @@ Inguqulo {0}</value>
     <value>Ividiyo ye-YouTube</value>
   </data>
   <data name="ClearDownloadedVideos" xml:space="preserve">
-    <value>Susa amavidiyo adawunilod</value>
+    <value>Sula amavidiyo alandiwe</value>
   </data>
   <data name="ClearDownloadedVideosDescription" xml:space="preserve">
-    <value>Susa wonke amavidiyo alandiwe nezithonjana ezifihliwe</value>
+    <value>Sula wonke amavidiyo alandiwe nezithonjana ezigcinwe kunqolobane</value>
   </data>
   <data name="ClearDownloadedVideosConfirmation" xml:space="preserve">
-    <value>Wonke amavidiyo alandiwe nezithonjana zawo kuzodilithwa unomphela.</value>
+    <value>Wonke amavidiyo alandiwe nezithonjana zawo kuzosulwa unomphela.</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
     <value>Sula</value>
@@ -988,10 +988,10 @@ Inguqulo {0}</value>
     <value>Khansela</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Imodi ye-ambient</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Bonisa imibala yevidiyo efiphele nxazonke zesidlali</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1003,10 +1003,10 @@ Inguqulo {0}</value>
     <value>Windows 10 Mobile</value>
   </data>
   <data name="DiscordStatusHome" xml:space="preserve">
-    <value>Ikhaya</value>
+    <value>Ekhaya</value>
   </data>
   <data name="DiscordStatusSubscriptions" xml:space="preserve">
-    <value>Okubhaliselwe</value>
+    <value>Okubhalisiwe</value>
   </data>
   <data name="DiscordStatusSearch" xml:space="preserve">
     <value>Kuyaseshwa...</value>
@@ -1036,7 +1036,7 @@ Inguqulo {0}</value>
     <value>Isiteshi: {0}</value>
   </data>
   <data name="DiscordStatusPlaylistFormat" xml:space="preserve">
-    <value>Uhlu lokudlalayo: {0}</value>
+    <value>Uhlu lwadlalwayo: {0}</value>
   </data>
   <data name="DiscordStatusShortsFormat" xml:space="preserve">
     <value>Shorts: {0}</value>
@@ -1051,31 +1051,31 @@ Inguqulo {0}</value>
     <value>Bonisa ibha yokusesha phakathi</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
-    <value>Mini player always on top</value>
+    <value>Isidlali esincane sihlala phezulu</value>
   </data>
   <data name="DesktopMiniPlayerWindowDescription" xml:space="preserve">
-    <value>Open the mini player in a separate always-on-top window</value>
+    <value>Vula isidlali esincane ewindini elihlukile elihlala phezulu</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableMobile" xml:space="preserve">
-    <value>Unavailable on Windows 10 Mobile</value>
+    <value>Akutholakali ku-Windows 10 Mobile</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableVS2015" xml:space="preserve">
-    <value>Available only in Visual Studio 2017 builds (SDK 15063+)</value>
+    <value>Kutholakala kuphela ezinguqulweni ze-Visual Studio 2017 (SDK 15063+)</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableOldWindows" xml:space="preserve">
-    <value>Requires Windows 10 version 1703 or newer</value>
+    <value>Kudinga i-Windows 10 yenguqulo 1703 noma entsha</value>
   </data>
   <data name="WebAccountSignIn" xml:space="preserve">
     <value>Ukungena esipheqululini</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Sebenzisa le akhawunti ukudlala</value>
+    <value>Sebenzisa le akhawunti ukudlala nokuthola izincomo zasekhaya</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Usungenile · Phuma</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Ngena ekhasini le-Google, buyela ku-YouTube bese ucindezela OK.</value>
+    <value>Ngena ekhasini le-Google, buyela ku-YouTube bese ucindezela okuthi Kulungile.</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
     <value>Qeda ukungena ku-Google kuqala.</value>
@@ -1136,5 +1136,659 @@ Inguqulo {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Uma isikrini sivundlile ku-Windows yekhompyutha ne-Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Isibalisikhathi sokulala</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Ukuphela kwevidiyo</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Ivolumu Esimeme</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Vuliwe</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Izahluko</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Okulotshiweyo</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Okudlalwe kakhulu futhi</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Usayizi wefonti</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Umbala wefonti</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Umbala wangemuva</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>I-opacity yengemuva</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Setha kabusha</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>I-Casual</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Okumhlophe</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Okuphuzi</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Okuluhlaza okotshani</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Oku-cyan</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Okuluhlaza okwesibhakabhaka</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Oku-magenta</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Okubomvu</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Okumnyama</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Izahluko</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Bonisa okulotshiweyo</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Izenzo eziningi</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Hlehlisa</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Misa okwesikhashana</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Dlala</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Londoloza kozokubuka ngemuva kwesikhathi</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Londoloza ohlwini lokudlalayo</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Buka ngokuhamba kwesikhathi</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Namhlanje</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Konke</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Amavidiyo</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Okuthunyelwe</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Emuva</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Sesha</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Yabelana</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>Okunye</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Phezulu</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Okusha</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Amavidiyo engeziwe</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Ukuzidlalela ngokwayo</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Ukuzidlalela kuvuliwe</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Ukuzidlalela kuvaliwe</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Humusha ngokuzenzekelayo</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Ividiyo yangaphambilini</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Ividiyo elandelayo</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Iskrini esigcwele</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Okunye</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Okujwayelekile</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Funda kabanzi</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Kule vidiyo</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Kubhalisiwe</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Zikhiphe ohlwini</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Ukungathandi</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Susa ukungathandi</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Incazelo</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Londoloza</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Uhlu lwadlalwayo</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Amavidiyo</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Umlando</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>ukubuka</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Izihlungi zokusesha</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Uhlobo</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Ubude besikhathi</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Idethi yokulayisha</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Yenza kubaluleke</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Izici</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Konke</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Amavidiyo</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Iziteshi</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Uhlu lwadlalwayo</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Ngaphansi kwemizuzu emi-3</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>Imizuzu emi-3 - kuya kwengama-20</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Ngaphezu kwemizuzu engu-20</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Namhlanje</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Leli viki</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Le nyanga</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Kulo nyaka</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Ukuhambisana</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Udumo</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Imibhalo engezansi</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Indawo</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Okuthengiwe</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Okuvamile</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Ukudlala</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Idatha yakho ku-YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Usizo</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Konke</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Okulayishwe kamuva nje</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Ividiyo ayitholakali</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Ngena ngemvume</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Jabulela amavidiyo akho ayintandokazi</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Ngena ngemvume ukuze ufinyelele kumavidiyo owathandile noma owalondolozile</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Ngena ngemvume</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Ungaphuthelwa amavidiyo amasha</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Ngena ngemvume ukuze ubone izibuyekezo ezivela eziteshini zakho ze-YouTube eziyizintandokazi</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Bona izincomo ezifanayo nezaku-youtube.com ngokungena nge-akhawunti yesiphequluli sakho.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Isibalisikhathi sokulala siphelile. Thepha ukuze uqhubeke nokubuka.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} iminithi</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Phinda ividiyo</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Okulotshiweyo akukwazanga ukulayishwa.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Sakaza ku-TV</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Ku-TV, vula i-YouTube bese uya kokuthi Izilungiselelo &gt; Xhuma ngekhodi ye-TV. Faka lapha ikhodi eboniswayo.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Ikhodi ye-TV (amadijithi angu-12)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Xhuma</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Ikhodi ye-TV ayivumelekile. Hlola amadijithi angu-12 bese uyazama futhi.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Ayikwazanga ukuxhuma ku-TV. Zama futhi.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Idlala ku-{0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Vula i-YouTube ku-TV ukuze uqale.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Nqamula</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Khohlwa le TV</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Isitayela samagama-ncazo</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Ifonti</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Sans serif</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Serif</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>I-Monospace</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Anginantshisekelo</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Ungancomi isiteshi</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Ividiyo isusiwe</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Ngeke siphinde sikuncomele amavidiyo avela kulesi siteshi</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>I-YouTube ayisamukelanga isicelo. Zama futhi.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Dlala ngokulandelayo kulayini</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Ividiyo yengezwe kulayini</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Londoloza ividiyo ku-…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Bukhoma</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Konke okubhalisiwe</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Umsebenzi omusha</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Okuhambisana kakhulu</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Anginantshisekelo</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Buka isiteshi</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>Ukuthanda okungu-{0}</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>Ukungathandi okungu-{0}</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Izimpendulo</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Thepha ukuze uvule</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Dlala manje</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Amagama-ncazo avaliwe</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Amagama-ncazo avuliwe: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Vala amagama-ncazo</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Isikhathi samagama-ncazo</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Okulandelayo ku-{0}</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Nciphisa</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Khiya isikrini</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Phinda ividiyo</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Okuzenzakalelayo ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Ikhwalithi yevidiyo yamanje</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Okuzenzakalelayo (kunconyiwe)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Kuyazilungisa ukuze kukunikeze umuzwa ongcono kakhulu ngezimo zakho</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Ikhwalithi yesithombe ephezulu</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Isebenzisa idatha eningi</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Isongi sedatha</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Ikhwalithi yesithombe ephansi</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Okuthuthukile</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Khetha ukulungiswa okuthile</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Lokhu kukhetha kusebenza kuvidiyo yamanje kuphela. Ukuze ushintshe ikhwalithi yawo wonke amavidiyo, iya kokuthi Wena &gt; Izilungiselelo.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>Ihora elingu-1</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Sesha kuvidiyo</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Imibhalo engezansi ayitholakali</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Kushicilelwe</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Shintsha i-akhawunti</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>I-Akhawunti ye-Google</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Buka isiteshi</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Amavidiyo akho</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>Okubukiwe: {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Uhlu lwadlalwayo olusha</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Khetha isihloko</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Sungula</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Uhlu lwadlalwayo lusunguliwe</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Uhlu lwadlalwayo alukwazanga ukusungulwa</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Okuyimfihlo</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Okungekho ohlwini</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Okusesidlangalaleni</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Okwengezwe kamuva nje</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Sesha umlando wokubuka</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Susa kumlando wokubuka</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Kususiwe kumlando wokubuka</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Phatha wonke umlando</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Kulayishiwe: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Izaziso</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Okuyimfihlo</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Noma yibuphi</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Noma nini</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Bukhoma</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Sebenzisa</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Susa kumlando wosesho</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Ukonga idatha</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Ingemuva nokulandiwe</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Okuthengiwe nobulungu</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Ukukhokhiswa nezinkokhelo</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Ubumfihlo</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Okuncamelayo kwevidiyo nomsindo</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Usizo nenqubomgomo</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>Imigomo Yesevisi ye-YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>ngu-{0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>I-YouTube ayikwamukeli ukungena kwale divayisi okwamanje. Uma lokhu kuqhubeka, phinda ungene ngemvume.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Khetha indlela yokungena ku-Akhawunti yakho ye-Google.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Kunconyiwe</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>I-imeyili nephasiwedi</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Yonke into iyasebenza: izincomo ezifanayo nezaku-YouTube, kanye namazwana, amapholi nezaziso.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Qhubeka nge-imeyili nephasiwedi</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Ufaka iphasiwedi yakho ekhasini le-Google uqobo. I-app ayikwazi ukufinyelela kuyo.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Ngena ngemvume usebenzisa enye ifoni, ngaphandle kokufaka iphasiwedi yakho lapha. Lokhu kusebenzisa ukungena kwe-YouTube yama-TV futhi kunemikhawulo:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Izincomo nezigaba yilezo ze-YouTube yama-TV futhi zingahluka kulezo ze-app esemthethweni.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Awukwazi ukubhala amazwana noma ukuvota kumapholi.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Izaziso zibonisa kuphela amavidiyo amasha avela kokubhalisile.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Sebenzisa ikhodi ye-QR</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Noma iya ku-youtube.com/activate kwenye idivayisi bese ufaka le khodi:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Ngena ngenye indlela</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Ngena ngemvume ukuze usebenzise lesi sici.</value>
   </data>
 </root>

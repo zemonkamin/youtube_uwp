@@ -82,7 +82,7 @@ namespace YouTube
         private const double CompactWidth = 360;
         private const double CompactHeight = 202; // 16:9
         private const double CompactMaxEdge = 520;
-        private const double MiniDefaultLongEdge = 220;
+        private const double MiniDefaultLongEdge = 192;
         private const double MiniMinimumLongEdge = 150;
         private const double MiniMaximumLongEdge = 420;
         // Deliberately generous mouse hit targets. The side strips stay narrow enough to leave
@@ -91,27 +91,28 @@ namespace YouTube
         private const double ResizeCornerSize = 36;
         // Rounded card radius close to the official YouTube mini-player. Border.CornerRadius
         // clips its child in UWP, so this stays a cheap compositor operation instead of a blur/mask.
-        private const double MiniCornerRadius = 12;
+        private const double MiniCornerRadius = 8;
         private const double DefaultMiniAspectRatio = 16.0 / 9.0;
         private static double _miniAspectRatio = DefaultMiniAspectRatio;
         private static double _miniLongEdge = MiniDefaultLongEdge;
         private static double _miniWidth = MiniDefaultLongEdge;
         private static double _miniHeight = MiniDefaultLongEdge / DefaultMiniAspectRatio;
-        private const double EdgeMargin = 10;
-        private const double BottomInset = 68; // clear a bottom tab bar on the page behind it
+        private const double EdgeMargin = 8;
+        private const double BottomInset = 56; // clear a bottom tab bar on the page behind it
         private const double DragThreshold = 8;
         private const double SnapAnimationMilliseconds = 220;
         public static bool IsActive
         {
             get
             {
-                return (_popup != null && _popup.IsOpen && _player != null)
+                return PhoneMiniPlayer.IsActive
+                    || (_popup != null && _popup.IsOpen && _player != null)
                     || (_player != null && (DesktopMiniPlayerWindow.IsActive
                         || DesktopMiniPlayerWindow.IsOpening));
             }
         }
 
-        public static CustomVideoPlayer ActivePlayer { get { return _player; } }
+        public static CustomVideoPlayer ActivePlayer { get { return PhoneMiniPlayer.ActivePlayer ?? _player; } }
         // Reparents the given player into the mini window and shows it. onRestore is invoked when
         // the user taps the free area (expand back); onClosed when the user taps the X.
         public static void Show(
@@ -197,6 +198,7 @@ namespace YouTube
         // retained instead of snapping back to the default after every metadata update.
         public static void UpdateAspectRatio(double videoAspectRatio)
         {
+            if (PhoneMiniPlayer.IsActive) { PhoneMiniPlayer.UpdateAspectRatio(videoAspectRatio); return; }
             ApplyVideoAspectRatio(videoAspectRatio);
 
             if (DesktopMiniPlayerWindow.IsActive || DesktopMiniPlayerWindow.IsOpening)
@@ -255,7 +257,7 @@ namespace YouTube
             // Very narrow portrait videos still need enough horizontal room for both 32px buttons.
             if (_miniAspectRatio < 1.0)
             {
-                min = Math.Max(min, 84.0 / _miniAspectRatio);
+                min = Math.Max(min, 100.0 / _miniAspectRatio);
             }
 
             var max = MiniMaximumLongEdge;
@@ -302,6 +304,7 @@ namespace YouTube
         // mini-player back to full screen. The caller reattaches it into its own layout.
         public static CustomVideoPlayer ReleasePlayerForRestore()
         {
+            if (PhoneMiniPlayer.IsActive) return PhoneMiniPlayer.ReleasePlayerForRestore();
             if (DesktopMiniPlayerWindow.IsActive || DesktopMiniPlayerWindow.IsOpening)
             {
                 ExitCompactOverlay();
@@ -339,6 +342,7 @@ namespace YouTube
         // Tears the mini-player down and releases the shared player for good.
         public static void Close()
         {
+            if (PhoneMiniPlayer.IsActive) { PhoneMiniPlayer.Close(); return; }
             if (DesktopMiniPlayerWindow.IsActive || DesktopMiniPlayerWindow.IsOpening)
             {
                 CloseExternalThenFinalize();
@@ -403,24 +407,25 @@ namespace YouTube
             var closeButton = MakeGlyphButton(""); // Segoe MDL2 "Cancel" (X)
             closeButton.HorizontalAlignment = HorizontalAlignment.Right;
             closeButton.VerticalAlignment = VerticalAlignment.Top;
-            closeButton.Margin = new Thickness(0, 4, 4, 0);
+            closeButton.Margin = new Thickness(0);
             closeButton.Click += (s, e) => Close();
             _closeButton = closeButton;
             // Play/pause (top-left). Use the same circular dimmed chrome as the normal player.
             var playPauseButton = new Button
             {
-                Width = 32,
-                Height = 32,
+                Width = 48,
+                Height = 48,
                 Padding = new Thickness(0),
+                Background = new SolidColorBrush(Colors.Transparent),
                 Style = (Style)Application.Current.Resources["MiniPlayerControlButtonStyle"],
                 HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Top,
-                Margin = new Thickness(4, 4, 0, 0)
+                Margin = new Thickness(0)
             };
             _playPauseIcon = new Image
             {
-                Width = 18,
-                Height = 18
+                Width = 24,
+                Height = 24
             };
             App.SetThemeImageSource(_playPauseIcon, "Assets/Dark/player/pause.png");
             playPauseButton.Content = _playPauseIcon;
@@ -452,8 +457,6 @@ namespace YouTube
             _frame = new Border
             {
                 Background = new SolidColorBrush(Colors.Black),
-                BorderBrush = new SolidColorBrush(Color.FromArgb(60, 255, 255, 255)),
-                BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(MiniCornerRadius),
                 Child = _root,
                 RenderTransform = _resizeTransform
@@ -615,20 +618,21 @@ namespace YouTube
             }
         }
 
-        private static Button MakeGlyphButton(string glyph)
+        internal static Button MakeGlyphButton(string glyph)
         {
             return new Button
             {
-                Width = 32,
-                Height = 32,
+                Width = 48,
+                Height = 48,
                 Padding = new Thickness(0),
+                Background = new SolidColorBrush(Colors.Transparent),
                 Style = (Style)Application.Current.Resources["MiniPlayerControlButtonStyle"],
                 Foreground = new SolidColorBrush(Colors.White),
                 Content = new TextBlock
                 {
                     Text = glyph,
                     FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                    FontSize = 15,
+                    FontSize = 18,
                     Foreground = new SolidColorBrush(Colors.White),
                     HorizontalAlignment = HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Center

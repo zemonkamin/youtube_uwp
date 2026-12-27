@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -35,7 +35,7 @@ namespace YouTube
 {
     public sealed partial class Video
     {
-        private RelatedVideoCardItem ExtractVideoFromLockup(Windows.Data.Json.JsonObject lockupVM)
+        private RelatedVideoCardItem ExtractVideoFromLockup(YouTube.Json.JsonObject lockupVM)
         {
             try
             {
@@ -86,6 +86,7 @@ namespace YouTube
                 videoItem.video_id = videoId;
                 videoItem.playlist_id = cardPlaylistId;
                 videoItem.WatchedPercent = Config.ExtractWatchedPercent(lockupVM);
+                videoItem.MembersBadge = Config.ReadMembersBadge(lockupVM);
 
                 // Set thumbnail URL from YouTube
                 videoItem.thumbnail = "https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg";

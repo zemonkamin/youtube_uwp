@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -37,13 +37,13 @@ namespace YouTube
     {
         private async void LikeButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!_hasSignedInAccount) return;
+            if (SignInPrompt.Stops()) return;
             await ToggleUserVideoRatingAsync(UserVideoRating.Like);
         }
 
         private async void DislikeButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!_hasSignedInAccount) return;
+            if (SignInPrompt.Stops()) return;
             await ToggleUserVideoRatingAsync(UserVideoRating.Dislike);
         }
 
@@ -213,10 +213,14 @@ namespace YouTube
             var preliminaryRating = UserVideoRating.None;
             if (alreadyLoadedNextIsAuthenticated)
             {
-                ApplyMainSaveStateFromAuthenticatedNext(
+                // Both walk the whole answer: on a phone that is far too long for the UI thread.
+                await ApplyMainSaveStateFromAuthenticatedNextAsync(
                     alreadyLoadedNextRoot, videoId, "authenticated primary /next");
-                preliminaryRating = ExtractUserRatingFromNext(
-                    alreadyLoadedNextRoot, out preliminaryRatingFound);
+                await Task.Run(delegate
+                {
+                    preliminaryRating = ExtractUserRatingFromNext(
+                        alreadyLoadedNextRoot, out preliminaryRatingFound);
+                });
             }
 
             var token = await GetTvAccessTokenAsync(false);
@@ -327,7 +331,7 @@ namespace YouTube
                 if (response == null) return null;
 
                 var root = response.Root;
-                ApplyMainSaveStateFromAuthenticatedNext(root, videoId, sourceName);
+                await ApplyMainSaveStateFromAuthenticatedNextAsync(root, videoId, sourceName).ConfigureAwait(false);
                 bool found;
                 var rating = ExtractUserRatingFromNext(root, out found);
                 if (!found)
@@ -350,30 +354,33 @@ namespace YouTube
             }
         }
 
-        private void ApplyMainSaveStateFromAuthenticatedNext(
+        private async Task ApplyMainSaveStateFromAuthenticatedNextAsync(
             JsonObject root,
             string videoId,
             string sourceName)
         {
-            bool isSaved;
-            if (!TryExtractMainSaveStateFromNext(root, out isSaved))
+            var state = await Task.Run(delegate
+            {
+                bool saved;
+                return TryExtractMainSaveStateFromNext(root, out saved) ? saved : (bool?)null;
+            }).ConfigureAwait(false);
+            if (!state.HasValue)
             {
                 System.Diagnostics.Debug.WriteLine(
                     "[SaveButton] " + sourceName + " did not contain an explicit Save state");
                 return;
             }
 
-            if (!string.Equals(videoId, currentVideoId, StringComparison.Ordinal))
+            UiThread.Run(delegate
             {
-                return;
-            }
-
-            _mainSaveStateSupportedByNext = true;
-            SetImageSource(
-                SaveActionIcon,
-                isSaved ? "Assets/save_clicked.png" : "Assets/save.png");
-            System.Diagnostics.Debug.WriteLine(
-                "[SaveButton] State from " + sourceName + ": " + (isSaved ? "saved" : "not saved"));
+                if (!string.Equals(videoId, currentVideoId, StringComparison.Ordinal)) return;
+                _mainSaveStateSupportedByNext = true;
+                SetImageSource(
+                    SaveActionIcon,
+                    state.Value ? "Assets/save_clicked.png" : "Assets/save.png");
+                System.Diagnostics.Debug.WriteLine(
+                    "[SaveButton] State from " + sourceName + ": " + (state.Value ? "saved" : "not saved"));
+            });
         }
 
         private static bool TryExtractMainSaveStateFromNext(JsonObject root, out bool isSaved)
@@ -516,8 +523,11 @@ namespace YouTube
             return false;
         }
 
+        private static bool _ratingApiRefused;
+
         private async Task<RatingLoadResult> TryLoadUserVideoRatingFromDataApiAsync(string videoId, string accessToken)
         {
+            if (_ratingApiRefused) return null;
             try
             {
                 var url = YouTubeDataApiBaseUrl
@@ -531,6 +541,9 @@ namespace YouTube
                     var json = await response.Content.ReadAsStringAsync();
                     if (!response.IsSuccessStatusCode)
                     {
+                        // The API is switched off for this sign-in, so every video would get the
+                        // same refusal and only then look at the page it already has.
+                        if (response.StatusCode == System.Net.HttpStatusCode.Forbidden) _ratingApiRefused = true;
                         System.Diagnostics.Debug.WriteLine(
                             "[Rating] getRating failed: "
                             + (int)response.StatusCode

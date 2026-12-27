@@ -38,14 +38,29 @@ namespace YouTube
     {
         private CommentDraft _draft;
         private bool _updatingInput;
+
+        // At the bottom of a sheet there is only the input, without the picture.
+        public bool IsDocked
+        {
+            get { return AvatarHost.Visibility == Visibility.Collapsed; }
+            set
+            {
+                AvatarHost.Visibility = value ? Visibility.Collapsed : Visibility.Visible;
+                ComposerRoot.Margin = new Thickness(0, 0, 0, value ? 0 : 20);
+            }
+        }
+
         private bool _attached;
         public bool CanCompose
         {
             get
             {
-                return _draft != null && !string.IsNullOrWhiteSpace(_draft.VideoId)
-                    && (WebAccountSession.IsSignedIn || !string.IsNullOrWhiteSpace(Config.UserToken));
+                return _draft != null && !string.IsNullOrWhiteSpace(_draft.VideoId);
             }
+        }
+        private static bool IsGuest
+        {
+            get { return !WebAccountSession.IsSignedIn && string.IsNullOrWhiteSpace(Config.UserToken); }
         }
         public event EventHandler StateChanged;
         public event EventHandler<CommentPostedEventArgs> CommentPosted;
@@ -136,6 +151,8 @@ namespace YouTube
         private void UpdateInputState()
         {
             if (CommentInput == null) return;
+            // The box is there for everybody; without an account a touch asks for one.
+            CommentInput.IsHitTestVisible = CommentInput.IsTabStop = !IsGuest;
             ComposerRoot.Visibility = CanCompose ? Visibility.Visible : Visibility.Collapsed;
             var text = _draft == null ? string.Empty : _draft.Text;
             _updatingInput = true;
@@ -148,6 +165,13 @@ namespace YouTube
             ErrorText.Text = error;
             ErrorText.Visibility = string.IsNullOrEmpty(error) ? Visibility.Collapsed : Visibility.Visible;
             BrowserSignInButton.Visibility = _draft != null && _draft.NeedsBrowserSignIn ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void ComposerRoot_Tapped(object sender, TappedRoutedEventArgs e)
+        {
+            if (!IsGuest) return;
+            e.Handled = true;
+            SignInPrompt.Stops();
         }
 
         private void CommentInput_TextChanged(object sender, TextChangedEventArgs e)
@@ -198,7 +222,7 @@ namespace YouTube
         private async void SendCommentAsync()
         {
             var draft = _draft;
-            if (!CanCompose || draft == null || draft.Sending || string.IsNullOrWhiteSpace(draft.Text)) return;
+            if (!CanCompose || IsGuest || draft == null || draft.Sending || string.IsNullOrWhiteSpace(draft.Text)) return;
             var text = draft.Text;
             draft.Sending = true;
             draft.Error = string.Empty;

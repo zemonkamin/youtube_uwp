@@ -49,7 +49,7 @@
     <value>Λογαριασμοί</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Δεν ήταν δυνατή η φόρτωση των λογαριασμών</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Εμφάνιση</value>
@@ -172,7 +172,7 @@
     <value>Ταξίδια και εκδηλώσεις</value>
   </data>
   <data name="CategoryVideoblogging" xml:space="preserve">
-    <value>Βιντεομπλόγκ</value>
+    <value>Vlog</value>
   </data>
   <data name="CategoryVideoGames" xml:space="preserve">
     <value>Βιντεοπαιχνίδια</value>
@@ -286,7 +286,7 @@
     <value>Αποτυχία αναπαραγωγής βίντεο: {0}</value>
   </data>
   <data name="FromSubscriptions" xml:space="preserve">
-    <value>Από συνδρομές</value>
+    <value>Από εγγραφές</value>
   </data>
   <data name="GlassEffect" xml:space="preserve">
     <value>Εφέ γυαλιού</value>
@@ -340,7 +340,7 @@
     <value>Η φόρτωση απέτυχε</value>
   </data>
   <data name="Loc_0Subscribers0Videos_Text.Text" xml:space="preserve">
-    <value>0 συνδρομητές • 0 βίντεο</value>
+    <value>0 εγγεγραμμένοι • 0 βίντεο</value>
   </data>
   <data name="Loc_About_Text.Text" xml:space="preserve">
     <value>Σχετικά</value>
@@ -451,7 +451,7 @@
     <value>...περισσότερα</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>Οι νέες ενημερώσεις από τις συνδρομές σας θα εμφανίζονται εδώ.</value>
+    <value>Οι νέες ενημερώσεις από τις εγγραφές σας θα εμφανίζονται εδώ.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
     <value>Δεν βρέθηκαν σχόλια.</value>
@@ -535,7 +535,7 @@
     <value>Αναζήτηση στο YouTube</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Προεπισκόπηση αναζήτησης</value>
+    <value>Προεπισκόπηση κατά τη μετακίνηση</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Αποστολή ειδοποιήσεων</value>
@@ -544,10 +544,10 @@
     <value>Ρυθμίσεις</value>
   </data>
   <data name="Loc_Share_Text.Text" xml:space="preserve">
-    <value>Κοινή χρήση</value>
+    <value>Κοινοποίηση</value>
   </data>
   <data name="Loc_ShareVia_Text.Text" xml:space="preserve">
-    <value>Κοινή χρήση μέσω...</value>
+    <value>Κοινοποίηση μέσω...</value>
   </data>
   <data name="Loc_Shorts_Text.Text" xml:space="preserve">
     <value>Shorts</value>
@@ -559,13 +559,13 @@
     <value>Εμφάνιση κωδικού QR</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Εμφάνιση μικρογραφίας βίντεο κατά την αναζήτηση</value>
+    <value>Εμφάνιση μικρογραφίας κατά τη μετακίνηση στο βίντεο</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Εγγραφή</value>
   </data>
   <data name="Loc_Subscriptions_Text.Text" xml:space="preserve">
-    <value>Συνδρομές</value>
+    <value>Εγγραφές</value>
   </data>
   <data name="Loc_Subtitles_Text.Text" xml:space="preserve">
     <value>Υπότιτλοι</value>
@@ -580,7 +580,7 @@
     <value>Τύπος</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>Κατάργηση εγγραφής</value>
+    <value>Απεγγραφή</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>Κωδικός επαλήθευσης</value>
@@ -655,7 +655,7 @@
     <value>Οι ειδοποιήσεις απέτυχαν</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>Οι νέες ενημερώσεις από τις συνδρομές σας θα εμφανίζονται εδώ.</value>
+    <value>Οι νέες ενημερώσεις από τις εγγραφές σας θα εμφανίζονται εδώ.</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
     <value>Συνδεθείτε για να δείτε τις ειδοποιήσεις YouTube.</value>
@@ -670,7 +670,7 @@
     <value>Δεν έχετε συνδεθεί</value>
   </data>
   <data name="Off" xml:space="preserve">
-    <value>Απενεργοποιημένο</value>
+    <value>Ανενεργό</value>
   </data>
   <data name="OK" xml:space="preserve">
     <value>OK</value>
@@ -697,7 +697,7 @@
     <value>Το αναγνωριστικό λίστας αναπαραγωγής είναι κενό</value>
   </data>
   <data name="PlaylistUpdateFailed" xml:space="preserve">
-    <value>Δεν ήταν δυνατή η ενημέρωση του playlist</value>
+    <value>Δεν ήταν δυνατή η ενημέρωση της λίστας αναπαραγωγής</value>
   </data>
   <data name="QrCode" xml:space="preserve">
     <value>Κωδικός QR</value>
@@ -739,7 +739,7 @@
     <value>Επιλέξτε λογαριασμό</value>
   </data>
   <data name="SelectPlaylist" xml:space="preserve">
-    <value>Επιλέξτε playlist</value>
+    <value>Επιλέξτε λίστα αναπαραγωγής</value>
   </data>
   <data name="SettingsLanguageEnglish.Content" xml:space="preserve">
     <value>Αγγλικά</value>
@@ -763,10 +763,10 @@
     <value>Προεπιλογή συστήματος</value>
   </data>
   <data name="ShareShortDescription" xml:space="preserve">
-    <value>Κοινή χρήση αυτού του YouTube Short</value>
+    <value>Κοινοποίηση αυτού του YouTube Short</value>
   </data>
   <data name="ShareVideoDescription" xml:space="preserve">
-    <value>Κοινή χρήση αυτού του βίντεο YouTube</value>
+    <value>Κοινοποίηση αυτού του βίντεο YouTube</value>
   </data>
   <data name="Shorts" xml:space="preserve">
     <value>Shorts</value>
@@ -793,7 +793,7 @@
     <value>Συνδεθείτε για να παρακολουθήσετε Shorts.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Διαφημιστικά τμήματα στη γραμμή αναζήτησης</value>
+    <value>Διαφημιστικά τμήματα στη γραμμή προόδου</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Εμφάνιση έγχρωμων περιοχών SponsorBlock</value>
@@ -802,16 +802,16 @@
     <value>Εγγραφή</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
-    <value>συνδρομητές</value>
+    <value>εγγεγραμμένοι</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>συνδρομητές</value>
+    <value>εγγεγραμμένοι</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
-    <value>συνδρομητής</value>
+    <value>εγγεγραμμένος</value>
   </data>
   <data name="SubscribersVideosFormat" xml:space="preserve">
-    <value>{0} συνδρομητές • {1} βίντεο</value>
+    <value>{0} εγγεγραμμένοι • {1} βίντεο</value>
   </data>
   <data name="SubscriptionFailed" xml:space="preserve">
     <value>Η εγγραφή απέτυχε</value>
@@ -916,7 +916,7 @@
     <value>Μεταφόρτωσε ένα βίντεο «{0}»</value>
   </data>
   <data name="VideoAddedToPlaylistFormat" xml:space="preserve">
-    <value>Το βίντεο προστέθηκε στο «{0}»</value>
+    <value>Το βίντεο προστέθηκε στη λίστα «{0}»</value>
   </data>
   <data name="VideoFew" xml:space="preserve">
     <value>βίντεο</value>
@@ -928,7 +928,7 @@
     <value>Δεν ήταν δυνατή η φόρτωση του βίντεο. Ο σύνδεσμος μπορεί να έχει λήξει ή η μορφή να μην υποστηρίζεται.</value>
   </data>
   <data name="VideoLoadingTimedOut" xml:space="preserve">
-    <value>Η φόρτωση του βίντεο έληξε. Ελέγξτε τη σύνδεσή σας στο Internet.</value>
+    <value>Έληξε το χρονικό όριο φόρτωσης του βίντεο. Ελέγξτε τη σύνδεσή σας στο Internet.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
     <value>βίντεο</value>
@@ -940,7 +940,7 @@
     <value>Σφάλμα αναπαραγωγής βίντεο. Δοκιμάστε να επιλέξετε χαμηλότερη ποιότητα.</value>
   </data>
   <data name="VideoRemovedFromPlaylistFormat" xml:space="preserve">
-    <value>Το βίντεο αφαιρέθηκε από το «{0}»</value>
+    <value>Το βίντεο καταργήθηκε από τη λίστα «{0}»</value>
   </data>
   <data name="VideosCountFormat" xml:space="preserve">
     <value>{0} βίντεο</value>
@@ -982,16 +982,16 @@
     <value>Εκκαθάριση</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Εκκαθάριση</value>
+    <value>Διαγραφή</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Ακύρωση</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Λειτουργία περιβάλλοντος</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Θόλωση των τρεχόντων χρωμάτων του βίντεο γύρω από το player</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1006,7 +1006,7 @@
     <value>Αρχική</value>
   </data>
   <data name="DiscordStatusSubscriptions" xml:space="preserve">
-    <value>Συνδρομές</value>
+    <value>Εγγραφές</value>
   </data>
   <data name="DiscordStatusSearch" xml:space="preserve">
     <value>Αναζήτηση...</value>
@@ -1051,10 +1051,10 @@
     <value>Εμφάνιση της γραμμής αναζήτησης στο κέντρο</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
-    <value>Μίνι πρόγραμμα αναπαραγωγής πάντα μπροστά</value>
+    <value>Μίνι player πάντα μπροστά</value>
   </data>
   <data name="DesktopMiniPlayerWindowDescription" xml:space="preserve">
-    <value>Άνοιγμα του μίνι προγράμματος αναπαραγωγής σε ξεχωριστό παράθυρο πάντα μπροστά</value>
+    <value>Άνοιγμα του μίνι player σε ξεχωριστό παράθυρο, πάντα μπροστά</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableMobile" xml:space="preserve">
     <value>Δεν είναι διαθέσιμο στα Windows 10 Mobile</value>
@@ -1069,13 +1069,13 @@
     <value>Σύνδεση στο πρόγραμμα περιήγησης</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Χρήση αυτού του λογαριασμού για αναπαραγωγή</value>
+    <value>Χρήση αυτού του λογαριασμού για αναπαραγωγή και προτάσεις στην Αρχική</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Συνδεθήκατε · Αποσύνδεση</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Συνδεθείτε στη σελίδα του Google, επιστρέψτε στο YouTube και πατήστε OK.</value>
+    <value>Συνδεθείτε στη σελίδα της Google, επιστρέψτε στο YouTube και πατήστε OK.</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
     <value>Ολοκληρώστε πρώτα τη σύνδεση στο Google.</value>
@@ -1136,5 +1136,659 @@
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Σε οριζόντια προβολή σε Windows υπολογιστή και Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Χρονοδιακόπτης ύπνου</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Τέλος βίντεο</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Σταθερή ένταση</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Ενεργό</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Κεφάλαια</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Μεταγραφή</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Με περισσότερες επαναλήψεις</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Μέγεθος γραμματοσειράς</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Χρώμα γραμματοσειράς</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Χρώμα φόντου</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Αδιαφάνεια φόντου</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Επαναφορά</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Απλές</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Άσπρο</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Κίτρινο</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Πράσινο</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Κυανό</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Μπλε</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Ματζέντα</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Κόκκινο</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Μαύρο</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Κεφάλαια</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Εμφάνιση μεταγραφής</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Περισσότερες ενέργειες</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Αναίρεση</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Παύση</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Αναπαραγωγή</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Αποθήκευση για Παρακολούθηση αργότερα</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Αποθήκευση στη λίστα αναπαραγωγής</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Παρακολούθηση αργότερα</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Σήμερα</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Όλα</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Βίντεο</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Αναρτήσεις</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Πίσω</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Αναζήτηση</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Κοινοποίηση</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>περισσότερα</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Κορυφαία</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Νεότερα</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Περισσότερα βίντεο</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Αυτόματη αναπαραγωγή</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Η αυτόματη αναπαραγωγή είναι ενεργή</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Η αυτόματη αναπαραγωγή είναι ανενεργή</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Αυτόματη μετάφραση</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Προηγούμενο βίντεο</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Επόμενο βίντεο</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Πλήρης οθόνη</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Περισσότερα</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Κανονική</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Διαβάστε περισσότερα</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Σε αυτό το βίντεο</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Εγγραφήκατε</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Απεγγραφή</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Δεν μου αρέσει</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Κατάργηση επισήμανσης "δεν μου αρέσει"</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Περιγραφή</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Αποθήκευση</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Λίστες αναπαραγωγής</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Βίντεο</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Ιστορικό</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>προβολές</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Φίλτρα αναζήτησης</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Τύπος</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Διάρκεια</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Ημερομηνία μεταφόρτωσης</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Προτεραιότητα</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Λειτουργίες</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Όλα</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Βίντεο</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Κανάλια</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Λίστες αναπαραγωγής</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Κάτω από 3 λεπτά</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3-20 λεπτά</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Πάνω από 20 λεπτά</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Σήμερα</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Αυτήν την εβδομάδα</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Αυτόν το μήνα</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Φέτος</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Συνάφεια</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Δημοτικότητα</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Υπότιτλοι</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Τοποθεσία</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Αγοράστηκε</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Γενικά</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Αναπαραγωγή</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Τα δεδομένα σας στο YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Βοήθεια</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Όλα</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Πρόσφατες μεταφορτώσεις</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Μη διαθέσιμο βίντεο</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Απολαύστε τα αγαπημένα σας βίντεο</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Συνδεθείτε για να αποκτήσετε πρόσβαση σε βίντεο που σας αρέσουν ή τα έχετε αποθηκεύσει</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Μην χάσετε τα νέα βίντεο</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Συνδεθείτε για να δείτε ενημερώσεις από τα αγαπημένα σας κανάλια στο YouTube</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Συνδεθείτε με τον λογαριασμό του προγράμματος περιήγησης για να βλέπετε τις ίδιες προτάσεις με το youtube.com.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Ο χρονοδιακόπτης ύπνου έληξε. Πατήστε για να συνεχίσετε την παρακολούθηση.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} λεπτά</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Επανάληψη βίντεο</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η φόρτωση της μεταγραφής.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Μετάδοση σε τηλεόραση</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Στην τηλεόραση, ανοίξτε το YouTube και μεταβείτε στις Ρυθμίσεις &gt; Σύνδεση με κωδικό τηλεόρασης. Πληκτρολογήστε εδώ τον κωδικό που εμφανίζεται.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Κωδικός τηλεόρασης (12 ψηφία)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Ο κωδικός τηλεόρασης δεν είναι έγκυρος. Ελέγξτε τα 12 ψηφία και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η σύνδεση με την τηλεόραση. Δοκιμάστε ξανά.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Αναπαραγωγή σε: {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Ανοίξτε το YouTube στην τηλεόραση για να ξεκινήσετε.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Αποσύνδεση</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Διαγραφή αυτής της τηλεόρασης</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Στιλ υποτίτλων</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Γραμματοσειρά</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Χωρίς πατούρες</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Με πατούρες</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Σταθερού πλάτους</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Δεν με ενδιαφέρει</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Να μην προτείνεται το κανάλι</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Το βίντεο καταργήθηκε</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Δεν θα σας προτείνουμε ξανά βίντεο από αυτό το κανάλι</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>Το YouTube δεν δέχτηκε το αίτημα. Δοκιμάστε ξανά.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Αναπαραγωγή ως επόμενο στην ουρά</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Το βίντεο προστέθηκε στην ουρά</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Αποθήκευση βίντεο σε…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Ζωντανά</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Όλες οι εγγραφές</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>Α-Ω</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Νέα δραστηριότητα</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Πιο σχετικά</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Δεν με ενδιαφέρει</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Προβολή καναλιού</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} «μου αρέσει»</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} «δεν μου αρέσει»</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Απαντήσεις</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Πατήστε για ξεκλείδωμα</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Αναπαραγωγή τώρα</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Οι υπότιτλοι είναι ανενεργοί</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Υπότιτλοι ενεργοί: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Απενεργοποίηση υποτίτλων</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Χρονισμός υποτίτλων</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Επόμενο σε {0}</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Ελαχιστοποίηση</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Κλείδωμα οθόνης</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Επανάληψη βίντεο</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Αυτόματη ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Ποιότητα για το τρέχον βίντεο</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Αυτόματη (προτείνεται)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Προσαρμόζεται για να σας προσφέρει την καλύτερη εμπειρία για τις συνθήκες σας</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Υψηλότερη ποιότητα εικόνας</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Χρησιμοποιεί περισσότερα δεδομένα</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Εξοικονόμηση δεδομένων</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Χαμηλότερη ποιότητα εικόνας</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Για προχωρημένους</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Επιλέξτε συγκεκριμένη ανάλυση</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Αυτή η επιλογή ισχύει μόνο για το τρέχον βίντεο. Για να αλλάξετε την ποιότητα για όλα τα βίντεο, μεταβείτε στην ενότητα Εσείς &gt; Ρυθμίσεις.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 ώρα</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Αναζήτηση στο βίντεο</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Οι υπότιτλοι δεν είναι διαθέσιμοι</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Δημοσιεύτηκε</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Εναλλαγή λογαριασμού</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Λογαριασμός Google</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Προβολή καναλιού</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Τα βίντεό σας</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>Παρακολουθήσατε {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Νέα λίστα αναπαραγωγής</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Επιλέξτε τίτλο</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Δημιουργία</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Η λίστα αναπαραγωγής δημιουργήθηκε</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η δημιουργία της λίστας αναπαραγωγής</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Ιδιωτική</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Μη καταχωρισμένη</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Δημόσια</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Προστέθηκαν πρόσφατα</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Αναζήτηση στο ιστορικό παρακολούθησης</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Κατάργηση από το ιστορικό παρακολούθησης</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Καταργήθηκε από το ιστορικό παρακολούθησης</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Διαχείριση όλου του ιστορικού</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Μεταφορτώθηκε: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Ειδοποιήσεις</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Ιδιωτική</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Οποιαδήποτε</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Οποτεδήποτε</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Ζωντανά</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Εφαρμογή</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Κατάργηση από το ιστορικό αναζήτησης</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Εξοικονόμηση δεδομένων</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Παρασκήνιο και λήψεις</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Αγορές και συνδρομές μέλους</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Χρεώσεις και πληρωμές</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Απόρρητο</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Προτιμήσεις βίντεο και ήχου</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Βοήθεια και πολιτική</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>Όροι Παροχής Υπηρεσιών του YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>από {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>Το YouTube δεν δέχεται αυτήν τη στιγμή τη σύνδεση αυτής της συσκευής. Αν το πρόβλημα συνεχιστεί, συνδεθείτε ξανά.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Επιλέξτε πώς θα συνδεθείτε στον Λογαριασμό σας Google.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Προτείνεται</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Email και κωδικός πρόσβασης</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Λειτουργούν όλα: οι ίδιες προτάσεις με το YouTube, καθώς και σχόλια, δημοσκοπήσεις και ειδοποιήσεις.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Συνέχεια με email και κωδικό πρόσβασης</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Εισάγετε τον κωδικό πρόσβασής σας στη σελίδα της Google. Η εφαρμογή δεν έχει πρόσβαση σε αυτόν.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Συνδεθείτε με άλλο τηλέφωνο, χωρίς να πληκτρολογήσετε εδώ τον κωδικό πρόσβασής σας. Χρησιμοποιείται η σύνδεση του YouTube για τηλεοράσεις, η οποία έχει περιορισμούς:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Οι προτάσεις και οι κατηγορίες προέρχονται από το YouTube για τηλεοράσεις και μπορεί να διαφέρουν από την επίσημη εφαρμογή.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Δεν μπορείτε να γράψετε σχόλια ή να ψηφίσετε σε δημοσκοπήσεις.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Οι ειδοποιήσεις εμφανίζουν μόνο νέα βίντεο από τις εγγραφές σας.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Χρήση του κωδικού QR</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Εναλλακτικά, μεταβείτε στη διεύθυνση youtube.com/activate σε άλλη συσκευή και εισαγάγετε αυτόν τον κωδικό:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Σύνδεση με άλλον τρόπο</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Συνδεθείτε για να χρησιμοποιήσετε αυτήν τη λειτουργία.</value>
   </data>
 </root>

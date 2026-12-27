@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -36,7 +36,7 @@ namespace YouTube
     public sealed partial class Video
     {
         private void ExtractRelatedVideosFromJson(
-            Windows.Data.Json.IJsonValue value,
+            YouTube.Json.IJsonValue value,
             List<RelatedVideoCardItem> videos
         )
         {
@@ -45,7 +45,7 @@ namespace YouTube
         }
 
         private void ExtractRelatedVideosFromJson(
-            Windows.Data.Json.IJsonValue value,
+            YouTube.Json.IJsonValue value,
             List<RelatedVideoCardItem> videos,
             ref int visitedNodes
         )
@@ -57,7 +57,7 @@ namespace YouTube
 
             visitedNodes++;
 
-            if (value.ValueType == Windows.Data.Json.JsonValueType.Object)
+            if (value.ValueType == YouTube.Json.JsonValueType.Object)
             {
                 var obj = value.GetObject();
 
@@ -79,7 +79,7 @@ namespace YouTube
                     }
                 }
             }
-            else if (value.ValueType == Windows.Data.Json.JsonValueType.Array)
+            else if (value.ValueType == YouTube.Json.JsonValueType.Array)
             {
                 var arr = value.GetArray();
                 for (int i = 0; i < arr.Count; i++)
@@ -206,12 +206,8 @@ namespace YouTube
                 return;
             }
 
-            var index = GetCurrentPlaylistIndex();
-            var canPrevious = !string.IsNullOrWhiteSpace(currentPlaylistId) && index > 0;
-            var canNext = !string.IsNullOrWhiteSpace(currentPlaylistId)
-                && index >= 0
-                && index + 1 < _playlistQueue.Count;
-
+            var canPrevious = HasPreviousInPlaylist || _watchedBefore.Count > 0;
+            var canNext = !_offlineMode && (PlayQueue.HasItems || HasNextInPlaylist || GetNextRelatedVideo() != null);
             CustomVideoPlayer.SetSystemMediaNavigationEnabled(canPrevious, canNext);
         }
 
@@ -385,9 +381,13 @@ namespace YouTube
                 return;
             }
 
+            // The player names the position when it knows that the video broke off there; it counts
+            // those attempts itself.
+            var brokeOffAt = e as TimeSpan?;
+
             // A dead CDN host can emit several state changes while the replacement is opening.
             // Keep those events from starting overlapping MediaPlayer source swaps.
-            if ((DateTime.UtcNow - _lastPlaybackRecoveryUtc) < TimeSpan.FromSeconds(30))
+            if (brokeOffAt == null && (DateTime.UtcNow - _lastPlaybackRecoveryUtc) < TimeSpan.FromSeconds(30))
             {
                 System.Diagnostics.Debug.WriteLine("[Video] Playback URL recovery suppressed by cooldown");
                 return;
@@ -396,7 +396,7 @@ namespace YouTube
             _playbackRecoveryInProgress = true;
             _lastPlaybackRecoveryUtc = DateTime.UtcNow;
             var recoveryVideoId = currentVideoId;
-            var resumePosition = CustomVideoPlayer.CurrentPlaybackPosition;
+            var resumePosition = brokeOffAt ?? CustomVideoPlayer.CurrentPlaybackPosition;
             var actualHeight = _readyHeight;
 
             try
@@ -417,6 +417,7 @@ namespace YouTube
                 CustomVideoPlayer.PrepareResumeAfterSourceReload(resumePosition, true);
                 CustomVideoPlayer.BeginSourceLoading();
                 InvalidatePlaybackUrlCaches(recoveryVideoId);
+                PlaybackResolver.ForgetVisitorCheck();
 
                 var freshResponse = await PostInnertubeJsonAsync(
                     "player", BuildPlayerPayload(recoveryVideoId));
@@ -435,8 +436,11 @@ namespace YouTube
             {
                 System.Diagnostics.Debug.WriteLine(
                     "[Video] Playback URL recovery failed: " + ex.Message);
-                if (CustomVideoPlayer != null)
-                    CustomVideoPlayer.EndSourceLoading();
+                if (CustomVideoPlayer != null && IsStillCurrentVideo(recoveryVideoId))
+                {
+                    if (brokeOffAt != null) CustomVideoPlayer.ShowBrokenEnd();
+                    else CustomVideoPlayer.EndSourceLoading();
+                }
             }
             finally
             {
@@ -454,10 +458,6 @@ namespace YouTube
             if (string.IsNullOrWhiteSpace(videoId) || (_watchHistoryReporter != null && _historyReportedVideoId == videoId))
                 return Task.FromResult(false);
             StopWatchHistoryReporting();
-            Config.LoadUserToken();
-            if (string.IsNullOrWhiteSpace(Config.UserToken) && !YouTube.Innertube.WebAccountSession.IsSignedIn)
-                return Task.FromResult(false);
-
             _historyReportedVideoId = videoId;
             _watchHistoryReporter = new YouTube.Innertube.WatchHistoryReporter(videoId, () =>
             {
@@ -487,17 +487,17 @@ namespace YouTube
             if (CustomVideoPlayer != null && CustomVideoPlayer.IsLivePlayback) return;
             // MediaEnded is raised directly by MediaPlayer now, so this path continues to work
             // while DispatcherTimer is throttled in the background / mini-player.
-            await SwitchPlaylistRelativeAsync(1, "auto-advance");
+            await PlayNextAsync(false, "auto-advance");
         }
 
         private async void CustomVideoPlayer_NextRequested(object sender, object e)
         {
-            await SwitchPlaylistRelativeAsync(1, "SMTC next");
+            await PlayNextAsync(true, "next");
         }
 
         private async void CustomVideoPlayer_PreviousRequested(object sender, object e)
         {
-            await SwitchPlaylistRelativeAsync(-1, "SMTC previous");
+            await PlayPreviousAsync();
         }
 
         // The watch queue for the current playlist / mix. YouTube returns it inside the same
@@ -691,7 +691,7 @@ namespace YouTube
             }
         }
 
-        private string FindFirstShelfHeaderTitle(Windows.Data.Json.IJsonValue value, int depth)
+        private string FindFirstShelfHeaderTitle(YouTube.Json.IJsonValue value, int depth)
         {
             if (value == null || depth > 24)
             {
@@ -770,7 +770,7 @@ namespace YouTube
         // trusted. Everything without that playlistId is a related video and must be ignored —
         // that is exactly what used to leak into the queue.
         private void CollectTvPlaylistQueue(
-            Windows.Data.Json.IJsonValue value,
+            YouTube.Json.IJsonValue value,
             string playlistId,
             int depth,
             List<RelatedVideoCardItem> target
@@ -791,7 +791,7 @@ namespace YouTube
         }
 
         private void CollectTvPlaylistTiles(
-            Windows.Data.Json.IJsonValue value,
+            YouTube.Json.IJsonValue value,
             string playlistId,
             int depth,
             List<KeyValuePair<int, RelatedVideoCardItem>> target

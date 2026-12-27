@@ -49,7 +49,7 @@ Versjon {0}</value>
     <value>Kontoer</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Kunne ikke laste kontoer</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Utseende</value>
@@ -58,10 +58,10 @@ Versjon {0}</value>
     <value>Lydspor</value>
   </data>
   <data name="Auto" xml:space="preserve">
-    <value>Auto</value>
+    <value>Automatisk</value>
   </data>
   <data name="AutoTranslate" xml:space="preserve">
-    <value>Automatisk oversettelse &gt;</value>
+    <value>Oversett automatisk &gt;</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>&lt; Tilbake</value>
@@ -112,7 +112,7 @@ Versjon {0}</value>
     <value>Skrekk</value>
   </data>
   <data name="CategoryHowtoStyle" xml:space="preserve">
-    <value>Slik gjør du og stil</value>
+    <value>Veiledninger og stil</value>
   </data>
   <data name="CategoryLearning" xml:space="preserve">
     <value>Læring</value>
@@ -295,7 +295,7 @@ Versjon {0}</value>
     <value>Gjør navigasjonsfeltene uskarpe</value>
   </data>
   <data name="HistoryLoadFailed" xml:space="preserve">
-    <value>Kunne ikke laste historikk</value>
+    <value>Kunne ikke laste loggen</value>
   </data>
   <data name="HistorySignIn" xml:space="preserve">
     <value>Logg på for å se seerloggen din</value>
@@ -355,13 +355,13 @@ Versjon {0}</value>
     <value>Lydspor</value>
   </data>
   <data name="Loc_Auto_Text.Text" xml:space="preserve">
-    <value>Auto</value>
+    <value>Automatisk</value>
   </data>
   <data name="Loc_AutoFullscreenInLandscape_Text.Text" xml:space="preserve">
     <value>Automatisk fullskjerm i liggende retning</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>Bakgrunnsvarsler fra YouTube-varsler</value>
+    <value>Bakgrunnsvarsler fra YouTube</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>Kanal</value>
@@ -400,10 +400,10 @@ Versjon {0}</value>
     <value>Frekvens</value>
   </data>
   <data name="Loc_History_Text.Text" xml:space="preserve">
-    <value>Historikk</value>
+    <value>Logg</value>
   </data>
   <data name="Loc_Home_Text.Text" xml:space="preserve">
-    <value>Hjem</value>
+    <value>Startside</value>
   </data>
   <data name="Loc_Information_Text.Text" xml:space="preserve">
     <value>Informasjon</value>
@@ -430,7 +430,7 @@ Versjon {0}</value>
     <value>Laster mer...</value>
   </data>
   <data name="Loc_LoadingMoreHistory_Text.Text" xml:space="preserve">
-    <value>Laster mer historikk...</value>
+    <value>Laster mer av loggen...</value>
   </data>
   <data name="Loc_LoadingMoreResults_Text.Text" xml:space="preserve">
     <value>Laster flere resultater...</value>
@@ -463,7 +463,7 @@ Versjon {0}</value>
     <value>Ingen data</value>
   </data>
   <data name="Loc_NoHistoryYet_Text.Text" xml:space="preserve">
-    <value>Ingen historikk ennå</value>
+    <value>Ingen logg ennå</value>
   </data>
   <data name="Loc_None_Text.Text" xml:space="preserve">
     <value>Ingen</value>
@@ -535,7 +535,7 @@ Versjon {0}</value>
     <value>Søk på YouTube</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Forhåndsvisning ved søking</value>
+    <value>Forhåndsvisning ved spoling</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Send varsler</value>
@@ -559,7 +559,7 @@ Versjon {0}</value>
     <value>Vis QR-kode</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Vis videominiatyr under søking</value>
+    <value>Vis miniatyrbilde av videoen ved spoling</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Abonner</value>
@@ -568,7 +568,7 @@ Versjon {0}</value>
     <value>Abonnementer</value>
   </data>
   <data name="Loc_Subtitles_Text.Text" xml:space="preserve">
-    <value>Undertekster</value>
+    <value>Teksting</value>
   </data>
   <data name="Loc_TrendingSearches_Text.Text" xml:space="preserve">
     <value>Populære søk</value>
@@ -580,7 +580,7 @@ Versjon {0}</value>
     <value>Type</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>Avslutt abonnement</value>
+    <value>Si opp</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>Bekreftelseskode</value>
@@ -595,7 +595,7 @@ Versjon {0}</value>
     <value>Se kanal</value>
   </data>
   <data name="Loc_Views_Text.Text" xml:space="preserve">
-    <value>Visninger</value>
+    <value>Avspillinger</value>
   </data>
   <data name="Loc_You_Text.Text" xml:space="preserve">
     <value>Deg</value>
@@ -613,7 +613,7 @@ Versjon {0}</value>
     <value>Pålogging vellykket! Omdirigerer...</value>
   </data>
   <data name="MeSignIn" xml:space="preserve">
-    <value>Logg på for å se historikken og spillelistene dine</value>
+    <value>Logg på for å se loggen og spillelistene dine</value>
   </data>
   <data name="Mix" xml:space="preserve">
     <value>Mix</value>
@@ -763,7 +763,7 @@ Versjon {0}</value>
     <value>Systemstandard</value>
   </data>
   <data name="ShareShortDescription" xml:space="preserve">
-    <value>Del denne YouTube Short</value>
+    <value>Del denne YouTube Short-videoen</value>
   </data>
   <data name="ShareVideoDescription" xml:space="preserve">
     <value>Del denne YouTube-videoen</value>
@@ -793,7 +793,7 @@ Versjon {0}</value>
     <value>Logg på for å se Shorts.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Annonsesegmenter på søkelinjen</value>
+    <value>Annonsesegmenter på tidslinjen</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Vis fargede SponsorBlock-områder</value>
@@ -832,7 +832,7 @@ Versjon {0}</value>
     <value>Gjenopprett normal forskyvning (0,00 s)</value>
   </data>
   <data name="Subtitles" xml:space="preserve">
-    <value>Undertekster</value>
+    <value>Teksting</value>
   </data>
   <data name="SyncFormat" xml:space="preserve">
     <value>Synkronisering: {0}</value>
@@ -856,7 +856,7 @@ Versjon {0}</value>
     <value>I dag</value>
   </data>
   <data name="TrendingComedySketches" xml:space="preserve">
-    <value>Komediesketsjer</value>
+    <value>Humorsketsjer</value>
   </data>
   <data name="TrendingCookingRecipes" xml:space="preserve">
     <value>Matoppskrifter</value>
@@ -898,10 +898,10 @@ Versjon {0}</value>
     <value>Kunne ikke laste Shorts.</value>
   </data>
   <data name="UnablePlayShort" xml:space="preserve">
-    <value>Kan ikke spille av denne Short</value>
+    <value>Kan ikke spille av denne Short-videoen</value>
   </data>
   <data name="UnablePlayShortPeriod" xml:space="preserve">
-    <value>Kan ikke spille av denne Short.</value>
+    <value>Kan ikke spille av denne Short-videoen.</value>
   </data>
   <data name="Unknown" xml:space="preserve">
     <value>Ukjent</value>
@@ -982,16 +982,16 @@ Versjon {0}</value>
     <value>Tøm</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Tøm</value>
+    <value>Slett</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Avbryt</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Stemningslys rundt videoen</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Vis uskarpe farger fra den gjeldende videoen rundt spilleren</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1003,7 +1003,7 @@ Versjon {0}</value>
     <value>Windows 10 Mobile</value>
   </data>
   <data name="DiscordStatusHome" xml:space="preserve">
-    <value>Hjem</value>
+    <value>Startside</value>
   </data>
   <data name="DiscordStatusSubscriptions" xml:space="preserve">
     <value>Abonnementer</value>
@@ -1015,7 +1015,7 @@ Versjon {0}</value>
     <value>Nedlastinger</value>
   </data>
   <data name="DiscordStatusHistory" xml:space="preserve">
-    <value>Historikk</value>
+    <value>Logg</value>
   </data>
   <data name="DiscordStatusNotifications" xml:space="preserve">
     <value>Varsler</value>
@@ -1027,7 +1027,7 @@ Versjon {0}</value>
     <value>Konto</value>
   </data>
   <data name="DiscordStatusLogin" xml:space="preserve">
-    <value>Logg på for å se historikken og spillelistene dine</value>
+    <value>Logg på for å se loggen og spillelistene dine</value>
   </data>
   <data name="DiscordStatusSearchFormat" xml:space="preserve">
     <value>Søker: {0}</value>
@@ -1069,7 +1069,7 @@ Versjon {0}</value>
     <value>Pålogging i nettleseren</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Bruk denne kontoen til avspilling</value>
+    <value>Bruk denne kontoen til avspilling og anbefalinger på startsiden</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Pålogget · Logg av</value>
@@ -1096,7 +1096,7 @@ Versjon {0}</value>
     <value>YouTube tillater ikke kommentarer på denne videoen.</value>
   </data>
   <data name="CommentBrowserSignInRequired" xml:space="preserve">
-    <value>Logg inn i nettleseren for å skrive kommentarer.</value>
+    <value>Logg på i nettleseren for å skrive kommentarer.</value>
   </data>
   <data name="CommentOwnAuthor" xml:space="preserve">
     <value>Du</value>
@@ -1126,7 +1126,7 @@ Versjon {0}</value>
     <value>Gå til direktesendingen</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
-    <value>Vis antall mislikinger</value>
+    <value>Vis antall «liker ikke»</value>
   </data>
   <data name="ShowDislikeCountDescription" xml:space="preserve">
     <value>Anslag fra Return YouTube Dislike</value>
@@ -1136,5 +1136,659 @@ Versjon {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>I liggende visning på Windows-PC og Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Stabilt volum</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Transkripsjon</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Spilt av på nytt flest ganger</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Vis transkripsjonen</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Flere handlinger</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Angre</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Sett på pause</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Spill av</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Lagre i Se senere</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Lagre i spilleliste</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Se senere</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>I dag</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Videoer</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Innlegg</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Tilbake</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Søk</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>mer</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Topp</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Nyeste</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Flere videoer</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Autoavspilling er på</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Autoavspilling er av</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Oversett automatisk</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Forrige video</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Neste video</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Mer</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Les mer</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>I denne videoen</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Abonnerer</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Si opp</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Liker ikke</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Fjern «liker ikke»</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Beskrivelse</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Lagre</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Spillelister</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Videoer</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Logg</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>avspillinger</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Søkefiltre</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Varighet</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Opplastingsdato</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Prioriter</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Funksjoner</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Videoer</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Kanaler</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Spillelister</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Under 3 minutter</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3–20 minutter</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Over 20 minutter</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>I dag</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Denne uken</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Denne måneden</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>I år</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Relevans</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Popularitet</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Teksting</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Plassering</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Kjøpt</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Generelt</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Avspilling</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Dataene dine i YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Hjelp</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Nylig lastet opp</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Videoen er ikke tilgjengelig</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Logg på</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Kos deg med favorittvideoene dine</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Logg på for å få tilgang til videoer du har likt eller lagret</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Logg på</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Ikke gå glipp av nye videoer</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Logg på for å se oppdateringer fra favorittkanalene dine på YouTube</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Logg på med nettleserkontoen din for å se de samme anbefalingene som på youtube.com.</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Innsovningstidtaker</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Innsovningstidtakeren er utløpt. Trykk for å se videre.</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Slutten av videoen</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Gjenta videoen</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>På</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Kapitler</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Kunne ikke laste transkripsjonen.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Cast til TV</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Åpne YouTube på TV-en og gå til Innstillinger &gt; Koble til med TV-kode. Skriv inn koden som vises, her.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>TV-kode (12 sifre)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Koble til</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>TV-koden er ikke gyldig. Sjekk de 12 sifrene og prøv på nytt.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Kunne ikke koble til TV-en. Prøv på nytt.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Spilles av på {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Åpne YouTube på TV-en for å starte.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Koble fra</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Glem denne TV-en</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Tekstingsstil</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Skriftstørrelse</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Skrifttype</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Skriftfarge</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Bakgrunnsfarge</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Bakgrunnens opasitet</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Tilbakestill</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Uten seriffer</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Med seriffer</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Fast bredde</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Uformell</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Hvit</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Gul</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Grønn</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Cyan</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Blå</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Rød</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Svart</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Kapitler</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Ikke interessert</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Ikke anbefal kanalen</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Videoen er fjernet</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Vi anbefaler deg ikke flere videoer fra denne kanalen</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube godtok ikke forespørselen. Prøv på nytt.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Spill av som neste i køen</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Videoen er lagt til i køen</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Lagre videoen i …</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Direkte</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Alle abonnementer</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A–Å</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Ny aktivitet</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Mest relevante</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Ikke interessert</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Se kanalen</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} liker</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} liker ikke</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Svar</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Trykk for å låse opp</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Spill av nå</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Autoavspilling</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Teksting er av</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Teksting er på: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Slå av teksting</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Tidsjustering av teksting</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Neste video om {0}</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minimer</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Fullskjerm</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Lås skjermen</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Gjenta videoen</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Automatisk ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Kvalitet for gjeldende video</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Automatisk (anbefalt)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Justeres for å gi deg den beste opplevelsen under dine forhold</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Høyere bildekvalitet</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Bruker mer data</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Datasparing</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Lavere bildekvalitet</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Avansert</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Velg en bestemt oppløsning</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Dette valget gjelder bare for denne videoen. For å endre kvaliteten for alle videoer, gå til Deg &gt; Innstillinger.</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 time</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Søk i videoen</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Teksting er ikke tilgjengelig</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Publisert</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Bytt konto</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google-konto</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Se kanalen</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Videoene dine</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} sett</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Ny spilleliste</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Velg en tittel</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Opprett</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Spillelisten er opprettet</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Kunne ikke opprette spillelisten</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Ikke oppført</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Offentlig</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Nylig lagt til</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Søk i seerloggen</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Fjern fra seerloggen</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Fjernet fra seerloggen</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Administrer hele loggen</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Lastet opp: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Varsler</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Når som helst</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Direkte</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Bruk</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Fjern fra søkeloggen</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Datasparing</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Bakgrunn og nedlastinger</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Kjøp og medlemskap</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Fakturering og betaling</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Personvern</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Video- og lydinnstillinger</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Hjelp og retningslinjer</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTubes vilkår for bruk</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>av {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube godtar ikke påloggingen på denne enheten akkurat nå. Hvis dette fortsetter, må du logge på igjen.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Velg hvordan du vil logge på Google-kontoen din.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Anbefalt</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>E-postadresse og passord</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Alt fungerer: de samme anbefalingene som på YouTube, pluss kommentarer, avstemninger og varsler.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Fortsett med e-postadresse og passord</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Du skriver inn passordet på Googles egen side. Appen har ikke tilgang til det.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Logg på med en annen telefon uten å skrive inn passordet her. Dette bruker YouTube-påloggingen for TV-er og har begrensninger:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Anbefalinger og kategorier kommer fra YouTube for TV-er og kan avvike fra den offisielle appen.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Du kan ikke skrive kommentarer eller stemme i avstemninger.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Varsler viser bare nye videoer fra abonnementene dine.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Bruk QR-koden</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Eller gå til youtube.com/activate på en annen enhet og skriv inn denne koden:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Logg på på en annen måte</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Logg på for å bruke denne funksjonen.</value>
   </data>
 </root>

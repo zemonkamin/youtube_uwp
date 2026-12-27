@@ -43,119 +43,76 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        <DataTemplate x:Key="ShortCommentThreadTemplate">
-            <StackPanel Margin="0,10,0,10" HorizontalAlignment="Stretch">
-                <Grid HorizontalAlignment="Stretch">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid Width="36" Height="36" Margin="0,0,10,0" VerticalAlignment="Top">
-                        <Ellipse Fill="{ThemeResource AvatarPlaceholderBrush}"/>
-                        <Ellipse DataContextChanged="CommentAuthorImage_DataContextChanged"
-                                 Loaded="CommentAuthorImage_Loaded">
-                            <Ellipse.Fill>
-                                <ImageBrush Stretch="UniformToFill"/>
-                            </Ellipse.Fill>
-                        </Ellipse>
-                    </Grid>
-                    <StackPanel Grid.Column="1" HorizontalAlignment="Stretch">
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                            <TextBlock Text="{Binding Author}"
-                                       FontSize="13" FontWeight="Bold"
-                                       Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                       TextTrimming="CharacterEllipsis"/>
-                            <TextBlock Text="{Binding PublishedAt}"
-                                       Margin="8,0,0,0" FontSize="12"
-                                       Foreground="{ThemeResource AppMutedTextBrush}"/>
-                        </StackPanel>
-                        <RichTextBlock Margin="0,4,0,0" FontSize="14" FontFamily="{StaticResource CommentFont}"
-                                       Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                       IsTextSelectionEnabled="False"
-                                       Loaded="CommentTextRichTextBlock_Loaded"
-                                       Tag="{Binding Text}" TextWrapping="Wrap"/>
-                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                            <Image Width="17" Height="17"
-                                   local:ThemeAsset.Path="Assets/player/like.png"/>
-                            <TextBlock Text="{Binding LikeCount}"
-                                       Margin="6,0,0,0"
-                                       FontSize="12"
-                                       VerticalAlignment="Center"
-                                       Foreground="{ThemeResource AppSecondaryTextBrush}"/>
-                            <Image Width="17" Height="17" Margin="14,0,0,0"
-                                   local:ThemeAsset.Path="Assets/player/dislike.png"/>
-                        </StackPanel>
+        <DataTemplate x:Key="ShortCommentTemplate">
+            <Grid Margin="16,12,16,0" HorizontalAlignment="Stretch">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="36"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Ellipse Width="24" Height="24" HorizontalAlignment="Left" VerticalAlignment="Top"
+                         Fill="{ThemeResource AvatarPlaceholderBrush}"/>
+                <Ellipse Width="24" Height="24" HorizontalAlignment="Left" VerticalAlignment="Top"
+                         DataContextChanged="CommentAuthorImage_DataContextChanged"
+                         Loaded="CommentAuthorImage_Loaded">
+                    <Ellipse.Fill><ImageBrush Stretch="UniformToFill"/></Ellipse.Fill>
+                </Ellipse>
+                <StackPanel Grid.Column="1">
+                    <TextBlock FontFamily="{StaticResource RobotoFont}" Text="{Binding AuthorLine}" FontSize="12" TextTrimming="CharacterEllipsis"
+                               Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+                    <RichTextBlock Margin="0,3,0,0" FontSize="14" LineHeight="20"
+                                   FontFamily="{StaticResource CommentFont}"
+                                   Foreground="{ThemeResource AppPrimaryTextBrush}"
+                                   IsTextSelectionEnabled="False"
+                                   Loaded="CommentTextRichTextBlock_Loaded"
+                                   DataContextChanged="CommentTextRichTextBlock_DataContextChanged"
+                                   MaxLines="{Binding TextMaxLines}"
+                                   Tag="{Binding Text}" TextWrapping="Wrap" Visibility="{Binding TextVisibility}"/>
+                    <local:CommentPicture />
+                    <Button Style="{StaticResource CardButtonStyle}" Visibility="{Binding ReadMoreVisibility}"
+                            Click="CommentReadMore_Click" Margin="0" HorizontalAlignment="Left">
+                        <TextBlock FontFamily="{StaticResource RobotoFont}" Text="{Binding ReadMoreText}" Padding="0,4,16,4" FontSize="14"
+                                   Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+                    </Button>
+                    <StackPanel Orientation="Horizontal" Height="36">
+                        <Image Width="16" Height="16" local:ThemeAsset.Path="Assets/player/like.png"/>
+                        <TextBlock FontFamily="{StaticResource RobotoFont}" Text="{Binding LikeCount}" Margin="6,0,0,0" MinWidth="18" FontSize="12"
+                                   VerticalAlignment="Center" Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                        <Image Width="16" Height="16" Margin="14,0,0,0" local:ThemeAsset.Path="Assets/player/dislike.png"/>
                     </StackPanel>
-                </Grid>
-
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="ShortCommentThreadTemplate">
+            <StackPanel HorizontalAlignment="Stretch">
+                <ContentControl Content="{Binding}" IsTabStop="False" ContentTemplate="{StaticResource ShortCommentTemplate}"
+                                  HorizontalContentAlignment="Stretch"/>
+                <ItemsControl ItemsSource="{Binding Replies}" Margin="36,0,0,0"
+                              ItemTemplate="{StaticResource ShortCommentTemplate}">
+                    <ItemsControl.ItemContainerStyle>
+                        <Style TargetType="ContentPresenter">
+                            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                        </Style>
+                    </ItemsControl.ItemContainerStyle>
+                </ItemsControl>
                 <Button Style="{StaticResource CardButtonStyle}"
                         Visibility="{Binding RepliesButtonVisibility}"
-                        Margin="46,8,0,0" Padding="0"
+                        Margin="52,0,0,4" Padding="0,8"
                         HorizontalAlignment="Left"
                         Click="CommentRepliesButton_Click">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="{Binding RepliesText}" Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                   FontSize="13" FontWeight="SemiBold"
-                                   VerticalAlignment="Center"/>
-                        <Image Width="16" Height="16" Margin="8,0,0,0"
-                               Stretch="Uniform" VerticalAlignment="Center"
-                               local:ThemeAsset.Path="Assets/down_arrow.png"/>
+                        <TextBlock Text="{Binding RepliesButtonText}" FontSize="14"
+                                   FontFamily="{StaticResource RobotoMediumFont}"
+                                   Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                        <TextBlock Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="11"
+                                   Margin="8,1,0,0" VerticalAlignment="Center"
+                                   Foreground="{ThemeResource AppPrimaryTextBrush}"/>
                     </StackPanel>
                 </Button>
                 <local:AndroidLoadingRing Width="20" Height="20"
-                                          Margin="46,8,0,0"
+                                          Margin="52,8,0,0"
                                           HorizontalAlignment="Left"
                                           IsActive="{Binding RepliesLoadingActive}"
                                           Visibility="{Binding RepliesLoadingVisibility}"/>
-
-                <ItemsControl ItemsSource="{Binding Replies}" Margin="30,4,0,0">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Grid Margin="0,8,0,8" HorizontalAlignment="Stretch">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid Width="34" Height="34" Margin="0,0,10,0" VerticalAlignment="Top">
-                                    <Ellipse Fill="{ThemeResource AvatarPlaceholderBrush}"/>
-                                    <Ellipse DataContextChanged="CommentAuthorImage_DataContextChanged"
-                                             Loaded="CommentAuthorImage_Loaded">
-                                        <Ellipse.Fill>
-                                            <ImageBrush Stretch="UniformToFill"/>
-                                        </Ellipse.Fill>
-                                    </Ellipse>
-                                </Grid>
-                                <StackPanel Grid.Column="1" HorizontalAlignment="Stretch">
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                                        <TextBlock Text="{Binding Author}"
-                                                   FontWeight="Bold"
-                                                   Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                                   TextTrimming="CharacterEllipsis"/>
-                                        <TextBlock Text="{Binding PublishedAt}"
-                                                   Margin="8,0,0,0" FontSize="12"
-                                                   Foreground="{ThemeResource AppMutedTextBrush}"/>
-                                    </StackPanel>
-                                    <RichTextBlock Margin="0,4,0,0" FontSize="14" FontFamily="{StaticResource CommentFont}"
-                                                   Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                                   IsTextSelectionEnabled="False"
-                                                   Loaded="CommentTextRichTextBlock_Loaded"
-                                                   Tag="{Binding Text}" TextWrapping="Wrap"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                                        <Image Width="17" Height="17"
-                                               local:ThemeAsset.Path="Assets/player/like.png"/>
-                                        <TextBlock Text="{Binding LikeCount}"
-                                                   Margin="6,0,0,0"
-                                                   FontSize="12"
-                                                   VerticalAlignment="Center"
-                                                   Foreground="{ThemeResource AppSecondaryTextBrush}"/>
-                                        <Image Width="17" Height="17" Margin="14,0,0,0"
-                                               local:ThemeAsset.Path="Assets/player/dislike.png"/>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Grid>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
             </StackPanel>
         </DataTemplate>
     </Page.Resources>
@@ -168,7 +125,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="0"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="52"/>
+            <RowDefinition Height="48"/>
         </Grid.RowDefinitions>
 
         <local:Navbar Canvas.ZIndex="30" Grid.Column="0" Grid.ColumnSpan="2" x:Name="navbar" Grid.Row="0" Visibility="Collapsed"/>
@@ -182,6 +139,11 @@
                     <TranslateTransform x:Name="SwipeContentTransform"/>
                 </Grid.RenderTransform>
 
+                <!-- Shrinks to the top while a sheet is open. -->
+                <Grid>
+                <Grid.RenderTransform>
+                    <ScaleTransform x:Name="VideoScale"/>
+                </Grid.RenderTransform>
                 <local:CustomShortsPlayer x:Name="ShortsPlayer"/>
 
                 <!-- Preview layers. The thumbnail of a short is derivable from its id, so the
@@ -192,6 +154,8 @@
                        Stretch="UniformToFill"
                        IsHitTestVisible="False"
                        Visibility="Collapsed"/>
+
+                </Grid>
 
                 <Image x:Name="PrevPreviewImage"
                        Stretch="UniformToFill"
@@ -209,167 +173,111 @@
                     </Image.RenderTransform>
                 </Image>
 
-                <Grid x:Name="TopActionsPanel"
-                      HorizontalAlignment="Stretch"
-                      VerticalAlignment="Top"
-                      Margin="12,10,12,0"
-                      IsHitTestVisible="True">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-
-                    <Button x:Name="SearchTopButton"
-                            Grid.Column="1"
-                            Style="{StaticResource ShortsIconButtonStyle}"
-                            Width="34"
-                            Height="34"
-                            Margin="0,0,12,0"
-                            Click="SearchTopButton_Click">
+                <StackPanel x:Name="TopActionsPanel"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top">
+                    <Button x:Name="SearchTopButton" Style="{StaticResource ShortsIconButtonStyle}"
+                            Width="48" Height="48" Margin="0" Click="SearchTopButton_Click">
                         <Image local:ThemeAsset.Path="Assets/Dark/search.png" Width="24" Height="24" Stretch="Uniform"/>
                     </Button>
-
-                    <Button x:Name="ShortsSettingsButton"
-                            Grid.Column="2"
-                            Style="{StaticResource ShortsIconButtonStyle}"
-                            Width="34"
-                            Height="34"
-                            Margin="0,0,12,0"
-                            Click="ShortsSettingsButton_Click">
-                        <Image local:ThemeAsset.Path="Assets/Dark/player/settings.png" Width="22" Height="22" Stretch="Uniform"/>
-                    </Button>
-
-                    <Button x:Name="MoreTopButton"
-                            Grid.Column="3"
-                            Style="{StaticResource ShortsIconButtonStyle}"
-                            Width="34"
-                            Height="34"
-                            Click="MoreTopButton_Click">
+                    <Button x:Name="MoreTopButton" Style="{StaticResource ShortsIconButtonStyle}"
+                            Width="48" Height="48" Margin="0" Click="MoreTopButton_Click">
                         <Image local:ThemeAsset.Path="Assets/Dark/more.png" Width="24" Height="24" Stretch="Uniform"/>
                     </Button>
-                </Grid>
+                </StackPanel>
 
                 <Grid x:Name="GestureLayer"
                       Background="Transparent"
-                      Margin="0,52,76,20"
+                      Margin="0,52,64,24"
                       PointerPressed="GestureLayer_PointerPressed"
                       PointerMoved="GestureLayer_PointerMoved"
                       PointerReleased="GestureLayer_PointerReleased"
                       PointerCanceled="GestureLayer_PointerCanceled"/>
 
-                <Grid x:Name="MetadataOverlay"
-                      VerticalAlignment="Bottom"
-                      HorizontalAlignment="Stretch"
-                      Margin="14,0,82,16"
-                      IsHitTestVisible="True">
-                    <StackPanel>
-                        <Grid x:Name="ChannelHeaderPanel"
-                              Height="34"
-                              Margin="0,0,0,6"
-                              Background="Transparent"
-                              Tapped="ChannelHeaderPanel_Tapped">
+                <StackPanel x:Name="MetadataOverlay"
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Stretch"
+                            Margin="16,0,72,18">
+                    <Grid Height="32" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid x:Name="ChannelHeaderPanel" Background="Transparent" Tapped="ChannelHeaderPanel_Tapped">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="42"/>
-                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="32"/>
+                                <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-
-                            <Grid Width="30" Height="30" VerticalAlignment="Center">
-                                <Ellipse Fill="{ThemeResource AvatarPlaceholderBrush}"/>
-                                <Ellipse x:Name="ChannelAvatarEllipse">
-                                    <Ellipse.Fill>
-                                        <ImageBrush x:Name="ChannelAvatarBrush" Stretch="UniformToFill"/>
-                                    </Ellipse.Fill>
-                                </Ellipse>
-                            </Grid>
-
+                            <Ellipse Fill="{ThemeResource AvatarPlaceholderBrush}"/>
+                            <Ellipse x:Name="ChannelAvatarEllipse">
+                                <Ellipse.Fill>
+                                    <ImageBrush x:Name="ChannelAvatarBrush" Stretch="UniformToFill"/>
+                                </Ellipse.Fill>
+                            </Ellipse>
                             <TextBlock x:Name="ChannelNameText"
                                        Grid.Column="1"
-                                       Text=""
                                        Foreground="White"
                                        FontSize="14"
-                                       FontWeight="SemiBold"
+                                       FontFamily="{StaticResource RobotoMediumFont}"
                                        TextTrimming="CharacterEllipsis"
+                                       MaxWidth="160"
                                        VerticalAlignment="Center"
                                        Margin="8,0,0,0"/>
                         </Grid>
-
-                        <TextBlock x:Name="ShortTitleText"
-                                   Text=""
-                                   Foreground="White"
-                                   FontSize="12"
-                                   TextWrapping="Wrap"
-                                   TextTrimming="CharacterEllipsis"
-                                   IsHitTestVisible="False"
-                                   MaxLines="2"/>
-                    </StackPanel>
-                </Grid>
+                        <Button x:Name="SubscribePill" Grid.Column="1" Style="{StaticResource ShortsIconButtonStyle}"
+                                Height="32" Margin="8,0,0,0" Visibility="Collapsed" Click="SubscribePill_Click">
+                            <Grid Height="32">
+                                <Rectangle x:Name="SubscribePillShape" RadiusX="16" RadiusY="16" Fill="White"/>
+                                <TextBlock x:Name="SubscribePillText" Margin="12,0,12,0" FontSize="12"
+                                           FontFamily="{StaticResource RobotoMediumFont}" VerticalAlignment="Center" Foreground="Black"/>
+                            </Grid>
+                        </Button>
+                    </Grid>
+                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ShortTitleText"
+                               Foreground="White"
+                               FontSize="14"
+                               LineHeight="18"
+                               TextTrimming="CharacterEllipsis"
+                               MaxLines="1"
+                               Tapped="ShortTitleText_Tapped"/>
+                </StackPanel>
 
                 <StackPanel x:Name="RightButtonsPanel"
                             Orientation="Vertical"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Bottom"
-                            Margin="0,0,12,18">
-                    <StackPanel HorizontalAlignment="Center">
-                        <Button x:Name="LikeButton"
-                                Style="{StaticResource ShortsIconButtonStyle}"
-                                Width="34"
-                                Height="34"
-                                Click="LikeButton_Click">
+                            Margin="0,0,0,64">
+                    <StackPanel Height="60" Width="72">
+                        <Button x:Name="LikeButton" Style="{StaticResource ShortsIconButtonStyle}" Width="72" Height="36" Margin="0" Click="LikeButton_Click">
                             <Image x:Name="LikeIconImage" local:ThemeAsset.Path="Assets/Dark/player/like.png" Width="24" Height="24"/>
                         </Button>
-                        <TextBlock x:Uid="Loc_Like_Text" x:Name="LikeCountText"
-                                   Margin="0,2,0,0"
-                                   Foreground="White"
-                                   FontSize="11"
-                                   HorizontalAlignment="Center"/>
+                        <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="LikeCountText" Foreground="White" FontSize="12" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="72"/>
                     </StackPanel>
-
-                    <StackPanel HorizontalAlignment="Center" Margin="0,14,0,0">
-                        <Button x:Name="DislikeButton"
-                                Style="{StaticResource ShortsIconButtonStyle}"
-                                Width="34"
-                                Height="34"
-                                Click="DislikeButton_Click">
+                    <StackPanel x:Name="DislikeCell" Visibility="Collapsed" Height="60" Width="72">
+                        <Button x:Name="DislikeButton" Style="{StaticResource ShortsIconButtonStyle}" Width="72" Height="36" Margin="0" Click="DislikeButton_Click">
                             <Image x:Name="DislikeIconImage" local:ThemeAsset.Path="Assets/Dark/player/dislike.png" Width="24" Height="24"/>
                         </Button>
-                        <TextBlock x:Name="DislikeCountText"
-                                   Margin="0,2,0,0" Foreground="White"
-                                   FontSize="11" HorizontalAlignment="Center"
-                                   Visibility="Collapsed" />
+                        <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DislikeCountText" Foreground="White" FontSize="12" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="72"/>
                     </StackPanel>
-
-                    <StackPanel HorizontalAlignment="Center" Margin="0,14,0,0">
-                        <Button x:Name="CommentsButton"
-                                Style="{StaticResource ShortsIconButtonStyle}"
-                                Width="34"
-                                Height="34"
-                                Click="CommentsButton_Click">
+                    <StackPanel Height="60" Width="72">
+                        <Button x:Name="CommentsButton" Style="{StaticResource ShortsIconButtonStyle}" Width="72" Height="36" Margin="0" Click="CommentsButton_Click">
                             <Image local:ThemeAsset.Path="Assets/Dark/player/comments.png" Width="24" Height="24"/>
                         </Button>
-                        <TextBlock x:Uid="Loc_Comments_Text" x:Name="CommentCountText"
-                                   Visibility="Collapsed"
-                                   Margin="0,2,0,0"
-                                   Foreground="White"
-                                   FontSize="11"
-                                   HorizontalAlignment="Center"/>
+                        <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="CommentCountText" Foreground="White" FontSize="12" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="72"/>
                     </StackPanel>
-
-                    <StackPanel HorizontalAlignment="Center" Margin="0,14,0,0">
-                        <Button x:Name="SendButton"
-                                Style="{StaticResource ShortsIconButtonStyle}"
-                                Width="34"
-                                Height="34"
-                                Click="SendButton_Click">
+                    <StackPanel x:Name="SaveCell" Height="60" Width="72">
+                        <Button x:Name="SaveButton" Style="{StaticResource ShortsIconButtonStyle}" Width="72" Height="36" Margin="0" Click="SaveButton_Click">
+                            <Image local:ThemeAsset.Path="Assets/Dark/save.png" Width="24" Height="24"/>
+                        </Button>
+                        <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Save_Text" Foreground="White" FontSize="12" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="72"/>
+                    </StackPanel>
+                    <StackPanel Height="60" Width="72">
+                        <Button x:Name="SendButton" Style="{StaticResource ShortsIconButtonStyle}" Width="72" Height="36" Margin="0" Click="SendButton_Click">
                             <Image local:ThemeAsset.Path="Assets/Dark/player/send.png" Width="24" Height="24"/>
                         </Button>
-                        <TextBlock x:Uid="Loc_Share_Text"
-                                   Visibility="Collapsed"
-                                   Margin="0,2,0,0"
-                                   Foreground="White"
-                                   FontSize="11"
-                                   HorizontalAlignment="Center"/>
+                        <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Share_Text" Foreground="White" FontSize="11" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="72"/>
                     </StackPanel>
                 </StackPanel>
             </Grid>
@@ -387,7 +295,7 @@
                                           VerticalAlignment="Center"/>
             </Grid>
 
-            <TextBlock x:Name="EmptyMessageText"
+            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="EmptyMessageText"
                        Text=""
                        Foreground="White"
                        FontSize="16"
@@ -415,57 +323,73 @@
                     Canvas.ZIndex="101"
                     VerticalAlignment="Bottom"
                     HorizontalAlignment="Stretch"
-                    MaxHeight="390"
-                    Margin="10,0,10,8"
+                    Background="{ThemeResource AppBackgroundBrush}"
+                    CornerRadius="12,12,0,0"
                     Visibility="Collapsed" OverlayElementName="ShortsOverlayGrid" HandleHeight="36" HandleTapped="CommentsDragArea_Tapped" HandlePointerPressed="CommentsDragArea_PointerPressed" HandlePointerMoved="CommentsDragArea_PointerMoved" HandlePointerReleased="CommentsDragArea_PointerReleased">
                 <local:BottomSheet.RenderTransform>
                     <TranslateTransform x:Name="CommentsBottomSheetTransform" Y="400"/>
                 </local:BottomSheet.RenderTransform>
 
                 <Grid>
-                    <Grid Margin="16,0,16,16">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
-
-                        <TextBlock x:Uid="Loc_Comments_Text" x:Name="CommentsSheetTitle"
-                                   Grid.Row="0"
-                                   Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                   FontSize="17"
-                                   FontWeight="SemiBold"
-                                   Margin="0,0,0,10"/>
-
-                        <Grid Grid.Row="1">
-                            <ScrollViewer x:Name="CommentsScrollViewer"
-                                          HorizontalScrollBarVisibility="Disabled"
-                                          HorizontalScrollMode="Disabled"
-                                          VerticalScrollBarVisibility="Auto">
-                                <StackPanel>
-                                <local:CommentComposer x:Name="ShortCommentComposer"
-                                                       CommentPosted="ShortCommentComposer_CommentPosted"/>
-                                <ItemsControl x:Name="CommentsItemsControl"
-                                              ItemTemplate="{StaticResource ShortCommentThreadTemplate}"/>
-                                </StackPanel>
-                            </ScrollViewer>
-
-                            <Grid x:Name="CommentsLoadingPanel" Background="{ThemeResource AppSurfaceAltBrush}" Visibility="Collapsed">
-                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <local:AndroidLoadingRing x:Name="CommentsLoadingRing"
-                                                              IsActive="False"
-                                                              Visibility="Collapsed"
-                                                              Width="36"
-                                                              Height="36"
-                                                              HorizontalAlignment="Center"/>
-                                    <TextBlock x:Uid="Loc_LoadingComments_Text"
-                                               Foreground="{ThemeResource AppSecondaryTextBrush}"
-                                               FontSize="14"
-                                               Margin="0,12,0,0"
-                                               HorizontalAlignment="Center"/>
-                                </StackPanel>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Height="44" Margin="0,-6,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Uid="Loc_Comments_Text" FontSize="18" FontFamily="{StaticResource RobotoBoldFont}"
+                                       Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="CommentsSheetCount" FontSize="14" Margin="12,0,0,1" VerticalAlignment="Bottom"
+                                       Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+                        </StackPanel>
+                        <Button Style="{StaticResource ShortsIconButtonStyle}" HorizontalAlignment="Right"
+                                Width="48" Height="48" Margin="0" Click="SheetCloseButton_Click">
+                            <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                       Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                        </Button>
+                    </Grid>
+                    <Border Grid.Row="1" BorderBrush="{ThemeResource AppDividerBrush}" BorderThickness="0,1,0,0">
+                        <Grid>
+                            <ListView x:Name="CommentsItemsControl" SelectionMode="None" IsItemClickEnabled="False"
+                                      ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollMode="Disabled"
+                                      ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                      ItemTemplate="{StaticResource ShortCommentThreadTemplate}">
+                                <ListView.ItemContainerTransitions>
+                                    <TransitionCollection />
+                                </ListView.ItemContainerTransitions>
+                                <ListView.ItemsPanel>
+                                    <ItemsPanelTemplate><ItemsStackPanel CacheLength="1" /></ItemsPanelTemplate>
+                                </ListView.ItemsPanel>
+                                <ListView.ItemContainerStyle>
+                                    <Style TargetType="ListViewItem">
+                                        <Setter Property="IsTabStop" Value="False" />
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ListViewItem">
+                                                    <ContentPresenter HorizontalContentAlignment="Stretch" />
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ListView.ItemContainerStyle>
+                                <ListView.Footer>
+                                    <Grid Height="56">
+                                        <local:AndroidLoadingRing x:Name="CommentsMoreRing" Width="28" Height="28"
+                                                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                  IsActive="{Binding IsLoading}" Visibility="{Binding LoadingVisibility}" />
+                                    </Grid>
+                                </ListView.Footer>
+                            </ListView>
+                            <Grid x:Name="CommentsLoadingPanel" Background="{ThemeResource AppBackgroundBrush}" Visibility="Collapsed">
+                                <local:AndroidLoadingRing x:Name="CommentsLoadingRing"
+                                                          IsActive="False"
+                                                          Visibility="Collapsed"
+                                                          Width="32" Height="32" Margin="0,24,0,0"
+                                                          VerticalAlignment="Top"
+                                                          HorizontalAlignment="Center"/>
                             </Grid>
-
-                            <TextBlock x:Uid="Loc_NoCommentsFound_Text" x:Name="CommentsEmptyText"
+                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_NoCommentsFound_Text" x:Name="CommentsEmptyText"
                                        Foreground="{ThemeResource AppSecondaryTextBrush}"
                                        FontSize="14"
                                        TextAlignment="Center"
@@ -474,7 +398,11 @@
                                        VerticalAlignment="Center"
                                        Visibility="Collapsed"/>
                         </Grid>
-                    </Grid>
+                    </Border>
+                    <Border Grid.Row="2" Padding="16,8,16,8" BorderBrush="{ThemeResource AppDividerBrush}" BorderThickness="0,1,0,0">
+                        <local:CommentComposer x:Name="ShortCommentComposer" IsDocked="True"
+                                               CommentPosted="ShortCommentComposer_CommentPosted"/>
+                    </Border>
                 </Grid>
             </local:BottomSheet>
 
@@ -509,7 +437,7 @@
                                                Grid.Column="0"
                                                TextWrapping="Wrap"
                                                Foreground="White"
-                                               FontWeight="SemiBold"
+                                               FontFamily="{StaticResource RobotoMediumFont}"
                                                FontSize="16"
                                                MaxLines="2"
                                                VerticalAlignment="Center"
@@ -541,7 +469,7 @@
                                     </Button>
                                 </Grid>
 
-                                <TextBlock x:Name="ShareChannelText"
+                                <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ShareChannelText"
                                            Foreground="#9F9F9F"
                                            FontSize="14"
                                            Margin="0,0,0,12"/>
@@ -560,7 +488,7 @@
                                                Height="24"
                                                Margin="0,0,16,0"
                                                VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="ShareUrlTextBlock"
+                                        <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ShareUrlTextBlock"
                                                    Grid.Column="1"
                                                    Foreground="White"
                                                    FontSize="14"
@@ -584,7 +512,7 @@
                                             <Border Width="36" Height="36" Background="#373737" CornerRadius="18" VerticalAlignment="Center">
                                                 <Image local:ThemeAsset.Path="Assets/copy.png" Width="24" Height="24" Stretch="Uniform"/>
                                             </Border>
-                                            <TextBlock x:Uid="Loc_CopyLink_Text" Grid.Column="1" Foreground="White" VerticalAlignment="Center" FontSize="16" Margin="16,0,0,0"/>
+                                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_CopyLink_Text" Grid.Column="1" Foreground="White" VerticalAlignment="Center" FontSize="16" Margin="16,0,0,0"/>
                                         </Grid>
                                     </Button>
 
@@ -601,7 +529,7 @@
                                             <Border Width="36" Height="36" Background="#373737" CornerRadius="18" VerticalAlignment="Center">
                                                 <Image local:ThemeAsset.Path="Assets/qr.png" Width="24" Height="24" Stretch="Uniform"/>
                                             </Border>
-                                            <TextBlock x:Uid="Loc_ShowQRCode_Text" Grid.Column="1" Foreground="White" VerticalAlignment="Center" FontSize="16" Margin="16,0,0,0"/>
+                                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_ShowQRCode_Text" Grid.Column="1" Foreground="White" VerticalAlignment="Center" FontSize="16" Margin="16,0,0,0"/>
                                         </Grid>
                                     </Button>
 
@@ -617,7 +545,7 @@
                                             <Border Width="36" Height="36" Background="#373737" CornerRadius="18" VerticalAlignment="Center">
                                                 <Image local:ThemeAsset.Path="Assets/share.png" Width="24" Height="24" Stretch="Uniform"/>
                                             </Border>
-                                            <TextBlock x:Uid="Loc_ShareVia_Text" Grid.Column="1" Foreground="White" VerticalAlignment="Center" FontSize="16" Margin="16,0,0,0"/>
+                                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_ShareVia_Text" Grid.Column="1" Foreground="White" VerticalAlignment="Center" FontSize="16" Margin="16,0,0,0"/>
                                         </Grid>
                                     </Button>
                                 </StackPanel>
@@ -633,40 +561,77 @@
                     Canvas.ZIndex="101"
                     VerticalAlignment="Bottom"
                     HorizontalAlignment="Stretch"
-                    MaxHeight="320"
-                    Margin="10,0,10,8"
+                    Background="{ThemeResource AppBackgroundBrush}"
+                    CornerRadius="12,12,0,0"
                     Visibility="Collapsed" OverlayElementName="ShortsOverlayGrid" HandleHeight="36" HandleTapped="DescriptionDragArea_Tapped" HandlePointerPressed="DescriptionDragArea_PointerPressed" HandlePointerMoved="DescriptionDragArea_PointerMoved" HandlePointerReleased="DescriptionDragArea_PointerReleased">
                 <local:BottomSheet.RenderTransform>
                     <TranslateTransform x:Name="DescriptionBottomSheetTransform" Y="330"/>
                 </local:BottomSheet.RenderTransform>
 
                 <Grid>
-                    <Grid Margin="16,0,16,16">
-                        <ScrollViewer VerticalScrollBarVisibility="Auto">
-                            <StackPanel>
-                                <TextBlock x:Uid="Loc_Description_Text"
-                                           Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                           FontSize="17"
-                                           FontWeight="SemiBold"
-                                           Margin="0,0,0,10"/>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid Height="44" Margin="0,-6,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Uid="Loc_Description_Text" FontSize="18" FontFamily="{StaticResource RobotoBoldFont}"
+                                       Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                        </StackPanel>
+                        <Button Style="{StaticResource ShortsIconButtonStyle}" HorizontalAlignment="Right"
+                                Width="48" Height="48" Margin="0" Click="SheetCloseButton_Click">
+                            <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                       Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                        </Button>
+                    </Grid>
+                    <Border Grid.Row="1" BorderBrush="{ThemeResource AppDividerBrush}" BorderThickness="0,1,0,0">
+                        <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                            <StackPanel Margin="16,16,16,24">
                                 <TextBlock x:Name="DescriptionTitleText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                           FontSize="15"
-                                           FontWeight="SemiBold"
-                                           TextWrapping="Wrap"
-                                           Margin="0,0,0,8"/>
-                                <TextBlock x:Name="DescriptionChannelText"
-                                           Foreground="{ThemeResource AppSecondaryTextBrush}"
-                                           FontSize="13"
-                                           TextWrapping="Wrap"
-                                           Margin="0,0,0,10"/>
-                                <TextBlock x:Name="DescriptionBodyText"
-                                           Foreground="{ThemeResource AppSecondaryTextBrush}"
-                                           FontSize="13"
+                                           FontSize="16" LineHeight="22"
+                                           FontFamily="{StaticResource RobotoBoldFont}"
                                            TextWrapping="Wrap"/>
+                                <Grid Margin="0,16,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Background="{ThemeResource AppSurfaceBrush}" CornerRadius="12" Padding="4,10" Margin="0,0,8,0">
+                                        <StackPanel>
+                                            <TextBlock x:Name="DescriptionLikes" FontSize="16" FontFamily="{StaticResource RobotoBoldFont}" HorizontalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis" Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Likes_Text" FontSize="11" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                                       Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="1" Background="{ThemeResource AppSurfaceBrush}" CornerRadius="12" Padding="4,10" Margin="0,0,8,0">
+                                        <StackPanel>
+                                            <TextBlock x:Name="DescriptionViews" FontSize="16" FontFamily="{StaticResource RobotoBoldFont}" HorizontalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis" Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Views_Text" FontSize="11" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                                       Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="2" Background="{ThemeResource AppSurfaceBrush}" CornerRadius="12" Padding="4,10" Margin="0">
+                                        <StackPanel>
+                                            <TextBlock x:Name="DescriptionDay" FontSize="16" FontFamily="{StaticResource RobotoBoldFont}" HorizontalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis" Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                                            <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DescriptionYear" FontSize="11" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                                       Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                                <Border Background="{ThemeResource AppSurfaceBrush}" CornerRadius="12" Padding="12,10">
+                                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DescriptionBodyText"
+                                               Foreground="{ThemeResource AppPrimaryTextBrush}"
+                                               FontSize="14" LineHeight="20"
+                                               TextWrapping="Wrap"/>
+                                </Border>
                             </StackPanel>
                         </ScrollViewer>
-                    </Grid>
+                    </Border>
                 </Grid>
             </local:BottomSheet>
 
@@ -691,13 +656,13 @@
                                   HorizontalScrollMode="Disabled"
                                   HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Margin="20,0,20,12">
-                        <TextBlock x:Uid="Loc_ShortsLinkHasBeenCopiedToClipboard_Text"
+                        <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_ShortsLinkHasBeenCopiedToClipboard_Text"
                                    x:Name="ShareResultLocalizedCopiedText"
                                    Visibility="Collapsed"/>
                         <TextBlock x:Name="ShareResultTitleText"
                                    Foreground="White"
                                    FontSize="16"
-                                   FontWeight="SemiBold"
+                                   FontFamily="{StaticResource RobotoMediumFont}"
                                    TextWrapping="WrapWholeWords"
                                    Margin="0,0,0,10"/>
 
@@ -715,7 +680,7 @@
                             </Border>
                         </Border>
 
-                        <TextBlock x:Name="ShareResultMessageText"
+                        <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ShareResultMessageText"
                                    Foreground="#CFCFCF"
                                    FontSize="13"
                                    TextWrapping="WrapWholeWords"/>
@@ -725,121 +690,6 @@
             </local:BottomSheet>
 
         <local:Tabbar Grid.Column="0" Grid.ColumnSpan="2" x:Name="tabbar" Grid.Row="2" Canvas.ZIndex="20"/>
-
-        <!-- Compact Shorts settings bottom sheet (quality / speed / optional audio). -->
-        <Grid Grid.Column="0" Grid.ColumnSpan="2" x:Name="ShortsSettingsOverlay"
-              Grid.Row="0"
-              Grid.RowSpan="3"
-              Canvas.ZIndex="100"
-              Background="#80000000"
-              Visibility="Collapsed"
-              Tapped="ShortsSettingsOverlay_Tapped"/>
-
-        <!-- Settings sheet. Same shape as the one on the video page: floating rounded card,
-             drag handle, one full-width row per section. -->
-        <local:BottomSheet Grid.Column="0" Grid.ColumnSpan="2" x:Name="ShortsSettingsSheet"
-              Grid.Row="0"
-              Grid.RowSpan="3"
-              Canvas.ZIndex="101"
-              VerticalAlignment="Bottom"
-              HorizontalAlignment="Stretch"
-              MaxHeight="240"
-              Margin="10,0,10,10"
-              Visibility="Collapsed" OverlayElementName="ShortsOverlayGrid" HandleHeight="36" HandleTapped="ShortsSettingsDragArea_Tapped" HandlePointerPressed="ShortsSettingsDragArea_PointerPressed" HandlePointerMoved="ShortsSettingsDragArea_PointerMoved" HandlePointerReleased="ShortsSettingsDragArea_PointerReleased">
-            <local:BottomSheet.RenderTransform>
-                <TranslateTransform x:Name="ShortsSettingsSheetTransform" Y="270"/>
-            </local:BottomSheet.RenderTransform>
-            <Grid>
-            <Grid Margin="20,0,20,20">
-                <!-- Main list -->
-                <StackPanel x:Name="ShortsMainSettingsPanel">
-                    <Button x:Name="ShortsQualityButton"
-                            Background="Transparent"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Stretch"
-                            Padding="0,4,0,4"
-                            Height="Auto"
-                            MinHeight="44"
-                            Margin="0,0,0,4"
-                            Click="ShortsQualityButton_Click">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <Image Grid.Column="0" local:ThemeAsset.Path="Assets/player/quality.png" Width="24" Height="24" Margin="0,0,16,0"/>
-                            <TextBlock x:Uid="Loc_Quality_Text" Grid.Column="1" Foreground="White" VerticalAlignment="Center" FontSize="16"/>
-                            <TextBlock Grid.Column="2" x:Name="ShortsQualityValueText" Foreground="#AAAAAA" VerticalAlignment="Center" FontSize="14" Margin="8,0,0,0"/>
-                            <Image Grid.Column="3" local:ThemeAsset.Path="Assets/Dark/player/skip.png" Width="16" Height="16" Margin="14,0,0,0" Opacity="0.6"/>
-                        </Grid>
-                    </Button>
-
-                    <Button x:Name="ShortsSpeedButton"
-                            Background="Transparent"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Stretch"
-                            Padding="0,4,0,4"
-                            Height="Auto"
-                            MinHeight="44"
-                            Margin="0,0,0,4"
-                            Click="ShortsSpeedButton_Click">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <Image Grid.Column="0" local:ThemeAsset.Path="Assets/player/speed.png" Width="24" Height="24" Margin="0,0,16,0"/>
-                            <TextBlock x:Uid="Loc_PlaybackSpeed_Text" Grid.Column="1" Foreground="White" VerticalAlignment="Center" FontSize="16"/>
-                            <TextBlock Grid.Column="2" x:Name="ShortsSpeedValueText" Foreground="#AAAAAA" VerticalAlignment="Center" FontSize="14" Margin="8,0,0,0"/>
-                            <Image Grid.Column="3" local:ThemeAsset.Path="Assets/Dark/player/skip.png" Width="16" Height="16" Margin="14,0,0,0" Opacity="0.6"/>
-                        </Grid>
-                    </Button>
-
-                    <Button x:Name="ShortsAudioTrackButton"
-                            Background="Transparent"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Stretch"
-                            Padding="0,4,0,4"
-                            Height="Auto"
-                            MinHeight="44"
-                            Margin="0,0,0,4"
-                            Visibility="Collapsed"
-                            Click="ShortsAudioTrackButton_Click">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <Image Grid.Column="0" local:ThemeAsset.Path="Assets/player/speed.png" Width="24" Height="24" Margin="0,0,16,0"/>
-                            <TextBlock x:Uid="Loc_AudioTrack_Text" Grid.Column="1" Foreground="White" VerticalAlignment="Center" FontSize="16"/>
-                            <TextBlock Grid.Column="2" x:Name="ShortsAudioValueText" Foreground="#AAAAAA" VerticalAlignment="Center" FontSize="14" Margin="8,0,0,0"/>
-                            <Image Grid.Column="3" local:ThemeAsset.Path="Assets/Dark/player/skip.png" Width="16" Height="16" Margin="14,0,0,0" Opacity="0.6"/>
-                        </Grid>
-                    </Button>
-
-
-                </StackPanel>
-
-                <!-- Options list for whichever section was opened -->
-                <ScrollViewer x:Name="ShortsSubSettingsPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
-                    <StackPanel>
-                        <TextBlock x:Name="ShortsSubSettingsHeader"
-                                   Foreground="White"
-                                   FontWeight="SemiBold"
-                                   Margin="0,0,0,16"
-                                   FontSize="16"/>
-                        <StackPanel x:Name="ShortsSubOptionsPanel"/>
-                    </StackPanel>
-                </ScrollViewer>
-            </Grid>
-        
-            </Grid></local:BottomSheet>
 
     </Grid>
 </Page>

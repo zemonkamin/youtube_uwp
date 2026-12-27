@@ -49,7 +49,7 @@ namespace YouTube
             if (_enabledCache.HasValue)
                 return _enabledCache.Value;
 
-            var enabled = false;
+            var enabled = true;
             try
             {
                 object raw;
@@ -67,8 +67,7 @@ namespace YouTube
             {
             }
 
-            // Channel avatars add one extra request per card. Keep them opt-in on fresh installs;
-            // an existing saved user choice remains authoritative above.
+            // Shown unless the user switched them off in the settings.
             _enabledCache = enabled;
             return enabled;
         }
@@ -123,7 +122,7 @@ namespace YouTube
         private static void QueueVisibleCardHydration(Image image, string url)
         {
             if (!ResponsiveLayout.IsPhoneDevice || !IsEnabled()
-                || !string.IsNullOrWhiteSpace(url) || image == null)
+                || !string.IsNullOrWhiteSpace(url) || image == null || IsMixCard(image.DataContext))
                 return;
 
             var subscription = image.GetValue(BindingSubscriptionProperty) as AvatarBindingSubscription;
@@ -197,7 +196,7 @@ namespace YouTube
                 image.Source = null;
                 image.Visibility = Visibility.Collapsed;
                 if (host != null)
-                    host.Visibility = Visibility.Visible;
+                    host.Visibility = IsMixCard(image.DataContext) ? Visibility.Collapsed : Visibility.Visible;
                 return;
             }
 
@@ -252,6 +251,20 @@ namespace YouTube
             }
         }
 
+        // A mix belongs to no channel, and youtube.com shows its cards without an avatar. Without
+        // this check the gray placeholder stayed there for good, as if it were still loading.
+        private static bool IsMixCard(object model)
+        {
+            var video = model as VideoCardItem;
+            if (video != null)
+                return Config.IsMixPlaylistId(video.PlaylistId);
+            var related = model as RelatedVideoCardItem;
+            if (related != null)
+                return Config.IsMixPlaylistId(related.playlist_id);
+            var search = model as SearchVideoItem;
+            return search != null && Config.IsMixPlaylistId(search.PlaylistId);
+        }
+
         private static void AttachToCurrentCard(Image image)
         {
             var old = image.GetValue(BindingSubscriptionProperty) as AvatarBindingSubscription;
@@ -302,7 +315,8 @@ namespace YouTube
             if (subscription == null || subscription.Image == null)
                 return;
             if (e != null && !string.IsNullOrEmpty(e.PropertyName)
-                && !string.Equals(e.PropertyName, "ChannelThumbnailUrl", StringComparison.Ordinal))
+                && !string.Equals(e.PropertyName, "ChannelThumbnailUrl", StringComparison.Ordinal)
+                && !string.Equals(e.PropertyName, "channel_thumbnail", StringComparison.Ordinal))
                 return;
 
             var dispatcher = subscription.Dispatcher;
@@ -332,6 +346,9 @@ namespace YouTube
             var video = model as VideoCardItem;
             if (video != null)
                 return video.ChannelThumbnailUrl;
+            var related = model as RelatedVideoCardItem;
+            if (related != null)
+                return related.channel_thumbnail;
             var search = model as SearchVideoItem;
             return search == null ? string.Empty : search.ChannelThumbnailUrl;
         }
@@ -456,7 +473,7 @@ namespace YouTube
             }
         }
 
-        private static string NormalizeUrl(string url, int decodeSize)
+        internal static string NormalizeUrl(string url, int decodeSize)
         {
             if (string.IsNullOrWhiteSpace(url))
                 return string.Empty;

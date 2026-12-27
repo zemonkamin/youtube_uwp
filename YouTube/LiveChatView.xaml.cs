@@ -17,12 +17,15 @@ namespace YouTube
         private string _videoId, _seed;
         private int _generation;
         private bool _following = true;
+        private bool _showAll;
         private ScrollViewer _messagesScroll;
 
         public LiveChatView()
         {
             InitializeComponent();
             ChatTitle.Text = Localization.GetString("LiveChatTitle");
+            App.SetThemeImageSource(ChatModeIcon, "Assets/Dark/player/quality.png");
+            ShowMode();
             MessagesList.ItemsSource = _items;
             Unloaded += (s, e) => Stop();
         }
@@ -34,6 +37,38 @@ namespace YouTube
             _items.Clear(); PinnedMessage.Visibility = Visibility.Collapsed;
             _following = true; ChatNotice.Text = Localization.GetString("LiveChatEmpty"); ChatNotice.Visibility = Visibility.Visible;
             Start();
+        }
+
+        public event EventHandler CloseRequested;
+
+        internal void SetViewers(string count)
+        {
+            ViewersText.Text = count ?? string.Empty;
+            ViewersIcon.Visibility = string.IsNullOrEmpty(count) ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private void ShowMode() { ChatMode.Text = Localization.GetString(_showAll ? "LiveChatAll" : "LiveChatTop"); }
+
+        private void CloseButton_Click(object sender, RoutedEventArgs e)
+        {
+            var handler = CloseRequested;
+            if (handler != null) handler(this, EventArgs.Empty);
+        }
+
+        private void ChatModeButton_Click(object sender, RoutedEventArgs e)
+        {
+            var sheet = new ActionSheet();
+            sheet.AddOption(Localization.GetString("LiveChatTop"), null, !_showAll, () => SetMode(false));
+            sheet.AddOption(Localization.GetString("LiveChatAll"), null, _showAll, () => SetMode(true));
+            sheet.Show();
+        }
+
+        private void SetMode(bool showAll)
+        {
+            if (_showAll == showAll) return;
+            _showAll = showAll;
+            ShowMode();
+            Open(_videoId, _seed);
         }
 
         private void Start()
@@ -60,7 +95,8 @@ namespace YouTube
                         {
                             var initial = await LiveChatService.OpenAsync(_videoId, _seed, cancellation);
                             if (cancellation.IsCancellationRequested || generation != _generation || owner != PlaybackResolver.AccountKey) return;
-                            token = !string.IsNullOrEmpty(initial.AllToken) ? initial.AllToken : initial.Token;
+                            var wanted = _showAll ? initial.AllToken : initial.TopToken;
+                            token = !string.IsNullOrEmpty(wanted) ? wanted : initial.Token;
                             if (string.IsNullOrEmpty(token)) throw new InvalidOperationException("No live chat token");
                             started = true;
                         }

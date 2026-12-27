@@ -49,7 +49,7 @@ Bersyon {0}</value>
     <value>Mga Account</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Hindi ma-load ang mga account</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Hitsura</value>
@@ -67,7 +67,7 @@ Bersyon {0}</value>
     <value>&lt; Bumalik</value>
   </data>
   <data name="CategoryActionAdventure" xml:space="preserve">
-    <value>Action/Adventure</value>
+    <value>Aksyon/Adventure</value>
   </data>
   <data name="CategoryAll" xml:space="preserve">
     <value>Lahat</value>
@@ -79,13 +79,13 @@ Bersyon {0}</value>
     <value>Mga Sasakyan</value>
   </data>
   <data name="CategoryClassics" xml:space="preserve">
-    <value>Classics</value>
+    <value>Mga Klasiko</value>
   </data>
   <data name="CategoryComedy" xml:space="preserve">
-    <value>Comedy</value>
+    <value>Komedya</value>
   </data>
   <data name="CategoryDocumentary" xml:space="preserve">
-    <value>Documentary</value>
+    <value>Dokumentaryo</value>
   </data>
   <data name="CategoryDrama" xml:space="preserve">
     <value>Drama</value>
@@ -94,7 +94,7 @@ Bersyon {0}</value>
     <value>Edukasyon</value>
   </data>
   <data name="CategoryEntertainment" xml:space="preserve">
-    <value>Entertainment</value>
+    <value>Libangan</value>
   </data>
   <data name="CategoryFamily" xml:space="preserve">
     <value>Pamilya</value>
@@ -103,16 +103,16 @@ Bersyon {0}</value>
     <value>Pelikula at Animation</value>
   </data>
   <data name="CategoryForeign" xml:space="preserve">
-    <value>Foreign</value>
+    <value>Banyaga</value>
   </data>
   <data name="CategoryGaming" xml:space="preserve">
     <value>Gaming</value>
   </data>
   <data name="CategoryHorror" xml:space="preserve">
-    <value>Horror</value>
+    <value>Katatakutan</value>
   </data>
   <data name="CategoryHowtoStyle" xml:space="preserve">
-    <value>Howto at Style</value>
+    <value>Paano Gawin at Istilo</value>
   </data>
   <data name="CategoryLearning" xml:space="preserve">
     <value>Pag-aaral</value>
@@ -157,7 +157,7 @@ Bersyon {0}</value>
     <value>Shorts</value>
   </data>
   <data name="CategoryShows" xml:space="preserve">
-    <value>Mga Show</value>
+    <value>Mga Palabas</value>
   </data>
   <data name="CategorySports" xml:space="preserve">
     <value>Sports</value>
@@ -169,10 +169,10 @@ Bersyon {0}</value>
     <value>Mga Trailer</value>
   </data>
   <data name="CategoryTravelEvents" xml:space="preserve">
-    <value>Paglalakbay at Mga Event</value>
+    <value>Paglalakbay at Mga Kaganapan</value>
   </data>
   <data name="CategoryVideoblogging" xml:space="preserve">
-    <value>Videoblogging</value>
+    <value>Vlogging</value>
   </data>
   <data name="CategoryVideoGames" xml:space="preserve">
     <value>Mga video game</value>
@@ -193,7 +193,7 @@ Bersyon {0}</value>
     <value>Hindi ibinigay ang channel</value>
   </data>
   <data name="Comments" xml:space="preserve">
-    <value>Mga komento</value>
+    <value>Mga Komento</value>
   </data>
   <data name="ConfirmSignOutMessage" xml:space="preserve">
     <value>Sigurado ka bang gusto mong mag-sign out?</value>
@@ -256,7 +256,7 @@ Bersyon {0}</value>
     <value>Hindi mada-download ang video na ito</value>
   </data>
   <data name="ErrorCodeFormat" xml:space="preserve">
-    <value>Error Code: {0}</value>
+    <value>Code ng error: {0}</value>
   </data>
   <data name="ErrorFormat" xml:space="preserve">
     <value>Error: {0}</value>
@@ -289,7 +289,7 @@ Bersyon {0}</value>
     <value>Mula sa mga subscription</value>
   </data>
   <data name="GlassEffect" xml:space="preserve">
-    <value>Glass effect</value>
+    <value>Epektong parang salamin</value>
   </data>
   <data name="GlassEffectDescription" xml:space="preserve">
     <value>I-blur ang mga navigation bar</value>
@@ -298,7 +298,7 @@ Bersyon {0}</value>
     <value>Hindi na-load ang history</value>
   </data>
   <data name="HistorySignIn" xml:space="preserve">
-    <value>Mag-sign in para makita ang iyong watch history</value>
+    <value>Mag-sign in para makita ang iyong history ng panonood</value>
   </data>
   <data name="HomeAll" xml:space="preserve">
     <value>Lahat</value>
@@ -307,13 +307,13 @@ Bersyon {0}</value>
     <value>Wika ng app</value>
   </data>
   <data name="LanguageEnglish" xml:space="preserve">
-    <value>English</value>
+    <value>Ingles</value>
   </data>
   <data name="LanguageRestartHint" xml:space="preserve">
     <value>Maa-update agad ang interface.</value>
   </data>
   <data name="LanguageRussian" xml:space="preserve">
-    <value>Russian</value>
+    <value>Ruso</value>
   </data>
   <data name="LanguageSection" xml:space="preserve">
     <value>Wika</value>
@@ -361,13 +361,13 @@ Bersyon {0}</value>
     <value>Awtomatikong full screen sa landscape</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>Mga background toast mula sa mga notification ng YouTube</value>
+    <value>Mga notification ng YouTube sa background</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>Channel</value>
   </data>
   <data name="Loc_Channels_Text.Text" xml:space="preserve">
-    <value>Mga channel</value>
+    <value>Mga Channel</value>
   </data>
   <data name="Loc_CheckYourConnectionAndTryAgain_Text.Text" xml:space="preserve">
     <value>Suriin ang iyong koneksyon at subukan muli</value>
@@ -376,7 +376,7 @@ Bersyon {0}</value>
     <value>Isara</value>
   </data>
   <data name="Loc_Comments_Text.Text" xml:space="preserve">
-    <value>Mga komento</value>
+    <value>Mga Komento</value>
   </data>
   <data name="Loc_CopyLink_Text.Text" xml:space="preserve">
     <value>Kopyahin ang link</value>
@@ -442,7 +442,7 @@ Bersyon {0}</value>
     <value>Nilo-load ang playlist...</value>
   </data>
   <data name="Loc_LogOut_Text.Text" xml:space="preserve">
-    <value>Mag-log out</value>
+    <value>Mag-sign out</value>
   </data>
   <data name="Loc_LooksLikeWeCanTLoadVideosForYou_Text.Text" xml:space="preserve">
     <value>Mukhang hindi namin ma-load ang mga video para sa iyo.</value>
@@ -472,7 +472,7 @@ Bersyon {0}</value>
     <value>Walang notification</value>
   </data>
   <data name="Loc_Notifications_Text.Text" xml:space="preserve">
-    <value>Mga notification</value>
+    <value>Mga Notification</value>
   </data>
   <data name="Loc_NoVideosInThisPlaylist_Text.Text" xml:space="preserve">
     <value>Walang video sa playlist na ito</value>
@@ -481,7 +481,7 @@ Bersyon {0}</value>
     <value>OK</value>
   </data>
   <data name="Loc_Personalized_Text.Text" xml:space="preserve">
-    <value>Personalized</value>
+    <value>Naka-personalize</value>
   </data>
   <data name="Loc_PlaybackSpeed_Text.Text" xml:space="preserve">
     <value>Bilis ng pag-playback</value>
@@ -490,10 +490,10 @@ Bersyon {0}</value>
     <value>Playlist</value>
   </data>
   <data name="Loc_Playlists_Text.Text" xml:space="preserve">
-    <value>Mga playlist</value>
+    <value>Mga Playlist</value>
   </data>
   <data name="Loc_Posts_Text.Text" xml:space="preserve">
-    <value>Mga post</value>
+    <value>Mga Post</value>
   </data>
   <data name="Loc_PreferredShortsQuality_Text.Text" xml:space="preserve">
     <value>Gustong kalidad ng Shorts</value>
@@ -535,7 +535,7 @@ Bersyon {0}</value>
     <value>Maghanap sa YouTube</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Seek preview</value>
+    <value>Preview sa pag-seek</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Magpadala ng mga notification</value>
@@ -565,7 +565,7 @@ Bersyon {0}</value>
     <value>Mag-subscribe</value>
   </data>
   <data name="Loc_Subscriptions_Text.Text" xml:space="preserve">
-    <value>Mga subscription</value>
+    <value>Mga Subscription</value>
   </data>
   <data name="Loc_Subtitles_Text.Text" xml:space="preserve">
     <value>Mga subtitle</value>
@@ -589,13 +589,13 @@ Bersyon {0}</value>
     <value>Video</value>
   </data>
   <data name="Loc_Videos_Text.Text" xml:space="preserve">
-    <value>Mga video</value>
+    <value>Mga Video</value>
   </data>
   <data name="Loc_ViewChannel_Text.Text" xml:space="preserve">
     <value>Tingnan ang channel</value>
   </data>
   <data name="Loc_Views_Text.Text" xml:space="preserve">
-    <value>Mga view</value>
+    <value>Mga Panonood</value>
   </data>
   <data name="Loc_You_Text.Text" xml:space="preserve">
     <value>Ikaw</value>
@@ -721,10 +721,10 @@ Bersyon {0}</value>
     <value>Hindi maipagpalit ang refresh token para sa access token.</value>
   </data>
   <data name="Replies" xml:space="preserve">
-    <value>mga tugon</value>
+    <value>tugon</value>
   </data>
   <data name="RepliesFormat" xml:space="preserve">
-    <value>{0} mga tugon</value>
+    <value>{0} tugon</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>I-save</value>
@@ -742,7 +742,7 @@ Bersyon {0}</value>
     <value>Pumili ng playlist</value>
   </data>
   <data name="SettingsLanguageEnglish.Content" xml:space="preserve">
-    <value>English</value>
+    <value>Ingles</value>
   </data>
   <data name="SettingsLanguageHint.Text" xml:space="preserve">
     <value>Ginagamit ang wika ng Windows bilang default.</value>
@@ -751,7 +751,7 @@ Bersyon {0}</value>
     <value>Wika ng app</value>
   </data>
   <data name="SettingsLanguageRussian.Content" xml:space="preserve">
-    <value>Russian</value>
+    <value>Ruso</value>
   </data>
   <data name="SettingsLanguageSection.Text" xml:space="preserve">
     <value>Wika</value>
@@ -796,16 +796,16 @@ Bersyon {0}</value>
     <value>Mga bahagi ng ad sa seek bar</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
-    <value>Ipakita ang may-kulay na mga saklaw ng SponsorBlock</value>
+    <value>Ipakita ang mga may kulay na segment ng SponsorBlock</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
     <value>Mag-subscribe</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
-    <value>mga subscriber</value>
+    <value>subscriber</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>mga subscriber</value>
+    <value>subscriber</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>subscriber</value>
@@ -829,7 +829,7 @@ Bersyon {0}</value>
     <value>   Mas huli (-0.25s)</value>
   </data>
   <data name="SubtitleReset" xml:space="preserve">
-    <value>Ibalik ang normal na offset (0.00 s)</value>
+    <value>Ibalik sa normal (0.00 s)</value>
   </data>
   <data name="Subtitles" xml:space="preserve">
     <value>Mga subtitle</value>
@@ -919,7 +919,7 @@ Bersyon {0}</value>
     <value>Idinagdag ang video sa “{0}”</value>
   </data>
   <data name="VideoFew" xml:space="preserve">
-    <value>mga video</value>
+    <value>video</value>
   </data>
   <data name="VideoLinkCopied" xml:space="preserve">
     <value>Nakopya sa clipboard ang link ng video.</value>
@@ -931,7 +931,7 @@ Bersyon {0}</value>
     <value>Nag-time out ang pag-load ng video. Suriin ang iyong koneksyon sa Internet.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>mga video</value>
+    <value>video</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
     <value>video</value>
@@ -982,16 +982,16 @@ Bersyon {0}</value>
     <value>I-clear</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>I-clear</value>
+    <value>I-delete</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Kanselahin</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Ambient na ilaw ng video</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Magpakita ng malalabong kulay ng video sa paligid ng player</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1006,7 +1006,7 @@ Bersyon {0}</value>
     <value>Home</value>
   </data>
   <data name="DiscordStatusSubscriptions" xml:space="preserve">
-    <value>Mga subscription</value>
+    <value>Mga Subscription</value>
   </data>
   <data name="DiscordStatusSearch" xml:space="preserve">
     <value>Naghahanap...</value>
@@ -1018,7 +1018,7 @@ Bersyon {0}</value>
     <value>History</value>
   </data>
   <data name="DiscordStatusNotifications" xml:space="preserve">
-    <value>Mga notification</value>
+    <value>Mga Notification</value>
   </data>
   <data name="DiscordStatusSettings" xml:space="preserve">
     <value>Mga Setting</value>
@@ -1051,7 +1051,7 @@ Bersyon {0}</value>
     <value>Ipakita ang search bar sa gitna</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
-    <value>Mini player laging nasa ibabaw</value>
+    <value>Mini player na laging nasa ibabaw</value>
   </data>
   <data name="DesktopMiniPlayerWindowDescription" xml:space="preserve">
     <value>Buksan ang mini player sa hiwalay na window na laging nasa ibabaw</value>
@@ -1069,7 +1069,7 @@ Bersyon {0}</value>
     <value>Pag-sign in sa browser</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Gamitin ang account na ito para sa pag-play</value>
+    <value>Gamitin ang account na ito para sa pag-playback at mga rekomendasyon sa Home</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Naka-sign in · Mag-sign out</value>
@@ -1136,5 +1136,659 @@ Bersyon {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Sa landscape sa desktop Windows at Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Dulo ng video</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Stable na Volume</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Naka-on</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Mga Kabanata</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Pinakanire-replay</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Laki ng font</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Kulay ng font</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Kulay ng background</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Opacity ng background</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>I-reset</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Puti</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Dilaw</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Berde</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Asul</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Pula</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Itim</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Mga Kabanata</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Ipakita ang transcript</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Marami pang pagkilos</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>I-undo</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>I-pause</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>I-play</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>I-save sa Panoorin sa Ibang Pagkakataon</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>I-save sa playlist</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Panoorin sa ibang pagkakataon</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Ngayon</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Lahat</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Mga Video</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Mga Post</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Bumalik</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Maghanap</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Ibahagi</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>Higit pa</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Nangunguna</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Pinakabago</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Mas marami pang video</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Naka-on ang autoplay</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Naka-off ang autoplay</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Awtomatikong i-translate</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Naunang video</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Susunod na video</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Higit pa</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Magbasa pa</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Sa video na ito</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Naka-subscribe</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Mag-unsubscribe</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>I-dislike</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Alisin ang pag-dislike</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Paglalarawan</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>I-save</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Mga Playlist</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Mga Video</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>na panonood</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Mga filter sa paghahanap</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Uri</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Tagal</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Petsa ng pag-upload</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Bigyang-priyoridad</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Mga Tampok</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Lahat</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Mga Video</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Mga Channel</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Mga Playlist</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Sa loob ng 3 minuto</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3 - 20 minuto</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Higit 20 minuto</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Ngayon</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Ngayong linggo</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Ngayong buwan</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Ngayong taon</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Kaugnayan</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Kasikatan</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Mga Subtitle/CC</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Lokasyon</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Binili</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Pangkalahatan</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Pag-playback</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Ang iyong data sa YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Tulong</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Lahat</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Na-upload kamakailan lang</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Hindi available ang video</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Mag-sign in</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Mag-enjoy ng mga paborito mong video</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Mag-sign in upang maka-access ng mga video na nagustuhan o nai-save mo</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Mag-sign in</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Huwag palampasin ang mga bagong video</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Mag-sign in upang makita ang mga update mula sa mga paborito mong channel sa YouTube</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Mag-sign in gamit ang account mo sa browser para makita ang mga rekomendasyong nasa youtube.com.</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Sleep timer</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Tapos na ang sleep timer. Mag-tap para ituloy ang panonood.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>I-loop ang video</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Transcript</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Hindi ma-load ang transcript.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Mag-cast sa TV</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Sa TV, buksan ang YouTube at pumunta sa Mga Setting &gt; I-link gamit ang TV code. I-type dito ang code na ipapakita roon.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>TV code (12 digit)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Kumonekta</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Hindi valid ang TV code. Tingnan ang 12 digit at subukan ulit.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Hindi makakonekta sa TV. Subukan ulit.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Nagpe-play sa {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Buksan ang YouTube sa TV para magsimula.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Idiskonekta</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Kalimutan ang TV na ito</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Istilo ng caption</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Sans serif</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Serif</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Monospace</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Kaswal</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Cyan</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Hindi interesado</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Huwag irekomenda ang channel</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Inalis ang video</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Hindi na kami magrerekomenda sa iyo ng mga video mula sa channel na ito</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>Hindi tinanggap ng YouTube ang kahilingan. Subukan ulit.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>I-play bilang susunod sa queue</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Idinagdag ang video sa queue</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>I-save ang video sa…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Lahat ng subscription</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Bagong aktibidad</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Pinakanauugnay</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Hindi interesado</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Tingnan ang channel</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} like</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} dislike</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Mga Tugon</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>I-tap para i-unlock</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>I-play ngayon</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Autoplay</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Naka-off ang mga caption</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Naka-on ang mga caption: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>I-off ang mga caption</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Timing ng caption</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Susunod sa loob ng {0}</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>I-minimize</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Full screen</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>I-lock ang screen</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>I-loop ang video</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Auto ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Kalidad para sa kasalukuyang video</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Auto (inirerekomenda)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Nag-a-adjust para ibigay sa iyo ang pinakamagandang karanasan para sa mga kundisyon mo</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Mas mataas na kalidad ng larawan</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Gumagamit ng mas maraming data</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Data saver</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Mas mababang kalidad ng larawan</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Pumili ng partikular na resolution</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Nalalapat lang ang pagpiling ito sa kasalukuyang video. Para baguhin ang kalidad para sa lahat ng video, pumunta sa Ikaw &gt; Mga Setting.</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 oras</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Maghanap sa video</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Hindi available ang mga subtitle</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Na-publish</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Lumipat ng account</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google Account</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Tingnan ang channel</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Iyong mga video</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} ang napanood</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Bagong playlist</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Pumili ng pamagat</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Gumawa</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Nagawa ang playlist</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Hindi magawa ang playlist</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Pribado</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Hindi nakalista</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Pampubliko</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Kamakailang idinagdag</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Maghanap sa history ng panonood</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Alisin sa history ng panonood</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Inalis sa history ng panonood</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Pamahalaan ang lahat ng history</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Na-upload: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Mga Notification</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Pribado</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Kahit ano</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Anumang oras</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Ilapat</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Alisin sa history ng paghahanap</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Pagtitipid ng data</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Background at mga download</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Mga pagbili at membership</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Pagsingil at mga pagbabayad</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Mga kagustuhan sa video at audio</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Tulong at patakaran</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>Mga Tuntunin ng Serbisyo ng YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>ni {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>Hindi tinatanggap ng YouTube ang pag-sign in ng device na ito sa ngayon. Kung magpapatuloy ito, mag-sign in ulit.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Piliin kung paano mag-sign in sa iyong Google Account.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Inirerekomenda</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Email at password</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Gumagana ang lahat: mga rekomendasyong katulad ng sa YouTube, pati mga komento, poll, at notification.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Magpatuloy gamit ang email at password</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Sa mismong page ng Google mo ilalagay ang iyong password. Walang access dito ang app.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Mag-sign in gamit ang ibang telepono nang hindi tina-type ang password mo rito. Ginagamit nito ang pag-sign in ng YouTube para sa mga TV at may mga limitasyon ito:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Mula sa YouTube para sa mga TV ang mga rekomendasyon at kategorya, at puwedeng iba ang mga ito sa opisyal na app.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Hindi ka makakapagsulat ng mga komento o makakaboto sa mga poll.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Mga bagong video lang mula sa iyong mga subscription ang ipinapakita ng mga notification.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Gamitin ang QR code</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>O pumunta sa youtube.com/activate sa ibang device at ilagay ang code na ito:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Mag-sign in sa ibang paraan</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Mag-sign in para magamit ang feature na ito.</value>
   </data>
 </root>

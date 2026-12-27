@@ -49,7 +49,7 @@ Versioni {0}</value>
     <value>Llogaritë</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Llogaritë nuk mund të ngarkoheshin</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Pamja</value>
@@ -166,7 +166,7 @@ Versioni {0}</value>
     <value>Thriller</value>
   </data>
   <data name="CategoryTrailers" xml:space="preserve">
-    <value>Trailers</value>
+    <value>Trailer</value>
   </data>
   <data name="CategoryTravelEvents" xml:space="preserve">
     <value>Udhëtime dhe ngjarje</value>
@@ -208,7 +208,7 @@ Versioni {0}</value>
     <value>Njoftimet nuk mund të ngarkoheshin</value>
   </data>
   <data name="CouldNotLoadPlaylist" xml:space="preserve">
-    <value>Lista e luajtjes nuk mund të ngarkohej</value>
+    <value>Lista për luajtje nuk mund të ngarkohej</value>
   </data>
   <data name="CouldNotLoadVideoTryAgain" xml:space="preserve">
     <value>Videoja nuk mund të ngarkohej. Provo përsëri.</value>
@@ -229,7 +229,7 @@ Versioni {0}</value>
     <value>U shkarkua</value>
   </data>
   <data name="DownloadedVideos" xml:space="preserve">
-    <value>Shkarkimet e tua</value>
+    <value>Videot e shkarkuara</value>
   </data>
   <data name="DownloadFolder" xml:space="preserve">
     <value>Dosja e shkarkimeve</value>
@@ -385,7 +385,7 @@ Versioni {0}</value>
     <value>Kanali nuk mund të ngarkohej</value>
   </data>
   <data name="Loc_CouldNotLoadPlaylist_Text.Text" xml:space="preserve">
-    <value>Lista e luajtjes nuk mund të ngarkohej</value>
+    <value>Lista për luajtje nuk mund të ngarkohej</value>
   </data>
   <data name="Loc_Description_Text.Text" xml:space="preserve">
     <value>Përshkrimi</value>
@@ -403,7 +403,7 @@ Versioni {0}</value>
     <value>Historiku</value>
   </data>
   <data name="Loc_Home_Text.Text" xml:space="preserve">
-    <value>Kreu</value>
+    <value>Faqja e parë</value>
   </data>
   <data name="Loc_Information_Text.Text" xml:space="preserve">
     <value>Informacion</value>
@@ -439,7 +439,7 @@ Versioni {0}</value>
     <value>Po ngarkohen më shumë video...</value>
   </data>
   <data name="Loc_LoadingPlaylist_Text.Text" xml:space="preserve">
-    <value>Po ngarkohet lista e luajtjes...</value>
+    <value>Po ngarkohet lista për luajtje...</value>
   </data>
   <data name="Loc_LogOut_Text.Text" xml:space="preserve">
     <value>Dil</value>
@@ -475,7 +475,7 @@ Versioni {0}</value>
     <value>Njoftimet</value>
   </data>
   <data name="Loc_NoVideosInThisPlaylist_Text.Text" xml:space="preserve">
-    <value>Nuk ka video në këtë listë luajtjeje</value>
+    <value>Nuk ka video në këtë listë për luajtje</value>
   </data>
   <data name="Loc_OK_Content.Content" xml:space="preserve">
     <value>OK</value>
@@ -487,10 +487,10 @@ Versioni {0}</value>
     <value>Shpejtësia e luajtjes</value>
   </data>
   <data name="Loc_Playlist_Text.Text" xml:space="preserve">
-    <value>Lista e luajtjes</value>
+    <value>Lista për luajtje</value>
   </data>
   <data name="Loc_Playlists_Text.Text" xml:space="preserve">
-    <value>Listat e luajtjes</value>
+    <value>Listat për luajtje</value>
   </data>
   <data name="Loc_Posts_Text.Text" xml:space="preserve">
     <value>Postimet</value>
@@ -535,7 +535,7 @@ Versioni {0}</value>
     <value>Kërko në YouTube</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Pamja paraprake e kërkimit</value>
+    <value>Pamja paraprake gjatë lëvizjes në video</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Dërgo njoftime</value>
@@ -559,7 +559,7 @@ Versioni {0}</value>
     <value>Shfaq kodin QR</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Shfaq miniaturën e videos gjatë kërkimit</value>
+    <value>Shfaq miniaturën kur lëviz përpara ose prapa në video</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Abonohu</value>
@@ -580,7 +580,7 @@ Versioni {0}</value>
     <value>Lloji</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>Çabonohu</value>
+    <value>Anulo abonimin</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>Kodi i verifikimit</value>
@@ -613,7 +613,7 @@ Versioni {0}</value>
     <value>Identifikimi u krye me sukses! Po ridrejtohet...</value>
   </data>
   <data name="MeSignIn" xml:space="preserve">
-    <value>Identifikohu për të parë historikun dhe listat e luajtjes</value>
+    <value>Identifikohu për të parë historikun dhe listat për luajtje</value>
   </data>
   <data name="Mix" xml:space="preserve">
     <value>Mix</value>
@@ -679,10 +679,10 @@ Versioni {0}</value>
     <value>Më të vjetra</value>
   </data>
   <data name="PlaybackError" xml:space="preserve">
-    <value>Gabim riprodhimi</value>
+    <value>Gabim në luajtje</value>
   </data>
   <data name="PlaybackFailed" xml:space="preserve">
-    <value>Riprodhimi dështoi</value>
+    <value>Luajtja dështoi</value>
   </data>
   <data name="PlaybackSpeed" xml:space="preserve">
     <value>Shpejtësia e luajtjes</value>
@@ -691,13 +691,13 @@ Versioni {0}</value>
     <value>Videoja nuk mund të luhej. Luajtësi nuk është inicializuar.</value>
   </data>
   <data name="Playlist" xml:space="preserve">
-    <value>Lista e luajtjes</value>
+    <value>Lista për luajtje</value>
   </data>
   <data name="PlaylistIdEmpty" xml:space="preserve">
-    <value>ID-ja e listës së luajtjes është bosh</value>
+    <value>ID-ja e listës për luajtje është bosh</value>
   </data>
   <data name="PlaylistUpdateFailed" xml:space="preserve">
-    <value>Lista e luajtjes nuk mund të përditësohej</value>
+    <value>Lista për luajtje nuk mund të përditësohej</value>
   </data>
   <data name="QrCode" xml:space="preserve">
     <value>Kodi QR</value>
@@ -736,10 +736,10 @@ Versioni {0}</value>
     <value>E panjohur</value>
   </data>
   <data name="SelectAccount" xml:space="preserve">
-    <value>Zgjidhni një llogari</value>
+    <value>Zgjidh një llogari</value>
   </data>
   <data name="SelectPlaylist" xml:space="preserve">
-    <value>Zgjidh listën e luajtjes</value>
+    <value>Zgjidh listën për luajtje</value>
   </data>
   <data name="SettingsLanguageEnglish.Content" xml:space="preserve">
     <value>Anglisht</value>
@@ -793,7 +793,7 @@ Versioni {0}</value>
     <value>Identifikohu për të parë Shorts.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Segmentet e reklamave në shiritin e kërkimit</value>
+    <value>Segmentet e reklamave në shiritin e progresit</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Shfaq intervalet me ngjyra të SponsorBlock</value>
@@ -868,7 +868,7 @@ Versioni {0}</value>
     <value>Momente lojërash</value>
   </data>
   <data name="TrendingMovieTrailers" xml:space="preserve">
-    <value>Trailers filmash</value>
+    <value>Trailer filmash</value>
   </data>
   <data name="TrendingMusicVideos" xml:space="preserve">
     <value>Video muzikore</value>
@@ -937,7 +937,7 @@ Versioni {0}</value>
     <value>video</value>
   </data>
   <data name="VideoPlaybackLowerQuality" xml:space="preserve">
-    <value>Gabim në riprodhimin e videos. Provo të zgjedhësh cilësi më të ulët.</value>
+    <value>Gabim në luajtjen e videos. Provo të zgjedhësh cilësi më të ulët.</value>
   </data>
   <data name="VideoRemovedFromPlaylistFormat" xml:space="preserve">
     <value>Videoja u hoq nga “{0}”</value>
@@ -979,19 +979,19 @@ Versioni {0}</value>
     <value>Të gjitha videot e shkarkuara dhe miniaturat e tyre do të fshihen përgjithmonë.</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
-    <value>për vendosmëri politike</value>
+    <value>Pastro</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>për vendosmëri politike</value>
+    <value>Fshi</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Anulo</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Modaliteti i ambientit</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Turbullo ngjyrat aktuale të videos rreth luajtësit</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1003,7 +1003,7 @@ Versioni {0}</value>
     <value>Windows 10 Mobile</value>
   </data>
   <data name="DiscordStatusHome" xml:space="preserve">
-    <value>Kreu</value>
+    <value>Faqja e parë</value>
   </data>
   <data name="DiscordStatusSubscriptions" xml:space="preserve">
     <value>Abonimet</value>
@@ -1027,7 +1027,7 @@ Versioni {0}</value>
     <value>Llogaria</value>
   </data>
   <data name="DiscordStatusLogin" xml:space="preserve">
-    <value>Identifikohu për të parë historikun dhe listat e luajtjes</value>
+    <value>Identifikohu për të parë historikun dhe listat për luajtje</value>
   </data>
   <data name="DiscordStatusSearchFormat" xml:space="preserve">
     <value>Po kërkohet: {0}</value>
@@ -1036,7 +1036,7 @@ Versioni {0}</value>
     <value>Kanali: {0}</value>
   </data>
   <data name="DiscordStatusPlaylistFormat" xml:space="preserve">
-    <value>Lista e luajtjes: {0}</value>
+    <value>Lista për luajtje: {0}</value>
   </data>
   <data name="DiscordStatusShortsFormat" xml:space="preserve">
     <value>Shorts: {0}</value>
@@ -1051,37 +1051,37 @@ Versioni {0}</value>
     <value>Shfaq shiritin e kërkimit në qendër</value>
   </data>
   <data name="DesktopMiniPlayerWindow" xml:space="preserve">
-    <value>Mini player always on top</value>
+    <value>Miniluajtësi gjithmonë sipër</value>
   </data>
   <data name="DesktopMiniPlayerWindowDescription" xml:space="preserve">
-    <value>Open the mini player in a separate always-on-top window</value>
+    <value>Hap miniluajtësin në një dritare më vete, gjithmonë sipër të tjerave</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableMobile" xml:space="preserve">
-    <value>Unavailable on Windows 10 Mobile</value>
+    <value>Nuk ofrohet në Windows 10 Mobile</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableVS2015" xml:space="preserve">
-    <value>Available only in Visual Studio 2017 builds (SDK 15063+)</value>
+    <value>Ofrohet vetëm në versionet e ndërtuara me Visual Studio 2017 (SDK 15063+)</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableOldWindows" xml:space="preserve">
-    <value>Requires Windows 10 version 1703 or newer</value>
+    <value>Kërkon Windows 10, versioni 1703 ose më i ri</value>
   </data>
   <data name="WebAccountSignIn" xml:space="preserve">
-    <value>Hyrje në shfletues</value>
+    <value>Identifikimi në shfletues</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Përdor këtë llogari për riprodhim</value>
+    <value>Përdor këtë llogari për luajtjen dhe rekomandimet në faqen e parë</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
-    <value>Hyrja u krye · Dil</value>
+    <value>Je identifikuar · Dil</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Hyr në faqen e Google, kthehu në YouTube dhe shtyp OK.</value>
+    <value>Identifikohu në faqen e Google, kthehu në YouTube dhe shtyp OK.</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
-    <value>Së pari përfundo hyrjen në Google.</value>
+    <value>Përfundo më parë identifikimin në Google.</value>
   </data>
   <data name="WebAccountSignInFailed" xml:space="preserve">
-    <value>Hyrja nuk mund të përfundohej. Provo përsëri.</value>
+    <value>Identifikimi nuk mund të përfundohej. Provo përsëri.</value>
   </data>
   <data name="CommentPlaceholder" xml:space="preserve">
     <value>Shto një koment...</value>
@@ -1096,7 +1096,7 @@ Versioni {0}</value>
     <value>YouTube nuk lejon komente në këtë video.</value>
   </data>
   <data name="CommentBrowserSignInRequired" xml:space="preserve">
-    <value>Hyr në shfletues për të publikuar komente.</value>
+    <value>Identifikohu në shfletues për të publikuar komente.</value>
   </data>
   <data name="CommentOwnAuthor" xml:space="preserve">
     <value>Ti</value>
@@ -1136,5 +1136,659 @@ Versioni {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Në pamje horizontale në Windows për kompjuter dhe Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Kohëmatësi i gjumit</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Fundi i videos</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Volumi i qëndrueshëm</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Ndezur</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Kapitujt</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Transkriptim</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Më të riluajturat</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Madhësia e shkrimit</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Ngjyra e shkrimit</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Ngjyra e sfondit</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Opaciteti i sfondit</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Rivendos</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>E bardhë</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>E verdhë</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>E gjelbër</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>E bruztë</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Blu</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>E purpurtë e errët</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>E kuqe</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>E zezë</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Kapitujt</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Shfaq transkriptin</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Veprime të tjera</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Zhbëj</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Vendos në pauzë</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Luaj</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Ruaj te "Shiko më vonë"</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Ruaj në listën për luajtje</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Shiko më vonë</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Sot</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Të gjitha</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Postimet</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Prapa</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Kërko</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Ndaj</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>më shumë</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Kryesoret</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Më të rejat</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Video të tjera</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Luaj automatikisht</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Luajtja automatike është aktive</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Luajtja automatike është joaktive</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Përkthim automatik</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Videoja e mëparshme</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Videoja pasuese</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Ekran i plotë</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Më shumë</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Normale</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Lexo më shumë</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Në këtë video</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>I abonuar</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Anulo abonimin</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Mos e pëlqe</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Hiq mospëlqimin</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Përshkrimi</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Ruaj</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Listat për luajtje</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Historiku</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>shikime</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Filtrat e kërkimit</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Lloji</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Kohëzgjatja</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Data e ngarkimit</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Jepi përparësi</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Veçoritë</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Të gjitha</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Kanalet</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Listat për luajtje</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Nën 3 minuta</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3 - 20 minuta</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Mbi 20 minuta</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Sot</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Këtë javë</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Këtë muaj</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Këtë vit</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Përshtatshmëria</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Popullariteti</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Titrat/teksti shpjegues</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Vendndodhja</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>E blerë</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Të përgjithshme</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Luajtja</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Të dhënat e tua në YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Ndihmë</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Të gjitha</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Ngarkuar së fundi</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Videoja nuk disponohet</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Identifikohu</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Shijo videot e tua të preferuara</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Identifikohu për të hyrë te videot që ke pëlqyer ose që ke ruajtur</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Identifikohu</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Mos humb videot e reja</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Identifikohu për të parë përditësimet nga kanalet e tua të preferuara në YouTube</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Identifikohu me llogarinë e shfletuesit për të parë të njëjtat rekomandime si në youtube.com.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Kohëmatësi i gjumit përfundoi. Trokit për të vazhduar shikimin.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} min.</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Përsërit videon</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Transkripti nuk mund të ngarkohej.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Transmeto në televizor</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Në televizor, hap YouTube dhe shko te "Cilësimet" &gt; "Lidh me kodin e televizorit". Shkruaj këtu kodin që shfaqet atje.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Kodi i televizorit (12 shifra)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Lidh</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Kodi i televizorit nuk është i vlefshëm. Kontrollo 12 shifrat dhe provo përsëri.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Lidhja me televizorin nuk u krye. Provo përsëri.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Po luhet në {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Hap YouTube në televizor për të filluar.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Shkëput</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Harroje këtë televizor</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Stili i titrave</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Fonti</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Pa serifa</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Me serifa</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Me gjerësi fikse</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>I lirshëm</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Nuk më intereson</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Mos e rekomando kanalin</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Videoja u hoq</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Nuk do të të rekomandojmë më video nga ky kanal</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube nuk e pranoi kërkesën. Provo përsëri.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Luaje si të radhës</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Videoja u shtua në radhë</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Ruaje videon te…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Drejtpërdrejt</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Të gjitha abonimet</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Zh</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Aktiviteti i ri</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Më të përshtatshmet</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Nuk më intereson</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Shiko kanalin</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} pëlqime</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} mospëlqime</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Përgjigjet</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Trokit për të shkyçur</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Luaj tani</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Titrat janë joaktive</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Titrat aktive: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Çaktivizo titrat</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Sinkronizimi i titrave</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Tjetra pas {0}</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minimizo</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Kyç ekranin</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Përsërit videon</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Automatike ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Cilësia për videon aktuale</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Automatike (rekomandohet)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Përshtatet për të të ofruar përvojën më të mirë sipas kushteve</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Cilësi më e lartë e figurës</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Përdor më shumë të dhëna</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Kursyesi i të dhënave</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Cilësi më e ulët e figurës</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Të përparuara</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Zgjidh një rezolucion specifik</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Kjo zgjedhje vlen vetëm për videon aktuale. Për të ndryshuar cilësinë për të gjitha videot, shko te "Ti" &gt; "Cilësimet".</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 orë</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Kërko në video</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Titrat nuk ofrohen</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Publikuar</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Ndërro llogarinë</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Llogaria e Google</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Shiko kanalin</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Videot e tua</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} të shikuara</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Listë e re për luajtje</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Zgjidh një titull</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Krijo</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Lista për luajtje u krijua</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Lista për luajtje nuk mund të krijohej</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Private</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>E palistuar</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Publike</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Shtuar së fundi</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Kërko në historikun e shikimeve</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Hiq nga historiku i shikimeve</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>U hoq nga historiku i shikimeve</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Menaxho të gjithë historikun</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>U ngarkua: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Njoftimet</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Private</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Çfarëdo</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Në çdo kohë</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Drejtpërdrejt</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Zbato</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Hiq nga historiku i kërkimeve</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Kursimi i të dhënave</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Sfondi dhe shkarkimet</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Blerjet dhe anëtarësimet</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Faturimi dhe pagesat</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Privatësia</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Preferencat e videos dhe audios</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Ndihma dhe politikat</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>Kushtet e shërbimit të YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>nga {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube nuk po e pranon aktualisht identifikimin e kësaj pajisjeje. Nëse kjo vazhdon, identifikohu përsëri.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Zgjidh si të identifikohesh në "Llogarinë e Google".</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Rekomandohet</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Email-i dhe fjalëkalimi</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Gjithçka funksionon: të njëjtat rekomandime si në YouTube, si dhe komentet, sondazhet dhe njoftimet.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Vazhdo me email-in dhe fjalëkalimin</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Fjalëkalimin e fut në faqen e vetë Google. Aplikacioni nuk ka qasje në të.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Identifikohu me një telefon tjetër, pa e shkruar fjalëkalimin këtu. Kjo përdor identifikimin e YouTube për televizorë dhe ka kufizime:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Rekomandimet dhe kategoritë janë ato të YouTube për televizorë dhe mund të ndryshojnë nga aplikacioni zyrtar.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Nuk mund të shkruash komente ose të votosh në sondazhe.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Njoftimet shfaqin vetëm videot e reja nga abonimet e tua.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Përdor kodin QR</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Ose shko te youtube.com/activate në një pajisje tjetër dhe fut këtë kod:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Identifikohu në një mënyrë tjetër</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Identifikohu për të përdorur këtë veçori.</value>
   </data>
 </root>

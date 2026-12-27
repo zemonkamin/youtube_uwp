@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -199,6 +199,11 @@ namespace YouTube
                 e.Handled = true;
                 return;
             }
+            CloseOverlaySheets();
+        }
+
+        private void CloseOverlaySheets()
+        {
             HideSharePopup();
             AnimateSaveBottomSheet(false);
             AnimateCommentsBottomSheet(false);

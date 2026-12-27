@@ -41,7 +41,7 @@
   </resheader>
   <data name="AboutText" xml:space="preserve">
     <value>Dezvoltat de echipa LegacyProjects.
-Acceptat de YouTube API Legacy.
+Cu sprijinul YouTube API Legacy.
 
 Versiunea {0}</value>
   </data>
@@ -49,7 +49,7 @@ Versiunea {0}</value>
     <value>Conturi</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Conturile nu au putut fi încărcate</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Aspect</value>
@@ -103,7 +103,7 @@ Versiunea {0}</value>
     <value>Film și animație</value>
   </data>
   <data name="CategoryForeign" xml:space="preserve">
-    <value>Străin</value>
+    <value>Filme străine</value>
   </data>
   <data name="CategoryGaming" xml:space="preserve">
     <value>Jocuri</value>
@@ -139,7 +139,7 @@ Versiunea {0}</value>
     <value>Oameni și bloguri</value>
   </data>
   <data name="CategoryPetsAnimals" xml:space="preserve">
-    <value>Animale de companie și animale</value>
+    <value>Animale</value>
   </data>
   <data name="CategoryPodcasts" xml:space="preserve">
     <value>Podcasturi</value>
@@ -148,7 +148,7 @@ Versiunea {0}</value>
     <value>Știință și tehnologie</value>
   </data>
   <data name="CategorySciFiFantasy" xml:space="preserve">
-    <value>SF/Fantezie</value>
+    <value>SF/Fantasy</value>
   </data>
   <data name="CategoryShortMovies" xml:space="preserve">
     <value>Scurtmetraje</value>
@@ -319,10 +319,10 @@ Versiunea {0}</value>
     <value>Limbă</value>
   </data>
   <data name="LanguageSystem" xml:space="preserve">
-    <value>Prestabilit de sistem</value>
+    <value>Limba sistemului</value>
   </data>
   <data name="Like" xml:space="preserve">
-    <value>Apreciază</value>
+    <value>Apreciez</value>
   </data>
   <data name="LinkCopied" xml:space="preserve">
     <value>Link copiat</value>
@@ -409,7 +409,7 @@ Versiunea {0}</value>
     <value>Informații</value>
   </data>
   <data name="Loc_Like_Text.Text" xml:space="preserve">
-    <value>Apreciază</value>
+    <value>Apreciez</value>
   </data>
   <data name="Loc_Likes_Text.Text" xml:space="preserve">
     <value>Aprecieri</value>
@@ -445,13 +445,13 @@ Versiunea {0}</value>
     <value>Deconectare</value>
   </data>
   <data name="Loc_LooksLikeWeCanTLoadVideosForYou_Text.Text" xml:space="preserve">
-    <value>Se pare că nu putem încărca videoclipuri pentru tine.</value>
+    <value>Se pare că nu putem încărca videoclipurile.</value>
   </data>
   <data name="Loc_More_Text.Text" xml:space="preserve">
     <value>...mai mult</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>Noile actualizări din abonamentele tale vor apărea aici.</value>
+    <value>Noutățile din abonamentele tale vor apărea aici.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
     <value>Nu s-au găsit comentarii.</value>
@@ -466,7 +466,7 @@ Versiunea {0}</value>
     <value>Niciun istoric încă</value>
   </data>
   <data name="Loc_None_Text.Text" xml:space="preserve">
-    <value>Nimic</value>
+    <value>Niciuna</value>
   </data>
   <data name="Loc_NoNotifications_Text.Text" xml:space="preserve">
     <value>Nicio notificare</value>
@@ -544,16 +544,16 @@ Versiunea {0}</value>
     <value>Setări</value>
   </data>
   <data name="Loc_Share_Text.Text" xml:space="preserve">
-    <value>Distribuie</value>
+    <value>Trimite</value>
   </data>
   <data name="Loc_ShareVia_Text.Text" xml:space="preserve">
-    <value>Distribuie prin...</value>
+    <value>Trimite prin...</value>
   </data>
   <data name="Loc_Shorts_Text.Text" xml:space="preserve">
     <value>Shorts</value>
   </data>
   <data name="Loc_ShortsLinkHasBeenCopiedToClipboard_Text.Text" xml:space="preserve">
-    <value>Linkul Short a fost copiat în clipboard</value>
+    <value>Linkul către Short a fost copiat în clipboard</value>
   </data>
   <data name="Loc_ShowQRCode_Text.Text" xml:space="preserve">
     <value>Afișează codul QR</value>
@@ -646,7 +646,7 @@ Versiunea {0}</value>
     <value>Nicio notificare</value>
   </data>
   <data name="NoShortsFound" xml:space="preserve">
-    <value>Nu s-au găsit Shorts.</value>
+    <value>Nu s-au găsit videoclipuri Shorts.</value>
   </data>
   <data name="NotificationPreferenceFailed" xml:space="preserve">
     <value>Preferința pentru notificări nu a putut fi actualizată.</value>
@@ -655,7 +655,7 @@ Versiunea {0}</value>
     <value>Notificările au eșuat</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>Noile actualizări din abonamentele tale vor apărea aici.</value>
+    <value>Noutățile din abonamentele tale vor apărea aici.</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
     <value>Conectează-te pentru a vedea notificările YouTube.</value>
@@ -736,10 +736,10 @@ Versiunea {0}</value>
     <value>Necunoscut</value>
   </data>
   <data name="SelectAccount" xml:space="preserve">
-    <value>Selectați un cont</value>
+    <value>Selectează un cont</value>
   </data>
   <data name="SelectPlaylist" xml:space="preserve">
-    <value>Selectați playlistul</value>
+    <value>Selectează un playlist</value>
   </data>
   <data name="SettingsLanguageEnglish.Content" xml:space="preserve">
     <value>Engleză</value>
@@ -760,13 +760,13 @@ Versiunea {0}</value>
     <value>Limbă</value>
   </data>
   <data name="SettingsLanguageSystem.Content" xml:space="preserve">
-    <value>Prestabilit de sistem</value>
+    <value>Limba sistemului</value>
   </data>
   <data name="ShareShortDescription" xml:space="preserve">
-    <value>Distribuie acest YouTube Short</value>
+    <value>Trimite acest Short de pe YouTube</value>
   </data>
   <data name="ShareVideoDescription" xml:space="preserve">
-    <value>Distribuie acest videoclip YouTube</value>
+    <value>Trimite acest videoclip YouTube</value>
   </data>
   <data name="Shorts" xml:space="preserve">
     <value>Shorts</value>
@@ -853,19 +853,19 @@ Versiunea {0}</value>
     <value>Calitatea miniaturii</value>
   </data>
   <data name="Today" xml:space="preserve">
-    <value>Astăzi</value>
+    <value>Azi</value>
   </data>
   <data name="TrendingComedySketches" xml:space="preserve">
-    <value>Schițe de comedie</value>
+    <value>Scheciuri de comedie</value>
   </data>
   <data name="TrendingCookingRecipes" xml:space="preserve">
-    <value>Rețete de gătit</value>
+    <value>Rețete culinare</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
     <value>Tutoriale DIY</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
-    <value>Momente din jocuri</value>
+    <value>Cele mai bune momente din jocuri</value>
   </data>
   <data name="TrendingMovieTrailers" xml:space="preserve">
     <value>Trailere de filme</value>
@@ -874,10 +874,10 @@ Versiunea {0}</value>
     <value>Videoclipuri muzicale</value>
   </data>
   <data name="TrendingSportsHighlights" xml:space="preserve">
-    <value>Momente sportive</value>
+    <value>Rezumate sportive</value>
   </data>
   <data name="TrendingTechReviews" xml:space="preserve">
-    <value>Recenzii tehnice</value>
+    <value>Recenzii de tehnologie</value>
   </data>
   <data name="TvTokenExchangeFailed" xml:space="preserve">
     <value>Tokenul de reîmprospătare TV nu a putut fi schimbat cu un token de acces.</value>
@@ -895,7 +895,7 @@ Versiunea {0}</value>
     <value>Comentariile nu au putut fi încărcate.</value>
   </data>
   <data name="UnableLoadShorts" xml:space="preserve">
-    <value>Shorts nu au putut fi încărcate.</value>
+    <value>Videoclipurile Shorts nu au putut fi încărcate.</value>
   </data>
   <data name="UnablePlayShort" xml:space="preserve">
     <value>Acest Short nu poate fi redat</value>
@@ -913,7 +913,7 @@ Versiunea {0}</value>
     <value>A încărcat un videoclip</value>
   </data>
   <data name="UploadedVideoTitleFormat" xml:space="preserve">
-    <value>A încărcat un videoclip „{0}”</value>
+    <value>A încărcat videoclipul „{0}”</value>
   </data>
   <data name="VideoAddedToPlaylistFormat" xml:space="preserve">
     <value>Videoclipul a fost adăugat în „{0}”</value>
@@ -988,10 +988,10 @@ Versiunea {0}</value>
     <value>Anulează</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Modul ambiental</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Estompează culorile videoclipului în jurul playerului</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1069,7 +1069,7 @@ Versiunea {0}</value>
     <value>Conectare în browser</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Folosește acest cont pentru redare</value>
+    <value>Folosește acest cont pentru redare și recomandările de pe pagina de pornire</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Conectat · Deconectare</value>
@@ -1117,16 +1117,16 @@ Versiunea {0}</value>
     <value>Se reconectează la chat…</value>
   </data>
   <data name="LiveWaiting" xml:space="preserve">
-    <value>Se așteaptă transmisia…</value>
+    <value>Se așteaptă transmisiunea…</value>
   </data>
   <data name="LiveEnded" xml:space="preserve">
-    <value>Transmisia s-a încheiat</value>
+    <value>Transmisiunea s-a încheiat</value>
   </data>
   <data name="LiveGoToEdge" xml:space="preserve">
     <value>Mergi la transmisiunea live</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
-    <value>Afișează numărul de neaprecieri</value>
+    <value>Afișează numărul de evaluări „Nu apreciez”</value>
   </data>
   <data name="ShowDislikeCountDescription" xml:space="preserve">
     <value>Estimare de la Return YouTube Dislike</value>
@@ -1136,5 +1136,659 @@ Versiunea {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>În mod peisaj pe Windows desktop și Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Temporizator de inactivitate</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Finalul videoclipului</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Volum stabil</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Activ</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Capitole</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Transcriere</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Segmentele redate de cele mai multe ori</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Dimensiunea fontului</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Culoarea fontului</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Culoare de fundal</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Opacitatea fundalului</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Resetează</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Familiar</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Alb</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Galben</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Verde</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Albastru</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Roșu</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Negru</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Capitole</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Afișează transcrierea</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Mai multe acțiuni</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Întrerupe</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Redă</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Salvează în Vizionează mai târziu</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Salvează în playlist</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Vizionează mai târziu</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Azi</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Toate</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Videoclipuri</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Postări</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Înapoi</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Caută</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Trimite</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>mai mult</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Cele mai bune</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Cele mai noi</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Mai multe videoclipuri</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Redare automată</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Redarea automată este activată</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Redarea automată este dezactivată</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Traducere automată</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Videoclipul anterior</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Următorul videoclip</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Ecran complet</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Mai mult</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Normală</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Citește mai mult</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>În acest videoclip</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Abonat(ă)</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Dezabonează-te</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Nu apreciez</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Retrage Nu apreciez</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Descriere</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Salvează</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Playlisturi</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Videoclipuri</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Istoric</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>vizionări</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Filtre de căutare</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Tip</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Durată</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Data încărcării</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Prioritate</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Caracteristici</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Toate</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Videoclipuri</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Canale</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Playlisturi</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Sub 3 minute</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3 – 20 de minute</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Peste 20 de minute</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Azi</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Săptămâna aceasta</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Luna aceasta</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Anul acesta</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Relevanță</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Popularitate</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Subtitrări</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Locație</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Achiziționat</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Redare</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Datele tale din YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Ajutor</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Toate</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Încărcate recent</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Videoclipul nu este disponibil</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Conectează-te</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Bucură-te de videoclipurile preferate</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Conectează-te pentru a accesa videoclipurile apreciate sau salvate</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Conectează-te</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Nu rata videoclipurile noi</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Conectează-te pentru a vedea noutățile de la canalele preferate YouTube</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Conectează-te cu contul din browser pentru a vedea aceleași recomandări ca pe youtube.com.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Temporizatorul de inactivitate s-a încheiat. Atinge pentru a viziona în continuare.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Redă în buclă</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Transcrierea nu a putut fi încărcată.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Proiectează pe televizor</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Pe televizor, deschide YouTube și accesează Setări &gt; Conectează cu codul TV. Introdu aici codul afișat.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Cod TV (12 cifre)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Conectează</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Codul TV nu este valid. Verifică cele 12 cifre și încearcă din nou.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Nu s-a putut realiza conexiunea la televizor. Încearcă din nou.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Se redă pe {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Deschide YouTube pe televizor pentru a începe.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Deconectează</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Uită acest televizor</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Stilul subtitrărilor</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Sans serif</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Serif</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Monospațiat</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Cyan</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Nu mă interesează</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Nu recomanda canalul</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Videoclipul a fost eliminat</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Nu îți vom mai recomanda videoclipuri de pe acest canal</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube nu a acceptat solicitarea. Încearcă din nou.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Redă ca următorul din coadă</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Videoclipul a fost adăugat în coadă</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Salvează videoclipul în…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Toate abonamentele</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Activitate nouă</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Cele mai relevante</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Nu mă interesează</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Vezi canalul</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} aprecieri</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} evaluări „Nu apreciez”</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Răspunsuri</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Atinge pentru a debloca</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Redă acum</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Subtitrările sunt dezactivate</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Subtitrări activate: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Dezactivează subtitrările</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Sincronizarea subtitrărilor</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Urmează în {0}</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minimizează</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Blochează ecranul</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Redă în buclă</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Automată ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Calitatea videoclipului actual</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Automată (recomandat)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Se ajustează pentru a-ți oferi cea mai bună experiență în condițiile tale</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Calitate superioară a imaginii</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Folosește mai multe date</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Economizor de date</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Calitate inferioară a imaginii</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Avansat</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Selectează o anumită rezoluție</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Această selecție se aplică numai videoclipului actual. Pentru a schimba calitatea tuturor videoclipurilor, accesează Tu &gt; Setări.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 oră</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Caută în videoclip</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Subtitrări indisponibile</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Data publicării</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Schimbă contul</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Cont Google</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Vezi canalul</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Videoclipurile tale</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} vizionate</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Playlist nou</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Alege un titlu</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Creează</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Playlistul a fost creat</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Playlistul nu a putut fi creat</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Nelistat</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Public</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Adăugate recent</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Caută în istoricul vizionărilor</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Elimină din istoricul vizionărilor</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Eliminat din istoricul vizionărilor</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Gestionează tot istoricul</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Videoclip încărcat: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Notificări</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Oricare</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Oricând</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Aplică</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Elimină din istoricul căutărilor</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Economisirea datelor</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Fundal și descărcări</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Achiziții și abonamente</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Facturare și plăți</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Confidențialitate</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Preferințe video și audio</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Ajutor și politici</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>Termenii și condițiile YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>de {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>Momentan, YouTube nu acceptă conectarea de pe acest dispozitiv. Dacă problema persistă, conectează-te din nou.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Alege cum vrei să te conectezi la Contul Google.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Recomandat</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>E-mail și parolă</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Totul funcționează: aceleași recomandări ca pe YouTube, plus comentarii, sondaje și notificări.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Continuă cu e-mail și parolă</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Introduci parola pe pagina Google. Aplicația nu are acces la ea.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Conectează-te cu alt telefon, fără să introduci parola aici. Se folosește conectarea YouTube pentru televizoare, care are limitări:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Recomandările și categoriile sunt cele din YouTube pentru televizoare și pot fi diferite de cele din aplicația oficială.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Nu poți să scrii comentarii sau să votezi în sondaje.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Notificările afișează numai videoclipuri noi din abonamentele tale.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Folosește codul QR</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Sau accesează youtube.com/activate pe alt dispozitiv și introdu acest cod:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Conectează-te altfel</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Conectează-te pentru a folosi această funcție.</value>
   </data>
 </root>

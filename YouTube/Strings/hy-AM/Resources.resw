@@ -49,7 +49,7 @@
     <value>Հաշիվներ</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Չհաջողվեց բեռնել հաշիվները</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Արտաքին տեսք</value>
@@ -118,7 +118,7 @@
     <value>Ուսուցում</value>
   </data>
   <data name="CategoryLive" xml:space="preserve">
-    <value>Ուղիղ</value>
+    <value>Ուղիղ եթեր</value>
   </data>
   <data name="CategoryMovies" xml:space="preserve">
     <value>Ֆիլմեր</value>
@@ -208,7 +208,7 @@
     <value>Չհաջողվեց բեռնել ծանուցումները</value>
   </data>
   <data name="CouldNotLoadPlaylist" xml:space="preserve">
-    <value>Չհաջողվեց բեռնել երգացանկը</value>
+    <value>Չհաջողվեց բեռնել տեսացանկը</value>
   </data>
   <data name="CouldNotLoadVideoTryAgain" xml:space="preserve">
     <value>Չհաջողվեց բեռնել տեսանյութը։ Կրկին փորձեք։</value>
@@ -229,7 +229,7 @@
     <value>Ներբեռնված է</value>
   </data>
   <data name="DownloadedVideos" xml:space="preserve">
-    <value>Ձեր ներբեռնումները</value>
+    <value>Ներբեռնված տեսանյութեր</value>
   </data>
   <data name="DownloadFolder" xml:space="preserve">
     <value>Ներբեռնումների պանակ</value>
@@ -286,7 +286,7 @@
     <value>Տեսանյութի նվագարկումը ձախողվեց՝ {0}</value>
   </data>
   <data name="FromSubscriptions" xml:space="preserve">
-    <value>Բաժանորդագրություններից</value>
+    <value>Ձեր հետևած ալիքներից</value>
   </data>
   <data name="GlassEffect" xml:space="preserve">
     <value>Ապակու էֆեկտ</value>
@@ -385,7 +385,7 @@
     <value>Չհաջողվեց բեռնել ալիքը</value>
   </data>
   <data name="Loc_CouldNotLoadPlaylist_Text.Text" xml:space="preserve">
-    <value>Չհաջողվեց բեռնել երգացանկը</value>
+    <value>Չհաջողվեց բեռնել տեսացանկը</value>
   </data>
   <data name="Loc_Description_Text.Text" xml:space="preserve">
     <value>Նկարագրություն</value>
@@ -397,13 +397,13 @@
     <value>Մեծացնել տեսանյութը հեռախոսը պտտելիս</value>
   </data>
   <data name="Loc_Frequency_Text.Text" xml:space="preserve">
-    <value>Հաճախականություն</value>
+    <value>Պարբերականություն</value>
   </data>
   <data name="Loc_History_Text.Text" xml:space="preserve">
     <value>Պատմություն</value>
   </data>
   <data name="Loc_Home_Text.Text" xml:space="preserve">
-    <value>Գլխավոր</value>
+    <value>Սկիզբ</value>
   </data>
   <data name="Loc_Information_Text.Text" xml:space="preserve">
     <value>Տեղեկություն</value>
@@ -439,7 +439,7 @@
     <value>Բեռնվում են ավելի շատ տեսանյութեր...</value>
   </data>
   <data name="Loc_LoadingPlaylist_Text.Text" xml:space="preserve">
-    <value>Երգացանկը բեռնվում է...</value>
+    <value>Տեսացանկը բեռնվում է...</value>
   </data>
   <data name="Loc_LogOut_Text.Text" xml:space="preserve">
     <value>Դուրս գալ</value>
@@ -451,7 +451,7 @@
     <value>...ավելին</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>Ձեր բաժանորդագրությունների նոր թարմացումները կհայտնվեն այստեղ։</value>
+    <value>Ձեր հետևած ալիքների նորությունները կհայտնվեն այստեղ։</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
     <value>Մեկնաբանություններ չեն գտնվել։</value>
@@ -475,7 +475,7 @@
     <value>Ծանուցումներ</value>
   </data>
   <data name="Loc_NoVideosInThisPlaylist_Text.Text" xml:space="preserve">
-    <value>Այս երգացանկում տեսանյութեր չկան</value>
+    <value>Այս տեսացանկում տեսանյութեր չկան</value>
   </data>
   <data name="Loc_OK_Content.Content" xml:space="preserve">
     <value>Լավ</value>
@@ -487,10 +487,10 @@
     <value>Նվագարկման արագություն</value>
   </data>
   <data name="Loc_Playlist_Text.Text" xml:space="preserve">
-    <value>Երգացանկ</value>
+    <value>Տեսացանկ</value>
   </data>
   <data name="Loc_Playlists_Text.Text" xml:space="preserve">
-    <value>Երգացանկեր</value>
+    <value>Տեսացանկեր</value>
   </data>
   <data name="Loc_Posts_Text.Text" xml:space="preserve">
     <value>Գրառումներ</value>
@@ -535,7 +535,7 @@
     <value>Որոնել YouTube-ում</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Որոնման նախադիտում</value>
+    <value>Նախադիտում առաջ կամ հետ տալիս</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Ուղարկել ծանուցումներ</value>
@@ -547,7 +547,7 @@
     <value>Կիսվել</value>
   </data>
   <data name="Loc_ShareVia_Text.Text" xml:space="preserve">
-    <value>Կիսվել միջոցով...</value>
+    <value>Ընտրեք կիսվելու եղանակը...</value>
   </data>
   <data name="Loc_Shorts_Text.Text" xml:space="preserve">
     <value>Shorts</value>
@@ -559,13 +559,13 @@
     <value>Ցույց տալ QR կոդը</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Որոնելիս ցույց տալ տեսանյութի մանրապատկերը</value>
+    <value>Առաջ կամ հետ տալիս ցուցադրել տեսանյութի մանրապատկերը</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
-    <value>Բաժանորդագրվել</value>
+    <value>Հետևել</value>
   </data>
   <data name="Loc_Subscriptions_Text.Text" xml:space="preserve">
-    <value>Բաժանորդագրություններ</value>
+    <value>Հետևում եմ</value>
   </data>
   <data name="Loc_Subtitles_Text.Text" xml:space="preserve">
     <value>Ենթագրեր</value>
@@ -580,7 +580,7 @@
     <value>Տեսակ</value>
   </data>
   <data name="Loc_Unsubscribe_Text.Text" xml:space="preserve">
-    <value>Չեղարկել բաժանորդագրությունը</value>
+    <value>Չհետևել</value>
   </data>
   <data name="Loc_VerificationCode_Text.Text" xml:space="preserve">
     <value>Հաստատման կոդ</value>
@@ -613,7 +613,7 @@
     <value>Մուտքը հաջողվեց։ Վերահղվում է...</value>
   </data>
   <data name="MeSignIn" xml:space="preserve">
-    <value>Մուտք գործեք՝ պատմությունն ու երգացանկերը տեսնելու համար</value>
+    <value>Մուտք գործեք՝ պատմությունն ու տեսացանկերը տեսնելու համար</value>
   </data>
   <data name="Mix" xml:space="preserve">
     <value>Mix</value>
@@ -655,7 +655,7 @@
     <value>Ծանուցումները ձախողվեցին</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>Ձեր բաժանորդագրությունների նոր թարմացումները կհայտնվեն այստեղ։</value>
+    <value>Ձեր հետևած ալիքների նորությունները կհայտնվեն այստեղ։</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
     <value>Մուտք գործեք՝ YouTube ծանուցումները տեսնելու համար։</value>
@@ -667,7 +667,7 @@
     <value>Վերնագիր չկա</value>
   </data>
   <data name="NotSignedIn" xml:space="preserve">
-    <value>Մուտք գործած չեք</value>
+    <value>Մուտք չեք գործել</value>
   </data>
   <data name="Off" xml:space="preserve">
     <value>Անջատված</value>
@@ -691,13 +691,13 @@
     <value>Չհաջողվեց նվագարկել տեսանյութը։ Նվագարկիչը սկզբնավորված չէ։</value>
   </data>
   <data name="Playlist" xml:space="preserve">
-    <value>Երգացանկ</value>
+    <value>Տեսացանկ</value>
   </data>
   <data name="PlaylistIdEmpty" xml:space="preserve">
-    <value>Երգացանկի ID-ն դատարկ է</value>
+    <value>Տեսացանկի ID-ն դատարկ է</value>
   </data>
   <data name="PlaylistUpdateFailed" xml:space="preserve">
-    <value>Չհաջողվեց թարմացնել երգացանկը</value>
+    <value>Չհաջողվեց թարմացնել տեսացանկը</value>
   </data>
   <data name="QrCode" xml:space="preserve">
     <value>QR կոդ</value>
@@ -739,7 +739,7 @@
     <value>Ընտրեք հաշիվ</value>
   </data>
   <data name="SelectPlaylist" xml:space="preserve">
-    <value>Ընտրեք երգացանկը</value>
+    <value>Ընտրեք տեսացանկը</value>
   </data>
   <data name="SettingsLanguageEnglish.Content" xml:space="preserve">
     <value>Անգլերեն</value>
@@ -793,19 +793,19 @@
     <value>Մուտք գործեք՝ Shorts դիտելու համար։</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Գովազդային հատվածներ որոնման գոտում</value>
+    <value>Գովազդային հատվածներ ընթացքի գոտում</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Ցուցադրել SponsorBlock-ի գունավոր միջակայքերը</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
-    <value>Բաժանորդագրվել</value>
+    <value>Հետևել</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
-    <value>բաժանորդներ</value>
+    <value>բաժանորդ</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>բաժանորդներ</value>
+    <value>բաժանորդ</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>բաժանորդ</value>
@@ -814,13 +814,13 @@
     <value>{0} բաժանորդ • {1} տեսանյութ</value>
   </data>
   <data name="SubscriptionFailed" xml:space="preserve">
-    <value>Բաժանորդագրությունը ձախողվեց</value>
+    <value>Չհաջողվեց հետևել ալիքին</value>
   </data>
   <data name="SubscriptionRejected" xml:space="preserve">
-    <value>YouTube-ը մերժեց բաժանորդագրության հարցումը։</value>
+    <value>YouTube-ը մերժեց ալիքին հետևելու հարցումը։</value>
   </data>
   <data name="SubscriptionRejectedDetailed" xml:space="preserve">
-    <value>YouTube-ը մերժեց բաժանորդագրության հարցումը։ Ստուգեք, որ TV թոքենը վավեր է և ալիքի ID-ն գտնվել է։</value>
+    <value>YouTube-ը մերժեց ալիքին հետևելու հարցումը։ Ստուգեք, որ TV թոքենը վավեր է և ալիքի ID-ն գտնվել է։</value>
   </data>
   <data name="SubtitleEarlier" xml:space="preserve">
     <value>   Ավելի շուտ (+0.25s)</value>
@@ -862,7 +862,7 @@
     <value>Խոհարարական բաղադրատոմսեր</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
-    <value>DIY դասեր</value>
+    <value>Ձեռքի աշխատանքներ</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
     <value>Խաղերի կարևոր պահեր</value>
@@ -919,7 +919,7 @@
     <value>Տեսանյութն ավելացվել է «{0}» ցանկում</value>
   </data>
   <data name="VideoFew" xml:space="preserve">
-    <value>տեսանյութեր</value>
+    <value>տեսանյութ</value>
   </data>
   <data name="VideoLinkCopied" xml:space="preserve">
     <value>Տեսանյութի հղումը պատճենվել է սեղմատախտակ։</value>
@@ -931,7 +931,7 @@
     <value>Տեսանյութի բեռնման ժամանակը սպառվեց։ Ստուգեք ինտերնետ կապը։</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>տեսանյութեր</value>
+    <value>տեսանյութ</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
     <value>տեսանյութ</value>
@@ -976,7 +976,7 @@
     <value>Ջնջել բոլոր ներբեռնված տեսանյութերը և պահոցավորված մանրապատկերները</value>
   </data>
   <data name="ClearDownloadedVideosConfirmation" xml:space="preserve">
-    <value>Բոլոր ներբեռնված տեսանյութերը և դրանց մանրապատկերները ընդմիշտ կջնջվեն:</value>
+    <value>Բոլոր ներբեռնված տեսանյութերը և դրանց մանրապատկերները ընդմիշտ կջնջվեն։</value>
   </data>
   <data name="ClearDownloadedVideosAction" xml:space="preserve">
     <value>Ջնջել</value>
@@ -985,13 +985,13 @@
     <value>Ջնջել</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>Ջնջել</value>
+    <value>Չեղարկել</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Ամբիենտ ռեժիմ</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Մշուշոտ ցուցադրել տեսանյութի ընթացիկ գույները նվագարկիչի շուրջը</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1003,10 +1003,10 @@
     <value>Windows 10 Mobile</value>
   </data>
   <data name="DiscordStatusHome" xml:space="preserve">
-    <value>Գլխավոր</value>
+    <value>Սկիզբ</value>
   </data>
   <data name="DiscordStatusSubscriptions" xml:space="preserve">
-    <value>Բաժանորդագրություններ</value>
+    <value>Հետևում եմ</value>
   </data>
   <data name="DiscordStatusSearch" xml:space="preserve">
     <value>Որոնվում է...</value>
@@ -1027,25 +1027,25 @@
     <value>Հաշիվ</value>
   </data>
   <data name="DiscordStatusLogin" xml:space="preserve">
-    <value>Մուտք գործեք՝ պատմությունն ու երգացանկերը տեսնելու համար</value>
+    <value>Մուտք գործեք՝ պատմությունն ու տեսացանկերը տեսնելու համար</value>
   </data>
   <data name="DiscordStatusSearchFormat" xml:space="preserve">
-    <value>Որոնվում է: {0}</value>
+    <value>Որոնվում է՝ {0}</value>
   </data>
   <data name="DiscordStatusChannelFormat" xml:space="preserve">
-    <value>Ալիք: {0}</value>
+    <value>Ալիք՝ {0}</value>
   </data>
   <data name="DiscordStatusPlaylistFormat" xml:space="preserve">
-    <value>Երգացանկ: {0}</value>
+    <value>Տեսացանկ՝ {0}</value>
   </data>
   <data name="DiscordStatusShortsFormat" xml:space="preserve">
-    <value>Shorts: {0}</value>
+    <value>Shorts՝ {0}</value>
   </data>
   <data name="DiscordStatusPaused" xml:space="preserve">
     <value>Դադարեցված</value>
   </data>
   <data name="LandscapeNavbarSearchMode" xml:space="preserve">
-    <value>Որոնում հորիզոնական նավարկությունում</value>
+    <value>Որոնում հորիզոնական նավիգացիայի վահանակում</value>
   </data>
   <data name="LandscapeNavbarSearchModeDescription" xml:space="preserve">
     <value>Ցույց տալ որոնման տողը կենտրոնում</value>
@@ -1069,13 +1069,13 @@
     <value>Մուտք դիտարկիչում</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Օգտագործել այս հաշիվը նվագարկման համար</value>
+    <value>Օգտագործել այս հաշիվը նվագարկման և «Սկիզբ» էջի առաջարկների համար</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
-    <value>Մուտք գործած · Դուրս գալ</value>
+    <value>Մուտքը կատարված է · Դուրս գալ</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Մուտք գործեք Google-ի էջում, վերադարձեք YouTube և սեղմեք OK։</value>
+    <value>Մուտք գործեք Google-ի էջում, վերադարձեք YouTube և սեղմեք «Լավ»։</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
     <value>Նախ ավարտեք մուտքը Google։</value>
@@ -1117,7 +1117,7 @@
     <value>Կրկին միանում է զրույցին…</value>
   </data>
   <data name="LiveWaiting" xml:space="preserve">
-    <value>Սպասում է հեռարձակմանը…</value>
+    <value>Հեռարձակման սպասում…</value>
   </data>
   <data name="LiveEnded" xml:space="preserve">
     <value>Հեռարձակումն ավարտվել է</value>
@@ -1136,5 +1136,659 @@
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Հորիզոնական ռեժիմում՝ Windows համակարգչում և Continuum-ում</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Քնի ժամաչափ</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Տեսանյութի ավարտին պես</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Կայունացնել ձայնի ուժգնությունը</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Միացված է</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Բաժիններ</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Տառադարձում</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Ամենահաճախ նորից դիտվածները</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Տառաչափ</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Տառատեսակի գույն</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Ֆոնի գույն</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Ֆոնի անթափանցություն</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Վերակայել</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Ազատ</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Սպիտակ</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Դեղին</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Կանաչ</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Երկնագույն</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Կապույտ</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Մուգ վարդագույն</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Կարմիր</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Սև</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Բաժիններ</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Ցուցադրել տառադարձումը</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Այլ գործողություններ</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Հետարկել</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Դադարեցնել</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Դիտել</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Պահել «Դիտել ավելի ուշ» ցանկում</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Պահել տեսացանկում</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Դիտել ավելի ուշ</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Այսօր</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Բոլորը</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Տեսանյութեր</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Գրառումներ</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Հետ</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Որոնում</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Կիսվել</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>ավելին</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Լավագույնները</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Ամենանորերը</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Այլ տեսանյութեր</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Ավտոմատ նվագարկում</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Ավտոմատ նվագարկումը միացված է</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Ավտոմատ նվագարկումն անջատված է</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Ավտոմատ թարգմանություն</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Նախորդ տեսանյութը</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Հաջորդ տեսանյութը</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Լիաէկրան</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Ավելին</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Սովորական</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Կարդալ ավելին</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Այս տեսանյութում</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Հետևում եք</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Չհետևել</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Չհավանել</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Հեռացնել չհավանումը</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Նկարագրություն</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Պահել</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Տեսացանկեր</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Տեսանյութեր</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Պատմություն</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>դիտում</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Որոնման զտիչներ</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Տեսակ</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Տևողություն</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Վերբեռնման ամսաթիվ</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Առաջնահերթություն տալ</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Առանձնահատկություններ</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Բոլորը</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Տեսանյութեր</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Ալիքներ</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Տեսացանկեր</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Մինչև 3 րոպե</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3–20 րոպե</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>20 րոպեից երկար</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Այսօր</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Այս շաբաթ</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Այս ամիս</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Այս տարի</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Համապատասխանություն</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Հանրաճանաչություն</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Ենթագրեր</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Տեղադրությունը</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Գնված</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Ընդհանուր</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Նվագարկում</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Ձեր տվյալները YouTube-ում</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Օգնություն</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Բոլորը</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Վերջերս վերբեռնված</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Տեսանյութն անհասանելի է</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Մտնել</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Վայելեք ձեր սիրած տեսանյութերը</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Մուտք գործեք հաշիվ՝ հավանած կամ պահված տեսանյութերը դիտելու համար</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Մտնել</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Բաց մի՛ թողեք նոր տեսանյութերը</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Մուտք գործեք հաշիվ՝ ձեր սիրած YouTube ալիքների նորույթները դիտելու համար</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Մուտք գործեք դիտարկիչի ձեր հաշվով՝ youtube.com-ի նույն առաջարկները տեսնելու համար։</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Քնի ժամաչափն ավարտվեց։ Հպեք՝ դիտումը շարունակելու համար։</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} րոպե</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Կրկնել տեսանյութը</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Չհաջողվեց բեռնել տառադարձումը։</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Հեռարձակել հեռուստացույցով</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>Հեռուստացույցում բացեք YouTube-ը և անցեք Կարգավորումներ &gt; Կապել հեռուստացույցի կոդով։ Մուտքագրեք այստեղ ցուցադրված կոդը։</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Հեռուստացույցի կոդ (12 նիշ)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Կապել</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Հեռուստացույցի կոդը սխալ է։ Ստուգեք 12 թվանշանը և նորից փորձեք։</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Չհաջողվեց կապվել հեռուստացույցի հետ։ Նորից փորձեք։</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Նվագարկվում է «{0}» սարքում</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Սկսելու համար բացեք YouTube-ը հեռուստացույցում։</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Անջատել</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Մոռանալ այս հեռուստացույցը</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Ենթագրերի ոճը</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Տառատեսակ</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Առանց սերիֆների</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Սերիֆներով</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Հավասարալայն</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Հետաքրքիր չէ</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Խորհուրդ չտալ այս ալիքը</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Տեսանյութը հեռացվեց</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Այս ալիքի տեսանյութերն այլևս խորհուրդ չենք տա ձեզ</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube-ը չընդունեց հարցումը։ Նորից փորձեք։</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Նվագարկել հաջորդը</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Տեսանյութն ավելացվեց հերթացանկում</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Պահել տեսանյութը՝</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Ուղիղ եթեր</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Բոլոր հետևած ալիքները</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>Ա-Ֆ</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Նոր ակտիվություն</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Առավել համապատասխան</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Հետաքրքիր չէ</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Դիտել ալիքը</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} հավանում</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} չհավանում</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Պատասխաններ</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Հպեք՝ ապակողպելու համար</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Դիտել հիմա</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Ենթագրերն անջատված են</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Ենթագրերը միացված են՝ {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Անջատել ենթագրերը</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Ենթագրերի համաժամացում</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Հաջորդը՝ {0} վայրկյանից</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Ծալել</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Կողպել էկրանը</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Կրկնել տեսանյութը</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Ավտոմատ ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Ընթացիկ տեսանյութի որակը</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Ավտոմատ (խորհուրդ է տրվում)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Հարմարեցվում է ձեր պայմաններին՝ լավագույն որակն ապահովելու համար</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Պատկերի ավելի բարձր որակ</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Ավելի շատ տվյալներ է օգտագործում</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Թրաֆիկի տնտեսում</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Պատկերի ավելի ցածր որակ</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Լրացուցիչ</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Ընտրեք կոնկրետ լուծաչափ</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Այս ընտրությունը կիրառվում է միայն ընթացիկ տեսանյութի համար։ Բոլոր տեսանյութերի որակը փոխելու համար անցեք Դուք &gt; Կարգավորումներ։</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 ժամ</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Որոնել տեսանյութում</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Ենթագրերը հասանելի չեն</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Հրապարակվել է</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Փոխել հաշիվը</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google հաշիվ</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Դիտել ալիքը</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Ձեր տեսանյութերը</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>Դիտված՝ {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Նոր տեսացանկ</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Ընտրեք անվանում</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Ստեղծել</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Տեսացանկը ստեղծվեց</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Չհաջողվեց ստեղծել տեսացանկը</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Մասնավոր</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Հղումով հասանելի</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Հրապարակային</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Վերջերս ավելացված</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Որոնել դիտումների պատմության մեջ</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Հեռացնել դիտումների պատմությունից</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Հեռացվեց դիտումների պատմությունից</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Կառավարել ամբողջ պատմությունը</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Վերբեռնվեց՝ {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Ծանուցումներ</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Մասնավոր</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Ցանկացած</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Ցանկացած ժամանակ</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Ուղիղ եթեր</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Կիրառել</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Հեռացնել որոնումների պատմությունից</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Թրաֆիկի տնտեսում</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Ֆոնային ռեժիմ և ներբեռնումներ</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Գնումներ և անդամակցություններ</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Վճարումներ և հաշիվներ</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Գաղտնիություն</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Տեսանյութի և ձայնի կարգավորումներ</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Օգնություն և կանոններ</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube-ի օգտագործման պայմանները</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>հեղինակ՝ {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube-ն այս պահին չի ընդունում այս սարքի մուտքը։ Եթե խնդիրը շարունակվի, նորից մուտք գործեք։</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Ընտրեք, թե ինչպես մտնել ձեր Google հաշիվ։</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Խորհուրդ է տրվում</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Էլ. հասցե և գաղտնաբառ</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Ամեն ինչ աշխատում է՝ նույն առաջարկները, ինչ YouTube-ում, ինչպես նաև մեկնաբանությունները, հարցումներն ու ծանուցումները։</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Շարունակել էլ. հասցեով և գաղտնաբառով</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Գաղտնաբառը մուտքագրում եք հենց Google-ի էջում։ Հավելվածին այն հասանելի չէ։</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Մուտք գործեք այլ հեռախոսի միջոցով՝ առանց այստեղ գաղտնաբառը մուտքագրելու։ Օգտագործվում է հեռուստացույցների համար նախատեսված YouTube-ի մուտքը, որն ունի սահմանափակումներ՝</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Առաջարկներն ու կատեգորիաները հեռուստացույցների YouTube-ից են և կարող են տարբերվել պաշտոնական հավելվածից։</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Չեք կարող մեկնաբանություններ գրել կամ քվեարկել հարցումներում։</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Ծանուցումներում երևում են միայն ձեր հետևած ալիքների նոր տեսանյութերը։</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Օգտագործել QR կոդը</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Կամ այլ սարքում անցեք youtube.com/activate և մուտքագրեք այս կոդը՝</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Մուտք գործել այլ եղանակով</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Մուտք գործեք՝ այս գործառույթից օգտվելու համար։</value>
   </data>
 </root>

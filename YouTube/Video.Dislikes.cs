@@ -22,7 +22,9 @@ namespace YouTube
         {
             if (DislikeCountText == null) return;
             DislikeCountText.Text = text;
-            DislikeCountText.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
+            DislikeCountText.Visibility = string.IsNullOrEmpty(text) || _compactLayout ? Visibility.Collapsed : Visibility.Visible;
+            _infoDislikes = text ?? string.Empty;
+            UpdateInfoLine();
             _actionsWidthAllLabels = double.NaN;
             _actionsWidthWithoutDownloadLabel = double.NaN;
             _actionsWidthWithoutSaveLabel = double.NaN;

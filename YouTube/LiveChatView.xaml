@@ -9,43 +9,61 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Border Padding="0,0,0,8" BorderBrush="{ThemeResource AppDividerBrush}" BorderThickness="0,0,0,1">
-            <TextBlock x:Name="ChatTitle" FontSize="18" FontWeight="SemiBold"
-                       FontFamily="{StaticResource CommentFont}" VerticalAlignment="Center"
-                       Foreground="{ThemeResource AppPrimaryTextBrush}" TextTrimming="CharacterEllipsis"/>
-        </Border>
-        <TextBlock x:Name="PinnedMessage" Grid.Row="1" Margin="0,8,0,12" FontFamily="{StaticResource CommentFont}"
+        <Grid Height="58" Margin="0,-4,0,0">
+            <StackPanel Margin="16,4,100,0">
+                <TextBlock x:Name="ChatTitle" FontSize="18" FontFamily="{StaticResource RobotoBoldFont}"
+                           Foreground="{ThemeResource AppPrimaryTextBrush}" TextTrimming="CharacterEllipsis"/>
+                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ChatMode" FontSize="12" Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+                    <TextBlock x:Name="ViewersIcon" Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="10,2,0,0"
+                               Foreground="{ThemeResource AppSecondaryTextBrush}" Visibility="Collapsed"/>
+                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ViewersText" FontSize="12" Margin="3,0,0,0" Foreground="{ThemeResource AppSecondaryTextBrush}"/>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                <Button x:Name="ChatModeButton" Click="ChatModeButton_Click" Padding="0" Margin="0"
+                        BorderThickness="0" Background="Transparent" Width="48" Height="48">
+                    <Image x:Name="ChatModeIcon" Width="24" Height="24"/>
+                </Button>
+                <Button Click="CloseButton_Click" Padding="0" Margin="0"
+                        BorderThickness="0" Background="Transparent" Width="48" Height="48">
+                    <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                </Button>
+            </StackPanel>
+            <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{ThemeResource AppDividerBrush}"/>
+        </Grid>
+        <TextBlock x:Name="PinnedMessage" Grid.Row="1" Margin="16,8,16,12" FontFamily="{StaticResource CommentFont}"
                    Foreground="{ThemeResource AppPrimaryTextBrush}" TextWrapping="Wrap" MaxLines="5" Visibility="Collapsed"/>
         <ListView x:Name="MessagesList" Grid.Row="2" SelectionMode="None" IsItemClickEnabled="False"
                   Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                   ScrollViewer.VerticalScrollBarVisibility="Auto" Loaded="Messages_Loaded">
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
+                    <Setter Property="FontFamily" Value="{StaticResource RobotoFont}"/>
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                    <Setter Property="Padding" Value="0,6"/>
+                    <Setter Property="Padding" Value="16,4"/>
+                    <Setter Property="Margin" Value="0"/>
                     <Setter Property="MinHeight" Value="0"/>
                 </Style>
             </ListView.ItemContainerStyle>
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Grid>
-                        <Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                         <Ellipse Width="24" Height="24" VerticalAlignment="Top">
                             <Ellipse.Fill><ImageBrush ImageSource="{Binding Avatar}" Stretch="UniformToFill"/></Ellipse.Fill>
                         </Ellipse>
-                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                            <TextBlock Text="{Binding Author}" FontSize="12" FontWeight="Medium" FontFamily="{StaticResource CommentFont}"
-                                       Foreground="{ThemeResource AppSecondaryTextBrush}" TextTrimming="CharacterEllipsis"/>
-                            <TextBlock Text="{Binding Amount}" FontSize="12" FontWeight="SemiBold" FontFamily="{StaticResource CommentFont}"
-                                       Foreground="{ThemeResource AppPrimaryTextBrush}"/>
-                            <TextBlock Text="{Binding Message}" FontSize="14" FontFamily="{StaticResource CommentFont}"
-                                       Foreground="{ThemeResource AppPrimaryTextBrush}" TextWrapping="Wrap"/>
+                        <StackPanel Grid.Column="1" Margin="8,3,0,0">
+                            <TextBlock Text="{Binding Amount}" FontSize="12" FontFamily="{StaticResource RobotoMediumFont}"
+                                       Visibility="{Binding AmountVisibility}" Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                            <TextBlock FontSize="13" LineHeight="17" TextWrapping="Wrap" FontFamily="{StaticResource CommentFont}"
+                                       Foreground="{ThemeResource AppPrimaryTextBrush}"><Run Text="{Binding Author}" Foreground="{ThemeResource AppSecondaryTextBrush}"/><Run Text="   "/><Run Text="{Binding Message}"/></TextBlock>
                         </StackPanel>
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
-        <TextBlock x:Name="ChatNotice" Grid.Row="3" Margin="0,12,0,0" FontFamily="{StaticResource CommentFont}"
+        <TextBlock x:Name="ChatNotice" Grid.Row="3" Margin="16,12,16,12" FontFamily="{StaticResource CommentFont}"
                    FontSize="13" Foreground="{ThemeResource AppSecondaryTextBrush}" TextWrapping="Wrap"/>
     </Grid>
 </UserControl>

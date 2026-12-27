@@ -49,7 +49,7 @@
     <value>帳戶</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>無法載入帳戶</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>外觀</value>
@@ -160,7 +160,7 @@
     <value>節目</value>
   </data>
   <data name="CategorySports" xml:space="preserve">
-    <value>運動</value>
+    <value>體育</value>
   </data>
   <data name="CategoryThriller" xml:space="preserve">
     <value>驚悚</value>
@@ -172,10 +172,10 @@
     <value>旅遊與活動</value>
   </data>
   <data name="CategoryVideoblogging" xml:space="preserve">
-    <value>影音網誌</value>
+    <value>Vlog</value>
   </data>
   <data name="CategoryVideoGames" xml:space="preserve">
-    <value>電玩遊戲</value>
+    <value>電子遊戲</value>
   </data>
   <data name="Channel" xml:space="preserve">
     <value>頻道</value>
@@ -193,7 +193,7 @@
     <value>未提供頻道</value>
   </data>
   <data name="Comments" xml:space="preserve">
-    <value>留言</value>
+    <value>評論</value>
   </data>
   <data name="ConfirmSignOutMessage" xml:space="preserve">
     <value>確定要登出嗎？</value>
@@ -220,40 +220,40 @@
     <value>{0} 天前</value>
   </data>
   <data name="DescriptionNotAvailable" xml:space="preserve">
-    <value>說明無法使用</value>
+    <value>沒有描述</value>
   </data>
   <data name="Download" xml:space="preserve">
-    <value>下载</value>
+    <value>下載</value>
   </data>
   <data name="Downloaded" xml:space="preserve">
-    <value>已下载</value>
+    <value>已下載</value>
   </data>
   <data name="DownloadedVideos" xml:space="preserve">
     <value>已下載的影片</value>
   </data>
   <data name="DownloadFolder" xml:space="preserve">
-    <value>下载文件夹</value>
+    <value>下載資料夾</value>
   </data>
   <data name="DownloadFolderDescription" xml:space="preserve">
-    <value>选择下载视频的保存位置</value>
+    <value>選擇已下載影片的儲存位置</value>
   </data>
   <data name="DownloadQualityTitle" xml:space="preserve">
-    <value>下载画质</value>
+    <value>下載畫質</value>
   </data>
   <data name="Downloads" xml:space="preserve">
-    <value>下载内容</value>
+    <value>下載內容</value>
   </data>
   <data name="DownloadsEmptyDescription" xml:space="preserve">
-    <value>您下载的视频会显示在这里。</value>
+    <value>你下載的影片會顯示在這裡。</value>
   </data>
   <data name="DownloadsEmptyTitle" xml:space="preserve">
-    <value>您的下载内容</value>
+    <value>你的下載內容</value>
   </data>
   <data name="DownloadsFolderDefault" xml:space="preserve">
-    <value>下载</value>
+    <value>下載</value>
   </data>
   <data name="DownloadUnavailable" xml:space="preserve">
-    <value>此视频无法下载</value>
+    <value>無法下載這部影片</value>
   </data>
   <data name="ErrorCodeFormat" xml:space="preserve">
     <value>錯誤代碼：{0}</value>
@@ -286,7 +286,7 @@
     <value>影片播放失敗：{0}</value>
   </data>
   <data name="FromSubscriptions" xml:space="preserve">
-    <value>來自訂閱內容</value>
+    <value>來自訂閱項目</value>
   </data>
   <data name="GlassEffect" xml:space="preserve">
     <value>玻璃效果</value>
@@ -334,7 +334,7 @@
     <value>在「開始」畫面顯示推薦</value>
   </data>
   <data name="LoadingDescription" xml:space="preserve">
-    <value>正在載入說明...</value>
+    <value>正在載入描述...</value>
   </data>
   <data name="LoadingFailed" xml:space="preserve">
     <value>載入失敗</value>
@@ -361,7 +361,7 @@
     <value>橫向時自動全螢幕</value>
   </data>
   <data name="Loc_BackgroundToastsFromYouTubeNotifications_Text.Text" xml:space="preserve">
-    <value>YouTube 通知的背景提示</value>
+    <value>在背景顯示 YouTube 通知</value>
   </data>
   <data name="Loc_Channel_Text.Text" xml:space="preserve">
     <value>頻道</value>
@@ -376,7 +376,7 @@
     <value>關閉</value>
   </data>
   <data name="Loc_Comments_Text.Text" xml:space="preserve">
-    <value>留言</value>
+    <value>評論</value>
   </data>
   <data name="Loc_CopyLink_Text.Text" xml:space="preserve">
     <value>複製連結</value>
@@ -388,7 +388,7 @@
     <value>無法載入播放清單</value>
   </data>
   <data name="Loc_Description_Text.Text" xml:space="preserve">
-    <value>說明</value>
+    <value>描述</value>
   </data>
   <data name="Loc_EveryHour_Text.Text" xml:space="preserve">
     <value>每小時</value>
@@ -403,7 +403,7 @@
     <value>記錄</value>
   </data>
   <data name="Loc_Home_Text.Text" xml:space="preserve">
-    <value>首頁</value>
+    <value>主頁</value>
   </data>
   <data name="Loc_Information_Text.Text" xml:space="preserve">
     <value>資訊</value>
@@ -424,7 +424,7 @@
     <value>正在載入頻道...</value>
   </data>
   <data name="Loc_LoadingComments_Text.Text" xml:space="preserve">
-    <value>正在載入留言...</value>
+    <value>正在載入評論...</value>
   </data>
   <data name="Loc_LoadingMore_Text.Text" xml:space="preserve">
     <value>正在載入更多內容...</value>
@@ -451,13 +451,13 @@
     <value>...更多</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>你的訂閱內容有新動態時會顯示在這裡。</value>
+    <value>你的訂閱項目有新動態時會顯示在這裡。</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
-    <value>找不到留言。</value>
+    <value>找不到評論。</value>
   </data>
   <data name="Loc_NoConnectionToTheInternet_Text.Text" xml:space="preserve">
-    <value>沒有網際網路連線</value>
+    <value>沒有互聯網連線</value>
   </data>
   <data name="Loc_NoData_Text.Text" xml:space="preserve">
     <value>沒有資料</value>
@@ -502,7 +502,7 @@
     <value>偏好的影片畫質</value>
   </data>
   <data name="Loc_Published_Text.Text" xml:space="preserve">
-    <value>已發布</value>
+    <value>發佈日期</value>
   </data>
   <data name="Loc_QRCode_Text.Text" xml:space="preserve">
     <value>QR 圖碼</value>
@@ -565,7 +565,7 @@
     <value>訂閱</value>
   </data>
   <data name="Loc_Subscriptions_Text.Text" xml:space="preserve">
-    <value>訂閱內容</value>
+    <value>訂閱項目</value>
   </data>
   <data name="Loc_Subtitles_Text.Text" xml:space="preserve">
     <value>字幕</value>
@@ -595,10 +595,10 @@
     <value>查看頻道</value>
   </data>
   <data name="Loc_Views_Text.Text" xml:space="preserve">
-    <value>觀看次數</value>
+    <value>收看次數</value>
   </data>
   <data name="Loc_You_Text.Text" xml:space="preserve">
-    <value>你</value>
+    <value>個人中心</value>
   </data>
   <data name="LoginLoadingQr" xml:space="preserve">
     <value>正在載入 QR 圖碼...</value>
@@ -616,28 +616,28 @@
     <value>登入即可查看記錄和播放清單</value>
   </data>
   <data name="Mix" xml:space="preserve">
-    <value>Mix</value>
+    <value>合輯</value>
   </data>
   <data name="MonthsAgo" xml:space="preserve">
     <value>{0} 個月前</value>
   </data>
   <data name="NetworkError" xml:space="preserve">
-    <value>網路錯誤。請檢查網際網路連線。</value>
+    <value>網絡錯誤。請檢查互聯網連線。</value>
   </data>
   <data name="No" xml:space="preserve">
     <value>否</value>
   </data>
   <data name="NoCommentsFound" xml:space="preserve">
-    <value>找不到留言。</value>
+    <value>找不到評論。</value>
   </data>
   <data name="NoData" xml:space="preserve">
     <value>沒有資料</value>
   </data>
   <data name="NoDescription" xml:space="preserve">
-    <value>沒有說明。</value>
+    <value>沒有描述。</value>
   </data>
   <data name="NoDescriptionAvailable" xml:space="preserve">
-    <value>沒有可用的說明。</value>
+    <value>沒有描述。</value>
   </data>
   <data name="NoName" xml:space="preserve">
     <value>沒有名稱</value>
@@ -652,10 +652,10 @@
     <value>無法更新通知偏好設定。</value>
   </data>
   <data name="NotificationsFailed" xml:space="preserve">
-    <value>通知失敗</value>
+    <value>通知設定發生錯誤</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>你的訂閱內容有新動態時會顯示在這裡。</value>
+    <value>你的訂閱項目有新動態時會顯示在這裡。</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
     <value>登入即可查看 YouTube 通知。</value>
@@ -709,10 +709,10 @@
     <value>畫質</value>
   </data>
   <data name="RatingFailed" xml:space="preserve">
-    <value>評分失敗</value>
+    <value>無法送出評價</value>
   </data>
   <data name="RatingRejectedDetailed" xml:space="preserve">
-    <value>YouTube 拒絕了評分要求。請確認 TV 權杖有效，而且具有 YouTube 評分權限。</value>
+    <value>YouTube 拒絕了評價要求。請確認 TV 權杖有效，而且具有 YouTube 評價權限。</value>
   </data>
   <data name="RecommendedVideo" xml:space="preserve">
     <value>推薦影片</value>
@@ -721,10 +721,10 @@
     <value>無法將更新權杖交換為存取權杖。</value>
   </data>
   <data name="Replies" xml:space="preserve">
-    <value>条回复</value>
+    <value>回覆</value>
   </data>
   <data name="RepliesFormat" xml:space="preserve">
-    <value>{0} 条回复</value>
+    <value>{0} 個回覆</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>儲存</value>
@@ -763,7 +763,7 @@
     <value>系統預設</value>
   </data>
   <data name="ShareShortDescription" xml:space="preserve">
-    <value>分享這個 YouTube Short</value>
+    <value>分享這部 YouTube Shorts</value>
   </data>
   <data name="ShareVideoDescription" xml:space="preserve">
     <value>分享這部 YouTube 影片</value>
@@ -802,13 +802,13 @@
     <value>訂閱</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
-    <value>訂閱者</value>
+    <value>位訂閱者</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>訂閱者</value>
+    <value>位訂閱者</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
-    <value>訂閱者</value>
+    <value>位訂閱者</value>
   </data>
   <data name="SubscribersVideosFormat" xml:space="preserve">
     <value>{0} 位訂閱者 • {1} 部影片</value>
@@ -829,7 +829,7 @@
     <value>   延後 (-0.25s)</value>
   </data>
   <data name="SubtitleReset" xml:space="preserve">
-    <value>恢復一般偏移（0.00 秒）</value>
+    <value>重設（0.00 秒）</value>
   </data>
   <data name="Subtitles" xml:space="preserve">
     <value>字幕</value>
@@ -847,16 +847,16 @@
     <value>淺色</value>
   </data>
   <data name="ThisWeek" xml:space="preserve">
-    <value>本週</value>
+    <value>本星期</value>
   </data>
   <data name="ThumbnailQuality" xml:space="preserve">
     <value>縮圖畫質</value>
   </data>
   <data name="Today" xml:space="preserve">
-    <value>今天</value>
+    <value>今日</value>
   </data>
   <data name="TrendingComedySketches" xml:space="preserve">
-    <value>喜劇短劇</value>
+    <value>搞笑短劇</value>
   </data>
   <data name="TrendingCookingRecipes" xml:space="preserve">
     <value>烹飪食譜</value>
@@ -871,10 +871,10 @@
     <value>電影預告片</value>
   </data>
   <data name="TrendingMusicVideos" xml:space="preserve">
-    <value>音樂影片</value>
+    <value>音樂 MV</value>
   </data>
   <data name="TrendingSportsHighlights" xml:space="preserve">
-    <value>運動精彩片段</value>
+    <value>體育精彩片段</value>
   </data>
   <data name="TrendingTechReviews" xml:space="preserve">
     <value>科技評測</value>
@@ -892,16 +892,16 @@
     <value>找不到 TV 更新權杖。請重新登入以儲存 yt_refresh_token，然後再試一次。</value>
   </data>
   <data name="UnableLoadComments" xml:space="preserve">
-    <value>無法載入留言。</value>
+    <value>無法載入評論。</value>
   </data>
   <data name="UnableLoadShorts" xml:space="preserve">
     <value>無法載入 Shorts。</value>
   </data>
   <data name="UnablePlayShort" xml:space="preserve">
-    <value>無法播放這個 Short</value>
+    <value>無法播放這部 Shorts</value>
   </data>
   <data name="UnablePlayShortPeriod" xml:space="preserve">
-    <value>無法播放這個 Short。</value>
+    <value>無法播放這部 Shorts。</value>
   </data>
   <data name="Unknown" xml:space="preserve">
     <value>不明</value>
@@ -910,16 +910,16 @@
     <value>無標題</value>
   </data>
   <data name="UploadedVideo" xml:space="preserve">
-    <value>上傳了一部影片</value>
+    <value>上載了一部影片</value>
   </data>
   <data name="UploadedVideoTitleFormat" xml:space="preserve">
-    <value>上傳了影片「{0}」</value>
+    <value>上載了影片「{0}」</value>
   </data>
   <data name="VideoAddedToPlaylistFormat" xml:space="preserve">
     <value>影片已新增至「{0}」</value>
   </data>
   <data name="VideoFew" xml:space="preserve">
-    <value>影片</value>
+    <value>部影片</value>
   </data>
   <data name="VideoLinkCopied" xml:space="preserve">
     <value>影片連結已複製到剪貼簿。</value>
@@ -928,13 +928,13 @@
     <value>無法載入影片。連結可能已失效，或不支援此格式。</value>
   </data>
   <data name="VideoLoadingTimedOut" xml:space="preserve">
-    <value>影片載入逾時。請檢查網際網路連線。</value>
+    <value>影片載入逾時。請檢查互聯網連線。</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>影片</value>
+    <value>部影片</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
-    <value>影片</value>
+    <value>部影片</value>
   </data>
   <data name="VideoPlaybackLowerQuality" xml:space="preserve">
     <value>影片播放錯誤。請嘗試選擇較低畫質。</value>
@@ -949,7 +949,7 @@
     <value>{0} 部影片</value>
   </data>
   <data name="WeeksAgo" xml:space="preserve">
-    <value>{0} 週前</value>
+    <value>{0} 星期前</value>
   </data>
   <data name="YearsAgo" xml:space="preserve">
     <value>{0} 年前</value>
@@ -958,7 +958,7 @@
     <value>是</value>
   </data>
   <data name="Yesterday" xml:space="preserve">
-    <value>昨天</value>
+    <value>昨日</value>
   </data>
   <data name="YouTubeShorts" xml:space="preserve">
     <value>YouTube Shorts</value>
@@ -982,16 +982,16 @@
     <value>清除</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>清除</value>
+    <value>刪除</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>環境模式</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>在播放器周圍模糊顯示目前影片的顏色</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1003,16 +1003,16 @@
     <value>Windows 10 Mobile</value>
   </data>
   <data name="DiscordStatusHome" xml:space="preserve">
-    <value>首頁</value>
+    <value>主頁</value>
   </data>
   <data name="DiscordStatusSubscriptions" xml:space="preserve">
-    <value>訂閱內容</value>
+    <value>訂閱項目</value>
   </data>
   <data name="DiscordStatusSearch" xml:space="preserve">
     <value>搜尋中...</value>
   </data>
   <data name="DiscordStatusDownloads" xml:space="preserve">
-    <value>下载内容</value>
+    <value>下載內容</value>
   </data>
   <data name="DiscordStatusHistory" xml:space="preserve">
     <value>記錄</value>
@@ -1069,7 +1069,7 @@
     <value>在瀏覽器中登入</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>使用此帳戶播放</value>
+    <value>將此帳戶用於播放和主頁推薦</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>已登入 · 登出</value>
@@ -1084,19 +1084,19 @@
     <value>無法完成登入。請再試一次。</value>
   </data>
   <data name="CommentPlaceholder" xml:space="preserve">
-    <value>新增留言…</value>
+    <value>新增評論…</value>
   </data>
   <data name="CommentSend" xml:space="preserve">
-    <value>發佈</value>
+    <value>發表</value>
   </data>
   <data name="CommentSendFailed" xml:space="preserve">
-    <value>無法發佈留言。</value>
+    <value>無法發表評論。</value>
   </data>
   <data name="CommentWriteUnavailable" xml:space="preserve">
-    <value>YouTube 不允許在這段影片下留言。</value>
+    <value>YouTube 不允許對這部影片發表評論。</value>
   </data>
   <data name="CommentBrowserSignInRequired" xml:space="preserve">
-    <value>請在瀏覽器中登入以發佈留言。</value>
+    <value>請在瀏覽器中登入以發表評論。</value>
   </data>
   <data name="CommentOwnAuthor" xml:space="preserve">
     <value>你</value>
@@ -1136,5 +1136,659 @@
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>在桌面版 Windows 和 Continuum 的橫向模式下顯示</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>休眠計時器</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>影片結束</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>穩定音量</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>章節</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>轉錄文字</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>最常重播</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>字型大小</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>字體顏色</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>背景顏色</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>背景透明度</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>重設</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>白色</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>黃色</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>綠色</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>藍綠色</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>藍色</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>紫紅色</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>紅色</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>黑色</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>章節</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>顯示轉錄文字</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>更多操作</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>復原</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>暫停</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>播放</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>儲存至「稍後觀看」清單</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>儲存至播放清單</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>稍後觀看</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>影片</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>貼文</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>搜尋</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>分享</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>熱門</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>最新</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>更多影片</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>自動播放</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>「自動播放」已開啟</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>「自動播放」已關閉</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>自動翻譯</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>上一部影片</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>下一部影片</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>全螢幕</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>閱讀更多</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>本影片內</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>已訂閱</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>取消訂閱</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>不喜歡</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>移除不喜歡</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>儲存</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>播放清單</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>影片</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>記錄</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>次收看</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>搜尋篩選器</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>類型</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>片長</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>上載日期</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>優先排序</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>特點</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>影片</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>頻道</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>播放清單</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>3 分鐘內</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3 至 20 分鐘</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>超過 20 分鐘</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>本星期</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>本月</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>今年</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>相關性</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>熱門程度</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>字幕</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>已購買</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>播放</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>你在 YouTube 中的資料</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>說明</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>最近上載</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>影片無法提供</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>登入</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>觀賞你最愛的影片</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>登入即可收看你喜歡或儲存了的影片</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>登入</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>萬勿錯過全新影片</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>登入即可查看最愛 YouTube 頻道的最新動態</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>使用瀏覽器帳戶登入，即可查看與 youtube.com 相同的推薦內容。</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>休眠計時器已結束。輕按即可繼續觀看。</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} 分鐘</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>循環播放影片</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>無法載入轉錄文字。</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>投放至電視</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>在電視上開啟 YouTube，依次前往「設定」&gt;「使用電視代碼連結」，然後在此輸入畫面顯示的代碼。</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>電視代碼 (12 位數字)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>連接</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>電視代碼無效。請檢查這 12 位數字，然後再試一次。</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>無法連接電視。請再試一次。</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>正在「{0}」上播放</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>在電視上開啟 YouTube 即可開始。</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>解除連接</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>移除此電視</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>字幕樣式</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>字型</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>無襯線</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>襯線</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>等寬</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>休閒</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>不感興趣</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>不要推薦此頻道</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>已移除影片</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>我們不會再向你推薦此頻道的影片</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube 未接受此要求。請再試一次。</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>接著播放</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>影片已加入序列</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>將影片儲存至…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>直播</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>所有訂閱項目</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>最新活動</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>最相關</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>不感興趣</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>查看頻道</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} 人喜歡</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} 人不喜歡</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>回覆</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>輕按即可解鎖</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>立即播放</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>字幕已關閉</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>字幕已開啟：{0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>關閉字幕</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>字幕時間調整</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>{0} 秒後播放下一部影片</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>縮到最小</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>鎖定螢幕</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>循環播放影片</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>自動 ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>目前影片的畫質</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>自動 (建議)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>按你的使用情況調整，提供最佳體驗</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>較高畫質</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>使用更多數據</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>節省數據</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>較低畫質</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>進階</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>選取特定解像度</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>此選擇只適用於目前的影片。如要變更所有影片的畫質，請依次前往「個人中心」&gt;「設定」。</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 小時</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>在影片中搜尋</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>無法提供字幕</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>發佈日期</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>切換帳戶</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google 帳戶</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>查看頻道</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>你的影片</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>已觀看 {0} 個</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>新增播放清單</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>輸入標題</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>建立</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>已建立播放清單</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>無法建立播放清單</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>私人</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>不公開</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>公開</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>最近新增</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>搜尋觀看記錄</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>從觀看記錄中移除</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>已從觀看記錄中移除</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>管理所有記錄</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>已上載：{0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>私人</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>不限</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>不限時間</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>直播</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>套用</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>從搜尋記錄中移除</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>節省數據</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>背景播放及下載</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>購買項目及會籍</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>帳單及付款</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>私隱</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>影片和音訊偏好設定</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>說明及政策</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube 服務條款</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>建立者：{0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube 目前不接受此裝置的登入狀態。如果問題持續，請重新登入。</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>選擇登入 Google 帳戶的方式。</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>建議</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>電郵和密碼</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>所有功能均可使用：推薦內容與 YouTube 相同，並支援評論、投票和通知。</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>使用電郵和密碼繼續</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>你會在 Google 自己的網頁上輸入密碼，此應用程式無法存取你的密碼。</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>使用另一部手機登入，無需在此輸入密碼。此方式採用電視版 YouTube 的登入功能，因此有以下限制：</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>推薦內容和類別來自電視版 YouTube，可能與官方應用程式不同。</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>你無法發表評論或參與投票。</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>通知只會顯示你訂閱頻道的新影片。</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>使用 QR 圖碼</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>或在其他裝置上前往 youtube.com/activate，然後輸入以下代碼：</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>使用其他方式登入</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>登入即可使用此功能。</value>
   </data>
 </root>

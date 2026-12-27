@@ -87,7 +87,7 @@
                            Width="24" 
                            Height="24"
                            Stretch="Uniform"/>
-                    <TextBlock x:Uid="Loc_Home_Text" x:Name="HomeLabel"
+                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Home_Text" x:Name="HomeLabel"
                                Foreground="{ThemeResource AppPrimaryTextBrush}" 
                                Margin="0,0,0,0"
                                FontSize="12" HorizontalAlignment="Center"/>
@@ -109,7 +109,7 @@
                            Width="24" 
                            Height="24"
                            Stretch="Uniform"/>
-                    <TextBlock x:Uid="Loc_Shorts_Text" x:Name="ShortsLabel"
+                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Shorts_Text" x:Name="ShortsLabel"
                                Foreground="{ThemeResource AppPrimaryTextBrush}" 
                                 Margin="0,0,0,0"
                               FontSize="12" HorizontalAlignment="Center"/>
@@ -127,11 +127,12 @@
                 <StackPanel Orientation="Vertical"
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center">
-                    <Image local:ThemeAsset.Path="Assets/tabbar/sub-icon.png" 
-                           Width="24" 
-                           Height="24"
-                           Stretch="Uniform"/>
-                    <TextBlock x:Uid="Loc_Subscriptions_Text" x:Name="SubscriptionsLabel"
+                    <Grid Width="24" Height="24">
+                        <Image x:Name="SubscriptionsIcon" local:ThemeAsset.Path="Assets/tabbar/sub-icon.png" Stretch="Uniform"/>
+                        <Ellipse x:Name="SubscriptionsDot" Width="8" Height="8" Fill="#E1002D" Visibility="Collapsed"
+                                 Margin="0,-1,-4,0" HorizontalAlignment="Right" VerticalAlignment="Top" />
+                    </Grid>
+                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Subscriptions_Text" x:Name="SubscriptionsLabel"
                                Foreground="{ThemeResource AppPrimaryTextBrush}" 
                                 Margin="0,0,0,0"
                               FontSize="12" HorizontalAlignment="Center"/>
@@ -163,7 +164,7 @@
                                  StrokeThickness="1.5"
                                  Visibility="Collapsed"/>
                     </Grid>
-                    <TextBlock x:Uid="Loc_You_Text" x:Name="AccountLabel"
+                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_You_Text" x:Name="AccountLabel"
                                Foreground="{ThemeResource AppPrimaryTextBrush}" 
                                Margin="0,0,0,0"
                                FontSize="12" HorizontalAlignment="Center"/>

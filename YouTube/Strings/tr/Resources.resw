@@ -49,7 +49,7 @@ Sürüm {0}</value>
     <value>Hesaplar</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Hesaplar yüklenemedi</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Görünüm</value>
@@ -172,7 +172,7 @@ Sürüm {0}</value>
     <value>Seyahat ve Etkinlikler</value>
   </data>
   <data name="CategoryVideoblogging" xml:space="preserve">
-    <value>Video bloglama</value>
+    <value>Vlog</value>
   </data>
   <data name="CategoryVideoGames" xml:space="preserve">
     <value>Video oyunları</value>
@@ -262,25 +262,25 @@ Sürüm {0}</value>
     <value>Hata: {0}</value>
   </data>
   <data name="Every15Min" xml:space="preserve">
-    <value>Her 15 dk</value>
+    <value>15 dakikada bir</value>
   </data>
   <data name="Every2Hours" xml:space="preserve">
-    <value>Her 2 saatte</value>
+    <value>2 saatte bir</value>
   </data>
   <data name="Every30Min" xml:space="preserve">
-    <value>Her 30 dk</value>
+    <value>30 dakikada bir</value>
   </data>
   <data name="Every6Hours" xml:space="preserve">
-    <value>Her 6 saatte</value>
+    <value>6 saatte bir</value>
   </data>
   <data name="EveryHour" xml:space="preserve">
-    <value>Her saat</value>
+    <value>Saatte bir</value>
   </data>
   <data name="EveryHours" xml:space="preserve">
-    <value>Her {0} saatte</value>
+    <value>{0} saatte bir</value>
   </data>
   <data name="EveryMinutes" xml:space="preserve">
-    <value>Her {0} dk</value>
+    <value>{0} dakikada bir</value>
   </data>
   <data name="FailedPlayVideoFormat" xml:space="preserve">
     <value>Video oynatılamadı: {0}</value>
@@ -391,7 +391,7 @@ Sürüm {0}</value>
     <value>Açıklama</value>
   </data>
   <data name="Loc_EveryHour_Text.Text" xml:space="preserve">
-    <value>Her saat</value>
+    <value>Saatte bir</value>
   </data>
   <data name="Loc_ExpandTheVideoWhenThePhoneRotates_Text.Text" xml:space="preserve">
     <value>Telefon döndürüldüğünde videoyu genişlet</value>
@@ -535,7 +535,7 @@ Sürüm {0}</value>
     <value>YouTube'da ara</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Arama önizlemesi</value>
+    <value>Sarma önizlemesi</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Bildirim gönder</value>
@@ -559,7 +559,7 @@ Sürüm {0}</value>
     <value>QR kodunu göster</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Arama sırasında video küçük resmini göster</value>
+    <value>Videoyu ileri veya geri sararken küçük resmi göster</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
     <value>Abone ol</value>
@@ -793,7 +793,7 @@ Sürüm {0}</value>
     <value>Shorts izlemek için oturum açın.</value>
   </data>
   <data name="SponsorMarkers" xml:space="preserve">
-    <value>Arama çubuğunda reklam bölümleri</value>
+    <value>İlerleme çubuğunda reklam bölümleri</value>
   </data>
   <data name="SponsorMarkersDescription" xml:space="preserve">
     <value>Renkli SponsorBlock aralıklarını göster</value>
@@ -802,10 +802,10 @@ Sürüm {0}</value>
     <value>Abone ol</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
-    <value>aboneler</value>
+    <value>abone</value>
   </data>
   <data name="SubscriberMany" xml:space="preserve">
-    <value>aboneler</value>
+    <value>abone</value>
   </data>
   <data name="SubscriberOne" xml:space="preserve">
     <value>abone</value>
@@ -862,10 +862,10 @@ Sürüm {0}</value>
     <value>Yemek tarifleri</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
-    <value>Kendin yap eğitimleri</value>
+    <value>Kendin yap videoları</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
-    <value>Oyun öne çıkanları</value>
+    <value>En iyi oyun anları</value>
   </data>
   <data name="TrendingMovieTrailers" xml:space="preserve">
     <value>Film fragmanları</value>
@@ -874,7 +874,7 @@ Sürüm {0}</value>
     <value>Müzik videoları</value>
   </data>
   <data name="TrendingSportsHighlights" xml:space="preserve">
-    <value>Spor öne çıkanları</value>
+    <value>Maç özetleri</value>
   </data>
   <data name="TrendingTechReviews" xml:space="preserve">
     <value>Teknoloji incelemeleri</value>
@@ -919,7 +919,7 @@ Sürüm {0}</value>
     <value>Video “{0}” listesine eklendi</value>
   </data>
   <data name="VideoFew" xml:space="preserve">
-    <value>videolar</value>
+    <value>video</value>
   </data>
   <data name="VideoLinkCopied" xml:space="preserve">
     <value>Video bağlantısı panoya kopyalandı.</value>
@@ -931,7 +931,7 @@ Sürüm {0}</value>
     <value>Video yükleme zaman aşımına uğradı. İnternet bağlantınızı kontrol edin.</value>
   </data>
   <data name="VideoMany" xml:space="preserve">
-    <value>videolar</value>
+    <value>video</value>
   </data>
   <data name="VideoOne" xml:space="preserve">
     <value>video</value>
@@ -982,16 +982,16 @@ Sürüm {0}</value>
     <value>Temizle</value>
   </data>
   <data name="DeleteDownloadedVideoAction" xml:space="preserve">
-    <value>Temizle</value>
+    <value>Sil</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>İptal</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Ambiyans modu</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Videonun o anki renklerini oynatıcının çevresinde bulanıklaştır</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1066,22 +1066,22 @@ Sürüm {0}</value>
     <value>Requires Windows 10 version 1703 or newer</value>
   </data>
   <data name="WebAccountSignIn" xml:space="preserve">
-    <value>Tarayıcıda giriş</value>
+    <value>Tarayıcıda oturum aç</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Oynatma için bu hesabı kullan</value>
+    <value>Oynatma ve Ana Sayfa önerileri için bu hesabı kullan</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
-    <value>Giriş yapıldı · Çıkış yap</value>
+    <value>Oturum açıldı · Oturumu kapat</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Google sayfasında giriş yap, YouTube&apos;a dön ve Tamam&apos;a bas.</value>
+    <value>Google sayfasında oturum açın, YouTube'a dönün ve Tamam'a basın.</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
-    <value>Önce Google girişini tamamla.</value>
+    <value>Önce Google'da oturum açma işlemini tamamlayın.</value>
   </data>
   <data name="WebAccountSignInFailed" xml:space="preserve">
-    <value>Giriş tamamlanamadı. Tekrar dene.</value>
+    <value>Oturum açma işlemi tamamlanamadı. Tekrar deneyin.</value>
   </data>
   <data name="CommentPlaceholder" xml:space="preserve">
     <value>Yorum ekleyin...</value>
@@ -1096,7 +1096,7 @@ Sürüm {0}</value>
     <value>YouTube bu videoya yorum yapılmasına izin vermiyor.</value>
   </data>
   <data name="CommentBrowserSignInRequired" xml:space="preserve">
-    <value>Yorum göndermek için tarayıcıda giriş yapın.</value>
+    <value>Yorum göndermek için tarayıcıda oturum açın.</value>
   </data>
   <data name="CommentOwnAuthor" xml:space="preserve">
     <value>Siz</value>
@@ -1136,5 +1136,659 @@ Sürüm {0}</value>
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Masaüstü Windows ve Continuum’da yatay modda</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Uyku modu zamanlayıcı</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Videonun sonu</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Sabit ses</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Bölümler</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Konuşma metni</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>En çok tekrar oynatılan an</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Yazı tipi boyutu</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Yazı tipi rengi</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Arka plan rengi</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Arka plan opaklığı</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Sıfırla</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Gündelik</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Beyaz</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Sarı</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Yeşil</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Camgöbeği</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Mavi</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Macenta</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Kırmızı</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Siyah</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Bölümler</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Transkripti göster</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Daha fazla işlem</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Geri Al</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Duraklat</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Oynat</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Daha sonra izle'ye kaydet</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Oynatma listesine kaydet</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Daha sonra izle</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Videolar</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Gönderiler</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Geri</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Paylaş</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>daha fazla</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>En popüler</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>En yeni</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Daha fazla video</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Otomatik oynat</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Otomatik oynatma açık</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Otomatik oynatma kapalı</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Otomatik çevir</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Önceki video</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Sonraki video</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Tam ekran</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Daha fazla</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Devamını oku</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Bu videoda</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Abone olundu</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Abonelikten çık</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Beğenme</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Beğenmemeyi kaldır</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Oynatma listeleri</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Videolar</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Geçmiş</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>görüntüleme</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Arama filtreleri</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Süre</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Yükleme tarihi</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Öncelik</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Özellikler</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Videolar</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Kanallar</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Oynatma listeleri</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>3 dakikadan kısa</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3-20 dakika</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>20 dakikadan fazla</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Bu hafta</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Bu ay</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Bu yıl</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Alaka düzeyi</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Popülerlik</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Altyazılar</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Konum</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Satın alındı</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Oynatma</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>YouTube'daki verileriniz</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Yardım</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Son yüklenenler</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Video kullanılamıyor</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Oturum aç</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Favori videolarınızın keyfini çıkarın</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Beğendiğiniz veya kaydettiğiniz videolara erişmek için oturum açın</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Oturum aç</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Yeni videoları kaçırmayın</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Favori YouTube kanallarınızdan güncellemeleri görmek için oturum açın</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>youtube.com ile aynı önerileri görmek için tarayıcı hesabınızla oturum açın.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Uyku modu zamanlayıcının süresi doldu. İzlemeye devam etmek için dokunun.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} dk.</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Videoyu döngüye al</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Konuşma metni yüklenemedi.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>TV'ye yayınla</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>TV'de YouTube'u açıp Ayarlar &gt; TV koduyla bağla'ya gidin. Orada gösterilen kodu buraya yazın.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>TV kodu (12 haneli)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Bağlan</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>TV kodu geçerli değil. 12 haneyi kontrol edip tekrar deneyin.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>TV'ye bağlanılamadı. Tekrar deneyin.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>{0} cihazında oynatılıyor</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>Başlamak için TV'de YouTube'u açın.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Bağlantıyı kes</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Bu TV'yi unut</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Altyazı stili</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Yazı tipi</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Tırnaksız</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Tırnaklı</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Sabit genişlikli</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>İlgilenmiyorum</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Kanalı önerme</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Video kaldırıldı</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Bu kanaldaki videoları size bir daha önermeyeceğiz</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube isteği kabul etmedi. Tekrar deneyin.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Sıradaki video olarak oynat</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Video sıraya eklendi</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Videoyu şuraya kaydet:</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Canlı</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Tüm abonelikler</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Yeni etkinlik</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>En alakalı</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>İlgilenmiyorum</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Kanalı görüntüle</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>{0} beğenme</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>{0} beğenmeme</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Yanıtlar</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Kilidi açmak için dokunun</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Şimdi oynat</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Altyazılar kapalı</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Altyazılar açık: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Altyazıları kapat</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Altyazı zamanlaması</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Sıradaki video: {0} sn. sonra</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Küçült</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Ekranı kilitle</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Videoyu döngüye al</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Otomatik ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Geçerli videonun kalitesi</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Otomatik (önerilir)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Koşullarınıza göre en iyi deneyimi sunacak şekilde ayarlanır</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Daha yüksek görüntü kalitesi</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Daha fazla veri kullanır</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Veri tasarrufu</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Daha düşük görüntü kalitesi</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Gelişmiş</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Belirli bir çözünürlük seçin</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Bu seçim yalnızca geçerli video için uygulanır. Tüm videoların kalitesini değiştirmek için Siz &gt; Ayarlar'a gidin.</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 saat</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Videoda ara</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Altyazı kullanılamıyor</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Yayınlanma tarihi</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Hesap değiştir</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Google Hesabı</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Kanalı görüntüle</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Videolarınız</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>{0} izlendi</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Yeni oynatma listesi</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Başlık seçin</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Oluştur</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Oynatma listesi oluşturuldu</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Oynatma listesi oluşturulamadı</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Gizli</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Liste dışı</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Herkese açık</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Son eklenenler</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>İzleme geçmişinde ara</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>İzleme geçmişinden kaldır</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>İzleme geçmişinden kaldırıldı</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Tüm geçmişi yönet</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Yüklendi: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Bildirimler</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Gizli</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Herhangi biri</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Tüm zamanlar</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Canlı</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Arama geçmişinden kaldır</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Veri tasarrufu</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Arka plan ve indirilenler</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Satın alma işlemleri ve üyelikler</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Faturalandırma ve ödemeler</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Gizlilik</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Video ve ses tercihleri</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Yardım ve politika</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>YouTube Hizmet Şartları</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>{0} tarafından</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube şu anda bu cihazın oturumunu kabul etmiyor. Bu durum devam ederse yeniden oturum açın.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Google Hesabınızda nasıl oturum açacağınızı seçin.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Önerilen</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>E-posta ve şifre</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Her şey çalışır: YouTube'dakiyle aynı öneriler, ayrıca yorumlar, anketler ve bildirimler.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>E-posta ve şifreyle devam et</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Şifrenizi Google'ın kendi sayfasında girersiniz. Uygulama, şifrenize erişemez.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Şifrenizi buraya yazmadan, başka bir telefon kullanarak oturum açın. Bu yöntem, YouTube'un TV'ler için oturum açma özelliğini kullanır ve bazı sınırlamaları vardır:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Öneriler ve kategoriler, TV'ler için YouTube'dan gelir ve resmi uygulamadakilerden farklı olabilir.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Yorum yazamaz veya anketlerde oy kullanamazsınız.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Bildirimlerde yalnızca aboneliklerinizdeki yeni videolar gösterilir.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>QR kodunu kullan</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Veya başka bir cihazda youtube.com/activate adresine gidip şu kodu girin:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Başka bir yöntemle oturum aç</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Bu özelliği kullanmak için oturum açın.</value>
   </data>
 </root>

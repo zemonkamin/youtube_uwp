@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Security.Cryptography;
 using Windows.Security.Cryptography.DataProtection;
 using Windows.Security.Cryptography.Core;
@@ -32,6 +32,7 @@ namespace YouTube.Innertube
         private static readonly object InitializationGate = new object();
         private static Task _initialization;
         private static bool _enabled;
+        private static bool _restored;
         private static int _authUser;
         private static string _pageId = string.Empty;
         private static string _visitorData = string.Empty;
@@ -39,7 +40,33 @@ namespace YouTube.Innertube
         private static string _userContext = string.Empty;
         private static string _revision = Guid.NewGuid().ToString("N");
 
-        internal static string CacheKey { get { return _revision + (IsSignedIn ? "|web" : "|guest"); } }
+        internal static string CacheKey
+        {
+            get { return _revision + (IsSignedIn ? "|web" + (Config.ChoosesBrowserChannel ? Config.SelectedYouTubeAccountBrandId : string.Empty) : "|guest"); }
+        }
+
+        // Known before the saved session was read, which takes a moment after the start.
+        internal static bool IsEnabled
+        {
+            get
+            {
+                if (_restored) return _enabled;
+                object enabled;
+                return ApplicationData.Current.LocalSettings.Values.TryGetValue(EnabledKey, out enabled)
+                    && enabled is bool && (bool)enabled;
+            }
+        }
+
+        private static bool HasOtherChannel
+        {
+            get { return Config.ChoosesBrowserChannel && Config.SelectedYouTubeAccountBrandId != _pageId; }
+        }
+
+        private static string ChannelPageId
+        {
+            get { return Config.ChoosesBrowserChannel ? Config.SelectedYouTubeAccountBrandId : _pageId; }
+        }
+
         internal static string ClientVersion { get { return _webClientVersion; } }
         internal static bool IsSignedIn { get { return _enabled && HasSignInCookies; } }
         internal static bool HasSignInCookies { get { return !string.IsNullOrEmpty(FindSigningCookie(GetYouTubeCookies())); } }
@@ -48,7 +75,7 @@ namespace YouTube.Innertube
         {
             lock (InitializationGate)
             {
-                if (_initialization == null) _initialization = RestoreAsync();
+                if (_initialization == null) _initialization = RestoreOnceAsync();
                 return _initialization;
             }
         }
@@ -124,7 +151,8 @@ namespace YouTube.Innertube
             request.Headers.TryAddWithoutValidation("Origin", Origin);
             request.Headers.TryAddWithoutValidation("X-Origin", Origin);
             request.Headers.TryAddWithoutValidation("X-Goog-AuthUser", _authUser.ToString(CultureInfo.InvariantCulture));
-            if (!string.IsNullOrEmpty(_pageId)) request.Headers.TryAddWithoutValidation("X-Goog-PageId", _pageId);
+            var pageId = ChannelPageId;
+            if (!string.IsNullOrEmpty(pageId)) request.Headers.TryAddWithoutValidation("X-Goog-PageId", pageId);
             if (!string.IsNullOrEmpty(_visitorData)) request.Headers.TryAddWithoutValidation("X-Goog-Visitor-Id", _visitorData);
             return true;
         }
@@ -141,8 +169,15 @@ namespace YouTube.Innertube
                     client["clientVersion"] = JsonValue.CreateStringValue(_webClientVersion);
             }
             JsonObject user;
-            if (!string.IsNullOrEmpty(_userContext) && JsonObject.TryParse(_userContext, out user))
-                context["user"] = user;
+            if (string.IsNullOrEmpty(_userContext) || !JsonObject.TryParse(_userContext, out user)) user = null;
+            if (HasOtherChannel)
+            {
+                user = user ?? new JsonObject();
+                var pageId = ChannelPageId;
+                if (string.IsNullOrEmpty(pageId)) user.Remove("onBehalfOfUser");
+                else user["onBehalfOfUser"] = JsonValue.CreateStringValue(pageId);
+            }
+            if (user != null) context["user"] = user;
         }
 
         private static string ReadString(JsonObject obj, string name)
@@ -226,6 +261,7 @@ namespace YouTube.Innertube
                         var configuration = ReadPageConfiguration(html);
                         page = ReadInitialPageData(html);
                         if (sessionKey != CacheKey) return null;
+                        AccountSessionState.ReportWeb(!IsLoggedInConfiguration(configuration));
                         if (!IsLoggedInConfiguration(configuration))
                         {
                             System.Diagnostics.Debug.WriteLine("[WebAccount] Page did not confirm the browser account.");
@@ -241,7 +277,8 @@ namespace YouTube.Innertube
                 // Network failure does not turn an existing browser login into a guest.
                 System.Diagnostics.Debug.WriteLine("[WebAccount] Browser context refresh unavailable.");
             }
-            return sessionKey == CacheKey ? page : null;
+            // The page belongs to the channel which Google would open, not to one chosen here.
+            return sessionKey == CacheKey && !HasOtherChannel ? page : null;
         }
 
         private static JsonObject ReadPageConfiguration(string html)
@@ -331,6 +368,8 @@ namespace YouTube.Innertube
                 ApplicationData.Current.LocalSettings.Values[EnabledKey] = true;
                 _enabled = true;
                 _revision = Guid.NewGuid().ToString("N");
+                AccountSessionState.ReportWeb(false);
+                Config.ForgetBrowserAccount();
             }
             finally { StorageGate.Release(); }
         }
@@ -374,6 +413,12 @@ namespace YouTube.Innertube
             var file = await ApplicationData.Current.LocalFolder.CreateFileAsync(SessionFileName + ".tmp", CreationCollisionOption.ReplaceExisting);
             await FileIO.WriteBufferAsync(file, encrypted);
             await file.RenameAsync(SessionFileName, NameCollisionOption.ReplaceExisting);
+        }
+
+        private static async Task RestoreOnceAsync()
+        {
+            try { await RestoreAsync(); }
+            finally { _restored = true; }
         }
 
         private static async Task RestoreAsync()
@@ -438,6 +483,8 @@ namespace YouTube.Innertube
             try
             {
                 _enabled = false;
+                Config.ForgetBrowserAccount();
+                AccountSessionState.ReportWeb(false);
                 _authUser = 0;
                 _pageId = _visitorData = _webClientVersion = _userContext = string.Empty;
                 _revision = Guid.NewGuid().ToString("N");

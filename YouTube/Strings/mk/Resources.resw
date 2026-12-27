@@ -49,7 +49,7 @@
     <value>Сметки</value>
   </data>
   <data name="AccountsLoadFailed" xml:space="preserve">
-    <value>Could not load accounts</value>
+    <value>Сметките не може да се вчитаат</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Изглед</value>
@@ -70,7 +70,7 @@
     <value>Акција/Авантура</value>
   </data>
   <data name="CategoryAll" xml:space="preserve">
-    <value>Сите</value>
+    <value>Сѐ</value>
   </data>
   <data name="CategoryAnimeAnimation" xml:space="preserve">
     <value>Аниме/Анимација</value>
@@ -172,7 +172,7 @@
     <value>Патувања и настани</value>
   </data>
   <data name="CategoryVideoblogging" xml:space="preserve">
-    <value>Видеоблогирање</value>
+    <value>Влогови</value>
   </data>
   <data name="CategoryVideoGames" xml:space="preserve">
     <value>Видео игри</value>
@@ -229,7 +229,7 @@
     <value>Преземено</value>
   </data>
   <data name="DownloadedVideos" xml:space="preserve">
-    <value>Вашите преземања</value>
+    <value>Преземени видеа</value>
   </data>
   <data name="DownloadFolder" xml:space="preserve">
     <value>Папка за преземања</value>
@@ -301,7 +301,7 @@
     <value>Најавете се за да ја видите историјата на гледање</value>
   </data>
   <data name="HomeAll" xml:space="preserve">
-    <value>Сите</value>
+    <value>Сѐ</value>
   </data>
   <data name="Language" xml:space="preserve">
     <value>Јазик на апликацијата</value>
@@ -319,7 +319,7 @@
     <value>Јазик</value>
   </data>
   <data name="LanguageSystem" xml:space="preserve">
-    <value>Системски стандардно</value>
+    <value>Според системот</value>
   </data>
   <data name="Like" xml:space="preserve">
     <value>Ми се допаѓа</value>
@@ -412,7 +412,7 @@
     <value>Ми се допаѓа</value>
   </data>
   <data name="Loc_Likes_Text.Text" xml:space="preserve">
-    <value>Допаѓања</value>
+    <value>Ознаки „ми се допаѓа“</value>
   </data>
   <data name="Loc_LinkCopied_Text.Text" xml:space="preserve">
     <value>Врската е копирана</value>
@@ -451,7 +451,7 @@
     <value>...повеќе</value>
   </data>
   <data name="Loc_NewUpdatesFromYourSubscriptionsWillAppearHere_Text.Text" xml:space="preserve">
-    <value>Новите ажурирања од вашите претплати ќе се појават тука.</value>
+    <value>Тука ќе се појавуваат новостите од вашите претплати.</value>
   </data>
   <data name="Loc_NoCommentsFound_Text.Text" xml:space="preserve">
     <value>Не се пронајдени коментари.</value>
@@ -463,7 +463,7 @@
     <value>Нема податоци</value>
   </data>
   <data name="Loc_NoHistoryYet_Text.Text" xml:space="preserve">
-    <value>Сè уште нема историја</value>
+    <value>Сѐ уште нема историја</value>
   </data>
   <data name="Loc_None_Text.Text" xml:space="preserve">
     <value>Нема</value>
@@ -535,7 +535,7 @@
     <value>Пребарај на YouTube</value>
   </data>
   <data name="Loc_SeekPreview_Text.Text" xml:space="preserve">
-    <value>Преглед при пребарување</value>
+    <value>Преглед при премотување</value>
   </data>
   <data name="Loc_SendNotifications_Text.Text" xml:space="preserve">
     <value>Испраќај известувања</value>
@@ -559,16 +559,16 @@
     <value>Прикажи QR код</value>
   </data>
   <data name="Loc_ShowVideoThumbnailWhileSeeking_Text.Text" xml:space="preserve">
-    <value>Прикажи минијатура од видеото при пребарување</value>
+    <value>Прикажи сликичка од видеото при премотување</value>
   </data>
   <data name="Loc_Subscribe_Text.Text" xml:space="preserve">
-    <value>Претплати се</value>
+    <value>Претплатете се</value>
   </data>
   <data name="Loc_Subscriptions_Text.Text" xml:space="preserve">
     <value>Претплати</value>
   </data>
   <data name="Loc_Subtitles_Text.Text" xml:space="preserve">
-    <value>Преводи</value>
+    <value>Титлови</value>
   </data>
   <data name="Loc_TrendingSearches_Text.Text" xml:space="preserve">
     <value>Популарни пребарувања</value>
@@ -592,7 +592,7 @@
     <value>Видеа</value>
   </data>
   <data name="Loc_ViewChannel_Text.Text" xml:space="preserve">
-    <value>Погледни канал</value>
+    <value>Прикажи го каналот</value>
   </data>
   <data name="Loc_Views_Text.Text" xml:space="preserve">
     <value>Прегледи</value>
@@ -652,10 +652,10 @@
     <value>Не може да се ажурира поставката за известувања.</value>
   </data>
   <data name="NotificationsFailed" xml:space="preserve">
-    <value>Известувањата не успеаја</value>
+    <value>Грешка со известувањата</value>
   </data>
   <data name="NotificationsNewUpdates" xml:space="preserve">
-    <value>Новите ажурирања од вашите претплати ќе се појават тука.</value>
+    <value>Тука ќе се појавуваат новостите од вашите претплати.</value>
   </data>
   <data name="NotificationsSignIn" xml:space="preserve">
     <value>Најавете се за да ги видите известувањата од YouTube.</value>
@@ -760,7 +760,7 @@
     <value>Јазик</value>
   </data>
   <data name="SettingsLanguageSystem.Content" xml:space="preserve">
-    <value>Системски стандардно</value>
+    <value>Според системот</value>
   </data>
   <data name="ShareShortDescription" xml:space="preserve">
     <value>Сподели го овој YouTube Short</value>
@@ -784,7 +784,7 @@
     <value>Повеќе</value>
   </data>
   <data name="SignInAgain" xml:space="preserve">
-    <value>Не може да се замени TV токенот за освежување со токен за пристап. Најавете се повторно и проверете дали токенот за освежување е сè уште важечки.</value>
+    <value>Не може да се замени TV токенот за освежување со токен за пристап. Најавете се повторно и проверете дали токенот за освежување е сѐ уште важечки.</value>
   </data>
   <data name="SignInRequired" xml:space="preserve">
     <value>Потребна е најава</value>
@@ -799,7 +799,7 @@
     <value>Прикажи обоени опсези на SponsorBlock</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
-    <value>Претплати се</value>
+    <value>Претплатете се</value>
   </data>
   <data name="SubscriberFew" xml:space="preserve">
     <value>претплатници</value>
@@ -832,7 +832,7 @@
     <value>Врати го нормалното поместување (0,00 сек.)</value>
   </data>
   <data name="Subtitles" xml:space="preserve">
-    <value>Преводи</value>
+    <value>Титлови</value>
   </data>
   <data name="SyncFormat" xml:space="preserve">
     <value>Синхронизација: {0}</value>
@@ -847,7 +847,7 @@
     <value>Светла</value>
   </data>
   <data name="ThisWeek" xml:space="preserve">
-    <value>Оваа недела</value>
+    <value>Оваа седмица</value>
   </data>
   <data name="ThumbnailQuality" xml:space="preserve">
     <value>Квалитет на сликичката</value>
@@ -862,7 +862,7 @@
     <value>Рецепти за готвење</value>
   </data>
   <data name="TrendingDiyTutorials" xml:space="preserve">
-    <value>DIY упатства</value>
+    <value>Направи сам</value>
   </data>
   <data name="TrendingGamingHighlights" xml:space="preserve">
     <value>Најдобри моменти од игри</value>
@@ -871,7 +871,7 @@
     <value>Филмски трејлери</value>
   </data>
   <data name="TrendingMusicVideos" xml:space="preserve">
-    <value>Музички видеа</value>
+    <value>Музички спотови</value>
   </data>
   <data name="TrendingSportsHighlights" xml:space="preserve">
     <value>Спортски моменти</value>
@@ -883,7 +883,7 @@
     <value>Не може да се замени TV токенот за освежување со токен за пристап.</value>
   </data>
   <data name="TvTokenExchangeFailedDetailed" xml:space="preserve">
-    <value>Не може да се замени TV токенот за освежување со токен за пристап. Најавете се повторно и проверете дали токенот за освежување е сè уште важечки.</value>
+    <value>Не може да се замени TV токенот за освежување со токен за пристап. Најавете се повторно и проверете дали токенот за освежување е сѐ уште важечки.</value>
   </data>
   <data name="TvTokenMissing" xml:space="preserve">
     <value>TV токенот за освежување не е пронајден. Најавете се повторно и обидете се пак.</value>
@@ -949,7 +949,7 @@
     <value>{0} видеа</value>
   </data>
   <data name="WeeksAgo" xml:space="preserve">
-    <value>пред {0} недели</value>
+    <value>пред {0} седмици</value>
   </data>
   <data name="YearsAgo" xml:space="preserve">
     <value>пред {0} години</value>
@@ -988,10 +988,10 @@
     <value>Откажи</value>
   </data>
   <data name="VideoAmbientEffect" xml:space="preserve">
-    <value>Ambient video lighting</value>
+    <value>Амбиентален режим</value>
   </data>
   <data name="VideoAmbientEffectDescription" xml:space="preserve">
-    <value>Blur current video colors around the player</value>
+    <value>Заматени бои од тековниот кадар околу плеерот</value>
   </data>
   <data name="DiscordPresence" xml:space="preserve">
     <value>Discord</value>
@@ -1060,7 +1060,7 @@
     <value>Unavailable on Windows 10 Mobile</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableVS2015" xml:space="preserve">
-    <value>Available only in Visual Studio 2017 builds (SDK 15063+)</value>
+    <value>Достапно само во верзиите изградени со Visual Studio 2017 (SDK 15063+)</value>
   </data>
   <data name="DesktopMiniPlayerUnavailableOldWindows" xml:space="preserve">
     <value>Requires Windows 10 version 1703 or newer</value>
@@ -1069,13 +1069,13 @@
     <value>Најава во прелистувачот</value>
   </data>
   <data name="WebAccountSignInDescription" xml:space="preserve">
-    <value>Користи ја оваа сметка за репродукција</value>
+    <value>Користи ја оваа сметка за репродукција и препораки на почетната</value>
   </data>
   <data name="WebAccountSignedIn" xml:space="preserve">
     <value>Најавени сте · Одјава</value>
   </data>
   <data name="WebAccountSignInHint" xml:space="preserve">
-    <value>Најавете се на страницата на Google, вратете се на YouTube и притиснете OK.</value>
+    <value>Најавете се на страницата на Google, вратете се на YouTube и притиснете „Во ред“.</value>
   </data>
   <data name="WebAccountSignInIncomplete" xml:space="preserve">
     <value>Прво завршете ја најавата на Google.</value>
@@ -1111,7 +1111,7 @@
     <value>Сите пораки</value>
   </data>
   <data name="LiveChatEmpty" xml:space="preserve">
-    <value>Сè уште нема пораки</value>
+    <value>Сѐ уште нема пораки</value>
   </data>
   <data name="LiveChatRetry" xml:space="preserve">
     <value>Повторно поврзување со разговорот…</value>
@@ -1126,7 +1126,7 @@
     <value>Оди на пренос во живо</value>
   </data>
   <data name="ShowDislikeCount" xml:space="preserve">
-    <value>Прикажи број на недопаѓања</value>
+    <value>Прикажи го бројот на „не ми се допаѓа“</value>
   </data>
   <data name="ShowDislikeCountDescription" xml:space="preserve">
     <value>Проценка од Return YouTube Dislike</value>
@@ -1136,5 +1136,659 @@
   </data>
   <data name="LandscapeSideTabbarDescription" xml:space="preserve">
     <value>Во хоризонтален режим на Windows компјутер и Continuum</value>
+  </data>
+  <data name="ChipShorts" xml:space="preserve">
+    <value>Shorts</value>
+  </data>
+  <data name="Sf4K" xml:space="preserve">
+    <value>4K</value>
+  </data>
+  <data name="SfHd" xml:space="preserve">
+    <value>HD</value>
+  </data>
+  <data name="SfCreativeCommons" xml:space="preserve">
+    <value>Creative Commons</value>
+  </data>
+  <data name="Sf360" xml:space="preserve">
+    <value>360°</value>
+  </data>
+  <data name="SfVr180" xml:space="preserve">
+    <value>VR180</value>
+  </data>
+  <data name="Sf3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="SfHdr" xml:space="preserve">
+    <value>HDR</value>
+  </data>
+  <data name="SleepTimer" xml:space="preserve">
+    <value>Тајмер за режим во мирување</value>
+  </data>
+  <data name="SleepTimerEndOfVideo" xml:space="preserve">
+    <value>Крај на видеото</value>
+  </data>
+  <data name="StableVolume" xml:space="preserve">
+    <value>Стабилна јачина на звукот</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Вклучено</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Поглавја</value>
+  </data>
+  <data name="Transcript" xml:space="preserve">
+    <value>Транскрипција</value>
+  </data>
+  <data name="MostReplayed" xml:space="preserve">
+    <value>Најмногу пуштан дел</value>
+  </data>
+  <data name="SubtitleStyleSize" xml:space="preserve">
+    <value>Големина на фонтот</value>
+  </data>
+  <data name="SubtitleStyleColor" xml:space="preserve">
+    <value>Боја на фонтот</value>
+  </data>
+  <data name="SubtitleStyleBackColor" xml:space="preserve">
+    <value>Боја на заднината</value>
+  </data>
+  <data name="SubtitleStyleBackOpacity" xml:space="preserve">
+    <value>Проѕирност на заднината</value>
+  </data>
+  <data name="SubtitleStyleReset" xml:space="preserve">
+    <value>Ресетирај</value>
+  </data>
+  <data name="ColorWhite" xml:space="preserve">
+    <value>Бела</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Жолта</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Зелена</value>
+  </data>
+  <data name="ColorCyan" xml:space="preserve">
+    <value>Тиркизна</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Сина</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Магента</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Црвена</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Црна</value>
+  </data>
+  <data name="Loc_ShowChapters_Content.Content" xml:space="preserve">
+    <value>Поглавја</value>
+  </data>
+  <data name="Loc_ShowTranscript_Content.Content" xml:space="preserve">
+    <value>Прикажи ја транскрипцијата</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Повеќе дејства</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Врати</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Пауза</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Репродукција</value>
+  </data>
+  <data name="SaveToWatchLater" xml:space="preserve">
+    <value>Зачувај во „Гледајте подоцна“</value>
+  </data>
+  <data name="SaveToPlaylist" xml:space="preserve">
+    <value>Зачувај во плејлиста</value>
+  </data>
+  <data name="WatchLater" xml:space="preserve">
+    <value>Гледајте подоцна</value>
+  </data>
+  <data name="ChipToday" xml:space="preserve">
+    <value>Денес</value>
+  </data>
+  <data name="AllChannels" xml:space="preserve">
+    <value>Сѐ</value>
+  </data>
+  <data name="ChipVideos" xml:space="preserve">
+    <value>Видеа</value>
+  </data>
+  <data name="ChipPosts" xml:space="preserve">
+    <value>Објави</value>
+  </data>
+  <data name="PageBack" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="PageSearch" xml:space="preserve">
+    <value>Пребарај</value>
+  </data>
+  <data name="ShareAction" xml:space="preserve">
+    <value>Сподели</value>
+  </data>
+  <data name="InfoMore" xml:space="preserve">
+    <value>Повеќе</value>
+  </data>
+  <data name="CommentsTop" xml:space="preserve">
+    <value>Најпопуларни</value>
+  </data>
+  <data name="CommentsNewest" xml:space="preserve">
+    <value>Најнови</value>
+  </data>
+  <data name="MoreVideos" xml:space="preserve">
+    <value>Повеќе видеа</value>
+  </data>
+  <data name="Autoplay" xml:space="preserve">
+    <value>Автоматско пуштање</value>
+  </data>
+  <data name="AutoplayOn" xml:space="preserve">
+    <value>Автоматското пуштање е вклучено</value>
+  </data>
+  <data name="AutoplayOff" xml:space="preserve">
+    <value>Автоматското пуштање е исклучено</value>
+  </data>
+  <data name="CaptionsTranslate" xml:space="preserve">
+    <value>Автоматски превод</value>
+  </data>
+  <data name="PreviousVideo" xml:space="preserve">
+    <value>Претходно видео</value>
+  </data>
+  <data name="NextVideo" xml:space="preserve">
+    <value>Следно видео</value>
+  </data>
+  <data name="Fullscreen" xml:space="preserve">
+    <value>Цел екран</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Повеќе</value>
+  </data>
+  <data name="SpeedNormal" xml:space="preserve">
+    <value>Нормална</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Прочитајте повеќе</value>
+  </data>
+  <data name="InThisVideo" xml:space="preserve">
+    <value>Во ова видео</value>
+  </data>
+  <data name="Subscribed" xml:space="preserve">
+    <value>Претплатени</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Откажи претплата</value>
+  </data>
+  <data name="Dislike" xml:space="preserve">
+    <value>Не ми се допаѓа</value>
+  </data>
+  <data name="RemoveDislike" xml:space="preserve">
+    <value>Отстрани ја ознаката „не ми се допаѓа“</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Опис</value>
+  </data>
+  <data name="Loc_Save_Text.Text" xml:space="preserve">
+    <value>Зачувај</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Плејлисти</value>
+  </data>
+  <data name="KindVideos" xml:space="preserve">
+    <value>Видеа</value>
+  </data>
+  <data name="WatchHistoryTitle" xml:space="preserve">
+    <value>Историја</value>
+  </data>
+  <data name="ViewsWord" xml:space="preserve">
+    <value>прегледи</value>
+  </data>
+  <data name="SfTitle" xml:space="preserve">
+    <value>Филтри за пребарување</value>
+  </data>
+  <data name="SfType" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="SfDuration" xml:space="preserve">
+    <value>Времетраење</value>
+  </data>
+  <data name="SfUploadDate" xml:space="preserve">
+    <value>Датум на поставување</value>
+  </data>
+  <data name="SfPriority" xml:space="preserve">
+    <value>Приоритет</value>
+  </data>
+  <data name="SfFeatures" xml:space="preserve">
+    <value>Карактеристики</value>
+  </data>
+  <data name="SfAll" xml:space="preserve">
+    <value>Сѐ</value>
+  </data>
+  <data name="SfVideos" xml:space="preserve">
+    <value>Видеа</value>
+  </data>
+  <data name="SfChannels" xml:space="preserve">
+    <value>Канали</value>
+  </data>
+  <data name="SfPlaylists" xml:space="preserve">
+    <value>Плејлисти</value>
+  </data>
+  <data name="SfUnder3" xml:space="preserve">
+    <value>Под 3 минути</value>
+  </data>
+  <data name="Sf3To20" xml:space="preserve">
+    <value>3 – 20 минути</value>
+  </data>
+  <data name="SfOver20" xml:space="preserve">
+    <value>Над 20 минути</value>
+  </data>
+  <data name="SfToday" xml:space="preserve">
+    <value>Денес</value>
+  </data>
+  <data name="SfThisWeek" xml:space="preserve">
+    <value>Оваа седмица</value>
+  </data>
+  <data name="SfThisMonth" xml:space="preserve">
+    <value>Овој месец</value>
+  </data>
+  <data name="SfThisYear" xml:space="preserve">
+    <value>Оваа година</value>
+  </data>
+  <data name="SfRelevance" xml:space="preserve">
+    <value>Важност</value>
+  </data>
+  <data name="SfPopularity" xml:space="preserve">
+    <value>Популарност</value>
+  </data>
+  <data name="SfCaptions" xml:space="preserve">
+    <value>Титлови / затворени титлови</value>
+  </data>
+  <data name="SfLocation" xml:space="preserve">
+    <value>Локација</value>
+  </data>
+  <data name="SfPurchased" xml:space="preserve">
+    <value>Купени</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Општи</value>
+  </data>
+  <data name="SettingsPlayback" xml:space="preserve">
+    <value>Пуштање</value>
+  </data>
+  <data name="SettingsYourData" xml:space="preserve">
+    <value>Вашите податоци во YouTube</value>
+  </data>
+  <data name="SettingsHelp" xml:space="preserve">
+    <value>Помош</value>
+  </data>
+  <data name="SfChipAll" xml:space="preserve">
+    <value>Сѐ</value>
+  </data>
+  <data name="SfRecent" xml:space="preserve">
+    <value>Неодамна прикачени</value>
+  </data>
+  <data name="VideoUnavailable" xml:space="preserve">
+    <value>Видеото е недостапно</value>
+  </data>
+  <data name="SignInAction" xml:space="preserve">
+    <value>Најавете се</value>
+  </data>
+  <data name="PromoLibraryTitle" xml:space="preserve">
+    <value>Уживајте во вашите омилени видеа</value>
+  </data>
+  <data name="PromoLibraryText" xml:space="preserve">
+    <value>Најавете се за да пристапите до видеата што ви се допаднале или сте ги зачувале</value>
+  </data>
+  <data name="LoginChoiceTitle" xml:space="preserve">
+    <value>Најавете се</value>
+  </data>
+  <data name="PromoSubscriptionsTitle" xml:space="preserve">
+    <value>Не ги пропуштајте новите видеа</value>
+  </data>
+  <data name="PromoSubscriptionsText" xml:space="preserve">
+    <value>Најавете се за да ги видите новостите од вашите омилени канали на YouTube</value>
+  </data>
+  <data name="HomeWebAccountHint" xml:space="preserve">
+    <value>Најавете се со сметката преку прелистувачот за да ги гледате истите препораки како на youtube.com.</value>
+  </data>
+  <data name="SleepTimerPaused" xml:space="preserve">
+    <value>Тајмерот заврши. Допрете за да продолжите со гледање.</value>
+  </data>
+  <data name="SleepTimerMinutes" xml:space="preserve">
+    <value>{0} мин.</value>
+  </data>
+  <data name="RepeatVideo" xml:space="preserve">
+    <value>Повторувај го видеото</value>
+  </data>
+  <data name="TranscriptUnavailable" xml:space="preserve">
+    <value>Транскрипцијата не може да се вчита.</value>
+  </data>
+  <data name="CastToTv" xml:space="preserve">
+    <value>Гледајте на телевизор</value>
+  </data>
+  <data name="CastInstructions" xml:space="preserve">
+    <value>На телевизорот, отворете YouTube и одете во „Поставки“ &gt; „Поврзи со код за телевизор“. Внесете го тука кодот што ќе се прикаже.</value>
+  </data>
+  <data name="CastCode" xml:space="preserve">
+    <value>Код за телевизор (12 цифри)</value>
+  </data>
+  <data name="CastLink" xml:space="preserve">
+    <value>Поврзи</value>
+  </data>
+  <data name="CastCodeWrong" xml:space="preserve">
+    <value>Кодот за телевизор не е важечки. Проверете ги 12-те цифри и обидете се повторно.</value>
+  </data>
+  <data name="CastFailed" xml:space="preserve">
+    <value>Не може да се поврзе со телевизорот. Обидете се повторно.</value>
+  </data>
+  <data name="CastPlayingOn" xml:space="preserve">
+    <value>Се пушта на {0}</value>
+  </data>
+  <data name="CastOpenYouTube" xml:space="preserve">
+    <value>За да започнете, отворете YouTube на телевизорот.</value>
+  </data>
+  <data name="CastStop" xml:space="preserve">
+    <value>Прекини врска</value>
+  </data>
+  <data name="CastForget" xml:space="preserve">
+    <value>Заборави го телевизоров</value>
+  </data>
+  <data name="SubtitleStyle" xml:space="preserve">
+    <value>Стил на титловите</value>
+  </data>
+  <data name="SubtitleStyleFont" xml:space="preserve">
+    <value>Фонт</value>
+  </data>
+  <data name="SubtitleFontSans" xml:space="preserve">
+    <value>Без серифи</value>
+  </data>
+  <data name="SubtitleFontSerif" xml:space="preserve">
+    <value>Со серифи</value>
+  </data>
+  <data name="SubtitleFontMono" xml:space="preserve">
+    <value>Со еднаква ширина</value>
+  </data>
+  <data name="SubtitleFontCasual" xml:space="preserve">
+    <value>Неформален</value>
+  </data>
+  <data name="NotInterested" xml:space="preserve">
+    <value>Не ме интересира</value>
+  </data>
+  <data name="DontRecommendChannel" xml:space="preserve">
+    <value>Не го препорачувај каналот</value>
+  </data>
+  <data name="VideoRemoved" xml:space="preserve">
+    <value>Видеото е отстрането</value>
+  </data>
+  <data name="ChannelWillNotBeRecommended" xml:space="preserve">
+    <value>Веќе нема да ви препорачуваме видеа од каналов</value>
+  </data>
+  <data name="FeedbackFailed" xml:space="preserve">
+    <value>YouTube не го прифати барањето. Обидете се повторно.</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Пушти како следно</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Видеото е додадено во редицата</value>
+  </data>
+  <data name="SaveVideoTo" xml:space="preserve">
+    <value>Зачувај го видеото во…</value>
+  </data>
+  <data name="ChipLive" xml:space="preserve">
+    <value>Во живо</value>
+  </data>
+  <data name="AllSubscriptions" xml:space="preserve">
+    <value>Сите претплати</value>
+  </data>
+  <data name="SortAlphabetical" xml:space="preserve">
+    <value>А–Ш</value>
+  </data>
+  <data name="SortNewActivity" xml:space="preserve">
+    <value>Нова активност</value>
+  </data>
+  <data name="SortRelevant" xml:space="preserve">
+    <value>Најрелевантни</value>
+  </data>
+  <data name="RemoveFromFeed" xml:space="preserve">
+    <value>Не ме интересира</value>
+  </data>
+  <data name="VisitChannel" xml:space="preserve">
+    <value>Прикажи го каналот</value>
+  </data>
+  <data name="InfoLikesFormat" xml:space="preserve">
+    <value>Ми се допаѓа: {0}</value>
+  </data>
+  <data name="InfoDislikesFormat" xml:space="preserve">
+    <value>Не ми се допаѓа: {0}</value>
+  </data>
+  <data name="RepliesTitle" xml:space="preserve">
+    <value>Одговори</value>
+  </data>
+  <data name="UnlockScreen" xml:space="preserve">
+    <value>Допрете за да отклучите</value>
+  </data>
+  <data name="PlayNow" xml:space="preserve">
+    <value>Пушти сега</value>
+  </data>
+  <data name="CaptionsOff" xml:space="preserve">
+    <value>Титловите се исклучени</value>
+  </data>
+  <data name="CaptionsOnFormat" xml:space="preserve">
+    <value>Титловите се вклучени: {0}</value>
+  </data>
+  <data name="CaptionsTurnOff" xml:space="preserve">
+    <value>Исклучи ги титловите</value>
+  </data>
+  <data name="CaptionsSync" xml:space="preserve">
+    <value>Усогласување на титловите</value>
+  </data>
+  <data name="UpNextInFormat" xml:space="preserve">
+    <value>Следното видео е за {0} сек.</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Минимизирај</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Заклучи го екранот</value>
+  </data>
+  <data name="RepeatMode" xml:space="preserve">
+    <value>Повторувај го видеото</value>
+  </data>
+  <data name="QualityAutoFormat" xml:space="preserve">
+    <value>Автоматски ({0})</value>
+  </data>
+  <data name="CurrentQuality" xml:space="preserve">
+    <value>Квалитет на тековното видео</value>
+  </data>
+  <data name="QualityAutomatic" xml:space="preserve">
+    <value>Автоматски (препорачано)</value>
+  </data>
+  <data name="QualityAutomaticInfo" xml:space="preserve">
+    <value>Се приспособува за најдобро доживување според вашите услови</value>
+  </data>
+  <data name="QualityHighest" xml:space="preserve">
+    <value>Повисок квалитет на сликата</value>
+  </data>
+  <data name="QualityHighestInfo" xml:space="preserve">
+    <value>Троши повеќе интернет</value>
+  </data>
+  <data name="QualitySaver" xml:space="preserve">
+    <value>Штедач на интернет</value>
+  </data>
+  <data name="QualitySaverInfo" xml:space="preserve">
+    <value>Понизок квалитет на сликата</value>
+  </data>
+  <data name="QualityAdvanced" xml:space="preserve">
+    <value>Напредно</value>
+  </data>
+  <data name="QualityAdvancedInfo" xml:space="preserve">
+    <value>Изберете конкретна резолуција</value>
+  </data>
+  <data name="QualityNote" xml:space="preserve">
+    <value>Изборов важи само за тековното видео. За да го промените квалитетот за сите видеа, одете во „Вие“ &gt; „Поставки“.</value>
+  </data>
+  <data name="SleepTimerHour" xml:space="preserve">
+    <value>1 час</value>
+  </data>
+  <data name="SearchInVideo" xml:space="preserve">
+    <value>Пребарај во видеото</value>
+  </data>
+  <data name="NoSubtitles" xml:space="preserve">
+    <value>Титловите се недостапни</value>
+  </data>
+  <data name="Published" xml:space="preserve">
+    <value>Објавено</value>
+  </data>
+  <data name="SwitchAccount" xml:space="preserve">
+    <value>Промени сметка</value>
+  </data>
+  <data name="GoogleAccount" xml:space="preserve">
+    <value>Сметка на Google</value>
+  </data>
+  <data name="ViewChannelShort" xml:space="preserve">
+    <value>Прикажи го каналот</value>
+  </data>
+  <data name="YourVideos" xml:space="preserve">
+    <value>Ваши видеа</value>
+  </data>
+  <data name="WatchedCountFormat" xml:space="preserve">
+    <value>Изгледани: {0}</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Нова плејлиста</value>
+  </data>
+  <data name="PlaylistNameHint" xml:space="preserve">
+    <value>Изберете наслов</value>
+  </data>
+  <data name="CreateAction" xml:space="preserve">
+    <value>Создај</value>
+  </data>
+  <data name="PlaylistCreated" xml:space="preserve">
+    <value>Плејлистата е создадена</value>
+  </data>
+  <data name="PlaylistCreateFailed" xml:space="preserve">
+    <value>Плејлистата не може да се создаде</value>
+  </data>
+  <data name="PrivacyPrivate" xml:space="preserve">
+    <value>Приватна</value>
+  </data>
+  <data name="PrivacyUnlisted" xml:space="preserve">
+    <value>Само со линк</value>
+  </data>
+  <data name="PrivacyPublic" xml:space="preserve">
+    <value>Јавна</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Неодамна додадени</value>
+  </data>
+  <data name="SearchHistory" xml:space="preserve">
+    <value>Пребарај ја историјата на гледање</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Отстрани од историјата на гледање</value>
+  </data>
+  <data name="RemovedFromHistory" xml:space="preserve">
+    <value>Отстрането од историјата на гледање</value>
+  </data>
+  <data name="ManageHistory" xml:space="preserve">
+    <value>Управувајте со целата историја</value>
+  </data>
+  <data name="SentVideoFormat" xml:space="preserve">
+    <value>Поставено: {0}</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Известувања</value>
+  </data>
+  <data name="PrivatePlaylist" xml:space="preserve">
+    <value>Приватна</value>
+  </data>
+  <data name="SfAny" xml:space="preserve">
+    <value>Кое било</value>
+  </data>
+  <data name="SfAnyDate" xml:space="preserve">
+    <value>Кога било</value>
+  </data>
+  <data name="SfLive" xml:space="preserve">
+    <value>Во живо</value>
+  </data>
+  <data name="SfApply" xml:space="preserve">
+    <value>Примени</value>
+  </data>
+  <data name="RemoveFromSearchHistory" xml:space="preserve">
+    <value>Отстрани од историјата на пребарување</value>
+  </data>
+  <data name="SettingsDataSaving" xml:space="preserve">
+    <value>Штедење интернет</value>
+  </data>
+  <data name="SettingsDownloads" xml:space="preserve">
+    <value>Заднина и преземања</value>
+  </data>
+  <data name="SettingsPurchases" xml:space="preserve">
+    <value>Купувања и членства</value>
+  </data>
+  <data name="SettingsBilling" xml:space="preserve">
+    <value>Наплата и плаќања</value>
+  </data>
+  <data name="SettingsPrivacy" xml:space="preserve">
+    <value>Приватност</value>
+  </data>
+  <data name="SettingsVideoAudio" xml:space="preserve">
+    <value>Поставки за видео и аудио</value>
+  </data>
+  <data name="SettingsHelpPolicy" xml:space="preserve">
+    <value>Помош и правила</value>
+  </data>
+  <data name="SettingsTerms" xml:space="preserve">
+    <value>Услови за користење на YouTube</value>
+  </data>
+  <data name="PlaylistByFormat" xml:space="preserve">
+    <value>од {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>YouTube во моментов не ја прифаќа најавата од уредов. Ако ова продолжи, најавете се повторно.</value>
+  </data>
+  <data name="LoginChoiceText" xml:space="preserve">
+    <value>Изберете како да се најавите на вашата сметка на Google.</value>
+  </data>
+  <data name="LoginRecommended" xml:space="preserve">
+    <value>Препорачано</value>
+  </data>
+  <data name="LoginEmailTitle" xml:space="preserve">
+    <value>Е-пошта и лозинка</value>
+  </data>
+  <data name="LoginEmailText" xml:space="preserve">
+    <value>Сѐ работи: истите препораки како на YouTube, како и коментари, анкети и известувања.</value>
+  </data>
+  <data name="LoginEmailButton" xml:space="preserve">
+    <value>Продолжи со е-пошта и лозинка</value>
+  </data>
+  <data name="LoginEmailNote" xml:space="preserve">
+    <value>Лозинката ја внесувате на страница на самиот Google. Апликацијата нема пристап до неа.</value>
+  </data>
+  <data name="LoginQrText" xml:space="preserve">
+    <value>Најавете се преку друг телефон, без да ја внесувате лозинката тука. Ова ја користи најавата на YouTube за телевизори и има ограничувања:</value>
+  </data>
+  <data name="LoginQrLimitFeed" xml:space="preserve">
+    <value>Препораките и категориите се од YouTube за телевизори и може да се разликуваат од официјалната апликација.</value>
+  </data>
+  <data name="LoginQrLimitComments" xml:space="preserve">
+    <value>Не може да пишувате коментари или да гласате во анкети.</value>
+  </data>
+  <data name="LoginQrLimitNotifications" xml:space="preserve">
+    <value>Во известувањата се прикажуваат само нови видеа од вашите претплати.</value>
+  </data>
+  <data name="LoginQrButton" xml:space="preserve">
+    <value>Користи го QR кодот</value>
+  </data>
+  <data name="LoginActivateHint" xml:space="preserve">
+    <value>Или отворете youtube.com/activate на друг уред и внесете го кодов:</value>
+  </data>
+  <data name="LoginOtherWay" xml:space="preserve">
+    <value>Најавете се на друг начин</value>
+  </data>
+  <data name="SignInForFeature" xml:space="preserve">
+    <value>Најавете се за да ја користите функцијава.</value>
   </data>
 </root>

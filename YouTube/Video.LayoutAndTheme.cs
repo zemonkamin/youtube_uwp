@@ -11,7 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
-using Windows.Data.Json;
+using YouTube.Json;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage;
@@ -82,6 +82,12 @@ namespace YouTube
             }
 
             var targetHeight = Math.Round(width / aspectRatio);
+            // A vertical video would leave no room for the part that scrolls under it.
+            if (IsPlayerPinned)
+            {
+                var highest = Math.Round(Window.Current.Bounds.Height * MaxPinnedPlayerShare);
+                if (targetHeight > highest) targetHeight = highest;
+            }
             if (targetHeight < MinVideoPlayerHeight)
             {
                 targetHeight = MinVideoPlayerHeight;
@@ -240,6 +246,7 @@ namespace YouTube
 
             UpdateNavigationChrome(isPortrait);
 
+            PinPlayerForLayout(isPortrait);
             UpdateTitleDescriptionSkeletonLayout(isPortrait);
             MovePlaylistQueueForLayout(isPortrait);
             MoveVideoActionsForLayout(isPortrait);
@@ -321,6 +328,29 @@ namespace YouTube
             _lastAppliedPortraitLayout = isPortrait;
         }
 
+        private bool IsPlayerPinned
+        {
+            get { return MainScrollViewer.VerticalScrollMode == ScrollMode.Disabled; }
+        }
+
+        // In portrait the video stays at the top and the details scroll under it. Only the scroll
+        // areas change: moving the player itself in the tree could interrupt the playback.
+        private void PinPlayerForLayout(bool pin)
+        {
+            if (pin == IsPlayerPinned) return;
+            // A page left scrolled would keep the video out of sight with no way to bring it back.
+            ScrollVideoPageToTop();
+            SetVerticalScrolling(MainScrollViewer, !pin);
+            SetVerticalScrolling(DetailsScrollViewer, pin);
+        }
+
+        private static void SetVerticalScrolling(ScrollViewer viewer, bool enabled)
+        {
+            viewer.VerticalScrollMode = enabled ? ScrollMode.Enabled : ScrollMode.Disabled;
+            // Disabled also limits the content to the visible height; Hidden lets it grow.
+            viewer.VerticalScrollBarVisibility = enabled ? ScrollBarVisibility.Hidden : ScrollBarVisibility.Disabled;
+        }
+
         private static double GetRelatedColumnWidth()
         {
             var windowWidth = Window.Current.Bounds.Width;
@@ -379,10 +409,6 @@ namespace YouTube
             // XAML. Refresh them when a cached Video page returns or the system theme changes.
             UpdateSubscriptionVisualState();
             ForceShareTimeToggleVisual(_shareWithTimestamp);
-            RefreshRuntimeOptionPanelTheme(QualityOptionsPanel);
-            RefreshRuntimeOptionPanelTheme(SpeedOptionsPanel);
-            RefreshRuntimeOptionPanelTheme(AudioTrackOptionsPanel);
-            RefreshRuntimeOptionPanelTheme(SubtitlesOptionsPanel);
         }
 
         private void UpdateVideoAmbientMaterialBrushes()
@@ -401,6 +427,7 @@ namespace YouTube
             SetAmbientPillMaterial(LandscapeDescriptionContainer, normalSurface, ambientFill, pillBorder, enabled);
             SetAmbientPillMaterial(PlaylistQueuePanel, normalSurface, ambientFill, pillBorder, enabled);
             SetAmbientPillMaterial(LastCommentContainer, normalSurface, ambientFill, pillBorder, enabled);
+            ClearCompactActionPills();
         }
 
         private LinearGradientBrush ConfigureAmbientPillFill(bool enabled)
@@ -537,7 +564,7 @@ namespace YouTube
 
             try
             {
-                var target = isPortrait ? (Panel)PlayerInfoPanel : LandscapeActionsHost;
+                var target = LandscapeActionsHost;
                 if (!target.Children.Contains(VideoActionsScrollViewer))
                 {
                     var oldParent = VideoActionsScrollViewer.Parent as Panel;
@@ -546,22 +573,10 @@ namespace YouTube
                     target.Children.Add(VideoActionsScrollViewer);
                 }
 
-                if (isPortrait)
-                {
-                    Grid.SetRow(VideoActionsScrollViewer, 3);
-                    VideoActionsScrollViewer.Margin = new Thickness(0, 2, 0, 16);
-                    if (VideoActionsPanel != null)
-                        VideoActionsPanel.Margin = new Thickness(16, 0, 16, 0);
-                    LandscapeActionsHost.Visibility = Visibility.Collapsed;
-                }
-                else
-                {
-                    Grid.SetRow(VideoActionsScrollViewer, 0);
-                    VideoActionsScrollViewer.Margin = new Thickness(0);
-                    if (VideoActionsPanel != null)
-                        VideoActionsPanel.Margin = new Thickness(0);
-                    LandscapeActionsHost.Visibility = Visibility.Visible;
-                }
+                Grid.SetRow(VideoActionsScrollViewer, 0);
+                VideoActionsScrollViewer.Margin = new Thickness(0);
+                VideoActionsPanel.Margin = new Thickness(0);
+                ApplyCompactLayout(isPortrait);
 
                 ScheduleLandscapeActionLabelUpdate();
             }
@@ -606,9 +621,9 @@ namespace YouTube
                 SetActionLabelVisible(LiveChatButtonText, LiveChatButton, true);
                 if (IsCurrentViewPortrait())
                 {
-                    SetActionLabelVisible(ShareActionText, ShareButton, true);
-                    SetActionLabelVisible(SaveActionText, SaveButton, true);
-                    SetActionLabelVisible(DownloadActionText, DownloadButton, true);
+                    SetActionLabelVisible(ShareActionText, ShareButton, false);
+                    SetActionLabelVisible(SaveActionText, SaveButton, false);
+                    ShareButton.Padding = SaveButton.Padding = new Thickness(0);
                     return;
                 }
 
@@ -713,15 +728,6 @@ namespace YouTube
                 CommentsContainerButton.Visibility = !_offlineMode && isPortrait && (hasComments || canCompose)
                     ? Visibility.Visible
                     : Visibility.Collapsed;
-
-            if (!hasComments && canCompose)
-            {
-                if (LastCommentAuthor != null) LastCommentAuthor.Text = string.Empty;
-                if (LastCommentTime != null) LastCommentTime.Text = string.Empty;
-                if (LastCommentText != null) LastCommentText.Text = Localization.GetString("CommentPlaceholder");
-                if (LastCommentAuthorImage != null)
-                    ChannelIconController.AssignAlways(LastCommentAuthorImage.Fill as ImageBrush, string.Empty);
-            }
 
             if (!isPortrait)
             {
