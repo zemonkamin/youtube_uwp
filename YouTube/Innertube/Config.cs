@@ -12002,10 +12002,10 @@ public sealed class PlaylistItem
         {
             var code = GetPersonalPlaylistCode();
             if (code == "WL" || code == "HL")
-                return "\uE121";
+                return "WatchLater";
             if (code == "LM")
-                return "\uE142";
-            return "\uE133";
+                return "Playlist";
+            return "Playlist";
         }
     }
 

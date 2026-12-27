@@ -90,7 +90,7 @@ namespace YouTube
                     BorderBrush = null,
                     BorderThickness = new Thickness(0)
                 };
-                var icon = new SymbolIcon(Symbol.Setting) { Foreground = new SolidColorBrush(Colors.White) };
+                var icon = new YouTubeIcon { Glyph = "Settings", FontSize = 24, RequestedTheme = ElementTheme.Dark, Foreground = new SolidColorBrush(Colors.White) };
                 _settingsButton.Content = icon;
                 _settingsButton.Click += SettingsButton_Click;
                 _settingsBorder.Child = _settingsButton;

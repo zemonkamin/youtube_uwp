@@ -24,7 +24,7 @@ namespace YouTube
         private readonly Func<Task> _refresh;
 
         private Border _indicator;
-        private FontIcon _arrow;
+        private YouTubeIcon _arrow;
         private RotateTransform _arrowRotation;
         private AndroidLoadingRing _ring;
         private TranslateTransform _position;
@@ -127,10 +127,10 @@ namespace YouTube
             if (_indicator != null) return;
 
             _arrowRotation = new RotateTransform();
-            _arrow = new FontIcon
+            _arrow = new YouTubeIcon
             {
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                Glyph = "",
+
+                Glyph = "ArrowUp",
                 FontSize = 18,
                 Foreground = App.GetThemeBrush("AppPrimaryTextBrush"),
                 RenderTransform = _arrowRotation,

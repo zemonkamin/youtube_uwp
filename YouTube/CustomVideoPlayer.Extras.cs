@@ -168,7 +168,7 @@ namespace YouTube
 
         private void ProgressHitArea_PointerEntered(object sender, PointerRoutedEventArgs e)
         {
-            if (e.Pointer.PointerDeviceType == Windows.Devices.Input.PointerDeviceType.Mouse) ShowHeatMap();
+            // if (e.Pointer.PointerDeviceType == Windows.Devices.Input.PointerDeviceType.Mouse) ShowHeatMap();
         }
 
         private void ProgressHitArea_PointerExited(object sender, PointerRoutedEventArgs e)
@@ -178,6 +178,9 @@ namespace YouTube
 
         private void ShowHeatMap()
         {
+            // Disabled by request: keep the seek preview, without the most-replayed graph.
+            HideHeatMap();
+            /*
             if (HeatMapOverlay == null || _heatMap.Count < 3 || _isLivePlayback || _timelineSegmentVisuals.Count == 0)
                 return;
             if (HeatMapOverlay.Visibility == Visibility.Visible) return;
@@ -213,6 +216,7 @@ namespace YouTube
                 Fill = new SolidColorBrush(Color.FromArgb(150, 255, 255, 255))
             });
             HeatMapOverlay.Visibility = Visibility.Visible;
+            */
         }
 
         private void HideHeatMap()

@@ -404,7 +404,7 @@ namespace YouTube
 
             _videoHost = new Grid { Background = new SolidColorBrush(Colors.Black) };
             // Close (top-right).
-            var closeButton = MakeGlyphButton(""); // Segoe MDL2 "Cancel" (X)
+            var closeButton = MakeGlyphButton("Close");
             closeButton.HorizontalAlignment = HorizontalAlignment.Right;
             closeButton.VerticalAlignment = VerticalAlignment.Top;
             closeButton.Margin = new Thickness(0);
@@ -628,10 +628,9 @@ namespace YouTube
                 Background = new SolidColorBrush(Colors.Transparent),
                 Style = (Style)Application.Current.Resources["MiniPlayerControlButtonStyle"],
                 Foreground = new SolidColorBrush(Colors.White),
-                Content = new TextBlock
+                Content = new YouTubeIcon
                 {
-                    Text = glyph,
-                    FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                    Glyph = glyph,
                     FontSize = 18,
                     Foreground = new SolidColorBrush(Colors.White),
                     HorizontalAlignment = HorizontalAlignment.Center,

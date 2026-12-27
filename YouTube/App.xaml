@@ -66,6 +66,22 @@
             <SolidColorBrush x:Key="PrimaryActionBackgroundBrush" Color="{ThemeResource PrimaryActionBackgroundColor}" />
             <SolidColorBrush x:Key="PrimaryActionForegroundBrush" Color="{ThemeResource PrimaryActionForegroundColor}" />
 
+            <Style TargetType="local:YouTubeIcon">
+                <Setter Property="Foreground" Value="{ThemeResource AppPrimaryTextBrush}" />
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="local:YouTubeIcon">
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
             <!-- Same circular semi-transparent chrome as CustomVideoPlayer.ControlButtonStyle,
                  exposed at application scope so the code-created mini-player can reuse it. -->
             <Style x:Key="MiniPlayerControlButtonStyle" TargetType="Button">
@@ -270,6 +286,62 @@
                     </Setter.Value>
                 </Setter>
             </Style>
+            <!-- Shared field used by search and TV linking. -->
+            <Style x:Key="RoundedInputTextBoxStyle" TargetType="TextBox">
+                <Setter Property="Height" Value="40" />
+                <Setter Property="Padding" Value="16,0,16,0" />
+                <Setter Property="Background" Value="{ThemeResource AppDividerBrush}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Foreground" Value="{ThemeResource AppPrimaryTextBrush}" />
+                <Setter Property="FontFamily" Value="{StaticResource RobotoFont}" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Grid>
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver" />
+                                        <VisualState x:Name="Focused" />
+                                        <VisualState x:Name="Disabled" />
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+
+                                <!-- The rounded chrome uses the original UWP contract and keeps
+                                     native text editing without the system TextBox border. -->
+                                <Border x:Name="InputBackground"
+                                        Background="{TemplateBinding Background}"
+                                        BorderThickness="0"
+                                        CornerRadius="18">
+                                    <Grid>
+                                        <ScrollViewer x:Name="ContentElement"
+                                                      Padding="{TemplateBinding Padding}"
+                                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                      HorizontalScrollBarVisibility="Hidden"
+                                                      VerticalScrollBarVisibility="Hidden"
+                                                      HorizontalScrollMode="Auto"
+                                                      VerticalScrollMode="Disabled"
+                                                      ZoomMode="Disabled"
+                                                      IsTabStop="False" />
+
+                                        <TextBlock x:Name="PlaceholderTextContentPresenter"
+                                                   Padding="{TemplateBinding Padding}"
+                                                   VerticalAlignment="Center"
+                                                   IsHitTestVisible="False"
+                                                   Text="{TemplateBinding PlaceholderText}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Foreground="{ThemeResource AppSecondaryTextBrush}"
+                                                   FontFamily="{TemplateBinding FontFamily}"
+                                                   FontSize="{TemplateBinding FontSize}" />
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
             <Style x:Key="PillButtonStyle" TargetType="Button">
                 <Setter Property="Foreground" Value="{ThemeResource AppPrimaryTextBrush}"/>
                 <Setter Property="BorderThickness" Value="0"/>
@@ -287,11 +359,7 @@
                                     <VisualStateGroup x:Name="CommonStates">
                                         <VisualState x:Name="Normal"/>
                                         <VisualState x:Name="PointerOver"/>
-                                        <VisualState x:Name="Pressed">
-                                            <VisualState.Setters>
-                                                <Setter Target="Pill.Opacity" Value="0.75"/>
-                                            </VisualState.Setters>
-                                        </VisualState>
+                                        <VisualState x:Name="Pressed"/>
                                         <VisualState x:Name="Disabled">
                                             <VisualState.Setters>
                                                 <Setter Target="Pill.Opacity" Value="0.45"/>
@@ -345,15 +413,44 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
                             <Grid Background="Transparent">
-                                <TextBlock Text="&#xE712;" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                                <local:YouTubeIcon Glyph="MoreVertical" FontSize="28"
                                            Foreground="{TemplateBinding Foreground}"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                                           RenderTransformOrigin="0.5,0.5">
-                                    <TextBlock.RenderTransform>
-                                        <RotateTransform Angle="90" />
-                                    </TextBlock.RenderTransform>
-                                </TextBlock>
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <!-- Action rows have native pressed chrome on their ListViewItem as well as
+                 on the button inside it. Keep the container still while it is pressed. -->
+            <Style x:Key="NoPressListItemStyle" TargetType="ListViewItem">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListViewItem">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    Padding="{TemplateBinding Padding}">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver" />
+                                        <VisualState x:Name="Pressed" />
+                                        <VisualState x:Name="Disabled">
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="ItemContent"
+                                                                 Storyboard.TargetProperty="Opacity"
+                                                                 To="0.45" Duration="0" />
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <ContentPresenter x:Name="ItemContent" Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                  ContentTransitions="{TemplateBinding ContentTransitions}"
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            </Border>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>

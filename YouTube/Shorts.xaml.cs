@@ -175,6 +175,7 @@ namespace YouTube
             try
             {
                 await WebAccountSession.InitializeAsync();
+                if (!_playbackActive) return;
                 ShowMessage(string.Empty);
                 SetLoading(true);
 
@@ -241,7 +242,7 @@ namespace YouTube
                 // the UI thread that is the UI thread, and the page stood still for seconds.
                 var sequenceToken = _sequenceToken;
                 var feed = await Task.Run(() => Config.GetShortsAsync(sequenceToken));
-                if (feed == null)
+                if (!_playbackActive || feed == null)
                 {
                     return false;
                 }
@@ -300,7 +301,7 @@ namespace YouTube
 
         private async Task ShowShortAsync(int index, int direction)
         {
-            if (index < 0 || index >= _shorts.Count)
+            if (!_playbackActive || index < 0 || index >= _shorts.Count)
             {
                 return;
             }
@@ -368,6 +369,7 @@ namespace YouTube
 
                 UpdateMetadata(item);
                 UpdateNeighbourPreviews();
+                TrimShortMemory();
                 ShowMessage(string.Empty);
                 SetLoading(true);
             }
@@ -414,7 +416,7 @@ namespace YouTube
                 // tearing down every intermediate one is wasted work, and that churn is the most
                 // likely source of the native crash — it kills the process without raising a
                 // managed exception, which is why the crash handlers stay silent.
-                await Task.Delay(ResponsiveLayout.IsPhoneDevice ? 60 : 150);
+                await Task.Delay(PlaybackMemoryPolicy.IsConstrained ? 180 : ResponsiveLayout.IsPhoneDevice ? 60 : 150);
                 if (generation != _showGeneration)
                 {
                     System.Diagnostics.Debug.WriteLine(
@@ -672,10 +674,11 @@ namespace YouTube
                 // Decode to screen size instead of the source's 1080x1920. Full size is ~8 MB of
                 // decoded pixels per image, and three of these are alive at once — enough to run
                 // the app out of memory while swiping quickly.
-                var decodeHeight = (int)GetSwipeDistance();
+                var decodeHeight = Math.Min((int)GetSwipeDistance(),
+                    ResponsiveLayout.IsPhoneDevice ? (PlaybackMemoryPolicy.IsConstrained ? 480 : 720) : 1080);
                 if (decodeHeight > 0)
                 {
-                    bitmap.DecodePixelType = DecodePixelType.Logical;
+                    bitmap.DecodePixelType = DecodePixelType.Physical;
                     bitmap.DecodePixelHeight = decodeHeight;
                 }
 
@@ -701,7 +704,7 @@ namespace YouTube
                             var replacement = new BitmapImage();
                             if (decodeHeight > 0)
                             {
-                                replacement.DecodePixelType = DecodePixelType.Logical;
+                                replacement.DecodePixelType = DecodePixelType.Physical;
                                 replacement.DecodePixelHeight = decodeHeight;
                             }
                             replacement.UriSource = new Uri(fallback);
@@ -813,6 +816,7 @@ namespace YouTube
         // wait for it. Kept to the immediate neighbour only — this runs on a phone.
         private async Task PrefetchNeighbourStreamAsync(int generation)
         {
+            if (!_playbackActive || !PlaybackMemoryPolicy.AllowPreload) return;
             try
             {
                 var nextIndex = _currentIndex + 1;
@@ -847,7 +851,7 @@ namespace YouTube
                 var quality = _shortsQualityOverride;
                 var formats = await Task.Run(() => Config.GetShortDemuxFormatsAsync(
                     next.VideoId, audioTrackId, quality, next.PlayerJson));
-                if (formats != null && generation == _showGeneration)
+                if (formats != null && generation == _showGeneration && PlaybackMemoryPolicy.AllowPreload)
                     ShortsPlayer.PrepareNext(formats.Video, formats.Audio);
             }
             catch (Exception ex)
@@ -4436,6 +4440,8 @@ namespace YouTube
         private void Shorts_Loaded(object sender, RoutedEventArgs e)
         {
             AttachSwipeToButtons();
+            MemoryManager.AppMemoryUsageIncreased -= Shorts_MemoryUsageIncreased;
+            MemoryManager.AppMemoryUsageIncreased += Shorts_MemoryUsageIncreased;
             _shortDislikeCountPageLoaded = true;
             DislikeCountService.EnabledChanged -= ShortDislikeCountSetting_Changed;
             DislikeCountService.EnabledChanged += ShortDislikeCountSetting_Changed;
@@ -4655,6 +4661,8 @@ namespace YouTube
 
         private void Shorts_Unloaded(object sender, RoutedEventArgs e)
         {
+            MemoryManager.AppMemoryUsageIncreased -= Shorts_MemoryUsageIncreased;
+            _commentsLoadGeneration++;
             _shortDislikeCountPageLoaded = false;
             _shortDislikeCountGeneration++;
             DislikeCountService.EnabledChanged -= ShortDislikeCountSetting_Changed;
@@ -4668,6 +4676,17 @@ namespace YouTube
             {
                 ShortsPlayer.DisposePlayer();
             }
+            ClearShortPreview(CurrentPreviewImage);
+            ClearShortPreview(PrevPreviewImage);
+            ClearShortPreview(NextPreviewImage);
+            ChannelAvatarBrush.ImageSource = null;
+            _shorts.Clear();
+            _seenVideoIds.Clear();
+            _details.Clear();
+            _commentsCache.Clear();
+            _commentsAuthenticatedMwebContext.Clear();
+            _descriptionCache.Clear();
+            _playbackRetries.Clear();
         }
     }
 }

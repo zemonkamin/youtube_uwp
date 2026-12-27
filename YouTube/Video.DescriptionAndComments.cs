@@ -37,6 +37,25 @@ namespace YouTube
     {
         private CommentDraft _commentDraft;
         private readonly List<CommentItem> _postedComments = new List<CommentItem>();
+        private bool _commentsLoading;
+        private bool _commentsLoadFailed;
+        private int _commentsLoadGeneration;
+
+        private void CommentsSkeleton_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            var host = sender as FrameworkElement;
+            if (host == null || e.NewSize.Width <= 0) return;
+            var height = Math.Round(e.NewSize.Width * 368.0 / 1440.0);
+            if (double.IsNaN(host.Height) || Math.Abs(host.Height - height) > 0.5) host.Height = height;
+        }
+
+        private void FailCommentsLoading()
+        {
+            if (!_commentsLoading) return;
+            _commentsLoading = false;
+            _commentsLoadFailed = true;
+            UpdateLandscapeDetailsVisibility(IsCurrentViewPortrait());
+        }
 
         private void BindCommentComposers(string videoId)
         {

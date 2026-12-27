@@ -134,7 +134,7 @@ namespace YouTube
         private void AddTitleBarMenu()
         {
             TitleBar.ShowsTitle = false;
-            var more = PageTitleBar.CreateButton("", "MoreOptions");
+            var more = PageTitleBar.CreateButton("More", "MoreOptions");
             more.RenderTransformOrigin = new Point(0.5, 0.5);
             more.RenderTransform = new RotateTransform { Angle = 90 };
             more.Click += (s, e) =>
@@ -435,11 +435,10 @@ namespace YouTube
                 });
             if (shelf.PlaylistId == null && shelf.Tab == null) return texts;
 
-            line.Children.Add(new FontIcon
+            line.Children.Add(new YouTubeIcon
             {
-                Glyph = "",
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = 14,
+                Glyph = "ChevronRight",
+                FontSize = 22,
                 Margin = new Thickness(8, 3, 0, 0),
                 Foreground = App.GetThemeBrush("AppPrimaryTextBrush")
             });
@@ -468,7 +467,7 @@ namespace YouTube
         {
             panel.Children.Add(CreateRows(items.Take(ShelfRows), template));
             if (items.Count <= ShelfRows) return;
-            var more = PageTitleBar.CreateButton("", "ShowMore");
+            var more = PageTitleBar.CreateButton("ChevronDown", "ShowMore");
             more.HorizontalAlignment = HorizontalAlignment.Stretch;
             more.Width = double.NaN;
             more.Click += (s, e) =>

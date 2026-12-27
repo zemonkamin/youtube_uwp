@@ -16,6 +16,7 @@ namespace YouTube.Innertube
     internal sealed class YouTubeHttpClient
     {
         private static readonly HttpClient Client = CreateClient();
+        private static readonly HttpClient HistoryClient = CreateClient(false);
         private static readonly YouTubeHttpClient SharedInstance = new YouTubeHttpClient();
 
         private YouTubeHttpClient()
@@ -34,7 +35,7 @@ namespace YouTube.Innertube
             get { return Client; }
         }
 
-        private static HttpClient CreateClient()
+        private static HttpClient CreateClient(bool redirects = true)
         {
             // Innertube browse/search/player responses are often hundreds of kilobytes. The
             // VS2015 UWP HttpClient does not consistently advertise compression unless its
@@ -43,6 +44,7 @@ namespace YouTube.Innertube
             var handler = new HttpClientHandler
             {
                 AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate,
+                AllowAutoRedirect = redirects,
                 UseCookies = false
             };
             var client = new HttpClient(handler);
@@ -72,6 +74,9 @@ namespace YouTube.Innertube
         {
             var innertube = WebAccountSession.IsYouTubeUri(request.RequestUri)
                 && request.RequestUri.AbsolutePath.StartsWith("/youtubei/", StringComparison.Ordinal);
+            var historyStats = request.Method == HttpMethod.Get && IsHistoryStatsUri(request.RequestUri);
+            var accountRequest = innertube || historyStats;
+            var transport = historyStats ? HistoryClient : Client;
             IEnumerable<string> values;
             var authorization = request.Headers.TryGetValues("Authorization", out values) ? values.FirstOrDefault() : string.Empty;
             if (authorization == "Bearer " + Config.BrowserAccountToken)
@@ -79,13 +84,13 @@ namespace YouTube.Innertube
                 request.Headers.Remove("Authorization");
                 await WebAccountSession.InitializeAsync().ConfigureAwait(false);
                 // Other services know nothing about the browser account.
-                if (!innertube || !WebAccountSession.ApplyHeaders(request))
+                if (!accountRequest || !WebAccountSession.ApplyHeaders(request))
                     return new HttpResponseMessage(HttpStatusCode.Unauthorized) { RequestMessage = request, Content = new StringContent(string.Empty) };
                 authorization = request.Headers.GetValues("Authorization").First();
             }
-            var bearer = innertube && !string.IsNullOrEmpty(authorization)
+            var bearer = accountRequest && !string.IsNullOrEmpty(authorization)
                 && authorization.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase);
-            var browser = innertube && !string.IsNullOrEmpty(authorization)
+            var browser = accountRequest && !string.IsNullOrEmpty(authorization)
                 && authorization.StartsWith("SAPISIDHASH ", StringComparison.Ordinal);
             var accessToken = bearer ? authorization.Substring(7).Trim() : string.Empty;
             // Remember ownership before sending: a parallel request can refresh the cache.
@@ -96,7 +101,7 @@ namespace YouTube.Innertube
             if (browser) await ApplyBrowserRequestContextAsync(request).ConfigureAwait(false);
             var response = browser
                 ? await SendBrowserRequestAsync(request, cancellationToken).ConfigureAwait(false)
-                : await Client.SendAsync(request, completionOption, cancellationToken).ConfigureAwait(false);
+                : await transport.SendAsync(request, completionOption, cancellationToken).ConfigureAwait(false);
             if (bearer && response.IsSuccessStatusCode) AccountSessionState.ReportTv(false);
             if (response.StatusCode != HttpStatusCode.Unauthorized
                 || (!browser && string.IsNullOrEmpty(refreshToken))) return response;
@@ -129,7 +134,7 @@ namespace YouTube.Innertube
                     if (browser && browserSession != WebAccountSession.CacheKey) return response;
                     var retriedResponse = browser
                         ? await SendBrowserRequestAsync(retry, cancellationToken).ConfigureAwait(false)
-                        : await Client.SendAsync(retry, completionOption, cancellationToken).ConfigureAwait(false);
+                        : await transport.SendAsync(retry, completionOption, cancellationToken).ConfigureAwait(false);
                     // The retry request is temporary; expose the caller's request on the response.
                     retriedResponse.RequestMessage = request;
                     if (bearer && retriedResponse.StatusCode == HttpStatusCode.Unauthorized) AccountSessionState.ReportTv(true);
@@ -143,6 +148,13 @@ namespace YouTube.Innertube
                 System.Diagnostics.Debug.WriteLine("[Innertube] Authentication recovery unavailable.");
                 return response;
             }
+        }
+
+        internal static bool IsHistoryStatsUri(Uri uri)
+        {
+            if (!WebAccountSession.IsYouTubeUri(uri)) return false;
+            return string.Equals(uri.AbsolutePath, "/api/stats/playback", StringComparison.Ordinal)
+                || string.Equals(uri.AbsolutePath, "/api/stats/watchtime", StringComparison.Ordinal);
         }
 
         private static async Task<HttpRequestMessage> CopyRequestAsync(HttpRequestMessage original)

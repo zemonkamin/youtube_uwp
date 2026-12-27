@@ -143,7 +143,6 @@ namespace YouTube
         private const double DefaultVideoPlayerAspectRatio = 16.0 / 9.0;
         private double _currentVideoPlayerAspectRatio = DefaultVideoPlayerAspectRatio;
         private const double MinVideoPlayerHeight = 211.0;
-        private const double MaxPinnedPlayerShare = 0.6;
         // youtube-ios uses deviceMaxHeight as the cap for Auto. Its normal-device cap is
         // 1080p; unsupported H.264 itags are excluded and retried at the next lower tier.
         private const int AutomaticVideoQualityCap = 1080;
@@ -166,7 +165,8 @@ namespace YouTube
             get { return ResponsiveLayout.IsPhoneDevice ? 18000 : 60000; }
         }
         private const double TitleDescriptionSkeletonDefaultAspectRatio = 1440.0 / 889.0;
-        private double _relatedSkeletonCardAspectRatio = 16.0 / 9.0;
+        private const double RelatedSkeletonCardDefaultAspectRatio = 1440.0 / 1074.0;
+        private double _relatedSkeletonCardAspectRatio = RelatedSkeletonCardDefaultAspectRatio;
         private double _titleDescriptionSkeletonAspectRatio = TitleDescriptionSkeletonDefaultAspectRatio;
         private UserVideoRating _currentUserRating = UserVideoRating.None;
         private bool _ratingRequestInProgress;

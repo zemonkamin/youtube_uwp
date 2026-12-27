@@ -36,6 +36,8 @@ namespace YouTube
         private bool _isActive;
         private bool _hasLoaded;
         private int _loadGeneration;
+        private int _historyVersion = -1;
+        private bool _historyRefreshPending;
         private string _accountKey = string.Empty;
 
         // What the page can be opened with.
@@ -56,8 +58,8 @@ namespace YouTube
             TitleBar.Title = Localization.GetString("WatchHistoryTitle");
             TitleBar.ShowTitleWhenScrolled(HistoryList);
             SearchBox.PlaceholderText = Localization.GetString("SearchHistory");
-            var more = PageTitleBar.CreateButton("\uE712", "MoreOptions");
-            more.Click += (s, e) => new ActionSheet().Add("\uE8A7", Localization.GetString("ManageHistory"),
+            var more = PageTitleBar.CreateButton("More", "MoreOptions");
+            more.Click += (s, e) => new ActionSheet().Add("History", Localization.GetString("ManageHistory"),
                 async () => await Windows.System.Launcher.LaunchUriAsync(new Uri(ManageHistoryUrl))).Show();
             more.RenderTransformOrigin = new Windows.Foundation.Point(0.5, 0.5);
             more.RenderTransform = new RotateTransform { Angle = 90 };
@@ -105,11 +107,14 @@ namespace YouTube
                 ResetHistory();
             }
             _opensWithShorts = e.NavigationMode != NavigationMode.Back && Equals(e.Parameter, ShortsOnly);
+            TabPageCache.HistoryChanged -= WatchHistory_Changed;
+            TabPageCache.HistoryChanged += WatchHistory_Changed;
 
             // Returning from a watched video keeps the older pages and scroll position.
             if (e.NavigationMode == NavigationMode.Back && _hasLoaded)
             {
-                await LoadMoreIfNeededAsync();
+                if (_historyVersion != TabPageCache.HistoryVersion) await LoadMoreAsync(true);
+                else await LoadMoreIfNeededAsync();
                 return;
             }
 
@@ -120,11 +125,27 @@ namespace YouTube
         {
             base.OnNavigatedFrom(e);
             _isActive = false;
+            TabPageCache.HistoryChanged -= WatchHistory_Changed;
+            _historyRefreshPending = false;
             _loadGeneration++;
             _isLoading = false;
             ShowInitialLoading(false);
             ShowBottomLoading(false);
             SystemNavigationManager.GetForCurrentView().BackRequested -= OnBackRequested;
+        }
+
+        private void WatchHistory_Changed(object sender, EventArgs e)
+        {
+            try
+            {
+                var ignored = Dispatcher.RunAsync(CoreDispatcherPriority.Low, async () =>
+                {
+                    if (!_isActive || _accountKey != PlaybackResolver.AccountKey || _historyVersion == TabPageCache.HistoryVersion) return;
+                    if (_isLoading) { _historyRefreshPending = true; return; }
+                    await LoadMoreAsync(true);
+                });
+            }
+            catch { }
         }
 
         private void OnBackRequested(object sender, BackRequestedEventArgs e)
@@ -261,7 +282,7 @@ namespace YouTube
             var sheet = CardMenu.Create(item.VideoId, item.Title, isShort);
             var token = item.Feedback == null ? null : item.Feedback.RemoveFromHistoryToken;
             if (string.IsNullOrEmpty(token)) return sheet;
-            return sheet.Add("\uE74D", Localization.GetString("RemoveFromHistory"), async () =>
+            return sheet.Add("Delete", Localization.GetString("RemoveFromHistory"), async () =>
             {
                 var done = false;
                 try { done = await Config.SendFeedbackAsync(token); }
@@ -303,6 +324,7 @@ namespace YouTube
 
             var generation = _loadGeneration;
             var owner = _accountKey;
+            var historyVersion = TabPageCache.HistoryVersion;
             _isLoading = true;
             ShowBottomLoading(_sections.Count > 0);
 
@@ -323,6 +345,7 @@ namespace YouTube
                     if (refresh && !keepOlderPages) ResetHistory();
                     refresh = false;
                     MergeHistoryResult(result, keepOlderPages);
+                    if (cursor.Length == 0) _historyVersion = historyVersion;
                     _hasLoaded = true;
                     if (!keepOlderPages)
                     {
@@ -355,6 +378,14 @@ namespace YouTube
                 {
                     ShowBottomLoading(false);
                     _isLoading = false;
+                    if (_historyRefreshPending && _isActive)
+                    {
+                        _historyRefreshPending = false;
+                        if (_historyVersion != TabPageCache.HistoryVersion)
+                        {
+                            var ignored = LoadMoreAsync(true);
+                        }
+                    }
                 }
             }
         }
@@ -363,6 +394,7 @@ namespace YouTube
         {
             if (result.Groups == null)
                 return;
+            var refreshed = prepend ? new HashSet<string>(StringComparer.Ordinal) : null;
 
             for (var groupIndex = 0; groupIndex < result.Groups.Count; groupIndex++)
             {
@@ -383,8 +415,12 @@ namespace YouTube
                         if (shortVideo == null || string.IsNullOrWhiteSpace(shortVideo.VideoId))
                             continue;
 
+                        if (prepend && !refreshed.Add(shortVideo.VideoId)) continue;
                         if (_seenVideoIds.Contains(shortVideo.VideoId))
-                            continue;
+                        {
+                            if (!prepend) continue;
+                            RemoveKnownHistoryItem(shortVideo.VideoId);
+                        }
 
                         _seenVideoIds.Add(shortVideo.VideoId);
                         pendingShorts.Add(shortVideo);
@@ -400,8 +436,12 @@ namespace YouTube
                         if (video == null || string.IsNullOrWhiteSpace(video.VideoId))
                             continue;
 
+                        if (prepend && !refreshed.Add(video.VideoId)) continue;
                         if (_seenVideoIds.Contains(video.VideoId))
-                            continue;
+                        {
+                            if (!prepend) continue;
+                            RemoveKnownHistoryItem(video.VideoId);
+                        }
 
                         _seenVideoIds.Add(video.VideoId);
                         pendingVideos.Add(video);
@@ -416,6 +456,18 @@ namespace YouTube
                     _sections.RemoveAt(i);
             }
             ShowRows();
+        }
+
+        private void RemoveKnownHistoryItem(string videoId)
+        {
+            foreach (var section in _sections)
+            {
+                for (var i = section.Videos.Count - 1; i >= 0; i--)
+                    if (section.Videos[i].VideoId == videoId) section.Videos.RemoveAt(i);
+                for (var i = section.Shorts.Count - 1; i >= 0; i--)
+                    if (section.Shorts[i].VideoId == videoId) section.Shorts.RemoveAt(i);
+            }
+            _seenVideoIds.Remove(videoId);
         }
 
         // Only the rows between the unchanged first and last ones are replaced.

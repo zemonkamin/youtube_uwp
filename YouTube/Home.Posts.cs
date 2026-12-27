@@ -15,7 +15,7 @@ namespace YouTube
     // cards were on the screen.
     public sealed partial class Home
     {
-        private const int ShortsShelfCount = 4;
+        private static int ShortsShelfCount { get { return ResponsiveLayout.IsPhoneDevice ? 4 : 6; } }
         private const int PostsShelfDelayMs = 3000;
         private const double PostsShelfMaxAgeDays = 14;
         private const string SeenCardsSetting = "home_seen_videos";

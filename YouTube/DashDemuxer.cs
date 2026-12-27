@@ -52,7 +52,11 @@ namespace YouTube
         internal static void Discard(MediaStreamSource source)
         {
             DashMediaSource owner;
-            if (source != null && Owners.TryGetValue(source, out owner)) owner.Abandon();
+            if (source != null && Owners.TryGetValue(source, out owner))
+            {
+                owner.Abandon();
+                Owners.Remove(source);
+            }
         }
 
         internal static async Task<MediaStreamSource> CreateAsync(
@@ -177,7 +181,7 @@ namespace YouTube
             // Buffer a few seconds so the pipeline pulls samples well ahead of the renderer;
             // combined with the per-track prefetch this keeps the video track from starving
             // (which showed up as stutter/artifacts right after un-pausing).
-            MediaStreamSource.BufferTime = TimeSpan.FromSeconds(3);
+            MediaStreamSource.BufferTime = TimeSpan.FromSeconds(PlaybackMemoryPolicy.IsConstrained ? 1 : 3);
             MediaStreamSource.Starting += OnStarting;
             MediaStreamSource.SampleRequested += OnSampleRequested;
             MediaStreamSource.Closed += OnClosed;
@@ -271,6 +275,14 @@ namespace YouTube
             // Stop any fetch retries still running for these tracks.
             try { if (_video != null) _video.Abandon(); } catch { }
             try { if (_audio != null) _audio.Abandon(); } catch { }
+            // Abandoned prepared sources never raise Closed. Break their WinRT event cycle too.
+            try
+            {
+                MediaStreamSource.Starting -= OnStarting;
+                MediaStreamSource.SampleRequested -= OnSampleRequested;
+                MediaStreamSource.Closed -= OnClosed;
+            }
+            catch { }
         }
 
         private void OnClosed(MediaStreamSource sender, MediaStreamSourceClosedEventArgs args)
@@ -353,9 +365,27 @@ namespace YouTube
         // retries give up instead of working on for a track nobody is listening to any more.
         private volatile bool _abandoned;
 
+        private readonly CancellationTokenSource _lifetime = new CancellationTokenSource();
+
         public void Abandon()
         {
+            if (_abandoned) return;
             _abandoned = true;
+            try { _lifetime.Cancel(); } catch (Exception) { }
+            var ignored = ReleaseBuffersAsync();
+        }
+
+        private async Task ReleaseBuffersAsync()
+        {
+            await _gate.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                _fragmentBytes = null;
+                _fragmentSamples = null;
+                _prefetch.Clear();
+                _fragments.Clear();
+            }
+            finally { _gate.Release(); }
         }
 
         // The last sample request ended in a failed download instead of the end of the media. Only a
@@ -425,6 +455,7 @@ namespace YouTube
             _gate.Wait();
             try
             {
+                if (_abandoned) return TimeSpan.Zero;
                 _fragmentBytes = null;
                 _fragmentSamples = null;
                 _sampleIndex = 0;
@@ -465,6 +496,7 @@ namespace YouTube
             {
                 while (true)
                 {
+                    if (_abandoned) return null;
                     while (_fragmentSamples == null || _sampleIndex >= _fragmentSamples.Count)
                     {
                         if (_fragmentIndex >= _fragments.Count)
@@ -482,6 +514,7 @@ namespace YouTube
                             ? await prefetched.ConfigureAwait(false)
                             : await SafeFetchAsync(fragment).ConfigureAwait(false);
 
+                        if (_abandoned) return null;
                         // A prefetch started earlier may have failed under a condition that has
                         // since cleared, so give the fragment its own retries before giving up.
                         if ((bytes == null || bytes.Length == 0) && prefetched != null && !_abandoned)
@@ -565,6 +598,7 @@ namespace YouTube
 
         internal void StartPrefetch()
         {
+            if (_abandoned) return;
             // Drop entries the playhead has already passed.
             for (int i = _prefetch.Count - 1; i >= 0; i--)
             {
@@ -627,9 +661,10 @@ namespace YouTube
         {
             for (int attempt = 1; attempt <= FragmentFetchAttempts; attempt++)
             {
+                if (_abandoned) return null;
                 try
                 {
-                    var bytes = await FetchRangeAsync(_http, _url, frag.Offset, frag.Offset + frag.Size - 1, _mediaUserAgent)
+                    var bytes = await FetchRangeAsync(_http, _url, frag.Offset, frag.Offset + frag.Size - 1, _mediaUserAgent, _lifetime.Token)
                         .ConfigureAwait(false);
                     if (bytes != null && bytes.Length > 0)
                     {
@@ -673,7 +708,8 @@ namespace YouTube
             return long.TryParse(s, out v) ? v : 0;
         }
 
-        private static async Task<byte[]> FetchRangeAsync(HttpClient http, string url, long start, long end, string mediaUserAgent)
+        private static async Task<byte[]> FetchRangeAsync(HttpClient http, string url, long start, long end, string mediaUserAgent,
+            CancellationToken cancellationToken = default(CancellationToken))
         {
             using (var req = new HttpRequestMessage(HttpMethod.Get, url))
             {
@@ -682,7 +718,7 @@ namespace YouTube
                 {
                     req.Headers.TryAddWithoutValidation("User-Agent", mediaUserAgent);
                 }
-                using (var resp = await http.SendAsync(req, HttpCompletionOption.ResponseContentRead).ConfigureAwait(false))
+                using (var resp = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false))
                 {
                     if (!resp.IsSuccessStatusCode)
                     {
@@ -692,7 +728,8 @@ namespace YouTube
                         return null;
                     }
 
-                    return await resp.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
+                    var budget = (PlaybackMemoryPolicy.IsConstrained ? 8 : 64) * 1024 * 1024;
+                    return await BoundedMediaResponse.ReadAsync(resp, start, end, budget, cancellationToken).ConfigureAwait(false);
                 }
             }
         }

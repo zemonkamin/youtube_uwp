@@ -86,7 +86,7 @@
 
         <Grid Grid.Column="1" x:Name="ErrorPanel" Grid.Row="1" Background="{ThemeResource AppBackgroundBrush}" Visibility="Collapsed">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
-                <FontIcon Glyph="&#xE783;" FontFamily="Segoe MDL2 Assets" Foreground="{ThemeResource AppSecondaryTextBrush}" FontSize="42" />
+                <local:YouTubeIcon Glyph="Error" Foreground="{ThemeResource AppSecondaryTextBrush}" FontSize="42" />
                 <TextBlock x:Uid="Loc_CouldNotLoadPlaylist_Text" x:Name="ErrorText"
                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                            FontSize="18"

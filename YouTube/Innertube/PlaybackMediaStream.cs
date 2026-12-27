@@ -140,9 +140,21 @@ namespace YouTube.Innertube
             if (disposing && !_disposed)
             {
                 _disposed = true;
-                _lifetime.Cancel();
+                try { _lifetime.Cancel(); } catch (Exception) { }
+                var ignored = ReleaseBufferAsync();
             }
             base.Dispose(disposing);
+        }
+
+        private async Task ReleaseBufferAsync()
+        {
+            await _readGate.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                _chunk = null;
+                _lifetime.Dispose();
+            }
+            finally { _readGate.Release(); }
         }
     }
 }

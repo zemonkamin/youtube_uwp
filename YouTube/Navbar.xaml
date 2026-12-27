@@ -228,11 +228,11 @@
                                 VerticalAlignment="Center"
                                 Style="{StaticResource NavbarFlatButtonStyle}"
                                 Click="ClearSearchButtonHorizontal_Click"
-                                Content="&#xE106;"
-                                FontFamily="Segoe MDL2 Assets"
                                 FontSize="16"
                                 Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                Visibility="Collapsed" />
+                                Visibility="Collapsed" >
+                        <local:YouTubeIcon Glyph="Close" FontSize="16" />
+                    </Button>
 
                         <Border Grid.Column="1"
                                 Width="1"
@@ -351,10 +351,10 @@
                                             Height="40"
                                             Style="{StaticResource NavbarFlatButtonStyle}"
                                             Click="RemoveHistoryItem_Click"
-                                            Content="&#xE106;"
-                                            FontFamily="Segoe MDL2 Assets"
                                             FontSize="14"
-                                            Foreground="{ThemeResource AppSecondaryTextBrush}" />
+                                            Foreground="{ThemeResource AppSecondaryTextBrush}" >
+                        <local:YouTubeIcon Glyph="Close" FontSize="14" />
+                    </Button>
                                 </Grid>
                             </DataTemplate>
                         </ListView.ItemTemplate>

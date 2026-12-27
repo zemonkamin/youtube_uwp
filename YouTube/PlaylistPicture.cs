@@ -17,7 +17,7 @@ namespace YouTube
         private readonly Image _cover = new Image { Stretch = Stretch.UniformToFill };
         private readonly Border _edge = new Border { CornerRadius = new CornerRadius(8, 8, 0, 0), Opacity = 0.8 };
         private readonly Grid _shade = new Grid { Background = new SolidColorBrush(Color.FromArgb(0x80, 0, 0, 0)) };
-        private readonly FontIcon _personalGlyph = CreateGlyph(22);
+        private readonly YouTubeIcon _personalGlyph = CreateGlyph(22);
         private readonly Image _personalImage = new Image { Width = 24, Height = 24, Margin = new Thickness(0, 0, 0, 2) };
         private readonly TextBlock _personalCount = CreateCount();
         private readonly Border _badge = new Border();
@@ -46,7 +46,7 @@ namespace YouTube
 
             var label = new StackPanel { Orientation = Orientation.Horizontal };
             var list = CreateGlyph(11);
-            list.Glyph = "\uE142";
+            list.Glyph = "Playlist";
             list.Margin = new Thickness(0, 0, 4, 0);
             label.Children.Add(list);
             label.Children.Add(_badgeCount);
@@ -63,11 +63,11 @@ namespace YouTube
             DataContextChanged += (s, e) => Show(e.NewValue as PlaylistItem);
         }
 
-        private static FontIcon CreateGlyph(double size)
+        private static YouTubeIcon CreateGlyph(double size)
         {
-            return new FontIcon
+            return new YouTubeIcon
             {
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
+
                 FontSize = size,
                 Foreground = new SolidColorBrush(Colors.White)
             };

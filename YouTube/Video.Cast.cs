@@ -27,7 +27,7 @@ namespace YouTube
             if (LoungeSession.IsConnected)
             {
                 ExtraOptionsPanel.Children.Add(MakeNote(Localization.Format("CastPlayingOn", LoungeSession.ScreenName)));
-                ExtraOptionsPanel.Children.Add(MakeSettingsRow("", Localization.GetString("CastStop"),
+                ExtraOptionsPanel.Children.Add(MakeSettingsRow("Close", Localization.GetString("CastStop"),
                     string.Empty, false, () =>
                     {
                         LoungeSession.Disconnect();
@@ -43,12 +43,18 @@ namespace YouTube
                 var row = new Grid();
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-                row.Children.Add(MakeSettingsRow("", screen.Name, string.Empty, false, () => ConnectToScreen(screen)));
+                row.Children.Add(MakeSettingsRow("Cast", screen.Name, string.Empty, false, () => ConnectToScreen(screen)));
                 var forget = new Button
                 {
-                    Content = "",
-                    FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                    Background = null,
+                    Style = (Style)Application.Current.Resources["PillButtonStyle"],
+                    Content = new YouTubeIcon { Glyph = "Delete", FontSize = 20, Foreground = App.GetThemeBrush("AppSecondaryTextBrush") },
+                    Width = 40,
+                    Height = 40,
+                    MinWidth = 0,
+                    Padding = new Thickness(0),
+                    Margin = new Thickness(8, 0, 0, 0),
+                    VerticalAlignment = VerticalAlignment.Center,
+                    Background = App.GetThemeBrush("AppInputBrush"),
                     Foreground = App.GetThemeBrush("AppSecondaryTextBrush")
                 };
                 ToolTipService.SetToolTip(forget, Localization.GetString("CastForget"));
@@ -66,6 +72,9 @@ namespace YouTube
             ExtraOptionsPanel.Children.Add(MakeNote(Localization.GetString("CastInstructions")));
             var code = new TextBox
             {
+                Style = (Style)Application.Current.Resources["RoundedInputTextBoxStyle"],
+                Background = App.GetThemeBrush("AppDividerBrush"),
+                Foreground = App.GetThemeBrush("AppPrimaryTextBrush"),
                 PlaceholderText = Localization.GetString("CastCode"),
                 InputScope = new InputScope { Names = { new InputScopeName(InputScopeNameValue.Number) } },
                 MaxLength = 20,
@@ -74,9 +83,11 @@ namespace YouTube
             Windows.UI.Xaml.Automation.AutomationProperties.SetName(code, Localization.GetString("CastCode"));
             var connect = new Button
             {
+                Style = (Style)Application.Current.Resources["PillButtonStyle"],
                 Content = Localization.GetString("CastLink"),
                 HorizontalAlignment = HorizontalAlignment.Stretch,
-                Padding = new Thickness(12, 10, 12, 10),
+                MinHeight = 40,
+                Padding = new Thickness(18, 10, 18, 10),
                 BorderThickness = new Thickness(0),
                 Background = App.GetThemeBrush("PrimaryActionBackgroundBrush"),
                 Foreground = App.GetThemeBrush("PrimaryActionForegroundBrush")
@@ -84,7 +95,7 @@ namespace YouTube
             connect.Click += (s, e) => LinkScreen(code.Text);
             ExtraOptionsPanel.Children.Add(code);
             ExtraOptionsPanel.Children.Add(connect);
-            // The text box has no height until its template is applied.
+            // Measure the rounded controls before sizing the sheet.
             ExtraOptionsPanel.UpdateLayout();
             UpdateSettingsBottomSheetHeight();
         }

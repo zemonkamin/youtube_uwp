@@ -238,11 +238,10 @@ namespace YouTube
                 if (choice.Value == current) value.Text = Localization.GetString(choice.Key);
             Grid.SetColumn(value, 1);
             row.Children.Add(value);
-            var arrow = new FontIcon
+            var arrow = new YouTubeIcon
             {
-                Glyph = "",
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = 12,
+                Glyph = "ChevronDown",
+                FontSize = 20,
                 Foreground = App.GetThemeBrush("AppPrimaryTextBrush")
             };
             Grid.SetColumn(arrow, 2);

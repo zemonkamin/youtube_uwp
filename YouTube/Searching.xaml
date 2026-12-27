@@ -6,65 +6,11 @@
     Background="{ThemeResource AppBackgroundBrush}">
 
     <Page.Resources>
-        <!-- The search field owns its pill background.  This replaces the old
-             separate Border behind a transparent TextBox and keeps the visual
-             identical without relying on the platform TextBox chrome. -->
-        <Style x:Key="SearchTextBoxStyle" TargetType="TextBox">
+        <!-- Keep the search dimensions while sharing the rounded input template. -->
+        <Style x:Key="SearchTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource RoundedInputTextBoxStyle}">
             <Setter Property="Height" Value="36" />
             <Setter Property="Padding" Value="16,0,40,0" />
-            <Setter Property="Background" Value="{ThemeResource AppDividerBrush}" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Foreground" Value="{ThemeResource AppPrimaryTextBrush}" />
             <Setter Property="FontFamily" Value="Roboto" />
-            <Setter Property="FontSize" Value="16" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TextBox">
-                        <Grid>
-                            <VisualStateManager.VisualStateGroups>
-                                <VisualStateGroup x:Name="CommonStates">
-                                    <VisualState x:Name="Normal" />
-                                    <VisualState x:Name="PointerOver" />
-                                    <VisualState x:Name="Focused" />
-                                    <VisualState x:Name="Disabled" />
-                                </VisualStateGroup>
-                            </VisualStateManager.VisualStateGroups>
-
-                            <!-- Border.CornerRadius exists from the original Windows 10
-                                 UWP contract (10240), so the rounded search field also works
-                                 on Windows 10 Mobile.  The Border is the TextBox chrome itself,
-                                 not a separate element placed behind the TextBox. -->
-                            <Border x:Name="SearchBoxBackground"
-                                    Background="{TemplateBinding Background}"
-                                    BorderThickness="0"
-                                    CornerRadius="18">
-                                <Grid>
-                                    <ScrollViewer x:Name="ContentElement"
-                                                  Padding="{TemplateBinding Padding}"
-                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                  HorizontalScrollBarVisibility="Hidden"
-                                                  VerticalScrollBarVisibility="Hidden"
-                                                  HorizontalScrollMode="Auto"
-                                                  VerticalScrollMode="Disabled"
-                                                  ZoomMode="Disabled"
-                                                  IsTabStop="False" />
-
-                                    <TextBlock x:Name="PlaceholderTextContentPresenter"
-                                               Padding="{TemplateBinding Padding}"
-                                               VerticalAlignment="Center"
-                                               IsHitTestVisible="False"
-                                               Text="{TemplateBinding PlaceholderText}"
-                                               TextTrimming="CharacterEllipsis"
-                                               Foreground="{ThemeResource AppSecondaryTextBrush}"
-                                               FontFamily="{TemplateBinding FontFamily}"
-                                               FontSize="{TemplateBinding FontSize}" />
-                                </Grid>
-                            </Border>
-                        </Grid>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
         </Style>
 
         <!-- No system PointerOver/Pressed animation or background flash. -->
@@ -144,7 +90,7 @@
             <Button x:Name="BackButton" Style="{StaticResource FlatIconButtonStyle}" Width="56" Height="48" Margin="0" Padding="0"
                     Click="BackButton_Click">
                 <Grid Width="56" Height="48" Background="Transparent">
-                    <FontIcon Glyph="&#xE72B;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="{ThemeResource AppPrimaryTextBrush}" />
+                    <local:YouTubeIcon Glyph="Back" FontSize="20" Foreground="{ThemeResource AppPrimaryTextBrush}" />
                 </Grid>
             </Button>
 
@@ -167,10 +113,10 @@
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
                     Click="ClearButton_Click"
-                    Content="&#xE106;"
-                    FontFamily="Segoe MDL2 Assets"
                     Foreground="{ThemeResource AppPrimaryTextBrush}"
-                    Visibility="Collapsed" />
+                    Visibility="Collapsed" >
+                        <local:YouTubeIcon Glyph="Close" FontSize="18" />
+                    </Button>
             </Grid>
 
             <Button
@@ -214,7 +160,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="56" />
                             </Grid.ColumnDefinitions>
-                            <FontIcon Glyph="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="22" Margin="16,0,0,0" HorizontalAlignment="Left"
+                            <local:YouTubeIcon Glyph="History" FontSize="22" Margin="16,0,0,0" HorizontalAlignment="Left"
                                       Foreground="{ThemeResource AppPrimaryTextBrush}" Visibility="{Binding HistoryVisibility}" />
                             <Image Width="24" Height="24" Margin="16,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"
                                    local:ThemeAsset.Path="Assets/search.png" Stretch="Uniform" Visibility="{Binding SuggestionVisibility}" />

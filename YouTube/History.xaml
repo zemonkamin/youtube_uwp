@@ -54,7 +54,7 @@
                             </ItemsPanelTemplate>
                         </ListView.ItemsPanel>
                         <ListView.ItemContainerStyle>
-                            <Style TargetType="ListViewItem">
+                            <Style TargetType="ListViewItem" BasedOn="{StaticResource NoPressListItemStyle}">
                                 <Setter Property="FontFamily" Value="{StaticResource RobotoFont}"/>
                                 <Setter Property="Padding" Value="0" />
                                 <Setter Property="VerticalContentAlignment" Value="Top" />
@@ -189,7 +189,7 @@
                     </ItemsPanelTemplate>
                 </ListView.ItemsPanel>
                 <ListView.ItemContainerStyle>
-                    <Style TargetType="ListViewItem">
+                    <Style TargetType="ListViewItem" BasedOn="{StaticResource NoPressListItemStyle}">
                         <Setter Property="FontFamily" Value="{StaticResource RobotoFont}"/>
                         <Setter Property="Padding" Value="0" />
                         <Setter Property="MinHeight" Value="0" />
@@ -209,7 +209,7 @@
                                     HorizontalAlignment="Right" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
                                     Visibility="Collapsed" Click="ClearSearchButton_Click">
                                 <Grid Background="Transparent">
-                                    <FontIcon Glyph="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                                    <local:YouTubeIcon Glyph="Close" FontSize="16" Foreground="{ThemeResource AppPrimaryTextBrush}"/>
                                 </Grid>
                             </Button>
                         </Grid>

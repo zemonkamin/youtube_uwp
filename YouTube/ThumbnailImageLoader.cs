@@ -35,7 +35,8 @@ namespace YouTube
                 typeof(string),
                 typeof(ThumbnailImageLoader),
                 new PropertyMetadata(string.Empty));
-        private static readonly DependencyProperty LoadStateProperty =
+        // Related cards keep their PNG until this loader finishes decoding (2) or fails (3).
+        internal static readonly DependencyProperty LoadStateProperty =
             DependencyProperty.RegisterAttached(
                 "LoadState",
                 typeof(int),
@@ -703,7 +704,7 @@ namespace YouTube
             var bitmap = new BitmapImage();
             if (decodeWidth > 0)
             {
-                bitmap.DecodePixelType = DecodePixelType.Logical;
+                bitmap.DecodePixelType = PlaybackMemoryPolicy.IsConstrained ? DecodePixelType.Physical : DecodePixelType.Logical;
                 bitmap.DecodePixelWidth = decodeWidth;
             }
             return bitmap;

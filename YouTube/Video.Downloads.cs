@@ -147,7 +147,7 @@ namespace YouTube
             public string Quality { get; set; }
             public Button OptionButton { get; set; }
             public TextBlock Label { get; set; }
-            public FontIcon Check { get; set; }
+            public YouTubeIcon Check { get; set; }
             public Button CancelButton { get; set; }
         }
 

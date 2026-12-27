@@ -140,7 +140,7 @@ namespace YouTube
             _rows.Children.Remove(content);
         }
 
-        // The icon is a character of the Windows icon font or the path of one of the app's pictures.
+        // The icon is an app icon name, vector path or one of the app's themed pictures.
         internal ActionSheet Add(string icon, string text, Action action, string value = null, bool opensMenu = false)
         {
             var button = CreateRow(icon, text, value, opensMenu);
@@ -165,7 +165,7 @@ namespace YouTube
                 second.Margin = new Thickness(0, 2, 0, 0);
                 lines.Children.Add(second);
             }
-            var button = CreateRow(isChosen ? "\uE73E" : null, null, null);
+            var button = CreateRow(isChosen ? "Check" : null, null, null);
             var row = (Grid)button.Content;
             row.Height = double.NaN;
             row.MinHeight = RowHeight;
@@ -268,7 +268,7 @@ namespace YouTube
                     Text = value ?? string.Empty,
                     FontSize = 14,
                     MaxWidth = 170,
-                    Margin = new Thickness(8, 0, 18, 0),
+                    Margin = new Thickness(8, 0, 28, 0),
                     FontFamily = AppFonts.Regular,
                     VerticalAlignment = VerticalAlignment.Center,
                     TextTrimming = TextTrimming.CharacterEllipsis,
@@ -276,8 +276,8 @@ namespace YouTube
                 };
                 Grid.SetColumn(detail, 2);
                 row.Children.Add(detail);
-                var arrow = new Image { Width = 14, Height = 14, HorizontalAlignment = HorizontalAlignment.Right };
-                App.SetThemeImageSource(arrow, "Assets/player/skip.png");
+                var arrow = new YouTubeIcon { Glyph = "ChevronRight", FontSize = 22,
+                    Foreground = App.GetThemeBrush("AppSecondaryTextBrush"), HorizontalAlignment = HorizontalAlignment.Right };
                 Grid.SetColumn(arrow, 2);
                 row.Children.Add(arrow);
             }
@@ -323,11 +323,10 @@ namespace YouTube
                         Children = { new Path { Data = CustomVideoPlayer.ParsePath(icon), Fill = App.GetThemeBrush("AppPrimaryTextBrush") } }
                     }
                 };
-            return new FontIcon
+            return new YouTubeIcon
             {
                 Glyph = icon,
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = size - 4,
+                FontSize = size,
                 Width = size,
                 HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Center,

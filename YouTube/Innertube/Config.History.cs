@@ -157,6 +157,7 @@ public static partial class Config
         internal string Visitor;
         internal bool Web;
         internal string Version;
+        internal string ClientName;
         internal string PlaybackUrl;
         internal string WatchtimeUrl;
         internal string Cpn;
@@ -177,11 +178,17 @@ public static partial class Config
 
         JsonObject root = null;
         var version = web ? FirstNonEmpty(WebAccountSession.ClientVersion, HomeWebClientVersion) : TvPlayerClientVersion;
+        var clientName = web ? "WEB" : "TVHTML5";
         var cpn = GenerateCpn();
         for (var attempt = 0; attempt < 2; attempt++)
         {
             if (owner != PlaybackResolver.AccountKey) return null;
-            var sts = web ? 0 : await GetSignatureTimestampAsync(attempt > 0).ConfigureAwait(false);
+            var sts = 0;
+            if (!web)
+            {
+                try { sts = await GetSignatureTimestampAsync(attempt > 0).ConfigureAwait(false); }
+                catch { break; }
+            }
             if (owner != PlaybackResolver.AccountKey) return null;
             var client = web
                 ? "\"client\":{\"clientName\":\"WEB\",\"clientVersion\":\"" + version + "\",\"hl\":\"" + Hl + "\",\"gl\":\"" + Gl + "\",\"platform\":\"DESKTOP\"}"
@@ -191,16 +198,34 @@ public static partial class Config
                 + (sts > 0 ? ",\"signatureTimestamp\":" + sts : string.Empty) + "}}}";
             var json = await PostInnertubeJsonAsync("player", payload, accessToken,
                 web ? "WEB" : "TVHTML5", version, true, web).ConfigureAwait(false);
-            if (owner != PlaybackResolver.AccountKey || string.IsNullOrEmpty(json)) return null;
+            if (owner != PlaybackResolver.AccountKey) return null;
+            if (string.IsNullOrEmpty(json)) break;
             if (web) version = FirstNonEmpty(WebAccountSession.ClientVersion, version);
             root = JsonObject.Parse(json);
             if (IsHistoryResponseSignedOut(root)) return null;
             if (root.ContainsKey("playbackTracking")) break;
             var status = GetObjectFromJsonObject(root, "playabilityStatus");
             if (web || attempt > 0 || GetJsonString(status, "reason").IndexOf("reload", StringComparison.OrdinalIgnoreCase) < 0)
-                return null;
+                break;
         }
         var tracking = GetObjectFromJsonObject(root, "playbackTracking");
+        if (tracking == null && !web)
+        {
+            // Legacy TV builds can still browse history while their /player response no
+            // longer supplies tracking. Use the existing authenticated WEB request path;
+            // these requests need tracking metadata, not media formats or player scripts.
+            if (owner != PlaybackResolver.AccountKey) return null;
+            version = HomeWebClientVersion;
+            var payload = "{\"context\":{\"client\":{\"clientName\":\"WEB\",\"clientVersion\":\"" + version
+                + "\",\"hl\":\"" + Hl + "\",\"gl\":\"" + Gl + "\",\"platform\":\"DESKTOP\"}},\"videoId\":\""
+                + JsonEscape(videoId) + "\",\"cpn\":\"" + cpn + "\",\"contentCheckOk\":true,\"racyCheckOk\":true}";
+            var json = await PostInnertubeJsonAsync("player", payload, accessToken, "WEB", version, true).ConfigureAwait(false);
+            if (owner != PlaybackResolver.AccountKey || string.IsNullOrEmpty(json)) return null;
+            root = JsonObject.Parse(json);
+            if (IsHistoryResponseSignedOut(root)) return null;
+            tracking = GetObjectFromJsonObject(root, "playbackTracking");
+            clientName = "WEB";
+        }
         if (tracking == null) return null;
         var playback = GetTrackingBaseUrl(tracking, "videostatsPlaybackUrl");
         var watchtime = GetTrackingBaseUrl(tracking, "videostatsWatchtimeUrl");
@@ -209,7 +234,7 @@ public static partial class Config
         double.TryParse(GetJsonString(GetObjectFromJsonObject(root, "videoDetails"), "lengthSeconds"),
             System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out length);
         return new WatchHistorySession { Owner = owner, RefreshToken = refreshToken, Web = web,
-            Version = version, PlaybackUrl = playback, WatchtimeUrl = watchtime, Cpn = cpn, Length = length };
+            Version = version, ClientName = clientName, PlaybackUrl = playback, WatchtimeUrl = watchtime, Cpn = cpn, Length = length };
     }
 
     internal static async Task<bool> ReportWatchHistorySessionAsync(WatchHistorySession session,
@@ -223,14 +248,17 @@ public static partial class Config
         var end = Math.Max(begin, at);
         if (opening && end <= begin) end = begin + 1;
         var duration = length > 0 ? length : session.Length;
+        var desktop = session.Web || session.ClientName == "WEB";
         var common = "&cpn=" + Uri.EscapeDataString(session.Cpn)
             + "&ver=2&fs=0&volume=100&muted=0&state=playing"
-            + "&c=" + (session.Visitor != null ? "ANDROID_VR" : session.Web ? "WEB" : "TVHTML5") + "&cver=" + session.Version + "&cplayer=UNIPLAYER"
-            + (session.Visitor != null ? "&cos=Android&cosver=12L&cplatform=MOBILE" : session.Web ? "&cos=Windows&cosver=10.0&cplatform=DESKTOP"
+            + "&c=" + (session.Visitor != null ? "ANDROID_VR" : session.ClientName ?? (session.Web ? "WEB" : "TVHTML5")) + "&cver=" + session.Version + "&cplayer=UNIPLAYER"
+            + (session.Visitor != null ? "&cos=Android&cosver=12L&cplatform=MOBILE" : desktop ? "&cos=Windows&cosver=10.0&cplatform=DESKTOP"
                 : "&cmodel=SmartTV&cos=Tizen&cosver=5.0&cplatform=TV&ctheme=CLASSIC")
             + "&hl=" + Uri.EscapeDataString(Hl) + "&cr=" + Uri.EscapeDataString(Gl);
         var ok = false;
-        if (opening && !session.PlaybackSent && !string.IsNullOrEmpty(session.PlaybackUrl))
+        // Watchtime can succeed while the separate opening ping fails. Keep retrying
+        // that opening ping on later segments until it is accepted.
+        if (!session.PlaybackSent && !string.IsNullOrEmpty(session.PlaybackUrl))
         {
             session.PlaybackSent = await SendHistoryStatsPingAsync(
                 session.PlaybackUrl + common + "&cmt=" + at.ToString("0.###", inv), session).ConfigureAwait(false);
@@ -258,28 +286,51 @@ public static partial class Config
         {
             if (session.Owner != PlaybackResolver.AccountKey) return false;
             if (session.Visitor != null) return await SendGuestStatsPingAsync(url, session).ConfigureAwait(false);
-            var token = session.Web ? string.Empty : await RefreshAccessTokenAsync(session.RefreshToken).ConfigureAwait(false);
-            if (session.Owner != PlaybackResolver.AccountKey || (!session.Web && string.IsNullOrEmpty(token))) return false;
-            using (var request = new HttpRequestMessage(HttpMethod.Get, url))
+            Uri address;
+            if (!Uri.TryCreate(url, UriKind.Absolute, out address) || !YouTubeHttpClient.IsHistoryStatsUri(address)) return false;
+            using (var timeout = new System.Threading.CancellationTokenSource())
             {
-                request.Headers.TryAddWithoutValidation("User-Agent", session.Web ? WebUserAgent : TvUserAgent);
-                request.Headers.TryAddWithoutValidation("Referer", session.Web ? WebAccountSession.Origin + "/" : WebAccountSession.Origin + "/tv");
-                if (session.Web)
+                timeout.CancelAfter(TimeSpan.FromSeconds(45));
+                for (var redirects = 0; redirects < 4; redirects++)
                 {
-                    if (!WebAccountSession.ApplyHeaders(request)) return false;
-                }
-                else
-                {
-                    request.Headers.TryAddWithoutValidation("Authorization", "Bearer " + token);
-                    ApplySelectedAccountHeader(request, true);
-                }
-                using (var response = await httpClient.SendAsync(request).ConfigureAwait(false))
-                {
-                    if (!response.IsSuccessStatusCode)
-                        System.Diagnostics.Debug.WriteLine("[History] Stats status: " + (int)response.StatusCode);
-                    return response.IsSuccessStatusCode;
+                    var token = session.Web ? string.Empty : await RefreshAccessTokenAsync(session.RefreshToken).ConfigureAwait(false);
+                    if (session.Owner != PlaybackResolver.AccountKey || (!session.Web && string.IsNullOrEmpty(token))) return false;
+                    using (var request = new HttpRequestMessage(HttpMethod.Get, address))
+                    {
+                        var desktop = session.Web || session.ClientName == "WEB";
+                        request.Headers.TryAddWithoutValidation("User-Agent", desktop ? WebUserAgent : TvUserAgent);
+                        request.Headers.TryAddWithoutValidation("Referer", desktop ? WebAccountSession.Origin + "/" : WebAccountSession.Origin + "/tv");
+                        if (session.Web)
+                        {
+                            if (!WebAccountSession.ApplyHeaders(request)) return false;
+                        }
+                        else
+                        {
+                            request.Headers.TryAddWithoutValidation("Authorization", "Bearer " + token);
+                            ApplySelectedAccountHeader(request, true);
+                        }
+                        using (var response = await httpClient.SendAsync(request, timeout.Token).ConfigureAwait(false))
+                        {
+                            if (session.Owner != PlaybackResolver.AccountKey) return false;
+                            if (response.IsSuccessStatusCode) return true;
+                            var status = (int)response.StatusCode;
+                            if ((status == 301 || status == 302 || status == 303 || status == 307 || status == 308)
+                                && response.Headers.Location != null)
+                            {
+                                var next = response.Headers.Location.IsAbsoluteUri ? response.Headers.Location : new Uri(address, response.Headers.Location);
+                                // Follow only the same history endpoints on YouTube. Reapply the
+                                // account for each hop instead of dropping it in an automatic redirect.
+                                if (!YouTubeHttpClient.IsHistoryStatsUri(next)) return false;
+                                address = next;
+                                continue;
+                            }
+                            System.Diagnostics.Debug.WriteLine("[History] Stats status: " + status);
+                            return false;
+                        }
+                    }
                 }
             }
+            return false;
         }
         catch (Exception ex)
         {

@@ -71,7 +71,7 @@
                             </ItemsPanelTemplate>
                         </ListView.ItemsPanel>
                         <ListView.ItemContainerStyle>
-                            <Style TargetType="ListViewItem">
+                            <Style TargetType="ListViewItem" BasedOn="{StaticResource NoPressListItemStyle}">
                                 <Setter Property="FontFamily" Value="{StaticResource RobotoFont}"/>
                                 <Setter Property="Padding" Value="0" />
                                 <Setter Property="Margin" Value="0" />

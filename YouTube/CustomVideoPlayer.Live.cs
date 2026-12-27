@@ -49,8 +49,10 @@ namespace YouTube
             // SponsorBlock overlays belong to regular videos, not the rolling live window.
             if (ProgressSlider != null)
             {
+                var style = (Style)Resources[_isLivePlayback ? "LiveSliderStyle" : "CustomSliderStyle"];
+                if (!ReferenceEquals(ProgressSlider.Style, style)) ProgressSlider.Style = style;
                 ProgressSlider.Opacity = 1;
-                ProgressSlider.Background = _isLivePlayback ? _timelineBackgroundBrush
+                ProgressSlider.Background = _isLivePlayback ? _liveTimelineBackgroundBrush
                     : new Windows.UI.Xaml.Media.SolidColorBrush(Windows.UI.Colors.Transparent);
                 ProgressSlider.Foreground = _isLivePlayback ? _timelineForegroundBrush
                     : new Windows.UI.Xaml.Media.SolidColorBrush(Windows.UI.Colors.Transparent);
@@ -60,7 +62,6 @@ namespace YouTube
                 SegmentedProgressBar.Visibility = _isLivePlayback ? Visibility.Collapsed : Visibility.Visible;
             if (SponsorOverlay != null)
                 SponsorOverlay.Visibility = _isLivePlayback ? Visibility.Collapsed : Visibility.Visible;
-            LiveTrack.Visibility = _isLivePlayback ? Visibility.Visible : Visibility.Collapsed;
             if (_isLivePlayback) HideScrubPreview();
         }
 

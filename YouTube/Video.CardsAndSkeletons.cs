@@ -35,6 +35,80 @@ namespace YouTube
 {
     public sealed partial class Video
     {
+        private sealed class RelatedCardState
+        {
+            internal Grid Host;
+            internal FrameworkElement Content;
+            internal Grid Skeleton;
+            internal Image Thumbnail;
+            internal long CallbackToken;
+        }
+
+        private void RelatedCard_Loaded(object sender, RoutedEventArgs e)
+        {
+            var host = sender as Grid;
+            if (host == null || host.Tag is RelatedCardState) return;
+            var thumbnail = FindRelatedCardThumbnail(host);
+            if (thumbnail == null) return;
+            var state = new RelatedCardState
+            {
+                Host = host,
+                Content = (FrameworkElement)host.Children[0],
+                Skeleton = (Grid)host.Children[1],
+                Thumbnail = thumbnail
+            };
+            host.Tag = state;
+            state.CallbackToken = thumbnail.RegisterPropertyChangedCallback(
+                ThumbnailImageLoader.LoadStateProperty, (s, p) => UpdateRelatedCard(state));
+            UpdateRelatedCard(state);
+        }
+
+        private void RelatedCard_Unloaded(object sender, RoutedEventArgs e)
+        {
+            var host = sender as Grid;
+            var state = host == null ? null : host.Tag as RelatedCardState;
+            if (state == null) return;
+            state.Thumbnail.UnregisterPropertyChangedCallback(ThumbnailImageLoader.LoadStateProperty, state.CallbackToken);
+            host.Tag = null;
+        }
+
+        private void RelatedCard_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            var host = sender as Grid;
+            var state = host == null ? null : host.Tag as RelatedCardState;
+            if (state != null && ResponsiveLayout.WidthChanged(e)) UpdateRelatedCard(state);
+        }
+
+        private void UpdateRelatedCard(RelatedCardState state)
+        {
+            var loading = (int)state.Thumbnail.GetValue(ThumbnailImageLoader.LoadStateProperty) < 2;
+            state.Content.Opacity = loading ? 0 : 1;
+            state.Skeleton.Visibility = loading ? Visibility.Visible : Visibility.Collapsed;
+            if (!loading)
+            {
+                state.Host.Height = double.NaN;
+                return;
+            }
+            var width = state.Host.ActualWidth;
+            if (width <= 0 || double.IsNaN(width) || double.IsInfinity(width)) return;
+            var height = Math.Round(width / _relatedSkeletonCardAspectRatio);
+            state.Skeleton.Height = height;
+            state.Host.Height = height;
+        }
+
+        private static Image FindRelatedCardThumbnail(DependencyObject root)
+        {
+            var image = root as Image;
+            if (image != null && string.Equals(image.Tag as string, "RelatedVideoThumbnail", StringComparison.Ordinal))
+                return image;
+            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var found = FindRelatedCardThumbnail(VisualTreeHelper.GetChild(root, i));
+                if (found != null) return found;
+            }
+            return null;
+        }
+
         // Decoded at card width with a maxres->API-thumbnail fallback; see ThumbnailImageLoader
         // for why a Source binding was replaced by per-item assignment.
         private void RelatedThumbnail_DataContextChanged(FrameworkElement sender, DataContextChangedEventArgs args)
@@ -360,7 +434,7 @@ namespace YouTube
 
             var aspectRatio = _relatedSkeletonCardAspectRatio;
             if (aspectRatio <= 0 || double.IsNaN(aspectRatio) || double.IsInfinity(aspectRatio))
-                aspectRatio = RelatedThumbnailAspectRatio;
+                aspectRatio = RelatedSkeletonCardDefaultAspectRatio;
 
             var targetHeight = Math.Round(width / aspectRatio);
             if (double.IsNaN(cardHost.Height) || Math.Abs(cardHost.Height - targetHeight) > 0.5)
@@ -369,6 +443,11 @@ namespace YouTube
 
         private void UpdateTitleDescriptionSkeletonLayout(bool isPortrait)
         {
+            // The loading overlay uses exactly the same columns as the finished page.
+            SkeletonRelatedColumn.Width = new GridLength(isPortrait ? 0 : GetRelatedColumnWidth());
+            SkeletonRelatedVerticalPart.Visibility = isPortrait ? Visibility.Visible : Visibility.Collapsed;
+            SkeletonRightPart.Visibility = isPortrait ? Visibility.Collapsed : Visibility.Visible;
+
             if (TitleDescriptionSkeletonImagePart != null)
                 TitleDescriptionSkeletonImagePart.Visibility = isPortrait ? Visibility.Visible : Visibility.Collapsed;
 

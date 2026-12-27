@@ -103,7 +103,7 @@
                         <TextBlock Text="{Binding RepliesButtonText}" FontSize="14"
                                    FontFamily="{StaticResource RobotoMediumFont}"
                                    Foreground="{ThemeResource AppPrimaryTextBrush}"/>
-                        <TextBlock Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="11"
+                        <local:YouTubeIcon Glyph="ChevronRight" FontSize="20"
                                    Margin="8,1,0,0" VerticalAlignment="Center"
                                    Foreground="{ThemeResource AppPrimaryTextBrush}"/>
                     </StackPanel>
@@ -125,7 +125,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="0"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="48"/>
+            <RowDefinition Height="52"/>
         </Grid.RowDefinitions>
 
         <local:Navbar Canvas.ZIndex="30" Grid.Column="0" Grid.ColumnSpan="2" x:Name="navbar" Grid.Row="0" Visibility="Collapsed"/>
@@ -183,7 +183,7 @@
                     </Button>
                     <Button x:Name="MoreTopButton" Style="{StaticResource ShortsIconButtonStyle}"
                             Width="48" Height="48" Margin="0" Click="MoreTopButton_Click">
-                        <Image local:ThemeAsset.Path="Assets/Dark/more.png" Width="24" Height="24" Stretch="Uniform"/>
+                        <local:YouTubeIcon Glyph="MoreVertical" FontSize="32" Foreground="White" RequestedTheme="Dark"/>
                     </Button>
                 </StackPanel>
 
@@ -345,7 +345,7 @@
                         </StackPanel>
                         <Button Style="{StaticResource ShortsIconButtonStyle}" HorizontalAlignment="Right"
                                 Width="48" Height="48" Margin="0" Click="SheetCloseButton_Click">
-                            <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                            <local:YouTubeIcon Glyph="Close" FontSize="18"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"/>
                         </Button>
                     </Grid>
@@ -580,7 +580,7 @@
                         </StackPanel>
                         <Button Style="{StaticResource ShortsIconButtonStyle}" HorizontalAlignment="Right"
                                 Width="48" Height="48" Margin="0" Click="SheetCloseButton_Click">
-                            <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                            <local:YouTubeIcon Glyph="Close" FontSize="18"
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"/>
                         </Button>
                     </Grid>

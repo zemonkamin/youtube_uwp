@@ -46,7 +46,6 @@ namespace YouTube
             AddCommentSortChip("CommentsTop", false);
             AddCommentSortChip("CommentsNewest", true);
             PageChips.Select(CommentSortChips, 0);
-            DetailsScrollViewer.ViewChanged += (s, e) => UpdateRelatedChipsBar();
             VideoInfoHost.SizeChanged += (s, e) => FitInfoLine();
             Loaded += (s, e) => StartCommentSlides();
             Unloaded += (s, e) => StopCommentSlides();
@@ -90,6 +89,7 @@ namespace YouTube
 
             PlaceLiveChatAction(compact);
             CommentsContainerButton.Margin = compact ? new Thickness(12, 0, 12, 16) : new Thickness(16, 0, 16, 16);
+            CommentsLoadingPlaceholder.Margin = CommentsStatusPanel.Margin = CommentsContainerButton.Margin;
             SetDislikeCountText(DislikeCountText.Text);
             UpdateVideoAmbientMaterialBrushes();
             UpdateSubscriptionVisualState();
@@ -319,7 +319,7 @@ namespace YouTube
         {
             // Nobody sees the card: the page is covered, scrolled away or behind the mini player.
             if (!Window.Current.Visible || CommentsContainerButton.Visibility != Visibility.Visible
-                || DetailsScrollViewer.VerticalOffset > 240
+                || MainScrollViewer.VerticalOffset > VideoPlayerContainer.ActualHeight + 240
                 || CommentsBottomSheetPanel.Visibility == Visibility.Visible
                 || CommentSlideCount == 0) return;
             _commentSlide = (_commentSlide + 1) % CommentSlideCount;
@@ -435,6 +435,7 @@ namespace YouTube
         // In landscape the comments are part of the page, which scrolls as a whole.
         private async void MainScrollViewer_ViewChanged(object sender, ScrollViewerViewChangedEventArgs e)
         {
+            UpdateRelatedChipsBar();
             if (LandscapeCommentsPanel == null || LandscapeCommentsPanel.Visibility != Visibility.Visible
                 || !_currentComments.HasMoreItems || _currentComments.IsLoading) return;
             var end = LandscapeCommentsList.TransformToVisual(MainScrollViewer)
@@ -572,7 +573,7 @@ namespace YouTube
             PageChips.Select(RelatedChips, index);
             var chip = _relatedChips[index];
             var videoId = currentVideoId;
-            DetailsScrollViewer.ChangeView(null, RelatedTop, null, true);
+            MainScrollViewer.ChangeView(null, RelatedTop, null, true);
             if (chip.Token == null)
             {
                 _chipListShown = false;
@@ -610,15 +611,15 @@ namespace YouTube
         // The list of related videos is the last row of the page.
         private double RelatedTop
         {
-            get { return Math.Max(0, PlayerInfoPanel.ActualHeight - RelatedPanelVertical.ActualHeight); }
+            get { return VideoPlayerContainer.ActualHeight + Math.Max(0, PlayerInfoPanel.ActualHeight - RelatedPanelVertical.ActualHeight); }
         }
 
         private void UpdateRelatedChipsBar()
         {
             if (RelatedChipsBar == null) return;
             var show = _compactLayout && _relatedChips.Count > 1 && !_offlineMode
-                && DetailsScrollViewer.VerticalOffset > 0
-                && DetailsScrollViewer.VerticalOffset >= RelatedTop - 8;
+                && MainScrollViewer.VerticalOffset > 0
+                && MainScrollViewer.VerticalOffset >= RelatedTop - 8;
             var wanted = show ? Visibility.Visible : Visibility.Collapsed;
             if (RelatedChipsBar.Visibility != wanted) RelatedChipsBar.Visibility = wanted;
         }

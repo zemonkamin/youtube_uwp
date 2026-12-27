@@ -20,12 +20,12 @@ namespace YouTube
             if (string.IsNullOrWhiteSpace(videoId)) return sheet;
             if (!isShort)
             {
-                sheet.Add("\uE8FD", Localization.GetString("AddToQueue"), () =>
+                sheet.Add("Queue", Localization.GetString("AddToQueue"), () =>
                 {
                     PlayQueue.Add(videoId, title);
                     Notice.Show(Localization.GetString("AddedToQueue"));
                 });
-                sheet.Add("\uE823", Localization.GetString("SaveToWatchLater"), () => SaveToWatchLater(videoId));
+                sheet.Add("WatchLater", Localization.GetString("SaveToWatchLater"), () => SaveToWatchLater(videoId));
                 sheet.Add("Assets/save.png", Localization.GetString("SaveToPlaylist"), () =>
                 {
                     if (!SignInPrompt.Stops()) ShowPlaylists(videoId);

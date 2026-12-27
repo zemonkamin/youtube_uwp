@@ -11,7 +11,7 @@ namespace YouTube
     // Every channel of the account, opened with "All" next to the row of channels.
     public sealed partial class AllSubscriptions : Page
     {
-        private const string CheckedIcon = "";
+        private const string CheckedIcon = "Check";
         private const string NoIcon = " ";
 
         private static bool _sortsByActivity;

@@ -43,6 +43,8 @@ namespace YouTube
         // it opens or closes a video on a phone, each of them can wait for half a second.
         private readonly object _playerWorkLock = new object();
         private Task _playerWork = Task.FromResult(false);
+        private MediaStreamSource _activeDemuxedSource;
+        private IDisposable _activeStream;
         private bool _readingProgress;
         private MediaPlayerState _state = MediaPlayerState.Closed;
         private TimeSpan _position;
@@ -100,7 +102,7 @@ namespace YouTube
         // finds them ready.
         public void PrepareNext(PlayerFormatModel video, PlayerFormatModel audio)
         {
-            if (_isDisposed || video == null || audio == null) return;
+            if (_isDisposed || !PlaybackMemoryPolicy.AllowPreload || video == null || audio == null) return;
             var key = video.Url + "|" + audio.Url;
             if (key == _preparedKey) return;
             DiscardPrepared();
@@ -119,11 +121,19 @@ namespace YouTube
 
         private void DiscardPrepared()
         {
-            if (_prepared != null)
-                _prepared.ContinueWith(task => DashDemuxer.Discard(task.Result), TaskContinuationOptions.OnlyOnRanToCompletion);
+            var prepared = _prepared;
             _prepared = null;
             _preparedKey = null;
+            if (prepared != null) { var ignored = DiscardPreparedAsync(prepared); }
         }
+
+        private static async Task DiscardPreparedAsync(Task<MediaStreamSource> prepared)
+        {
+            try { DashDemuxer.Discard(await prepared.ConfigureAwait(false)); }
+            catch (Exception ex) { System.Diagnostics.Debug.WriteLine("[Shorts] Discard preload: " + ex.Message); }
+        }
+
+        public void TrimMemory() { DiscardPrepared(); }
 
         // Plays a short through the on-the-fly DASH demuxer (adaptive H.264 video-only + AAC),
         // which is the only way past the muxed-progressive ceiling to 1080p on this platform.
@@ -137,6 +147,8 @@ namespace YouTube
             }
 
             var generation = Interlocked.Increment(ref _sourceGeneration);
+            MediaStreamSource mss = null;
+            var assigned = false;
             try
             {
                 ShowLoading(true);
@@ -145,7 +157,7 @@ namespace YouTube
                 ProgressSlider.Value = 0;
                 ProgressSlider.Maximum = 100;
 
-                var mss = await TakePrepared(video, audio)
+                mss = await TakePrepared(video, audio)
                     ?? await Task.Run(() => DashDemuxer.CreateAsync(_demuxHttp, video, audio, video.MediaUserAgent));
                 if (mss == null || _isDisposed || generation != _sourceGeneration)
                 {
@@ -159,8 +171,8 @@ namespace YouTube
 
                 SetSubtitleCues(null); // captions are per-short; the page re-applies if one is chosen
                 _assignedSourceGeneration = generation;
-                await AssignSourceAsync(() => MediaSource.CreateFromMediaStreamSource(mss));
-                if (_isDisposed) return false;
+                assigned = await AssignSourceAsync(() => MediaSource.CreateFromMediaStreamSource(mss), generation, mss);
+                if (!assigned || _isDisposed || generation != _sourceGeneration) return false;
                 ApplyDesiredRate();
                 System.Diagnostics.Debug.WriteLine(
                     "CustomShortsPlayer: demuxed source set (" + video.Height + "p)");
@@ -171,6 +183,7 @@ namespace YouTube
                 System.Diagnostics.Debug.WriteLine("CustomShortsPlayer: demux error: " + ex.Message);
                 return false;
             }
+            finally { if (!assigned) DashDemuxer.Discard(mss); }
         }
 
         private Task WithPlayer(Action<Windows.Media.Playback.MediaPlayer> action)
@@ -179,22 +192,43 @@ namespace YouTube
             lock (_playerWorkLock)
             {
                 _playerWork = _playerWork.ContinueWith(previous => action(player), TaskScheduler.Default);
+                // Fire-and-forget transport commands must still observe native player failures.
+                _playerWork.ContinueWith(failed =>
+                {
+                    var error = failed.Exception;
+                    System.Diagnostics.Debug.WriteLine("[Shorts] Player command failed: " + error);
+                }, TaskContinuationOptions.OnlyOnFaulted);
                 return _playerWork;
             }
         }
 
-        private async Task AssignSourceAsync(Func<MediaSource> create)
+        private async Task<bool> AssignSourceAsync(Func<MediaSource> create, int generation = -1,
+            MediaStreamSource demuxed = null, IDisposable stream = null)
         {
             _progressTimer.Stop();
             _state = MediaPlayerState.Closed;
             _position = TimeSpan.Zero;
             _duration = TimeSpan.Zero;
+            var assigned = false;
             await WithPlayer(player =>
             {
+                if (generation >= 0 && (_isDisposed || generation != _sourceGeneration)) return;
+                var source = _isDisposed ? null : create();
                 player.Pause();
-                player.Source = _isDisposed ? null : create();
+                player.Source = source;
+                var previousDemuxed = _activeDemuxedSource;
+                var previousStream = _activeStream;
+                _activeDemuxedSource = source == null ? null : demuxed;
+                _activeStream = source == null ? null : stream;
+                _hasSource = assigned = source != null;
+                // Stop old managed fetches after the handoff. Do not dispose a MediaSource
+                // still held by the native player's asynchronous close operation.
+                try { if (previousDemuxed != _activeDemuxedSource) DashDemuxer.Discard(previousDemuxed); }
+                catch (Exception ex) { System.Diagnostics.Debug.WriteLine("[Shorts] Old demux cleanup: " + ex.Message); }
+                try { if (previousStream != _activeStream && previousStream != null) previousStream.Dispose(); }
+                catch (Exception ex) { System.Diagnostics.Debug.WriteLine("[Shorts] Old stream cleanup: " + ex.Message); }
             });
-            _hasSource = !_isDisposed;
+            return assigned;
         }
 
         public async Task<bool> SetSourceFromUriAsync(Uri uri, bool autoPlay = true)
@@ -205,6 +239,9 @@ namespace YouTube
             }
 
             var generation = Interlocked.Increment(ref _sourceGeneration);
+            MediaSource source = null;
+            Innertube.PlaybackMediaStream stream = null;
+            var assigned = false;
             try
             {
                 ShowLoading(true);
@@ -217,27 +254,22 @@ namespace YouTube
                 _isPlaying = false;
                 _reportedPlaybackStarted = false;
 
-                // NOTE: the previous MediaSource is deliberately NOT disposed here. Clearing
-                // Source does not synchronously hand ownership back — the player still holds it
-                // briefly — and disposing it at this point crashed the app after a few swipes.
-                // Letting the GC collect it is the safe behaviour and was the original one.
                 var agent = MediaRequestUserAgent;
-                MediaSource source;
                 if (uri.AbsoluteUri.IndexOf(".m3u8", StringComparison.OrdinalIgnoreCase) >= 0)
                     source = await CustomVideoPlayer.CreateShortsHlsSourceAsync(uri,
                         RequestedQualityHeight.ToString(System.Globalization.CultureInfo.InvariantCulture), agent);
                 else if ((uri.Scheme == "http" || uri.Scheme == "https") && !string.IsNullOrWhiteSpace(agent))
                 {
-                    var stream = await Innertube.PlaybackMediaStream.OpenAsync(uri, agent);
+                    stream = await Innertube.PlaybackMediaStream.OpenAsync(uri, agent);
                     source = MediaSource.CreateFromStream(stream.AsRandomAccessStream(), "video/mp4");
                 }
                 else source = MediaSource.CreateFromUri(uri);
-                if (_isDisposed || generation != _sourceGeneration) { source.Dispose(); return false; }
+                if (_isDisposed || generation != _sourceGeneration) return false;
                 SetSubtitleCues(null);
                 _pendingAutoPlay = autoPlay;
                 _assignedSourceGeneration = generation;
-                await AssignSourceAsync(() => source);
-                if (_isDisposed) return false;
+                assigned = await AssignSourceAsync(() => source, generation, null, stream);
+                if (!assigned || _isDisposed || generation != _sourceGeneration) return false;
                 ApplyDesiredRate();
                 return true;
             }
@@ -250,6 +282,14 @@ namespace YouTube
                 }
                 System.Diagnostics.Debug.WriteLine("CustomShortsPlayer: SetSource error: " + ex.Message);
                 return false;
+            }
+            finally
+            {
+                if (!assigned)
+                {
+                    if (source != null) source.Dispose();
+                    if (stream != null) stream.Dispose();
+                }
             }
         }
 
@@ -293,6 +333,7 @@ namespace YouTube
 
         private void UpdateStretchForSize(double width, double height)
         {
+            if (_isDisposed || _videoBrush == null) return;
             _videoBrush.Stretch = StretchForContainer(width, height) == Stretch.Uniform
                 ? CompositionStretch.Uniform : CompositionStretch.UniformToFill;
         }
@@ -315,11 +356,16 @@ namespace YouTube
 
         private void ReleaseVideoSurface()
         {
-            ElementCompositionPreview.SetElementChildVisual(VideoHost, null);
-            _videoVisual.Dispose();
-            _videoBrush.Dispose();
+            try { ElementCompositionPreview.SetElementChildVisual(VideoHost, null); } catch (Exception) { }
+            var visual = _videoVisual;
+            var brush = _videoBrush;
             var surface = _surface;
-            var ignored = WithPlayer(player => surface.Dispose());
+            _videoVisual = null;
+            _videoBrush = null;
+            _surface = null;
+            try { if (visual != null) { visual.StopAnimation("Size"); visual.Brush = null; visual.Dispose(); } } catch (Exception) { }
+            try { if (brush != null) brush.Dispose(); } catch (Exception) { }
+            var ignored = WithPlayer(player => { if (surface != null) surface.Dispose(); });
         }
 
         // --- Playback speed -------------------------------------------------------------------
@@ -493,120 +539,152 @@ namespace YouTube
 
         private async void Player_MediaOpened(Windows.Media.Playback.MediaPlayer sender, object args)
         {
-            var generation = _assignedSourceGeneration;
-            var session = sender.PlaybackSession;
-            var duration = session.NaturalDuration;
-            if (session.NaturalVideoWidth > 0 && session.NaturalVideoHeight > 0)
-                sender.SetSurfaceSize(new Windows.Foundation.Size(session.NaturalVideoWidth, session.NaturalVideoHeight));
-            await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
+            if (_isDisposed) return;
+            try
             {
-                if (_isDisposed || generation != _sourceGeneration)
+                var generation = _assignedSourceGeneration;
+                var session = sender.PlaybackSession;
+                var duration = session.NaturalDuration;
+                if (session.NaturalVideoWidth > 0 && session.NaturalVideoHeight > 0)
+                    sender.SetSurfaceSize(new Windows.Foundation.Size(session.NaturalVideoWidth, session.NaturalVideoHeight));
+                await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
                 {
-                    return;
-                }
+                    if (_isDisposed || generation != _sourceGeneration)
+                    {
+                        return;
+                    }
 
-                ShowLoading(false);
-                _duration = duration;
-                UpdateProgressBounds();
+                    ShowLoading(false);
+                    _duration = duration;
+                    UpdateProgressBounds();
 
-                if (_pendingAutoPlay)
-                {
-                    _pendingAutoPlay = false;
-                    Play();
-                }
-            });
+                    if (_pendingAutoPlay)
+                    {
+                        _pendingAutoPlay = false;
+                        Play();
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                if (!_isDisposed) System.Diagnostics.Debug.WriteLine("[Shorts] Player_MediaOpened: " + ex.Message);
+            }
         }
 
         private async void Player_MediaEnded(Windows.Media.Playback.MediaPlayer sender, object args)
         {
-            await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
+            if (_isDisposed) return;
+            try
             {
-                if (_isDisposed)
+                await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
                 {
-                    return;
-                }
-
-                try
-                {
-                    var ignored = WithPlayer(player =>
+                    if (_isDisposed)
                     {
-                        player.PlaybackSession.Position = TimeSpan.Zero;
-                        player.Play();
-                    });
-                    _isPlaying = true;
-                    _progressTimer.Start();
-                }
-                catch
-                {
-                }
-            });
+                        return;
+                    }
+
+                    try
+                    {
+                        var ignored = WithPlayer(player =>
+                        {
+                            player.PlaybackSession.Position = TimeSpan.Zero;
+                            player.Play();
+                        });
+                        _isPlaying = true;
+                        _progressTimer.Start();
+                    }
+                    catch
+                    {
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                if (!_isDisposed) System.Diagnostics.Debug.WriteLine("[Shorts] Player_MediaEnded: " + ex.Message);
+            }
         }
 
         private async void Player_MediaFailed(Windows.Media.Playback.MediaPlayer sender, MediaPlayerFailedEventArgs args)
         {
-            var generation = _sourceGeneration;
-            await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
+            if (_isDisposed) return;
+            try
             {
-                if (_isDisposed || generation != _sourceGeneration || generation != _assignedSourceGeneration) return;
-                System.Diagnostics.Debug.WriteLine("CustomShortsPlayer: MediaFailed: " + args.Error + " " + args.ErrorMessage);
-                var failure = new CustomVideoPlayer.CustomVideoPlayerMediaFailedEventArgs(args);
-                var handler = PlaybackFailed;
-                if (handler != null) handler(this, failure);
-                if (failure.Handled) return;
-                ShowLoading(false);
-                ShowError(Localization.GetString("UnablePlayShort"));
-                _isPlaying = false;
-                _progressTimer.Stop();
-                System.Diagnostics.Debug.WriteLine("CustomShortsPlayer: MediaFailed: " + args.ErrorMessage);
-            });
+                var generation = _sourceGeneration;
+                await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
+                {
+                    if (_isDisposed || generation != _sourceGeneration || generation != _assignedSourceGeneration) return;
+                    System.Diagnostics.Debug.WriteLine("CustomShortsPlayer: MediaFailed: " + args.Error + " " + args.ErrorMessage);
+                    var failure = new CustomVideoPlayer.CustomVideoPlayerMediaFailedEventArgs(args);
+                    var handler = PlaybackFailed;
+                    if (handler != null) handler(this, failure);
+                    if (failure.Handled) return;
+                    ShowLoading(false);
+                    ShowError(Localization.GetString("UnablePlayShort"));
+                    _isPlaying = false;
+                    _progressTimer.Stop();
+                    System.Diagnostics.Debug.WriteLine("CustomShortsPlayer: MediaFailed: " + args.ErrorMessage);
+                });
+            }
+            catch (Exception ex)
+            {
+                if (!_isDisposed) System.Diagnostics.Debug.WriteLine("[Shorts] Player_MediaFailed: " + ex.Message);
+            }
         }
 
         private async void Player_CurrentStateChanged(Windows.Media.Playback.MediaPlayer sender, object args)
         {
-            var generation = _assignedSourceGeneration;
-            var state = sender.CurrentState;
-            await Dispatcher.RunAsync(CoreDispatcherPriority.Low, () =>
+            if (_isDisposed) return;
+            try
             {
-                if (_isDisposed || generation != _sourceGeneration)
+                var generation = _assignedSourceGeneration;
+                var state = sender.CurrentState;
+                await Dispatcher.RunAsync(CoreDispatcherPriority.Low, () =>
                 {
-                    return;
-                }
-
-                _state = state;
-                _isPlaying = state == MediaPlayerState.Playing;
-
-                // "Playing" is the first moment a frame is actually on screen — MediaOpened fires
-                // earlier, while the surface is still blank. Whoever is covering the player with a
-                // still image needs this exact moment to uncover it.
-                if (state == MediaPlayerState.Playing && !_reportedPlaybackStarted)
-                {
-                    _reportedPlaybackStarted = true;
-                    var handler = PlaybackStarted;
-                    if (handler != null)
+                    if (_isDisposed || generation != _sourceGeneration)
                     {
-                        handler(this, EventArgs.Empty);
+                        return;
                     }
-                }
 
-                if (state == MediaPlayerState.Buffering || state == MediaPlayerState.Opening)
-                {
-                    ShowLoading(true);
-                }
-                else if (state == MediaPlayerState.Playing || state == MediaPlayerState.Paused)
-                {
-                    ShowLoading(false);
-                }
+                    _state = state;
+                    _isPlaying = state == MediaPlayerState.Playing;
 
-                if (_isPlaying)
-                {
-                    _progressTimer.Start();
-                }
-                else
-                {
-                    _progressTimer.Stop();
-                    UpdateProgress();
-                }
-            });
+                    // "Playing" is the first moment a frame is actually on screen — MediaOpened fires
+                    // earlier, while the surface is still blank. Whoever is covering the player with a
+                    // still image needs this exact moment to uncover it.
+                    if (state == MediaPlayerState.Playing && !_reportedPlaybackStarted)
+                    {
+                        _reportedPlaybackStarted = true;
+                        var handler = PlaybackStarted;
+                        if (handler != null)
+                        {
+                            handler(this, EventArgs.Empty);
+                        }
+                    }
+
+                    if (state == MediaPlayerState.Buffering || state == MediaPlayerState.Opening)
+                    {
+                        ShowLoading(true);
+                    }
+                    else if (state == MediaPlayerState.Playing || state == MediaPlayerState.Paused)
+                    {
+                        ShowLoading(false);
+                    }
+
+                    if (_isPlaying)
+                    {
+                        _progressTimer.Start();
+                    }
+                    else
+                    {
+                        _progressTimer.Stop();
+                        UpdateProgress();
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                if (!_isDisposed) System.Diagnostics.Debug.WriteLine("[Shorts] Player_CurrentStateChanged: " + ex.Message);
+            }
         }
 
         private void ProgressTimer_Tick(object sender, object e)
@@ -917,6 +995,13 @@ namespace YouTube
             CancelPendingSourceSetup();
             _isUserSeeking = false;
             _progressTimer.Stop();
+            _progressTimer.Tick -= ProgressTimer_Tick;
+            SetSubtitleCues(null);
+            if (_subtitleTimer != null)
+            {
+                _subtitleTimer.Tick -= SubtitleTimer_Tick;
+                _subtitleTimer = null;
+            }
             DiscardPrepared();
 
             _player.MediaOpened -= Player_MediaOpened;
@@ -925,6 +1010,19 @@ namespace YouTube
             _player.CurrentStateChanged -= Player_CurrentStateChanged;
             var ignored = AssignSourceAsync(() => null);
             ReleaseVideoSurface();
+            var dispose = WithPlayer(player =>
+            {
+                try { player.Dispose(); }
+                finally
+                {
+                    DashDemuxer.Discard(_activeDemuxedSource);
+                    _activeDemuxedSource = null;
+                    if (_activeStream != null) { _activeStream.Dispose(); _activeStream = null; }
+                    _hasSource = false;
+                }
+            });
+            PlaybackStarted = null;
+            PlaybackFailed = null;
         }
     }
 }

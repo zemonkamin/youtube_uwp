@@ -22,7 +22,7 @@ namespace YouTube
             ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-            var back = CreateButton("", "PageBack");
+            var back = CreateButton("Back", "PageBack");
             back.Click += (s, e) =>
             {
                 var frame = Window.Current.Content as Frame;

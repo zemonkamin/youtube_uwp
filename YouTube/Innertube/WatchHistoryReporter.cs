@@ -32,6 +32,7 @@ namespace YouTube.Innertube
         private int _reports;
         private bool _opened;
         private bool _closed;
+        private bool _historyChanged;
 
         internal WatchHistoryReporter(string videoId, Func<WatchHistorySample> sample)
         {
@@ -132,7 +133,19 @@ namespace YouTube.Innertube
                 if (_session == null)
                     _session = await Config.CreateWatchHistorySessionAsync(_videoId, _refreshToken).ConfigureAwait(false);
                 if (_session == null || _session.Owner != _owner) return;
-                await Config.ReportWatchHistorySessionAsync(_session, position, length, from, elapsed, final).ConfigureAwait(false);
+                var sent = await Config.ReportWatchHistorySessionAsync(_session, position, length, from, elapsed, final).ConfigureAwait(false);
+                if (!sent)
+                {
+                    // A rejected/expired tracking session must not poison every later segment.
+                    _session = null;
+                    System.Diagnostics.Debug.WriteLine("[History] Segment rejected; a later segment will renew the tracking session.");
+                }
+                else if (!_historyChanged && _owner == PlaybackResolver.AccountKey
+                    && (WebAccountSession.IsSignedIn || !string.IsNullOrEmpty(_refreshToken)))
+                {
+                    _historyChanged = true;
+                    YouTube.TabPageCache.MarkHistoryChanged();
+                }
             }
             catch (Exception ex)
             {

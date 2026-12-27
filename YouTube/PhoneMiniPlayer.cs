@@ -41,7 +41,7 @@ namespace YouTube
         private static RoundedClip _progressClip;
         private static Rectangle _progress;
         private static Border _tab;
-        private static TextBlock _tabArrow;
+        private static YouTubeIcon _tabArrow;
         private static Button _play;
         private static Button _close;
         private static Image _playIcon;
@@ -258,7 +258,7 @@ namespace YouTube
             play.VerticalAlignment = VerticalAlignment.Top;
             play.Margin = new Thickness(0);
             play.Click += delegate { TogglePlay(); };
-            var close = _close = MiniPlayer.MakeGlyphButton("\uE711");
+            var close = _close = MiniPlayer.MakeGlyphButton("Close");
             close.HorizontalAlignment = HorizontalAlignment.Right;
             close.VerticalAlignment = VerticalAlignment.Top;
             close.Margin = new Thickness(0);
@@ -285,10 +285,9 @@ namespace YouTube
             _chrome.Children.Add(close);
 
             // What remains of a hidden player: a tab with an arrow at the edge of the screen.
-            _tabArrow = new TextBlock
+            _tabArrow = new YouTubeIcon
             {
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = 16,
+                FontSize = 22,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center
             };
@@ -344,7 +343,7 @@ namespace YouTube
                 _tab.Background = App.GetThemeBrush("AppSurfaceBrush");
                 _tab.BorderBrush = App.GetThemeBrush("AppSecondaryTextBrush");
                 _tabArrow.Foreground = App.GetThemeBrush("AppPrimaryTextBrush");
-                _tabArrow.Text = _left ? "\uE76C" : "\uE76B";
+                _tabArrow.Glyph = _left ? "ChevronRight" : "ChevronLeft";
                 _tab.HorizontalAlignment = _left ? HorizontalAlignment.Right : HorizontalAlignment.Left;
                 _tab.Margin = _left ? new Thickness(0, 0, -TabWidth, 0) : new Thickness(-TabWidth, 0, 0, 0);
                 _tab.CornerRadius = _left ? new CornerRadius(0, Radius, Radius, 0) : new CornerRadius(Radius, 0, 0, Radius);

@@ -68,6 +68,40 @@ namespace YouTube
         private static readonly List<WeakReference> ThemeAssetTargets = new List<WeakReference>();
         private static readonly HashSet<string> ThemeAwareRootAssets = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
+            "close.png",
+            "check.png",
+            "chevron_right.png",
+            "chevron_left.png",
+            "chevron_down.png",
+            "add.png",
+            "remove.png",
+            "arrow_up.png",
+            "history.png",
+            "watch_later.png",
+            "delete.png",
+            "people.png",
+            "globe.png",
+            "sidebar.png",
+            "playlist.png",
+            "queue.png",
+            "error.png",
+            "lock.png",
+            "not_interested.png",
+            "hide_channel.png",
+            "repeat.png",
+            "ambient.png",
+            "volume.png",
+            "purchases.png",
+            "billing.png",
+            "privacy.png",
+            "data.png",
+            "help.png",
+            "terms.png",
+            "description.png",
+            "captions.png",
+            "cast.png",
+            "more_horizontal.png",
+            "more_vertical.png",
             "all_notifications.png",
             "audio_track.png",
             "copy.png",
@@ -228,8 +262,25 @@ namespace YouTube
             if (_themeBitmaps == null) _themeBitmaps = new Dictionary<Uri, BitmapImage>();
             BitmapImage bitmap;
             if (!_themeBitmaps.TryGetValue(uri, out bitmap))
-                _themeBitmaps[uri] = bitmap = new BitmapImage(uri);
+            {
+                var path = uri.AbsolutePath.ToLowerInvariant();
+                var fullSize = path.Contains("rounding");
+                var width = path.Contains("/yt_skeleton/") ? (PlaybackMemoryPolicy.IsConstrained ? 640 : 1440)
+                    : path.EndsWith("/ytlogo.png") || path.EndsWith("/premiumlogo.png") ? 384
+                    : path.Contains("/none_") ? 320 : 128;
+                bitmap = new BitmapImage { DecodePixelType = DecodePixelType.Physical };
+                if (!fullSize) bitmap.DecodePixelWidth = width;
+                bitmap.UriSource = uri;
+                if (_themeBitmaps.Count >= 128) _themeBitmaps.Clear();
+                _themeBitmaps[uri] = bitmap;
+            }
             return bitmap;
+        }
+
+        internal static void TrimThemeBitmapCache()
+        {
+            // Displayed images retain their own source. Drop only the shared cache's roots.
+            if (_themeBitmaps != null) _themeBitmaps.Clear();
         }
 
         private static void ApplyThemeAsset(DependencyObject target, string assetPath)

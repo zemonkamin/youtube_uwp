@@ -30,22 +30,33 @@ namespace YouTube
             _button.Margin = new Thickness(0, 20, 0, 0);
             _button.Click += (s, e) => OpenSignIn();
 
-            _title.Margin = new Thickness(0, 56, 0, 0);
+            _title.Margin = new Thickness(0, 32, 0, 0);
             _text.Margin = new Thickness(0, 14, 0, 0);
             _content.Margin = new Thickness(28, 24, 28, 24);
             _content.Children.Add(_icon);
             _content.Children.Add(_title);
             _content.Children.Add(_text);
             _content.Children.Add(_button);
-            // Long texts in landscape are taller than the page.
-            Children.Add(new ScrollViewer
+            // A finite viewport keeps wrapped text inside the screen. The host fills short
+            // pages to center the whole promo, and grows naturally on a short landscape view.
+            var host = new Grid();
+            host.Children.Add(_content);
+            var scroller = new ScrollViewer
             {
-                Content = _content,
+                Content = host,
                 VerticalScrollBarVisibility = ScrollBarVisibility.Hidden,
-                VerticalContentAlignment = VerticalAlignment.Center
-            });
+                VerticalScrollMode = ScrollMode.Auto,
+                HorizontalScrollMode = ScrollMode.Disabled,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                VerticalContentAlignment = VerticalAlignment.Stretch,
+                ZoomMode = ZoomMode.Disabled
+            };
+            scroller.SizeChanged += (s, e) => host.MinHeight = e.NewSize.Height;
+            Children.Add(scroller);
             SetKind("Library");
-            Loaded += (s, e) => ApplyTheme();
+            Loaded += (s, e) => { App.ThemeChanged += ThemeChanged; ApplyTheme(); };
+            Unloaded += (s, e) => App.ThemeChanged -= ThemeChanged;
         }
 
         // "Library", "Subscriptions" or "Notifications".
@@ -107,6 +118,8 @@ namespace YouTube
             PaintAccentButton(_button);
         }
 
+        private void ThemeChanged(object sender, EventArgs e) { ApplyTheme(); }
+
         private static TextBlock CreateText(FontFamily font, double size)
         {
             return new TextBlock
@@ -115,7 +128,7 @@ namespace YouTube
                 FontSize = size,
                 TextWrapping = TextWrapping.Wrap,
                 TextAlignment = TextAlignment.Center,
-                HorizontalAlignment = HorizontalAlignment.Center
+                HorizontalAlignment = HorizontalAlignment.Stretch
             };
         }
     }

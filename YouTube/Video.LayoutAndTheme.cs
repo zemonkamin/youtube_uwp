@@ -82,12 +82,6 @@ namespace YouTube
             }
 
             var targetHeight = Math.Round(width / aspectRatio);
-            // A vertical video would leave no room for the part that scrolls under it.
-            if (IsPlayerPinned)
-            {
-                var highest = Math.Round(Window.Current.Bounds.Height * MaxPinnedPlayerShare);
-                if (targetHeight > highest) targetHeight = highest;
-            }
             if (targetHeight < MinVideoPlayerHeight)
             {
                 targetHeight = MinVideoPlayerHeight;
@@ -238,6 +232,7 @@ namespace YouTube
                 if (!isPortrait && RelatedColumn != null)
                     RelatedColumn.Width = new GridLength(GetRelatedColumnWidth());
 
+                UpdateTitleDescriptionSkeletonLayout(isPortrait);
                 UpdateVideoPlayerHeight();
                 if (updateOrientationState)
                     _wasPortrait = isPortrait;
@@ -246,7 +241,6 @@ namespace YouTube
 
             UpdateNavigationChrome(isPortrait);
 
-            PinPlayerForLayout(isPortrait);
             UpdateTitleDescriptionSkeletonLayout(isPortrait);
             MovePlaylistQueueForLayout(isPortrait);
             MoveVideoActionsForLayout(isPortrait);
@@ -326,29 +320,6 @@ namespace YouTube
 
             _videoLayoutInitialized = true;
             _lastAppliedPortraitLayout = isPortrait;
-        }
-
-        private bool IsPlayerPinned
-        {
-            get { return MainScrollViewer.VerticalScrollMode == ScrollMode.Disabled; }
-        }
-
-        // In portrait the video stays at the top and the details scroll under it. Only the scroll
-        // areas change: moving the player itself in the tree could interrupt the playback.
-        private void PinPlayerForLayout(bool pin)
-        {
-            if (pin == IsPlayerPinned) return;
-            // A page left scrolled would keep the video out of sight with no way to bring it back.
-            ScrollVideoPageToTop();
-            SetVerticalScrolling(MainScrollViewer, !pin);
-            SetVerticalScrolling(DetailsScrollViewer, pin);
-        }
-
-        private static void SetVerticalScrolling(ScrollViewer viewer, bool enabled)
-        {
-            viewer.VerticalScrollMode = enabled ? ScrollMode.Enabled : ScrollMode.Disabled;
-            // Disabled also limits the content to the visible height; Hidden lets it grow.
-            viewer.VerticalScrollBarVisibility = enabled ? ScrollBarVisibility.Hidden : ScrollBarVisibility.Disabled;
         }
 
         private static double GetRelatedColumnWidth()
@@ -493,7 +464,7 @@ namespace YouTube
             if (text != null && primary != null && !IsVideoAccentBrush(text.Foreground))
                 text.Foreground = primary;
 
-            var icon = root as FontIcon;
+            var icon = root as YouTubeIcon;
             if (icon != null && primary != null && !IsVideoAccentBrush(icon.Foreground))
                 icon.Foreground = primary;
 
@@ -706,6 +677,15 @@ namespace YouTube
         {
             var hasComments = _currentComments != null && _currentComments.Count > 0;
             var canCompose = !_offlineMode && LandscapeCommentComposer != null && LandscapeCommentComposer.CanCompose;
+            if (CommentsLoadingPlaceholder != null)
+                CommentsLoadingPlaceholder.Visibility = !_offlineMode && !IsLivePage && _commentsLoading
+                    ? Visibility.Visible : Visibility.Collapsed;
+            if (CommentsStatusPanel != null)
+            {
+                CommentsStatusPanel.Visibility = !_offlineMode && !IsLivePage && !_commentsLoading && !hasComments && !canCompose
+                    ? Visibility.Visible : Visibility.Collapsed;
+                CommentsStatusText.Text = Localization.GetString(_commentsLoadFailed ? "LoadingFailed" : "NoCommentsFound");
+            }
             if (CommentsList != null)
             {
                 var portraitComments = isPortrait && hasComments ? _currentComments : null;
@@ -721,11 +701,11 @@ namespace YouTube
             if (LandscapeDescriptionContainer != null)
                 LandscapeDescriptionContainer.Visibility = isPortrait ? Visibility.Collapsed : Visibility.Visible;
             if (LandscapeCommentsPanel != null)
-                LandscapeCommentsPanel.Visibility = !_offlineMode && !isPortrait && (hasComments || canCompose)
+                LandscapeCommentsPanel.Visibility = !_offlineMode && !_commentsLoading && !isPortrait && (hasComments || canCompose)
                     ? Visibility.Visible
                     : Visibility.Collapsed;
             if (CommentsContainerButton != null)
-                CommentsContainerButton.Visibility = !_offlineMode && isPortrait && (hasComments || canCompose)
+                CommentsContainerButton.Visibility = !_offlineMode && !_commentsLoading && isPortrait && (hasComments || canCompose)
                     ? Visibility.Visible
                     : Visibility.Collapsed;
 

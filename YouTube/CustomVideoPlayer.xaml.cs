@@ -138,6 +138,7 @@ namespace YouTube
         private const double TimelineMinSegmentSeconds = 0.15;
         private readonly List<TimelineSegmentVisual> _timelineSegmentVisuals = new List<TimelineSegmentVisual>();
         private readonly SolidColorBrush _timelineBackgroundBrush = new SolidColorBrush(Color.FromArgb(77, 255, 255, 255));
+        private readonly SolidColorBrush _liveTimelineBackgroundBrush = new SolidColorBrush(Color.FromArgb(255, 102, 102, 102));
         private readonly SolidColorBrush _timelineForegroundBrush = new SolidColorBrush(Color.FromArgb(255, 255, 0, 51));
         private bool _isRebuildingTimelineVisual = false;
         private double _lastRenderedTimelineMaximum = -1;
@@ -3087,7 +3088,7 @@ namespace YouTube
             UpdateTimeDisplay();
             UpdateSegmentedProgressValue();
             ShowScrubPreview(ProgressSlider.Value, point.X);
-            ShowHeatMap();
+            // ShowHeatMap(); // Most-replayed graph disabled; storyboard preview stays enabled.
         }
 
         // Storyboard scrub preview -------------------------------------------------------------
@@ -3233,8 +3234,8 @@ namespace YouTube
 
                 if (ScrubPreviewTime != null)
                 {
-                    ScrubPreviewTime.Text = FormatTimeSpan(TimeSpan.FromSeconds(seconds))
-                        + (IsMostReplayed(seconds) ? " · " + Localization.GetString("MostReplayed") : string.Empty);
+                    ScrubPreviewTime.Text = FormatTimeSpan(TimeSpan.FromSeconds(seconds));
+                    // + (IsMostReplayed(seconds) ? " · " + Localization.GetString("MostReplayed") : string.Empty);
                 }
 
                 // Centre the preview over the actual seek point. Do not assume a fixed 16 px

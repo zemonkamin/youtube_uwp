@@ -121,10 +121,9 @@
                                                             Margin="8,0,0,0"
                                                             Style="{StaticResource ShortsNoPressButtonStyle}"
                                                             Click="CancelDownload_Click">
-                                                        <FontIcon Glyph="&#xE711;"
-                                                                  FontFamily="Segoe MDL2 Assets"
+                                                        <local:YouTubeIcon Glyph="Close"
                                                                   FontSize="17"
-                                                                  Foreground="White" />
+                                                                  Foreground="White" RequestedTheme="Dark" />
                                                     </Button>
                                                 </StackPanel>
                                             </Grid>
@@ -205,9 +204,8 @@
                         <ColumnDefinition Width="32" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <FontIcon Grid.Column="0"
-                              Glyph="&#xE74D;"
-                              FontFamily="Segoe MDL2 Assets"
+                    <local:YouTubeIcon Grid.Column="0"
+                              Glyph="Delete"
                               FontSize="18"
                               Foreground="#FFFF3B30"
                               VerticalAlignment="Center" />

@@ -392,10 +392,9 @@ namespace YouTube
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(28) });
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-            var check = new FontIcon
+            var check = new YouTubeIcon
             {
-                Glyph = "",
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                Glyph = "Check",
                 FontSize = 16,
                 Foreground = (App.GetThemeBrush("AppPrimaryTextBrush") ?? new SolidColorBrush(Windows.UI.Colors.White)),
                 Visibility = isCurrent ? Visibility.Visible : Visibility.Collapsed,
@@ -452,10 +451,9 @@ namespace YouTube
                 Background = new SolidColorBrush(Windows.UI.Colors.Transparent),
                 Foreground = (App.GetThemeBrush("AppPrimaryTextBrush")
                     ?? new SolidColorBrush(Windows.UI.Colors.White)),
-                Content = new FontIcon
+                Content = new YouTubeIcon
                 {
-                    Glyph = "\uE711",
-                    FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                    Glyph = "Close",
                     FontSize = 14
                 },
                 HorizontalAlignment = HorizontalAlignment.Right,
@@ -484,7 +482,7 @@ namespace YouTube
                     : contentGrid.Children.OfType<TextBlock>().FirstOrDefault(),
                 Check = contentGrid == null
                     ? null
-                    : contentGrid.Children.OfType<FontIcon>().FirstOrDefault(),
+                    : contentGrid.Children.OfType<YouTubeIcon>().FirstOrDefault(),
                 CancelButton = cancelButton
             });
 

@@ -26,6 +26,8 @@ namespace YouTube
         private readonly Dictionary<string, ShortDetails> _details = new Dictionary<string, ShortDetails>(StringComparer.Ordinal);
         private readonly HashSet<string> _subscribedChannels = new HashSet<string>(StringComparer.Ordinal);
         private bool _subscribedChannelsLoaded;
+        private Task _subscribedChannelsLoadTask;
+        private readonly HashSet<string> _detailsLoading = new HashSet<string>(StringComparer.Ordinal);
         private bool _subscriptionBusy;
         private bool _swipeAttached;
 
@@ -52,20 +54,26 @@ namespace YouTube
         private async void LoadShortDetails(ShortsVideoItem item)
         {
             ShowShortDetails(item);
-            if (string.IsNullOrWhiteSpace(item.VideoId) || _details.ContainsKey(item.VideoId)) return;
+            if (string.IsNullOrWhiteSpace(item.VideoId) || _details.ContainsKey(item.VideoId)
+                || !_detailsLoading.Add(item.VideoId)) return;
             try
             {
+                // Do not start another metadata/guide request for every transient swipe frame.
+                await Task.Delay(200);
+                if (!_playbackActive || !ReferenceEquals(CurrentShort, item)) return;
                 var channels = LoadSubscribedChannelsAsync();
                 var details = await Config.GetShortDetailsAsync(item.VideoId);
+                await channels;
+                if (!_playbackActive || !_shorts.Contains(item)) return;
                 _details[item.VideoId] = details;
                 if (string.IsNullOrWhiteSpace(item.ChannelThumbnailUrl)) item.ChannelThumbnailUrl = details.ChannelPicture;
-                await channels;
             }
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine("[Shorts] Details failed: " + ex.GetType().Name);
             }
-            if (ReferenceEquals(CurrentShort, item)) ShowShortDetails(item);
+            finally { _detailsLoading.Remove(item.VideoId); }
+            if (_playbackActive && ReferenceEquals(CurrentShort, item)) ShowShortDetails(item);
         }
 
         private void ShowShortDetails(ShortsVideoItem item)
@@ -93,12 +101,25 @@ namespace YouTube
                 ChannelAvatarBrush.ImageSource = new BitmapImage { DecodePixelWidth = 72, UriSource = uri };
         }
 
-        private async Task LoadSubscribedChannelsAsync()
+        private Task LoadSubscribedChannelsAsync()
         {
-            if (_subscribedChannelsLoaded || !WebAccountSession.IsSignedIn) return;
-            foreach (var channel in await Config.GetGuideChannelsAsync())
-                if (!string.IsNullOrEmpty(channel.ChannelId)) _subscribedChannels.Add(channel.ChannelId);
-            _subscribedChannelsLoaded = true;
+            if (_subscribedChannelsLoaded || !WebAccountSession.IsSignedIn) return Task.FromResult(false);
+            if (_subscribedChannelsLoadTask == null || _subscribedChannelsLoadTask.IsCompleted)
+                _subscribedChannelsLoadTask = LoadSubscribedChannelsCoreAsync();
+            return _subscribedChannelsLoadTask;
+        }
+
+        private async Task LoadSubscribedChannelsCoreAsync()
+        {
+            try
+            {
+                var channels = await Config.GetGuideChannelsAsync();
+                if (!_playbackActive) return;
+                foreach (var channel in channels)
+                    if (!string.IsNullOrEmpty(channel.ChannelId)) _subscribedChannels.Add(channel.ChannelId);
+                _subscribedChannelsLoaded = true;
+            }
+            catch (Exception ex) { System.Diagnostics.Debug.WriteLine("[Shorts] Channel guide: " + ex.Message); }
         }
 
         // The pill is there only while it can be used: nothing is known about a channel the list
@@ -182,8 +203,8 @@ namespace YouTube
             var item = CurrentShort;
             if (item == null) return;
             var sheet = new ActionSheet();
-            sheet.Add("", Text("Description"), async () => await ShowDescriptionBottomSheetAsync());
-            sheet.Add("", Text("Subtitles"), ShowSubtitlesMenu);
+            sheet.Add("Description", Text("Description"), async () => await ShowDescriptionBottomSheetAsync());
+            sheet.Add("Captions", Text("Subtitles"), ShowSubtitlesMenu);
             if (_currentShortAudioTracks != null && _currentShortAudioTracks.Count > 1)
                 sheet.Add("Assets/audio_track.png", Text("AudioTrack"), ShowAudioMenu, CurrentAudioTrackName());
             sheet.Add("Assets/player/settings.png", Text("Quality"), ShowQualityMenu,
@@ -199,7 +220,7 @@ namespace YouTube
             {
                 AddFeedback(sheet, item, "F0 M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 Z M12,3.5 A8.5,8.5 0 0 1 17.5,18.5 L5.5,6.5 A8.5,8.5 0 0 1 12,3.5 Z M4.5,7.6 L16.4,19.5 A8.5,8.5 0 0 1 4.5,7.6 Z",
                     "NotInterested", item.Feedback.NotInterestedToken, "VideoRemoved");
-                AddFeedback(sheet, item, "", "DontRecommendChannel", item.Feedback.HideChannelToken, "ChannelWillNotBeRecommended");
+                AddFeedback(sheet, item, "HideChannel", "DontRecommendChannel", item.Feedback.HideChannelToken, "ChannelWillNotBeRecommended");
             }
             sheet.Show();
         }

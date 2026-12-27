@@ -465,8 +465,9 @@ namespace YouTube
                 var session = element != null && element.MediaPlayer != null ? element.MediaPlayer.PlaybackSession : null;
                 return new YouTube.Innertube.WatchHistorySample
                 {
-                    Active = !_offlineMode && currentVideoId == videoId && session != null,
-                    Playing = session != null && session.PlaybackState == Windows.Media.Playback.MediaPlaybackState.Playing,
+                    Active = !_offlineMode && currentVideoId == videoId && CustomVideoPlayer != null,
+                    Playing = session != null && !CustomVideoPlayer.IsSourceLoading
+                        && session.PlaybackState == Windows.Media.Playback.MediaPlaybackState.Playing,
                     Position = CustomVideoPlayer != null ? CustomVideoPlayer.CurrentPlaybackPosition.TotalSeconds : 0,
                     Length = CustomVideoPlayer != null ? CustomVideoPlayer.ParsedDuration.TotalSeconds : 0,
                     Rate = session != null ? session.PlaybackRate : 1

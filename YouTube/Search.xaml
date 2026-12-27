@@ -51,7 +51,7 @@
             <Button x:Name="BackButton" Style="{StaticResource CardButtonStyle}" Width="56" Height="48" Margin="0" Padding="0"
                     Click="BackButton_Click">
                 <Grid Width="56" Height="48" Background="Transparent">
-                    <FontIcon Glyph="&#xE72B;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="{ThemeResource AppPrimaryTextBrush}" />
+                    <local:YouTubeIcon Glyph="Back" FontSize="20" Foreground="{ThemeResource AppPrimaryTextBrush}" />
                 </Grid>
             </Button>
 
@@ -86,7 +86,7 @@
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center">
                     <Grid Width="40" Height="36" Background="Transparent">
-                        <FontIcon Glyph="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{ThemeResource AppPrimaryTextBrush}" />
+                        <local:YouTubeIcon Glyph="Close" FontSize="16" Foreground="{ThemeResource AppPrimaryTextBrush}" />
                     </Grid>
                 </Button>
             </Grid>

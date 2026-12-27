@@ -41,7 +41,7 @@ namespace YouTube
             CastHintText.Text = Localization.GetString("CastOpenYouTube");
             Windows.UI.Xaml.Automation.AutomationProperties.SetName(CastPlayButton,
                 Localization.GetString(LoungeSession.IsPlaying ? "Pause" : "Play"));
-            CastPlayIcon.Glyph = LoungeSession.IsPlaying ? "" : "";
+            CastPlayIcon.Glyph = LoungeSession.IsPlaying ? "Pause" : "Play";
             ShowCastPosition();
         }
 

@@ -15,7 +15,7 @@
                            Foreground="{ThemeResource AppPrimaryTextBrush}" TextTrimming="CharacterEllipsis"/>
                 <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
                     <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ChatMode" FontSize="12" Foreground="{ThemeResource AppSecondaryTextBrush}"/>
-                    <TextBlock x:Name="ViewersIcon" Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="10,2,0,0"
+                    <local:YouTubeIcon x:Name="ViewersIcon" Glyph="People" FontSize="11" Margin="10,2,0,0"
                                Foreground="{ThemeResource AppSecondaryTextBrush}" Visibility="Collapsed"/>
                     <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ViewersText" FontSize="12" Margin="3,0,0,0" Foreground="{ThemeResource AppSecondaryTextBrush}"/>
                 </StackPanel>
@@ -27,7 +27,7 @@
                 </Button>
                 <Button Click="CloseButton_Click" Padding="0" Margin="0"
                         BorderThickness="0" Background="Transparent" Width="48" Height="48">
-                    <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="{ThemeResource AppPrimaryTextBrush}"/>
+                    <local:YouTubeIcon Glyph="Close" FontSize="18" Foreground="{ThemeResource AppPrimaryTextBrush}"/>
                 </Button>
             </StackPanel>
             <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{ThemeResource AppDividerBrush}"/>
@@ -38,7 +38,7 @@
                   Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                   ScrollViewer.VerticalScrollBarVisibility="Auto" Loaded="Messages_Loaded">
             <ListView.ItemContainerStyle>
-                <Style TargetType="ListViewItem">
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource NoPressListItemStyle}">
                     <Setter Property="FontFamily" Value="{StaticResource RobotoFont}"/>
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                     <Setter Property="Padding" Value="16,4"/>

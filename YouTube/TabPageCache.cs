@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Threading;
 using Windows.System;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
@@ -18,6 +19,15 @@ namespace YouTube
     {
         // Set when the user subscribes to or leaves a channel.
         internal static bool SubscriptionsChanged { get; set; }
+        private static int _historyVersion;
+        internal static int HistoryVersion { get { return Interlocked.CompareExchange(ref _historyVersion, 0, 0); } }
+        internal static event EventHandler HistoryChanged;
+        internal static void MarkHistoryChanged()
+        {
+            Interlocked.Increment(ref _historyVersion);
+            var handler = HistoryChanged;
+            if (handler != null) handler(null, EventArgs.Empty);
+        }
 
         // Content loaded for another account, language or country is never shown again.
         internal static string ContentKey
@@ -60,7 +70,22 @@ namespace YouTube
         {
             MemoryManager.AppMemoryUsageIncreased += delegate
             {
-                if (MemoryManager.AppMemoryUsageLevel >= AppMemoryUsageLevel.High) Forget();
+                if (MemoryManager.AppMemoryUsageLevel < AppMemoryUsageLevel.High) return;
+                InnertubeRequestCoordinator.TrimMemory();
+                UiThread.Run(delegate
+                {
+                    App.TrimThemeBitmapCache();
+                    var frame = Window.Current.Content as Frame;
+                    for (var i = KeptPages.Count - 1; i >= 0; i--)
+                    {
+                        var page = KeptPages[i].Target as Page;
+                        if (page == null) { KeptPages.RemoveAt(i); continue; }
+                        if (frame == null || page == frame.Content || (MiniPlayer.IsActive && page is Video)) continue;
+                        page.NavigationCacheMode = NavigationCacheMode.Disabled;
+                        KeptPages.RemoveAt(i);
+                    }
+                });
+                Forget();
             };
         }
 

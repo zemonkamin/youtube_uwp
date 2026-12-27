@@ -694,6 +694,13 @@ namespace YouTube
 
         private void ApplyOfflineModeVisuals(bool offline)
         {
+            if (offline)
+            {
+                _commentsLoadGeneration++;
+                _commentsLoading = false;
+                _commentsLoadFailed = false;
+                CommentsLoadingPlaceholder.Visibility = CommentsStatusPanel.Visibility = Visibility.Collapsed;
+            }
             if (offline) BindCommentComposers(null);
             if (VideoActionsScrollViewer != null)
                 VideoActionsScrollViewer.Visibility = offline ? Visibility.Collapsed : Visibility.Visible;

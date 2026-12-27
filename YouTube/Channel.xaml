@@ -210,7 +210,7 @@
 
         <Grid Grid.Column="1" x:Name="ErrorPanel" Grid.Row="1" Background="{ThemeResource AppBackgroundBrush}" Visibility="Collapsed">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
-                <FontIcon Glyph="&#xE783;" FontFamily="Segoe MDL2 Assets" Foreground="{ThemeResource AppSecondaryTextBrush}" FontSize="42" />
+                <local:YouTubeIcon Glyph="Error" Foreground="{ThemeResource AppSecondaryTextBrush}" FontSize="42" />
                 <TextBlock x:Uid="Loc_CouldNotLoadChannel_Text" x:Name="ErrorText" Foreground="{ThemeResource AppPrimaryTextBrush}" FontSize="18" FontFamily="{StaticResource RobotoMediumFont}" TextAlignment="Center" Margin="0,16,0,8" />
                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_CheckYourConnectionAndTryAgain_Text" Foreground="{ThemeResource AppSecondaryTextBrush}" FontSize="14" TextAlignment="Center" Margin="0,0,0,20" />
                 <Button x:Uid="Loc_Retry_Content" Click="RetryButton_Click" Background="{ThemeResource PrimaryActionBackgroundBrush}" Foreground="{ThemeResource PrimaryActionForegroundBrush}" BorderThickness="0" Padding="24,10" />
@@ -526,7 +526,7 @@
                                 </Grid.ColumnDefinitions>
                                 <Image Grid.Column="0" local:ThemeAsset.Path="Assets/all_notifications.png" Width="24" Height="24" Margin="0,0,16,0" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_All_Text" Grid.Column="1" Foreground="{ThemeResource AppPrimaryTextBrush}" VerticalAlignment="Center" FontSize="16" />
-                                <FontIcon x:Name="NotificationAllCheckmark" Grid.Column="2" Glyph="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="{ThemeResource AppPrimaryTextBrush}" Margin="16,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
+                                <local:YouTubeIcon x:Name="NotificationAllCheckmark" Grid.Column="2" Glyph="Check" FontSize="20" Foreground="{ThemeResource AppPrimaryTextBrush}" Margin="16,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
                             </Grid>
                         </Button>
 
@@ -547,7 +547,7 @@
                                 </Grid.ColumnDefinitions>
                                 <Image Grid.Column="0" local:ThemeAsset.Path="Assets/notifications.png" Width="24" Height="24" Margin="0,0,16,0" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Personalized_Text" Grid.Column="1" Foreground="{ThemeResource AppPrimaryTextBrush}" VerticalAlignment="Center" FontSize="16" />
-                                <FontIcon x:Name="NotificationPersonalizedCheckmark" Grid.Column="2" Glyph="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="{ThemeResource AppPrimaryTextBrush}" Margin="16,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
+                                <local:YouTubeIcon x:Name="NotificationPersonalizedCheckmark" Grid.Column="2" Glyph="Check" FontSize="20" Foreground="{ThemeResource AppPrimaryTextBrush}" Margin="16,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
                             </Grid>
                         </Button>
 
@@ -568,7 +568,7 @@
                                 </Grid.ColumnDefinitions>
                                 <Image Grid.Column="0" local:ThemeAsset.Path="Assets/none_notifications.png" Width="24" Height="24" Margin="0,0,16,0" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_None_Text" Grid.Column="1" Foreground="{ThemeResource AppPrimaryTextBrush}" VerticalAlignment="Center" FontSize="16" />
-                                <FontIcon x:Name="NotificationNoneCheckmark" Grid.Column="2" Glyph="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="{ThemeResource AppPrimaryTextBrush}" Margin="16,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
+                                <local:YouTubeIcon x:Name="NotificationNoneCheckmark" Grid.Column="2" Glyph="Check" FontSize="20" Foreground="{ThemeResource AppPrimaryTextBrush}" Margin="16,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
                             </Grid>
                         </Button>
 

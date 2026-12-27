@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -26,7 +26,7 @@
     <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
     <AppInstallerUpdateFrequency>1</AppInstallerUpdateFrequency>
     <AppInstallerCheckForUpdateFrequency>OnApplicationRun</AppInstallerCheckForUpdateFrequency>
-    <PackageCertificateThumbprint>309EA63520FF505E4DC02171E6AE1A9102A21C67</PackageCertificateThumbprint>
+    <PackageCertificateThumbprint>37CD0B34C427466AC7A2DFAAE4D7EE08EB7EB74B</PackageCertificateThumbprint>
     <RuntimeIdentifiers>win10-arm;win10-arm-aot;win10-x86;win10-x86-aot;win10-x64;win10-x64-aot</RuntimeIdentifiers>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
@@ -199,6 +199,10 @@
     <Compile Include="PullToRefresh.cs" />
     <Compile Include="CompactNumber.cs" />
     <Compile Include="SignInPromo.cs" />
+    <Compile Include="YouTubeIcon.cs" />
+    <Compile Include="PlaybackMemoryPolicy.cs" />
+    <Compile Include="BoundedMediaResponse.cs" />
+    <Compile Include="Shorts.Memory.cs" />
     <Compile Include="Innertube\GuestSession.cs" />
     <Compile Include="SearchFilterDialog.cs" />
     <Compile Include="Settings.Groups.cs" />

@@ -35,27 +35,38 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="48" />
+            <RowDefinition Height="56" />
             <RowDefinition Height="*" />
             <RowDefinition Height="52" />
         </Grid.RowDefinitions>
 
-        <local:PageTitleBar x:Name="TitleBar" Grid.Column="1" Canvas.ZIndex="30" />
+        <local:Navbar Grid.Column="0" Grid.ColumnSpan="2" x:Name="navbar" Grid.Row="0" Canvas.ZIndex="30" />
 
-        <Grid Grid.Column="1" Grid.Row="1" Grid.RowSpan="2" Background="{ThemeResource AppBackgroundBrush}">
+        <Grid Grid.Column="1" Grid.Row="0" Grid.RowSpan="3" Background="{ThemeResource AppBackgroundBrush}">
             <ScrollViewer VerticalScrollBarVisibility="Auto"
                           HorizontalScrollBarVisibility="Disabled"
                           ZoomMode="Disabled">
-                <StackPanel local:SideTabbarController.BottomInset="52" Padding="0,0,0,82">
-                    <StackPanel x:Name="GroupRows" />
-                    <StackPanel x:Name="SettingsRows">
+                <StackPanel local:SideTabbarController.BottomInset="52" Padding="0,68,0,82">
+                    <TextBlock x:Uid="Loc_Settings_Text"
+                               Foreground="{ThemeResource AppPrimaryTextBrush}"
+                               FontSize="22"
+                               FontFamily="{StaticResource RobotoMediumFont}"
+                               VerticalAlignment="Center"
+                               Margin="18,0,18,22" />
 
+                    <TextBlock x:Uid="Loc_Account_Text"
+                               Foreground="{ThemeResource AppPrimaryTextBrush}"
+                               FontSize="17"
+                               FontFamily="{StaticResource RobotoBoldFont}"
+                               Margin="18,0,18,10"
+                               TextWrapping="Wrap"
+                               TextTrimming="CharacterEllipsis" />
 
                     <Button x:Name="LogoutRow" Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="52"
+                            MinHeight="52"
                             HorizontalAlignment="Stretch"
                             Click="LogoutButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -70,10 +81,9 @@
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
                                        VerticalAlignment="Center"
-                                       Margin="18,0,0,0" 
-                               TextWrapping="NoWrap"
-                               TextTrimming="CharacterEllipsis"
-                               MaxLines="1" />
+                                       Margin="18,0,0,0"
+                               TextWrapping="Wrap"
+                               TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </Button>
 
@@ -87,7 +97,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <FontIcon Grid.Column="0" Glyph="&#xE774;" FontSize="23"
+                            <local:YouTubeIcon Grid.Column="0" Glyph="Globe" FontSize="23"
                                       Foreground="{ThemeResource AppPrimaryTextBrush}" VerticalAlignment="Center" />
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="18,0,12,0">
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="WebAccountLabelText" FontSize="16" TextWrapping="Wrap"
@@ -101,12 +111,21 @@
                         </Grid>
                     </Button>
 
+                    <StackPanel x:Name="AccountLinksPanel" />
+
+                    <TextBlock x:Uid="SettingsLanguageSection"
+                               Foreground="{ThemeResource AppPrimaryTextBrush}"
+                               FontSize="17"
+                               FontFamily="{StaticResource RobotoBoldFont}"
+                               Margin="18,22,18,10"
+                               TextWrapping="Wrap"
+                               TextTrimming="CharacterEllipsis" />
 
                     <Button x:Name="LanguageRow" Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="52"
+                            MinHeight="52"
                             HorizontalAlignment="Stretch"
                             Click="LanguageButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -123,10 +142,9 @@
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
                                        VerticalAlignment="Center"
-                                       Margin="18,0,0,0" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                       Margin="18,0,0,0"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             <StackPanel Grid.Column="2"
                                         Orientation="Horizontal"
                                         HorizontalAlignment="Right"
@@ -135,28 +153,31 @@
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="LanguageValueText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="13"
-                                           VerticalAlignment="Center" 
-                                           TextWrapping="NoWrap"
+                                           VerticalAlignment="Center"
+                                           TextWrapping="Wrap"
                                            TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" 
                                            MaxWidth="110" />
-                                <Image local:ThemeAsset.Path="Assets/player/skip.png"
-                                       Width="14"
-                                       Height="14"
-                                       Stretch="Uniform"
-                                       Opacity="0.6"
+                                <local:YouTubeIcon Glyph="ChevronRight" FontSize="22"
+                                       Opacity="0.8"
                                        VerticalAlignment="Center"
                                        Margin="6,0,0,0" />
                             </StackPanel>
                         </Grid>
                     </Button>
 
+                    <TextBlock x:Name="AppearanceSectionText"
+                               Foreground="{ThemeResource AppPrimaryTextBrush}"
+                               FontSize="17"
+                               FontFamily="{StaticResource RobotoBoldFont}"
+                               Margin="18,22,18,10"
+                               TextWrapping="Wrap"
+                               TextTrimming="CharacterEllipsis" />
 
                     <Button x:Name="ThemeRow" Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="52"
+                            MinHeight="52"
                             HorizontalAlignment="Stretch"
                             Click="ThemeButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -173,10 +194,9 @@
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
                                        VerticalAlignment="Center"
-                                       Margin="18,0,0,0" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                       Margin="18,0,0,0"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             <StackPanel Grid.Column="2"
                                         Orientation="Horizontal"
                                         HorizontalAlignment="Right"
@@ -185,16 +205,12 @@
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ThemeValueText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="13"
-                                           VerticalAlignment="Center" 
-                                           TextWrapping="NoWrap"
+                                           VerticalAlignment="Center"
+                                           TextWrapping="Wrap"
                                            TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" 
                                            MaxWidth="110" />
-                                <Image local:ThemeAsset.Path="Assets/player/skip.png"
-                                       Width="14"
-                                       Height="14"
-                                       Stretch="Uniform"
-                                       Opacity="0.6"
+                                <local:YouTubeIcon Glyph="ChevronRight" FontSize="22"
+                                       Opacity="0.8"
                                        VerticalAlignment="Center"
                                        Margin="6,0,0,0" />
                             </StackPanel>
@@ -203,10 +219,10 @@
 
                     <Button x:Name="GlassEffectToggleButton"
                             Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="62"
+                            MinHeight="62"
                             HorizontalAlignment="Stretch"
                             Click="GlassEffectToggleButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -224,16 +240,14 @@
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="GlassEffectLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="GlassEffectDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <Grid Grid.Column="2"
                                   Width="46"
@@ -242,6 +256,7 @@
                                 <Border x:Name="GlassEffectToggleTrack"
                                         Width="46"
                                         Height="26"
+                                        Background="Transparent"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -258,10 +273,10 @@
 
                     <Button x:Name="LandscapeNavbarSearchModeToggleButton"
                             Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="62"
+                            MinHeight="62"
                             HorizontalAlignment="Stretch"
                             Click="LandscapeNavbarSearchModeToggleButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -279,16 +294,14 @@
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="LandscapeNavbarSearchModeLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="LandscapeNavbarSearchModeDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <Grid Grid.Column="2"
                                   Width="46"
@@ -297,6 +310,7 @@
                                 <Border x:Name="LandscapeNavbarSearchModeToggleTrack"
                                         Width="46"
                                         Height="26"
+                                        Background="Transparent"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -313,27 +327,28 @@
 
                     <Button x:Name="SideTabbarToggleButton"
                             Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="62" HorizontalAlignment="Stretch"
+                            MinHeight="62" HorizontalAlignment="Stretch"
                             Click="SideTabbarToggleButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <FontIcon Grid.Column="0" Glyph="&#xE700;" FontSize="23"
+                            <local:YouTubeIcon Grid.Column="0" Glyph="Sidebar" FontSize="23"
                                       Foreground="{ThemeResource AppPrimaryTextBrush}"
                                       VerticalAlignment="Center" />
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="18,0,12,0">
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="SideTabbarLabelText" FontSize="16"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                           TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                           TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="SideTabbarDescriptionText" FontSize="12" Margin="0,2,0,0"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
-                                           TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                           TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <Grid Grid.Column="2" Width="46" Height="26" VerticalAlignment="Center">
-                                <Border x:Name="SideTabbarToggleTrack" Width="46" Height="26" CornerRadius="13" />
+                                <Border x:Name="SideTabbarToggleTrack" Width="46" Height="26"
+                                        Background="Transparent" CornerRadius="13" />
                                 <Ellipse Width="20" Height="20" Fill="{ThemeResource ToggleKnobBrush}"
                                          HorizontalAlignment="Left" Margin="3,3,0,3">
                                     <Ellipse.RenderTransform>
@@ -346,10 +361,10 @@
 
                     <Button x:Name="VideoAmbientEffectToggleButton"
                             Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="62"
+                            MinHeight="62"
                             HorizontalAlignment="Stretch"
                             Click="VideoAmbientEffectToggleButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -367,16 +382,14 @@
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="VideoAmbientEffectLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="VideoAmbientEffectDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <Grid Grid.Column="2"
                                   Width="46"
@@ -385,6 +398,7 @@
                                 <Border x:Name="VideoAmbientEffectToggleTrack"
                                         Width="46"
                                         Height="26"
+                                        Background="Transparent"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -401,10 +415,10 @@
 
                     <Button x:Name="ShortsFeatureToggleButton"
                             Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="62"
+                            MinHeight="62"
                             HorizontalAlignment="Stretch"
                             Click="ShortsFeatureToggleButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -422,16 +436,14 @@
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ShortsFeatureLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ShortsFeatureDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <Grid Grid.Column="2"
                                   Width="46"
@@ -440,6 +452,7 @@
                                 <Border x:Name="ShortsFeatureToggleTrack"
                                         Width="46"
                                         Height="26"
+                                        Background="Transparent"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -456,9 +469,9 @@
 
                     <Button x:Name="ShowDislikesToggleButton"
                             Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="62" HorizontalAlignment="Stretch"
+                            MinHeight="62" HorizontalAlignment="Stretch"
                             Click="ShowDislikesToggleButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -469,15 +482,16 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="18,0,12,0">
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ShowDislikesLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                           FontSize="16" TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                           FontSize="16" TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ShowDislikesDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
-                                           FontSize="12" Margin="0,2,0,0" TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                           FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <Grid Grid.Column="2" Width="46" Height="26" VerticalAlignment="Center">
-                                <Border x:Name="ShowDislikesToggleTrack" Width="46" Height="26" CornerRadius="13" />
+                                <Border x:Name="ShowDislikesToggleTrack" Width="46" Height="26"
+                                        Background="Transparent" CornerRadius="13" />
                                 <Ellipse Width="20" Height="20" Fill="{ThemeResource ToggleKnobBrush}"
                                          HorizontalAlignment="Left" Margin="3,3,0,3">
                                     <Ellipse.RenderTransform>
@@ -490,10 +504,10 @@
 
                     <Button x:Name="DiscordPresenceToggleButton"
                             Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="62"
+                            MinHeight="62"
                             HorizontalAlignment="Stretch"
                             Click="DiscordPresenceToggleButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -511,16 +525,14 @@
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DiscordPresenceLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DiscordPresenceDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <Grid Grid.Column="2"
                                   Width="46"
@@ -529,6 +541,7 @@
                                 <Border x:Name="DiscordPresenceToggleTrack"
                                         Width="46"
                                         Height="26"
+                                        Background="Transparent"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -545,10 +558,10 @@
 
                     <Button x:Name="DesktopMiniPlayerWindowToggleButton"
                             Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="62"
+                            MinHeight="62"
                             HorizontalAlignment="Stretch"
                             Click="DesktopMiniPlayerWindowToggleButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -564,16 +577,14 @@
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DesktopMiniPlayerWindowLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DesktopMiniPlayerWindowDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <Grid Grid.Column="2"
                                   Width="46"
@@ -582,6 +593,7 @@
                                 <Border x:Name="DesktopMiniPlayerWindowToggleTrack"
                                         Width="46"
                                         Height="26"
+                                        Background="Transparent"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -594,12 +606,14 @@
                                 </Ellipse>
                             </Grid>
                         </Grid>
-                    </Button>                    <Button x:Name="LiveTileToggleButton"
+                    </Button>
+
+                    <Button x:Name="LiveTileToggleButton"
                             Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="62"
+                            MinHeight="62"
                             HorizontalAlignment="Stretch"
                             Click="LiveTileToggleButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -616,18 +630,16 @@
                                         Margin="18,0,12,0">
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="LiveTileLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                           FontSize="16" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           FontSize="16"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="LiveTileDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
-                                          
-                                           Margin="0,2,0,0" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+
+                                           Margin="0,2,0,0"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <Grid Grid.Column="2"
                                   Width="46"
@@ -636,6 +648,7 @@
                                 <Border x:Name="LiveTileToggleTrack"
                                         Width="46"
                                         Height="26"
+                                        Background="Transparent"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -650,12 +663,19 @@
                         </Grid>
                     </Button>
 
+                    <TextBlock x:Uid="Loc_Video_Text"
+                               Foreground="{ThemeResource AppPrimaryTextBrush}"
+                               FontSize="17"
+                               FontFamily="{StaticResource RobotoBoldFont}"
+                               Margin="18,22,18,10"
+                               TextWrapping="Wrap"
+                               TextTrimming="CharacterEllipsis" />
 
                     <Button x:Name="PreferredQualityRow" Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="52"
+                            MinHeight="52"
                             HorizontalAlignment="Stretch"
                             Click="PreferredQualityButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -671,10 +691,9 @@
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
                                        VerticalAlignment="Center"
-                                       Margin="18,0,0,0" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                       Margin="18,0,0,0"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             <StackPanel Grid.Column="2"
                                         Orientation="Horizontal"
                                         HorizontalAlignment="Right"
@@ -683,16 +702,12 @@
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Auto_Text" x:Name="PreferredQualityValueText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="13"
-                                           VerticalAlignment="Center" 
-                                           TextWrapping="NoWrap"
+                                           VerticalAlignment="Center"
+                                           TextWrapping="Wrap"
                                            TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" 
                                            MaxWidth="110" />
-                                <Image local:ThemeAsset.Path="Assets/player/skip.png"
-                                       Width="14"
-                                       Height="14"
-                                       Stretch="Uniform"
-                                       Opacity="0.6"
+                                <local:YouTubeIcon Glyph="ChevronRight" FontSize="22"
+                                       Opacity="0.8"
                                        VerticalAlignment="Center"
                                        Margin="6,0,0,0" />
                             </StackPanel>
@@ -700,10 +715,10 @@
                     </Button>
 
                     <Button x:Name="PreferredShortsQualityRow" Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="52"
+                            MinHeight="52"
                             HorizontalAlignment="Stretch"
                             Click="PreferredShortsQualityButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -719,10 +734,9 @@
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
                                        VerticalAlignment="Center"
-                                       Margin="18,0,0,0" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                       Margin="18,0,0,0"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             <StackPanel Grid.Column="2"
                                         Orientation="Horizontal"
                                         HorizontalAlignment="Right"
@@ -731,16 +745,12 @@
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_Auto_Text" x:Name="PreferredShortsQualityValueText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="13"
-                                           VerticalAlignment="Center" 
-                                           TextWrapping="NoWrap"
+                                           VerticalAlignment="Center"
+                                           TextWrapping="Wrap"
                                            TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" 
                                            MaxWidth="110" />
-                                <Image local:ThemeAsset.Path="Assets/player/skip.png"
-                                       Width="14"
-                                       Height="14"
-                                       Stretch="Uniform"
-                                       Opacity="0.6"
+                                <local:YouTubeIcon Glyph="ChevronRight" FontSize="22"
+                                       Opacity="0.8"
                                        VerticalAlignment="Center"
                                        Margin="6,0,0,0" />
                             </StackPanel>
@@ -749,10 +759,10 @@
 
 
                     <Button x:Name="ThumbnailQualityRow" Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="52"
+                            MinHeight="52"
                             HorizontalAlignment="Stretch"
                             Click="ThumbnailQualityButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -769,10 +779,9 @@
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
                                        VerticalAlignment="Center"
-                                       Margin="18,0,0,0" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                       Margin="18,0,0,0"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             <StackPanel Grid.Column="2"
                                         Orientation="Horizontal"
                                         HorizontalAlignment="Right"
@@ -781,16 +790,12 @@
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ThumbnailQualityValueText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="13"
-                                           VerticalAlignment="Center" 
-                                           TextWrapping="NoWrap"
+                                           VerticalAlignment="Center"
+                                           TextWrapping="Wrap"
                                            TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" 
                                            MaxWidth="110" />
-                                <Image local:ThemeAsset.Path="Assets/player/skip.png"
-                                       Width="14"
-                                       Height="14"
-                                       Stretch="Uniform"
-                                       Opacity="0.6"
+                                <local:YouTubeIcon Glyph="ChevronRight" FontSize="22"
+                                       Opacity="0.8"
                                        VerticalAlignment="Center"
                                        Margin="6,0,0,0" />
                             </StackPanel>
@@ -799,10 +804,10 @@
 
                     <Button x:Name="DownloadFolderButton"
                             Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="62"
+                            MinHeight="62"
                             HorizontalAlignment="Stretch"
                             Click="DownloadFolderButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -815,39 +820,37 @@
                                         VerticalAlignment="Center">
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DownloadFolderLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                           FontSize="16" MaxLines="1"
+                                           FontSize="16"
                                            TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DownloadFolderDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
-                                           FontSize="12" Margin="0,2,0,0" MaxLines="1"
+                                           FontSize="12" Margin="0,2,0,0"
                                            TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <StackPanel Grid.Column="2" Orientation="Horizontal"
                                         VerticalAlignment="Center">
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="DownloadFolderValueText"
-                                           MaxWidth="120" MaxLines="1"
+                                           MaxWidth="120"
                                            TextTrimming="CharacterEllipsis"
                                            FontSize="13"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}" />
-                                <Image local:ThemeAsset.Path="Assets/player/skip.png"
-                                       Width="14" Height="14" Margin="6,0,0,0" Opacity="0.6" />
+                                <local:YouTubeIcon Glyph="ChevronRight" FontSize="22" Margin="6,0,0,0" Opacity="0.8" />
                             </StackPanel>
                         </Grid>
                     </Button>
 
                     <Button x:Name="ClearDownloadedVideosButton"
                             Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="62"
+                            MinHeight="62"
                             HorizontalAlignment="Stretch"
                             Click="ClearDownloadedVideosButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <FontIcon Grid.Column="0"
-                                      Glyph="&#xE74D;"
-                                      FontFamily="Segoe MDL2 Assets"
+                            <local:YouTubeIcon Grid.Column="0"
+                                      Glyph="Delete"
                                       FontSize="22"
                                       Foreground="{ThemeResource AppPrimaryTextBrush}"
                                       VerticalAlignment="Center" />
@@ -857,13 +860,11 @@
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ClearDownloadedVideosLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
-                                           MaxLines="1"
                                            TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ClearDownloadedVideosDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
-                                           MaxLines="1"
                                            TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                         </Grid>
@@ -871,10 +872,10 @@
 
                     <Button x:Name="ChannelIconsToggleButton"
                             Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="62"
+                            MinHeight="62"
                             HorizontalAlignment="Stretch"
                             Click="ChannelIconsToggleButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -893,17 +894,15 @@
                                         Margin="18,0,12,0">
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ChannelIconsLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                           FontSize="16" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           FontSize="16"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ChannelIconsDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
-                                           Margin="0,2,0,0" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           Margin="0,2,0,0"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             </StackPanel>
 
                             <Grid Grid.Column="2"
@@ -913,6 +912,7 @@
                                 <Border x:Name="ChannelIconsToggleTrack"
                                         Width="46"
                                         Height="26"
+                                        Background="{ThemeResource AppMutedTextBrush}"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -932,7 +932,7 @@
                             Height="58"
                             HorizontalAlignment="Stretch"
                             Click="ScrubPreviewToggleButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
@@ -943,17 +943,15 @@
                                         Margin="0,0,12,0">
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_SeekPreview_Text"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                           FontSize="16" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           FontSize="16"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_ShowVideoThumbnailWhileSeeking_Text"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
-                                           Margin="0,2,0,0" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           Margin="0,2,0,0"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             </StackPanel>
 
                             <Grid Grid.Column="1"
@@ -963,6 +961,7 @@
                                 <Border x:Name="ScrubPreviewToggleTrack"
                                         Width="46"
                                         Height="26"
+                                        Background="{ThemeResource AppMutedTextBrush}"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -983,7 +982,7 @@
                             Height="58"
                             HorizontalAlignment="Stretch"
                             Click="SponsorMarkersToggleButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
@@ -995,16 +994,14 @@
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="SponsorMarkersLabelText"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
                                            FontSize="16"
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="SponsorMarkersDescriptionText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
                                            Margin="0,2,0,0"
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             </StackPanel>
 
                             <Grid Grid.Column="1"
@@ -1014,6 +1011,7 @@
                                 <Border x:Name="SponsorMarkersToggleTrack"
                                         Width="46"
                                         Height="26"
+                                        Background="{ThemeResource AppMutedTextBrush}"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -1033,7 +1031,7 @@
                             Height="58"
                             HorizontalAlignment="Stretch"
                             Click="AutoFullscreenLandscapeToggleButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
@@ -1044,17 +1042,15 @@
                                         Margin="0,0,12,0">
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_AutoFullscreenInLandscape_Text"
                                            Foreground="{ThemeResource AppPrimaryTextBrush}"
-                                           FontSize="16" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           FontSize="16"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_ExpandTheVideoWhenThePhoneRotates_Text"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="12"
-                                           Margin="0,2,0,0" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                           Margin="0,2,0,0"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             </StackPanel>
 
                             <Grid Grid.Column="1"
@@ -1064,6 +1060,7 @@
                                 <Border x:Name="AutoFullscreenLandscapeToggleTrack"
                                         Width="46"
                                         Height="26"
+                                        Background="{ThemeResource PrimaryActionBackgroundBrush}"
                                         CornerRadius="13" />
                                 <Ellipse Width="20"
                                          Height="20"
@@ -1081,12 +1078,19 @@
 
 
 
+                    <TextBlock x:Uid="Loc_Notifications_Text"
+                               Foreground="{ThemeResource AppPrimaryTextBrush}"
+                               FontSize="17"
+                               FontFamily="{StaticResource RobotoBoldFont}"
+                               Margin="18,22,18,10"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
 
                     <Button x:Name="NotificationsRow" Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="52"
+                            MinHeight="52"
                             HorizontalAlignment="Stretch"
                             Click="NotificationsButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -1102,10 +1106,9 @@
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
                                        VerticalAlignment="Center"
-                                       Margin="18,0,0,0" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
+                                       Margin="18,0,0,0"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
                             <StackPanel Grid.Column="2"
                                         Orientation="Horizontal"
                                         HorizontalAlignment="Right"
@@ -1114,28 +1117,37 @@
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Uid="Loc_EveryHour_Text" x:Name="NotificationFrequencyValueText"
                                            Foreground="{ThemeResource AppSecondaryTextBrush}"
                                            FontSize="13"
-                                           VerticalAlignment="Center" 
-                                           TextWrapping="NoWrap"
+                                           VerticalAlignment="Center"
+                                           TextWrapping="Wrap"
                                            TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" 
                                            MaxWidth="110" />
-                                <Image local:ThemeAsset.Path="Assets/player/skip.png"
-                                       Width="14"
-                                       Height="14"
-                                       Stretch="Uniform"
-                                       Opacity="0.6"
+                                <local:YouTubeIcon Glyph="ChevronRight" FontSize="22"
+                                       Opacity="0.8"
                                        VerticalAlignment="Center"
                                        Margin="6,0,0,0" />
                             </StackPanel>
                         </Grid>
                     </Button>
 
+                    <TextBlock x:Name="HelpSectionText"
+                               Foreground="{ThemeResource AppPrimaryTextBrush}"
+                               FontFamily="{StaticResource RobotoBoldFont}" FontSize="17"
+                               Margin="18,22,18,10" TextWrapping="Wrap" />
+                    <StackPanel x:Name="HelpLinksPanel" />
+
+                    <TextBlock x:Uid="Loc_About_Text"
+                               Foreground="{ThemeResource AppPrimaryTextBrush}"
+                               FontSize="17"
+                               FontFamily="{StaticResource RobotoBoldFont}"
+                               Margin="18,22,18,10"
+                               TextWrapping="Wrap"
+                               TextTrimming="CharacterEllipsis" />
 
                     <Button x:Name="AboutRow" Style="{StaticResource SettingsIconButtonStyle}"
-                            Height="52"
+                            MinHeight="52"
                             HorizontalAlignment="Stretch"
                             Click="AboutButton_Click">
-                        <Grid Margin="18,0,18,0">
+                        <Grid Margin="18,8,18,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -1151,21 +1163,16 @@
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
                                        VerticalAlignment="Center"
-                                       Margin="18,0,0,0" 
-                                           TextWrapping="NoWrap"
-                                           TextTrimming="CharacterEllipsis"
-                                           MaxLines="1" />
-                            <Image Grid.Column="2"
-                                   local:ThemeAsset.Path="Assets/player/skip.png"
-                                   Width="14"
-                                   Height="14"
-                                   Stretch="Uniform"
-                                   Opacity="0.6"
+                                       Margin="18,0,0,0"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="CharacterEllipsis" />
+                            <local:YouTubeIcon Grid.Column="2"
+                                   Glyph="ChevronRight" FontSize="22"
+                                   Opacity="0.8"
                                    VerticalAlignment="Center"
                                    Margin="6,0,0,0" />
                         </Grid>
                     </Button>
-                    </StackPanel>
                 </StackPanel>
             </ScrollViewer>
 
@@ -1298,7 +1305,7 @@
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontFamily="{StaticResource RobotoMediumFont}"
                                        FontSize="15"
-                                       Margin="0,0,0,12" 
+                                       Margin="0,0,0,12"
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />
@@ -1376,7 +1383,7 @@
                                        Foreground="{ThemeResource AppPrimaryTextBrush}"
                                        FontSize="16"
                                        FontFamily="{StaticResource RobotoMediumFont}"
-                                       Margin="0,0,0,12" 
+                                       Margin="0,0,0,12"
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            MaxLines="1" />

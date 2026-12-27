@@ -9,8 +9,8 @@ namespace YouTube
     public sealed partial class Home
     {
         private const int FeedbackNoticeSeconds = 8;
-        private const string NotInterestedIcon = "\uE733";
-        private const string HideChannelIcon = "\uE8F8";
+        private const string NotInterestedIcon = "NotInterested";
+        private const string HideChannelIcon = "HideChannel";
 
         private DispatcherTimer _feedbackNoticeTimer;
         private VideoCardItem _dismissedCard;
@@ -63,6 +63,7 @@ namespace YouTube
                 {
                     Config.SetHomeVideoDismissed(item.VideoId, true);
                     ShortsShelf.Remove(item);
+                    if (ShortsShelf.Count == 0) ShortsShelf.Visibility = Windows.UI.Xaml.Visibility.Collapsed;
                 }
                 ShowFeedbackNotice(Localization.GetString(sent ? noticeKey : "FeedbackFailed"), false);
             });

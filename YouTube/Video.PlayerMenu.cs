@@ -20,7 +20,7 @@ namespace YouTube
         private const double SlowestSpeed = 0.25;
         private const double FastestSpeed = 2.0;
         private const double SpeedStep = 0.05;
-        private const string LockIcon = "\uE72E";
+        private const string LockIcon = "Lock";
 
         private QualityChoice _qualityChoice;
         private readonly List<KeyValuePair<string, string>> _watchedBefore = new List<KeyValuePair<string, string>>();
@@ -165,9 +165,9 @@ namespace YouTube
             line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            var slower = CreateSheetPill("\uE738", true);
+            var slower = CreateSheetPill("Remove", true);
             slower.Click += (s, e) => slider.Value -= SpeedStep;
-            var faster = CreateSheetPill("\uE710", true);
+            var faster = CreateSheetPill("Add", true);
             faster.Click += (s, e) => slider.Value += SpeedStep;
             Grid.SetColumn(slider, 1);
             Grid.SetColumn(faster, 2);
@@ -206,11 +206,16 @@ namespace YouTube
                 Height = isIcon ? 36 : 32,
                 CornerRadius = new CornerRadius(isIcon ? 18 : 16),
                 Background = App.GetThemeBrush("AppInputBrush"),
-                Child = new TextBlock
+                Child = isIcon ? (UIElement)new YouTubeIcon
+                {
+                    Glyph = text,
+                    FontSize = 18,
+                    Foreground = App.GetThemeBrush("AppPrimaryTextBrush")
+                } : new TextBlock
                 {
                     Text = text,
-                    FontSize = isIcon ? 16 : 12,
-                    FontFamily = isIcon ? new FontFamily("Segoe MDL2 Assets") : AppFonts.Medium,
+                    FontSize = 12,
+                    FontFamily = AppFonts.Medium,
                     HorizontalAlignment = HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Center,
                     Foreground = App.GetThemeBrush("AppPrimaryTextBrush")
@@ -280,9 +285,9 @@ namespace YouTube
             var line = new Grid { Margin = new Thickness(16, 8, 16, 16) };
             for (var i = 0; i < 3; i++)
                 line.ColumnDefinitions.Add(new ColumnDefinition { Width = i == 1 ? new GridLength(1, GridUnitType.Star) : GridLength.Auto });
-            var later = CreateSheetPill("\uE738", true);
+            var later = CreateSheetPill("Remove", true);
             later.Click += (s, e) => { CustomVideoPlayer.AdjustSubtitleOffset(-250); value.Text = CustomVideoPlayer.SubtitleOffsetDisplayText; };
-            var earlier = CreateSheetPill("\uE710", true);
+            var earlier = CreateSheetPill("Add", true);
             earlier.Click += (s, e) => { CustomVideoPlayer.AdjustSubtitleOffset(250); value.Text = CustomVideoPlayer.SubtitleOffsetDisplayText; };
             Grid.SetColumn(value, 1);
             Grid.SetColumn(earlier, 2);
@@ -317,12 +322,12 @@ namespace YouTube
         {
             var sheet = new ActionSheet();
             if (!IsLivePage)
-                sheet.AddToggle("\uE8ED", Text("RepeatMode"), CustomVideoPlayer.IsRepeating,
+                sheet.AddToggle("Repeat", Text("RepeatMode"), CustomVideoPlayer.IsRepeating,
                     on => CustomVideoPlayer.IsRepeating = on);
-            sheet.AddToggle("\uE706", Text("VideoAmbientEffect"), VideoAmbientEffectController.IsEnabled(),
+            sheet.AddToggle("Ambient", Text("VideoAmbientEffect"), VideoAmbientEffectController.IsEnabled(),
                 VideoAmbientEffectController.SetEnabled);
             if (!IsLivePage && !_offlineMode)
-                sheet.AddToggle("\uE767", Text("StableVolume"), IsStableVolumeEnabled(), on => ToggleStableVolume());
+                sheet.AddToggle("Volume", Text("StableVolume"), IsStableVolumeEnabled(), on => ToggleStableVolume());
             sheet.Add("Assets/theme.png", Text("SleepTimer"), ShowSleepTimerMenu, GetSleepTimerText());
             sheet.Show();
         }

@@ -92,14 +92,17 @@ namespace YouTube
         {
             if (TimelinePanel == null || QuickActionsPanel == null) return;
             var edge = _compactControls && !_isFullscreen;
-            TimelinePanel.Margin = edge ? new Thickness(0, 0, 0, -9) : new Thickness(12, 0, 12, _isFullscreen ? 58 : 4);
+            var timelineBottom = edge ? -9 : _isFullscreen ? 66 : 4;
+            TimelinePanel.Margin = new Thickness(edge ? 0 : 12, 0, edge ? 0 : 12, timelineBottom);
             BottomControlsPanel.Margin = edge ? new Thickness(0)
-                : new Thickness(6, 0, 6, _isFullscreen ? 68 : 14);
+                : new Thickness(6, 0, 6, _isFullscreen ? 76 : 14);
             QuickActionsPanel.Visibility = _isFullscreen ? Visibility.Visible : Visibility.Collapsed;
             PreviousButton.Margin = new Thickness(0, 0, _isFullscreen ? 256 : 224, 0);
             NextButton.Margin = new Thickness(_isFullscreen ? 256 : 224, 0, 0, 0);
-            MinimizeButton.Margin = new Thickness(_isFullscreen ? 6 : 0, _isFullscreen ? 3 : 0, 0, 0);
-            ScrubPreviewPanel.Margin = new Thickness(0, 0, 0, _isFullscreen ? 92 : edge ? 22 : 34);
+            PlayPauseButton.Width = PlayPauseButton.Height = ReplayButton.Width = ReplayButton.Height = _isFullscreen ? 80 : 64;
+            PlayPauseIcon.Width = PlayPauseIcon.Height = ReplayIcon.Width = ReplayIcon.Height = _isFullscreen ? 56 : 44;
+            PreviousButton.Width = PreviousButton.Height = NextButton.Width = NextButton.Height = _isFullscreen ? 56 : 48;
+            ScrubPreviewPanel.Margin = new Thickness(0, 0, 0, _isFullscreen ? 100 : edge ? 22 : 34);
             TimelinePanel.Opacity = edge || _controlsVisible ? 1 : 0;
             ProgressSlider.Opacity = _controlsVisible ? 1 : 0;
             if (_isFullscreen) ShowMoreVideosPicture();

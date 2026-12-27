@@ -244,7 +244,7 @@ namespace YouTube
             var row = ((FrameworkElement)sender).DataContext as SearchRow;
             if (row == null || !row.IsHistory) return;
             e.Handled = true;
-            new ActionSheet().AddTitle(row.Text).Add("\uE74D", Localization.GetString("RemoveFromSearchHistory"), () =>
+            new ActionSheet().AddTitle(row.Text).Add("Delete", Localization.GetString("RemoveFromSearchHistory"), () =>
             {
                 _searchHistory.RemoveAll(x => x.SearchText == row.Text);
                 SaveSearchHistory();

@@ -230,10 +230,9 @@ namespace YouTube
             Grid.SetColumn(text, 0);
             grid.Children.Add(text);
 
-            var check = new FontIcon
+            var check = new YouTubeIcon
             {
-                Glyph = "\uE73E",
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                Glyph = "Check",
                 FontSize = 18,
                 Foreground = new SolidColorBrush(App.GetThemeColor("AppPrimaryTextBrush", Colors.White)),
                 Visibility = isSelected ? Visibility.Visible : Visibility.Collapsed,
@@ -268,7 +267,7 @@ namespace YouTube
             // Recreate this page so x:Uid resources are applied with the new language immediately.
             if (Frame != null)
             {
-                Frame.Navigate(typeof(Settings), _group, new SuppressNavigationTransitionInfo());
+                Frame.Navigate(typeof(Settings), null, new SuppressNavigationTransitionInfo());
                 if (Frame.BackStack.Count > 0)
                     Frame.BackStack.RemoveAt(Frame.BackStack.Count - 1);
             }
@@ -276,6 +275,7 @@ namespace YouTube
 
         private void UpdateAppearanceTexts()
         {
+            AppearanceSectionText.Text = Localization.GetString("Appearance");
             if (ThemeLabelText != null)
                 ThemeLabelText.Text = Localization.GetString("Theme");
             if (ThemeSheetTitleText != null)
@@ -470,10 +470,9 @@ namespace YouTube
             };
             grid.Children.Add(text);
 
-            var check = new FontIcon
+            var check = new YouTubeIcon
             {
-                Glyph = "\uE73E",
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                Glyph = "Check",
                 FontSize = 18,
                 Foreground = new SolidColorBrush(App.GetThemeColor("AppPrimaryTextBrush", Colors.White)),
                 Visibility = isSelected ? Visibility.Visible : Visibility.Collapsed,
@@ -506,7 +505,7 @@ namespace YouTube
             // Recreate the page so every code-created brush is rebuilt for the selected theme.
             if (Frame != null)
             {
-                Frame.Navigate(typeof(Settings), _group, new SuppressNavigationTransitionInfo());
+                Frame.Navigate(typeof(Settings), null, new SuppressNavigationTransitionInfo());
                 if (Frame.BackStack.Count > 0)
                     Frame.BackStack.RemoveAt(Frame.BackStack.Count - 1);
             }
@@ -1372,10 +1371,9 @@ namespace YouTube
                     };
                     grid.Children.Add(text);
 
-                    var check = new FontIcon
+                    var check = new YouTubeIcon
                     {
-                        Glyph = "\uE73E",
-                        FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                        Glyph = "Check",
                         FontSize = 18,
                         Foreground = new SolidColorBrush(App.GetThemeColor("AppPrimaryTextBrush", Colors.White)),
                         Visibility = string.Equals(currentThumbnailQuality, option.Key, StringComparison.OrdinalIgnoreCase)
@@ -1431,10 +1429,9 @@ namespace YouTube
                 Grid.SetColumn(text, 0);
                 grid.Children.Add(text);
 
-                var check = new FontIcon
+                var check = new YouTubeIcon
                 {
-                    Glyph = "\uE73E",
-                    FontFamily = new Windows.UI.Xaml.Media.FontFamily("Segoe MDL2 Assets"),
+                    Glyph = "Check",
                     FontSize = 18,
                     Foreground = new Windows.UI.Xaml.Media.SolidColorBrush(App.GetThemeColor("AppPrimaryTextBrush", Windows.UI.Colors.White)),
                     Visibility = string.Equals(current, quality, StringComparison.OrdinalIgnoreCase)
@@ -1597,10 +1594,9 @@ namespace YouTube
                 Grid.SetColumn(text, 0);
                 grid.Children.Add(text);
 
-                var check = new FontIcon
+                var check = new YouTubeIcon
                 {
-                    Glyph = "",
-                    FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                    Glyph = "Check",
                     FontSize = 18,
                     Foreground = new SolidColorBrush(App.GetThemeColor("AppPrimaryTextBrush", Colors.White)),
                     Visibility = current == option.Minutes ? Visibility.Visible : Visibility.Collapsed,

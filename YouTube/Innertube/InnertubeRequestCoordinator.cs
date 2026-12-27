@@ -90,6 +90,19 @@ namespace YouTube.Innertube
             }
         }
 
+        internal static void TrimMemory()
+        {
+            lock (Gate)
+            {
+                // Keep sharing requests already in flight; dropping them would start duplicate
+                // downloads at exactly the time the app needs to reduce its memory use.
+                var completed = new List<string>();
+                foreach (var pair in Entries)
+                    if (pair.Value.Request.IsCompleted) completed.Add(pair.Key);
+                foreach (var key in completed) Entries.Remove(key);
+            }
+        }
+
         private static async Task<JsonResponse> FetchAndParseAsync(
             string key,
             Func<Task<string>> requestFactory)

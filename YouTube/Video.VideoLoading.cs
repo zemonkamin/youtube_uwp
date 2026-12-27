@@ -40,6 +40,7 @@ namespace YouTube
             Task<InnertubeRequestCoordinator.JsonResponse> playerTask = null;
             Task warmupAndroidPlayerTask = null;
             Task sideDataTask = null;
+            var commentsGeneration = -1;
 
             try
             {
@@ -47,6 +48,7 @@ namespace YouTube
 
                 SetSkeletonVisibility(true);
                 ResetSecondaryContentForFastLoad();
+                commentsGeneration = _commentsLoadGeneration;
                 CustomVideoPlayer.HideUnavailable();
                 _currentChannelThumbnailUrl = string.Empty;
                 if (ChannelImage != null) ChannelImage.ImageSource = null;
@@ -94,6 +96,9 @@ namespace YouTube
                 // Again here: a page which is just coming back to the screen ignores the first call.
                 ScrollVideoPageToTop();
                 SetSkeletonVisibility(false);
+                // Observe actual playback before binding: source recovery can finish after
+                // the first bind attempt has returned or failed.
+                var historyTask = ReportWatchHistoryAsync(videoId);
                 var playerReady = new TaskCompletionSource<bool>();
                 sideDataTask = LoadSideDataAsync(videoId, playerReady.Task);
 
@@ -118,9 +123,6 @@ namespace YouTube
                     ? null
                     : WarmUpAndroidPlayerAsync(videoId);
 
-                // Start watch-history sampling; it reports only once playback advances.
-                var historyTask = ReportWatchHistoryAsync(videoId);
-
                 await ObserveBackgroundTaskAsync(sideDataTask, "side video data");
                 await ObserveBackgroundTaskAsync(warmupAndroidPlayerTask, "Android player warmup");
 
@@ -136,6 +138,8 @@ namespace YouTube
                     CustomVideoPlayer.ShowUnavailable(ReadUnavailableReason(_lastPlayerJson));
                 await ObserveBackgroundTaskAsync(sideDataTask, "side video data after main load failure");
                 await ObserveBackgroundTaskAsync(warmupAndroidPlayerTask, "Android player warmup after main load failure");
+                if (IsStillCurrentVideo(videoId) && commentsGeneration == _commentsLoadGeneration && sideDataTask == null)
+                    FailCommentsLoading();
             }
         }
 
@@ -150,8 +154,19 @@ namespace YouTube
         // part of the screen waits only for the one it needs.
         private async Task LoadSideDataAsync(string videoId, Task playerReady)
         {
-            var next = await StartWatchNextAsync(videoId, currentPlaylistId);
-            if (!IsStillCurrentVideo(videoId))
+            var commentsGeneration = _commentsLoadGeneration;
+            WatchNextRequest next;
+            try
+            {
+                next = await StartWatchNextAsync(videoId, currentPlaylistId);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("[Video] Watch page failed: " + ex.Message);
+                if (IsStillCurrentVideo(videoId) && commentsGeneration == _commentsLoadGeneration) FailCommentsLoading();
+                return;
+            }
+            if (!IsStillCurrentVideo(videoId) || commentsGeneration != _commentsLoadGeneration)
             {
                 return;
             }
@@ -263,10 +278,16 @@ namespace YouTube
 
         private async Task ApplyCommentsWhenReadyAsync(string videoId, Task<List<CommentItem>> commentsTask)
         {
-            var comments = await commentsTask;
-            if (IsStillCurrentVideo(videoId))
+            var generation = _commentsLoadGeneration;
+            try
             {
-                ApplyComments(comments);
+                var comments = await commentsTask;
+                if (IsStillCurrentVideo(videoId) && generation == _commentsLoadGeneration) ApplyComments(comments);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("[Video] Comments failed: " + ex.Message);
+                if (IsStillCurrentVideo(videoId) && generation == _commentsLoadGeneration) FailCommentsLoading();
             }
         }
 
@@ -402,10 +423,14 @@ namespace YouTube
             {
                 SkeletonLoader.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
             }
+            if (!visible) UpdateLandscapeDetailsVisibility(IsCurrentViewPortrait());
         }
 
         private void ResetSecondaryContentForFastLoad()
         {
+            _commentsLoadGeneration++;
+            _commentsLoading = true;
+            _commentsLoadFailed = false;
             ClearDislikeCount();
             ResetCompactMetadata();
             ResetLivePage();
@@ -441,6 +466,7 @@ namespace YouTube
                 RelatedVideosLoadingRingVertical.IsActive = false;
                 RelatedVideosLoadingRingVertical.Visibility = Visibility.Collapsed;
             }
+            UpdateLandscapeDetailsVisibility(IsCurrentViewPortrait());
         }
 
         private void UpdateSystemMediaMetadataForCurrentVideo()
@@ -789,6 +815,8 @@ namespace YouTube
 
         private void ShowCommentsOnPage()
         {
+            _commentsLoading = false;
+            _commentsLoadFailed = false;
             if (LandscapeCommentComposer != null) LandscapeCommentComposer.Refresh();
             if (SheetCommentComposer != null) SheetCommentComposer.Refresh();
             UpdateLandscapeDetailsVisibility(IsCurrentViewPortrait());

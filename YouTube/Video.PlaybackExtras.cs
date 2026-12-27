@@ -159,10 +159,9 @@ namespace YouTube
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
             if (!string.IsNullOrEmpty(glyph))
-                grid.Children.Add(new FontIcon
+                grid.Children.Add(new YouTubeIcon
                 {
                     Glyph = glyph,
-                    FontFamily = new FontFamily("Segoe MDL2 Assets"),
                     FontSize = 20,
                     Width = 24,
                     Height = 24,
@@ -196,8 +195,8 @@ namespace YouTube
 
             if (opensPage)
             {
-                var arrow = new Image { Width = 16, Height = 16, Margin = new Thickness(14, 0, 0, 0), Opacity = 0.6 };
-                App.SetThemeImageSource(arrow, "Assets/player/skip.png");
+                var arrow = new YouTubeIcon { Glyph = "ChevronRight", FontSize = 22,
+                    Foreground = App.GetThemeBrush("AppSecondaryTextBrush"), Margin = new Thickness(14, 0, 0, 0) };
                 Grid.SetColumn(arrow, 3);
                 grid.Children.Add(arrow);
             }

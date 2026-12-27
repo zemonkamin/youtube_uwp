@@ -170,7 +170,7 @@
                           IsItemClickEnabled="True"
                           ItemClick="TrendingItem_Click">
                     <ListView.ItemContainerStyle>
-                        <Style TargetType="ListViewItem">
+                        <Style TargetType="ListViewItem" BasedOn="{StaticResource NoPressListItemStyle}">
                             <Setter Property="FontFamily" Value="{StaticResource RobotoFont}"/>
                             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                             <Setter Property="Padding" Value="0"/>
@@ -184,8 +184,7 @@
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <FontIcon Glyph="&#xE721;"
-                                         FontFamily="Segoe MDL2 Assets"
+                                <local:YouTubeIcon Glyph="Search"
                                          FontSize="16"
                                          Foreground="{ThemeResource AppSecondaryTextBrush}"
                                          VerticalAlignment="Center"/>
@@ -298,9 +297,9 @@
                     <Button Grid.Column="2"
                             Background="Transparent"
                             Foreground="{ThemeResource AppPrimaryTextBrush}"
-                            FontFamily="Segoe MDL2 Assets"
-                            Content="&#xE711;"
-                            Click="AccountHintDismiss_Click" />
+                            Click="AccountHintDismiss_Click" >
+                        <local:YouTubeIcon Glyph="Close" FontSize="18" />
+                    </Button>
                 </Grid>
                 <!-- The first cards and the posts are the header of the list and not its neighbours: the
                      panel ignores the height of what is above it, and then leaves out cards that
@@ -320,7 +319,7 @@
                     </ItemsControl.Template>
                     <ItemsControl.Tag>
                         <StackPanel>
-                            <local:ShortsGrid x:Name="ShortsShelf" Visibility="Collapsed" Margin="12,4,12,24" />
+                            <local:ShortsGrid x:Name="ShortsShelf" IsShelf="True" Visibility="Collapsed" Margin="12,4,12,24" />
                             <ItemsControl x:Name="RecommendationsTopList"
                                           Background="{ThemeResource AppBackgroundBrush}"
                                           HorizontalAlignment="Stretch"
@@ -355,7 +354,7 @@
                                         </ItemsPanelTemplate>
                                     </ListView.ItemsPanel>
                                     <ListView.ItemContainerStyle>
-                                        <Style TargetType="ListViewItem">
+                                        <Style TargetType="ListViewItem" BasedOn="{StaticResource NoPressListItemStyle}">
                                             <Setter Property="FontFamily" Value="{StaticResource RobotoFont}"/>
                                             <Setter Property="Padding" Value="0" />
                                             <Setter Property="Margin" Value="0,0,10,0" />

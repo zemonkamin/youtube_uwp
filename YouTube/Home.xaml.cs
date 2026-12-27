@@ -964,12 +964,6 @@ namespace YouTube
                 .Take(LiveTileRecommendationCount)
                 .ToList();
 
-            // Files, XML and the tile service: nothing here needs the page.
-            await Task.Run(() => UpdateLiveTileAsync(sourceItems, updateVersion));
-        }
-
-        private async Task UpdateLiveTileAsync(List<VideoCardItem> sourceItems, int updateVersion)
-        {
             var tileItems = new List<LiveTileRecommendationItem>();
             foreach (var video in sourceItems)
             {

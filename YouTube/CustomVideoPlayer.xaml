@@ -7,8 +7,9 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
     Background="Transparent">
-    
+
     <UserControl.Resources>
+        <SolidColorBrush x:Key="PlayerControlBackgroundBrush" Color="#4D000000" />
         <Style x:Key="CircularButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderBrush" Value="Transparent" />
@@ -24,9 +25,9 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        
+
         <Style x:Key="ControlButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="#66000000" />
+            <Setter Property="Background" Value="{StaticResource PlayerControlBackgroundBrush}" />
             <Setter Property="BorderBrush" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Template">
@@ -40,7 +41,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        
+
         <!-- Custom Slider Style -->
         <Style x:Key="CustomSliderStyle" TargetType="Slider">
             <Setter Property="Background" Value="#666666"/>
@@ -134,7 +135,101 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        
+
+        <!-- Original 14393 live-stream track and thumb. -->
+        <Style x:Key="LiveSliderStyle" TargetType="Slider">
+            <Setter Property="Background" Value="#666666"/>
+            <Setter Property="Foreground" Value="#f03"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid Margin="{TemplateBinding Padding}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Grid x:Name="SliderContainer" Grid.Row="1">
+                                <Grid x:Name="HorizontalTemplate" MinHeight="20">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Passive rounded base. This fills tiny transparent corners, but it is not used by Slider logic. -->
+                                    <Rectangle Fill="{TemplateBinding Background}"
+                                               Height="4"
+                                               Grid.Row="1"
+                                               Grid.Column="0"
+                                               Grid.ColumnSpan="3"
+                                               HorizontalAlignment="Stretch"
+                                               RadiusX="2"
+                                               RadiusY="2"
+                                               IsHitTestVisible="False"/>
+
+                                    <!-- Required Slider part: keep it in column 2 so the thumb/value calculation continues to work. -->
+                                    <Rectangle x:Name="HorizontalTrackRect"
+                                               Fill="{TemplateBinding Background}"
+                                               Height="4"
+                                               Grid.Row="1"
+                                               Grid.Column="2"
+                                               HorizontalAlignment="Stretch"
+                                               RadiusX="2"
+                                               RadiusY="2"/>
+
+                                    <!-- Required Slider part: keep it as a Rectangle in column 0. Do not span into the thumb column. -->
+                                    <Rectangle x:Name="HorizontalDecreaseRect"
+                                               Fill="{TemplateBinding Foreground}"
+                                               Height="4"
+                                               Grid.Row="1"
+                                               Grid.Column="0"
+                                               HorizontalAlignment="Stretch"
+                                               RadiusX="2"
+                                               RadiusY="2"/>
+
+                                    <!-- Visual bridges under the thumb. They remove the rounded-corner gap without changing Slider layout. -->
+                                    <Rectangle Fill="{TemplateBinding Foreground}"
+                                               Height="4"
+                                               Width="8"
+                                               Grid.Row="1"
+                                               Grid.Column="1"
+                                               HorizontalAlignment="Left"
+                                               IsHitTestVisible="False"/>
+                                    <Rectangle Fill="{TemplateBinding Background}"
+                                               Height="4"
+                                               Width="8"
+                                               Grid.Row="1"
+                                               Grid.Column="1"
+                                               HorizontalAlignment="Right"
+                                               IsHitTestVisible="False"/>
+
+                                    <!-- Thumb (red circle) -->
+                                    <Thumb x:Name="HorizontalThumb"
+                                           Grid.Row="0"
+                                           Grid.RowSpan="3"
+                                           Grid.Column="1"
+                                           Height="16"
+                                           Width="16"
+                                           AutomationProperties.AccessibilityView="Raw">
+                                        <Thumb.Template>
+                                            <ControlTemplate>
+                                                <Ellipse Fill="#f03" Width="16" Height="16"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <!-- Custom Thumb Style -->
         <Style x:Key="SliderThumbStyle" TargetType="Thumb">
             <Setter Property="Background" Value="#FF0000"/>
@@ -176,7 +271,7 @@
               IsHitTestVisible="False" />
 
         <!-- MediaPlayerElement -->
-        <MediaPlayerElement x:Name="MediaPlayer" 
+        <MediaPlayerElement x:Name="MediaPlayer"
                            AreTransportControlsEnabled="False"
                            Background="Transparent"
                            DoubleTapped="MediaPlayer_DoubleTapped"
@@ -220,7 +315,7 @@
                            Width="0"
                            Height="0"
                            Opacity="0" />
-        
+
         <!-- YouTube's end screen: placed over the picture, below the controls. -->
         <Canvas x:Name="EndScreenLayer" Visibility="Collapsed"/>
 
@@ -263,39 +358,62 @@
                 </StackPanel>
             </Border>
         </Grid>
-        
+
         <!-- Overlay controls -->
         <Grid x:Name="ControlsOverlay" Background="Transparent" DoubleTapped="MediaPlayer_DoubleTapped">
             <!-- Everything that fades as one: the veil over the video, the buttons and the names. -->
             <Grid x:Name="ControlsLayer">
                 <Border Background="#73000000" IsHitTestVisible="False"/>
 
-                <StackPanel x:Name="FullscreenTitlePanel"
-                            HorizontalAlignment="Left"
-                            VerticalAlignment="Top"
-                            Margin="56,10,220,0"
-                            Visibility="Collapsed"
-                            IsHitTestVisible="False">
-                    <TextBlock x:Name="FullscreenTitleText"
-                               Foreground="White"
-                               FontSize="16"
-                               FontFamily="{StaticResource RobotoBoldFont}"
-                               TextWrapping="NoWrap"
-                               TextTrimming="CharacterEllipsis" />
-                    <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="FullscreenAuthorText"
-                               Foreground="#CCCCCC"
-                               FontSize="12"
-                               Margin="0,2,0,0"
-                               TextWrapping="NoWrap"
-                               TextTrimming="CharacterEllipsis" />
-                </StackPanel>
+                <!-- One row centers the collapse control against both text lines.
+                     Its outer padding is equal at the top and left edge. -->
+                <Grid x:Name="PlayerHeader" VerticalAlignment="Top" Margin="6,6,220,0" MinHeight="44">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="44"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel x:Name="FullscreenTitlePanel" Grid.Column="2"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Center"
+                                Visibility="Collapsed"
+                                IsHitTestVisible="False">
+                        <TextBlock x:Name="FullscreenTitleText"
+                                   Foreground="White"
+                                   FontSize="16"
+                                   LineHeight="24" LineStackingStrategy="BlockLineHeight"
+                                   FontFamily="{StaticResource RobotoBoldFont}"
+                                   TextWrapping="NoWrap"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="FullscreenAuthorText"
+                                   Foreground="#CCCCCC"
+                                   FontSize="12"
+                                   LineHeight="18" LineStackingStrategy="BlockLineHeight"
+                                   Margin="0,2,0,0"
+                                   TextWrapping="NoWrap"
+                                   TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
 
-                <!-- Minimizes to the mini player; leaves the full screen first. -->
-                <Button x:Name="MinimizeButton" Click="MinimizeButton_Click"
-                        PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0"
-                        HorizontalAlignment="Left" VerticalAlignment="Top" Width="48" Height="48">
-                    <Image local:ThemeAsset.Path="Assets/Dark/player/down_arrow.png" Width="16" Height="16"/>
-                </Button>
+                    <!-- Minimizes to the mini player; leaves the full screen first. -->
+                    <Button x:Name="MinimizeButton"
+                            Click="MinimizeButton_Click"
+                            PointerPressed="ControlButton_PointerPressed"
+                            Style="{StaticResource ControlButtonStyle}"
+                            Background="#66000000"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Width="44"
+                            Height="44"
+                            Margin="0"
+                            Opacity="0.8"
+                            IsDoubleTapEnabled="False">
+                        <Button.Content>
+                            <Image local:ThemeAsset.Path="Assets/Dark/player/down_arrow.png"
+                                   Width="20"
+                                   Height="20"/>
+                        </Button.Content>
+                    </Button>
+                </Grid>
 
                 <StackPanel x:Name="TopActionsPanel" Orientation="Horizontal"
                             HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,0,0">
@@ -334,16 +452,35 @@
 
                 <Button x:Name="PreviousButton" Click="PreviousButton_Click"
                         PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}"
-                        Background="#4D000000" IsDoubleTapEnabled="False"
-                        HorizontalAlignment="Center" VerticalAlignment="Center" Width="40" Height="40" Margin="0,0,224,0">
-                    <Path Data="M 0,0 L 2.2,0 L 2.2,16 L 0,16 Z M 17.5,0.5 L 17.5,15.5 L 4.5,8 Z" Fill="White" Width="18" Height="16"/>
+                        IsDoubleTapEnabled="False"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" Width="48" Height="48" Margin="0,0,224,0">
+                    <Image local:ThemeAsset.Path="Assets/Dark/player/previous.png" Width="24" Height="24"/>
                 </Button>
                 <Button x:Name="NextButton" Click="NextButton_Click"
                         PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}"
-                        Background="#4D000000" IsDoubleTapEnabled="False"
-                        HorizontalAlignment="Center" VerticalAlignment="Center" Width="40" Height="40" Margin="224,0,0,0">
-                    <Path Data="M 0,0.5 L 13,8 L 0,15.5 Z M 15.3,0 L 17.5,0 L 17.5,16 L 15.3,16 Z" Fill="White" Width="18" Height="16"/>
+                        IsDoubleTapEnabled="False"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" Width="48" Height="48" Margin="224,0,0,0">
+                    <Image local:ThemeAsset.Path="Assets/Dark/player/next.png" Width="24" Height="24"/>
                 </Button>
+
+                <!-- Preserve the original seek bounds. Buttons above this layer own their
+                     touches, so the seek surface cannot intercept the screen-mode buttons. -->
+                <Grid x:Name="TimelineInputPanel" Height="20" VerticalAlignment="Bottom"
+                      Margin="{Binding Margin, ElementName=TimelinePanel}">
+                    <Border x:Name="ProgressSliderHitArea"
+                            Background="Transparent"
+                            Margin="0,-16,0,0"
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Stretch"
+                            Tapped="ProgressSliderTrack_Tapped"
+                            PointerEntered="ProgressHitArea_PointerEntered"
+                            PointerExited="ProgressHitArea_PointerExited"
+                            PointerPressed="ProgressSlider_PointerPressed"
+                            PointerMoved="ProgressSlider_PointerMoved"
+                            PointerReleased="ProgressSlider_PointerReleased"
+                            PointerCanceled="ProgressSlider_PointerCanceled"
+                            PointerCaptureLost="ProgressSlider_PointerCaptureLost"/>
+                </Grid>
 
                 <!-- Time, chapter and full screen -->
                 <Grid x:Name="BottomControlsPanel" VerticalAlignment="Bottom" Height="56">
@@ -383,12 +520,17 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock FontFamily="{StaticResource RobotoFont}" x:Name="ChapterTitleText" Foreground="White" FontSize="14" VerticalAlignment="Center"
                                            TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
-                                <Path Grid.Column="1" Data="M 0.7,0.7 L 5,5 L 0.7,9.3" Stroke="White" StrokeThickness="1.4"
-                                      Width="6" Height="10" Margin="14,1,0,0" VerticalAlignment="Center"/>
+                                <Image Grid.Column="1" local:ThemeAsset.Path="Assets/Dark/chevron_right.png"
+                                       Width="10" Height="14" Margin="12,1,0,0" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>
                     </Button>
-                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Grid x:Name="ScreenModeControlsHost" Grid.Column="2" VerticalAlignment="Center" Background="Transparent">
+                        <!-- Align the 40 px pill's bottom with the 24 px time pill. -->
+                        <Grid.RenderTransform><TranslateTransform Y="-8"/></Grid.RenderTransform>
+                        <Border x:Name="ScreenModeControlsBackground" Height="40" CornerRadius="20" Margin="4,0"
+                                Background="{StaticResource PlayerControlBackgroundBrush}" IsHitTestVisible="False" />
+                        <StackPanel Orientation="Horizontal">
                         <Button x:Name="DesktopMiniPlayerButton" Visibility="Collapsed" Click="DesktopMiniPlayerButton_Click"
                                 PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0"
                                 Width="48" Height="48">
@@ -396,36 +538,48 @@
                         </Button>
                         <Button x:Name="FullscreenButton" Click="FullscreenButton_Click"
                                 PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0"
-                                Width="52" Height="48">
-                            <Image x:Name="FullscreenIcon" local:ThemeAsset.Path="Assets/Dark/player/fullscreen.png" Width="28" Height="28"/>
+                                Width="48" Height="48">
+                            <Image x:Name="FullscreenIcon" local:ThemeAsset.Path="Assets/Dark/player/fullscreen.png" Width="24" Height="24"/>
                         </Button>
-                    </StackPanel>
+                        </StackPanel>
+                    </Grid>
                 </Grid>
 
                 <!-- Full screen only: what the page offers under the video, and the related videos. -->
-                <Grid x:Name="QuickActionsPanel" VerticalAlignment="Bottom" Height="48" Margin="12,0,12,8" Visibility="Collapsed">
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                        <Button x:Name="QuickLikeButton" Tag="like" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
-                            <Image x:Name="QuickLikeIcon" Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/player/like.png"/>
-                        </Button>
-                        <Button x:Name="QuickDislikeButton" Tag="dislike" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
-                            <Image x:Name="QuickDislikeIcon" Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/player/dislike.png"/>
-                        </Button>
-                        <Button x:Name="QuickCommentsButton" Tag="comments" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
-                            <Image Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/player/comments.png"/>
-                        </Button>
-                        <Button x:Name="QuickSaveButton" Tag="save" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
-                            <Image Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/save.png"/>
-                        </Button>
-                        <Button x:Name="QuickShareButton" Tag="share" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
-                            <Image Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/player/send.png"/>
-                        </Button>
-                        <Button x:Name="QuickMoreButton" Tag="more" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
-                            <FontIcon Glyph="&#xE712;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="White"/>
-                        </Button>
-                    </StackPanel>
-                    <Button x:Name="MoreVideosButton" Click="MoreVideosButton_Click" HorizontalAlignment="Right" VerticalAlignment="Center"
+                <Grid x:Name="QuickActionsPanel" VerticalAlignment="Bottom" Height="56" Margin="12,0,12,8" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <!-- Scale both dimensions to the 48 px height of the related-videos pill. -->
+                    <Viewbox Height="48" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Border Background="{StaticResource PlayerControlBackgroundBrush}" CornerRadius="28" Padding="8,4" Height="56">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                            <Button x:Name="QuickLikeButton" Tag="like" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
+                                <Image x:Name="QuickLikeIcon" Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/player/like.png"/>
+                            </Button>
+                            <Button x:Name="QuickDislikeButton" Tag="dislike" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
+                                <Image x:Name="QuickDislikeIcon" Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/player/dislike.png"/>
+                            </Button>
+                            <Button x:Name="QuickCommentsButton" Tag="comments" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
+                                <Image Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/player/comments.png"/>
+                            </Button>
+                            <Button x:Name="QuickSaveButton" Tag="save" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
+                                <Image Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/save.png"/>
+                            </Button>
+                            <Button x:Name="QuickShareButton" Tag="share" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
+                                <Image Width="25" Height="25" local:ThemeAsset.Path="Assets/Dark/player/send.png"/>
+                            </Button>
+                            <Button x:Name="QuickMoreButton" Tag="more" Click="QuickAction_Click" PointerPressed="ControlButton_PointerPressed" Style="{StaticResource ControlButtonStyle}" Background="Transparent" IsDoubleTapEnabled="False" Margin="0" Width="48" Height="48">
+                                <local:YouTubeIcon Glyph="More" FontSize="30" Foreground="White" RequestedTheme="Dark"/>
+                            </Button>
+                        </StackPanel>
+                        </Border>
+                    </Viewbox>
+                    <Button x:Name="MoreVideosButton" Grid.Column="2" Click="MoreVideosButton_Click" HorizontalAlignment="Right" VerticalAlignment="Center"
                             PointerPressed="ControlButton_PointerPressed" Style="{StaticResource EndScreenElementStyle}" IsDoubleTapEnabled="False">
+                        <Border Background="{StaticResource PlayerControlBackgroundBrush}" CornerRadius="28" Padding="12,8">
                         <StackPanel Orientation="Horizontal" Background="Transparent">
                             <TextBlock x:Name="MoreVideosText" Foreground="White" FontSize="14" VerticalAlignment="Center"
                                        FontFamily="{StaticResource RobotoMediumFont}"/>
@@ -435,6 +589,7 @@
                                 </Border.Background>
                             </Border>
                         </StackPanel>
+                        </Border>
                     </Button>
                 </Grid>
             </Grid>
@@ -458,7 +613,7 @@
                                    Margin="0,0,10,0"
                                    TextWrapping="NoWrap"
                                    TextTrimming="CharacterEllipsis"/>
-                        <FontIcon Glyph="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="White"/>
+                        <local:YouTubeIcon Glyph="Info" FontSize="16" Foreground="White" RequestedTheme="Dark"/>
                     </StackPanel>
                 </Border>
             </Button>
@@ -469,35 +624,33 @@
                     Style="{StaticResource ControlButtonStyle}"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Width="56"
-                    Height="56"
-                    Background="#4D000000"
+                    Width="64"
+                    Height="64"
                     IsDoubleTapEnabled="False">
                 <Button.Content>
-                    <Image x:Name="PlayPauseIcon" 
-                           local:ThemeAsset.Path="Assets/Dark/player/play.png" 
-                           Width="48" 
-                           Height="48"/>
+                    <Image x:Name="PlayPauseIcon"
+                           local:ThemeAsset.Path="Assets/Dark/player/play.png"
+                           Width="44"
+                           Height="44"/>
                 </Button.Content>
             </Button>
-            
+
             <!-- Replay button (shown when video ends) -->
             <Button x:Name="ReplayButton"
                     Click="ReplayButton_Click"
                     Style="{StaticResource ControlButtonStyle}"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Width="56"
-                    Height="56"
-                    Background="#4D000000"
+                    Width="64"
+                    Height="64"
                     Opacity="0"
                     Visibility="Collapsed"
                     IsDoubleTapEnabled="False">
                 <Button.Content>
-                    <Image x:Name="ReplayIcon" 
-                           local:ThemeAsset.Path="Assets/Dark/player/replay.png" 
-                           Width="48" 
-                           Height="48"/>
+                    <Image x:Name="ReplayIcon"
+                           local:ThemeAsset.Path="Assets/Dark/player/replay.png"
+                           Width="44"
+                           Height="44"/>
                 </Button.Content>
             </Button>
 
@@ -523,7 +676,8 @@
                 <Grid x:Name="TimelinePanel"
                       Height="20"
                       VerticalAlignment="Bottom"
-                      Margin="12,0,12,4">
+                      Margin="12,0,12,4"
+                      IsHitTestVisible="False">
                     <!-- Real visible timeline. Chapter/timecode gaps are built into this grid,
                          not painted over a continuous Slider track. -->
                     <Grid x:Name="SegmentedProgressBar"
@@ -551,7 +705,6 @@
 
                     <!-- Regular videos draw their chapter track in SegmentedProgressBar.
                          Live playback enables this Slider's plain track and thumb. -->
-                    <Rectangle x:Name="LiveTrack" Height="3" Fill="#f03" Visibility="Collapsed" IsHitTestVisible="False"/>
 
                     <Slider x:Name="ProgressSlider"
                             Minimum="0"
@@ -571,20 +724,6 @@
                             Foreground="Transparent"
                             Style="{StaticResource CustomSliderStyle}"/>
 
-                    <!-- Full hit area maps touches to the segmented timeline. Taps on gaps snap to a chapter edge. -->
-                    <Border x:Name="ProgressSliderHitArea"
-                            Background="Transparent"
-                            Margin="0,-16,0,0"
-                            VerticalAlignment="Stretch"
-                            HorizontalAlignment="Stretch"
-                            Tapped="ProgressSliderTrack_Tapped"
-                            PointerEntered="ProgressHitArea_PointerEntered"
-                            PointerExited="ProgressHitArea_PointerExited"
-                            PointerPressed="ProgressSlider_PointerPressed"
-                            PointerMoved="ProgressSlider_PointerMoved"
-                            PointerReleased="ProgressSlider_PointerReleased"
-                            PointerCanceled="ProgressSlider_PointerCanceled"
-                            PointerCaptureLost="ProgressSlider_PointerCaptureLost"/>
                 </Grid>
 
             <!-- Error message display at the bottom -->
@@ -673,7 +812,7 @@
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
                     <Button x:Name="CastBackButton" Click="CastBack_Click" Background="Transparent" Foreground="White" Width="56" Height="44" Content="−10" AutomationProperties.Name="-10 s"/>
                     <Button x:Name="CastPlayButton" Click="CastPlay_Click" Background="Transparent" Foreground="White" Width="56" Height="44">
-                        <FontIcon x:Name="CastPlayIcon" FontFamily="Segoe MDL2 Assets" Glyph="&#xE768;" FontSize="22"/>
+                        <local:YouTubeIcon x:Name="CastPlayIcon" Glyph="Play" FontSize="22" Foreground="White" RequestedTheme="Dark"/>
                     </Button>
                     <Button x:Name="CastForwardButton" Click="CastForward_Click" Background="Transparent" Foreground="White" Width="56" Height="44" Content="+10" AutomationProperties.Name="+10 s"/>
                 </StackPanel>
@@ -721,7 +860,7 @@
                     Height="196"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Bottom"
-                    Background="Transparent">
+                    Background="{StaticResource PlayerControlBackgroundBrush}" CornerRadius="20,20,0,0">
                 <Border.RenderTransform>
                     <TranslateTransform x:Name="FullscreenRelatedPanelTransform" Y="196"/>
                 </Border.RenderTransform>
@@ -792,7 +931,7 @@
         <!-- Why a video cannot be played; only the top bar stays in reach. -->
         <Grid x:Name="UnavailableLayer" Background="Black" Margin="0,48,0,0" Visibility="Collapsed" Canvas.ZIndex="300">
             <StackPanel VerticalAlignment="Center" Margin="32,0,32,32">
-                <FontIcon Glyph="&#xE783;" FontFamily="Segoe MDL2 Assets" FontSize="32" Foreground="White" HorizontalAlignment="Center" />
+                <local:YouTubeIcon Glyph="Error" FontSize="32" Foreground="White" RequestedTheme="Dark" HorizontalAlignment="Center" />
                 <TextBlock x:Name="UnavailableTitle" FontFamily="{StaticResource RobotoMediumFont}" FontSize="16"
                            Foreground="White" HorizontalAlignment="Center" Margin="0,10,0,0" />
                 <TextBlock x:Name="UnavailableReason" FontFamily="{StaticResource RobotoFont}" FontSize="14" Foreground="#FFAAAAAA"
@@ -805,7 +944,7 @@
                     HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,28">
                 <Border Background="White" CornerRadius="18" Height="36" Padding="14,0,16,0">
                     <StackPanel Orientation="Horizontal">
-                        <FontIcon Glyph="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="Black" Margin="0,0,8,0"/>
+                        <local:YouTubeIcon Glyph="Lock" FontSize="16" Foreground="Black" RequestedTheme="Light" Margin="0,0,8,0"/>
                         <TextBlock x:Name="UnlockText" Foreground="Black" FontSize="14" FontFamily="{StaticResource RobotoMediumFont}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Border>
